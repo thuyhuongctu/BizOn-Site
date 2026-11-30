@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- SEO/PWA: canonical, Open Graph, cài thành ứng dụng -->
+<link rel="canonical" href="https://bizonland.com/games.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/games.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/games.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/games.html">
+<meta property="og:url" content="https://bizonland.com/games.html">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="Game Centre · BizOn">Trung tâm trò chơi · BizOn</title>
+<meta name="description" data-en-content="BizOn Arcade game centre: 4 main simulations (Bến Phù Sa, Bật Nghiệp, Brand Passport, Durian Passport) plus the EnQuiz, Market Price Guess, 1v1 Arena and reflex mini-games." content="Trung tâm trò chơi BizOn Arcade: 4 game mô phỏng chính (Bến Phù Sa, Bật Nghiệp, Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng) cùng các mini-game EnQuiz, Đoán Giá Thị Trường, Đấu Trường 1v1 và game phản xạ.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<style>
+  @keyframes arSpin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){ .ar-hero .sun,.ar-hero .art img{animation:none!important} }
+  .clay-main.ar-wide{max-width:1160px}
+  .ar-hero{position:relative;overflow:hidden;margin-top:28px;border-radius:40px;background:var(--clay-cream-deep);box-shadow:var(--clay-night-shadow,inset 0 -10px 0 rgba(140,80,20,.1),inset 0 6px 0 rgba(255,255,255,.7),0 30px 44px -30px rgba(110,70,30,.6))}
+  .ar-hero .sun{position:absolute;right:3%;top:5%;width:min(420px,42%);aspect-ratio:1;border-radius:50%;background:url(assets/brand/trong-dong.svg) center/contain no-repeat;box-shadow:inset 0 -16px 0 rgba(200,110,20,.2);opacity:.85;animation:arSpin 90s linear infinite;pointer-events:none}
+  /* Một cột (máy hẹp, tablet dọc): đặt trọn vòng trống đồng sau nhóm rồng thay vì tràn ra mép trên/phải */
+  @media (max-width:880px){ .ar-hero .sun{top:auto;bottom:70px;right:auto;left:50%;width:min(330px,82%);margin-left:calc(min(330px,82%) / -2)} }
+  .ar-hero .grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0 24px;align-items:end;padding:clamp(24px,4vw,44px) clamp(20px,4vw,44px) 0}
+  .ar-hero h1{margin:16px 0 0;font-size:clamp(42px,5.6vw,72px)}
+  .ar-hero .art{position:relative;height:340px}
+  .ar-hero .art img{position:absolute;left:0;right:0;margin:0 auto;bottom:28px;height:92%;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 14px rgba(30,80,40,.35));animation:clayFloat 4.5s ease-in-out infinite}
+  .ar-hero .wave{position:relative;z-index:3;height:44px;margin-top:-44px;background:radial-gradient(circle at 36px 0,transparent 35px,var(--clay-teal-2) 36px) 0 0/72px 36px repeat-x,linear-gradient(var(--clay-teal-2),var(--clay-teal-2)) 0 36px/100% 100% no-repeat}
+  .ar-ps{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:20px 24px;border-radius:30px;background:#033337;color:#E1F2F5;box-shadow:inset 0 -8px 0 rgba(0,0,0,.25),inset 0 5px 0 rgba(255,255,255,.08)}
+  .ar-tag{font-family:var(--clay-head);font-size:16px;font-weight:700;color:var(--clay-accent)}
+  .ar-title{margin:4px 0 22px;font-family:var(--clay-head);font-size:clamp(30px,3.6vw,42px);font-weight:800;line-height:1.14}
+  #ar-jumps{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  #ar-mains{display:flex;flex-direction:column;gap:20px}
+  #ar-sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:20px}
+  .ar-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+  #ar-quiz{grid-column:1/-1;padding:24px;border-radius:30px;background:var(--clay-c5);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(0,0,0,.07),inset 0 5px 0 rgba(255,255,255,.6),0 24px 32px -24px rgba(0,60,80,.55))}
+  #ar-price,#ar-h2h{padding:22px;border-radius:28px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -8px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 20px 28px -22px rgba(110,70,30,.55))}
+  #ar-ext{display:contents}
+  /* 4 lab: 4 cột trên màn rộng, 2×2 trên máy tính bảng, 1 cột trên điện thoại – không để 1 thẻ lẻ hàng */
+  .lab-grid{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:1080px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){.lab-grid{grid-template-columns:1fr}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trung tâm trò chơi · BizOn">
+<meta property="og:description" content="4 game mô phỏng chính và các mini-game EnQuiz, Đoán Giá, Đấu Trường 1v1.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="js/capture-guard.js"></script>
+</head>
+<body class="clay">
+
+<main class="clay-main ar-wide">
+  <section class="ar-hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="grid">
+      <div style="padding-bottom:clamp(24px,6vw,84px)">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;font-weight:800;color:#7A4A0E">
+          <a href="index.html" style="color:#7A4A0E">BizOn</a><span>›</span><span style="padding:5px 12px;border-radius:999px;background:var(--clay-card);box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)">Arcade</span>
+        </div>
+        <h1 id="ar-h1">Trung tâm trò chơi</h1>
+        <p id="ar-lead" style="margin:14px 0 0;max-width:30em;font-size:17px;line-height:1.6;color:#4A3A20;text-wrap:pretty"></p>
+        <div id="ar-jumps"></div>
+      </div>
+      <div class="art"><img src="assets/dragon/champion-cut-v5.webp" alt="" loading="lazy"></div>
+    </div>
+    <div class="wave" aria-hidden="true"></div>
+  </section>
+
+  <section class="ar-ps" id="ar-ps"></section>
+
+  <section style="margin:56px 0 0">
+    <div class="ar-tag" id="ar-pathtag">4 game chính · cả 4 game đều có bản 3D &amp; 2D</div>
+    <h2 class="ar-title" id="ar-pathtitle">Đi từ bến sông ra biển lớn</h2>
+    <div id="ar-mains"></div>
+    <div id="ar-sides"></div>
+  </section>
+
+  <section id="lab" style="margin:64px 0 0">
+    <div style="font-family:var(--clay-head);font-size:16px;font-weight:700;color:var(--clay-accent)" data-en="Practicum labs · one focused session each">Lab thực hành · mỗi lab một buổi chuyên đề</div>
+    <h2 style="margin:4px 0 22px;font-family:var(--clay-head);font-size:clamp(30px,3.6vw,42px);font-weight:800;line-height:1.14" data-en="Four labs to practise one concept deeply">Bốn lab để luyện sâu một khái niệm</h2>
+    <div class="lab-grid">
+      <a href="lab/cmr-lab.html" style="display:flex;flex-direction:column;border-radius:32px;background:var(--clay-card);padding:12px;color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 rgba(255,255,255,.95),0 26px 36px -22px rgba(110,70,30,.5))">
+        <span style="position:relative;display:block;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#FFFBF4 0,#D9F0F2 70%);box-shadow:inset 0 -8px 0 rgba(0,0,0,.06)"><img src="assets/cmr-lab/dragon-magnifier-cut.webp" alt="" style="position:absolute;inset:6% 0 4%;width:100%;height:90%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(3,51,55,.25))" loading="lazy"></span>
+        <span style="padding:16px 10px 10px;display:flex;flex-direction:column;gap:8px;flex:1">
+          <span style="font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--clay-accent)" data-en="LAB · MANAGEMENT ACCOUNTING">LAB · KẾ TOÁN QUẢN TRỊ</span>
+          <span style="font-family:var(--clay-head);font-weight:800;font-size:26px;line-height:1.14">CMR Lab</span>
+          <span data-gia="ma-lop" style="align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--clay-tray);font-size:13px;font-weight:800;color:var(--clay-ink-2)" data-en="🔑 Class code">🔑 Cần mã lớp</span>
+          <span style="font-size:15px;line-height:1.55;color:var(--clay-sub);flex:1" data-en="The contribution margin ratio (CMR) through four lenses, team challenges and a teacher projector view.">Tỷ lệ số dư đảm phí (CMR) qua bốn lăng kính, thử thách theo đội và màn chiếu cho giảng viên.</span>
+          <span style="align-self:flex-start;margin-top:4px;padding:9px 14px;border-radius:999px;background:var(--clay-tray);font-weight:800;font-size:14px" data-en="Open CMR Lab →">Mở CMR Lab →</span>
+        </span>
+      </a>
+      <a href="lab/cvp-studio.html" style="display:flex;flex-direction:column;border-radius:32px;background:var(--clay-card);padding:12px;color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 rgba(255,255,255,.95),0 26px 36px -22px rgba(110,70,30,.5))">
+        <span style="position:relative;display:block;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#6F6255;box-shadow:inset 0 -8px 0 rgba(0,0,0,.06)"><img src="assets/cvp-lab/dragon-scroll.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%" loading="lazy"></span>
+        <span style="padding:16px 10px 10px;display:flex;flex-direction:column;gap:8px;flex:1">
+          <span style="font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--clay-accent)" data-en="LAB · MANAGEMENT ACCOUNTING">LAB · KẾ TOÁN QUẢN TRỊ</span>
+          <span style="font-family:var(--clay-head);font-weight:800;font-size:26px;line-height:1.14">CVP Lab</span>
+          <span data-gia="mien-phi" style="align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--clay-tray);font-size:13px;font-weight:800;color:var(--clay-ink-2)" data-en="✓ Free">✓ Miễn phí</span>
+          <span style="font-size:15px;line-height:1.55;color:var(--clay-sub);flex:1" data-en="Cost–Volume–Profit: break-even, pre/after-tax target profit and margin of safety on a live CVP chart.">Chi phí – Sản lượng – Lợi nhuận: điểm hòa vốn, lợi nhuận mục tiêu trước/sau thuế và biên an toàn trên biểu đồ CVP sống.</span>
+          <span style="align-self:flex-start;margin-top:4px;padding:9px 14px;border-radius:999px;background:var(--clay-tray);font-weight:800;font-size:14px" data-en="Open CVP Lab →">Mở CVP Lab →</span>
+        </span>
+      </a>
+      <a href="https://gravity.bizonland.com/" style="display:flex;flex-direction:column;border-radius:32px;background:var(--clay-card);padding:12px;color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 rgba(255,255,255,.95),0 26px 36px -22px rgba(110,70,30,.5))">
+        <span style="position:relative;display:block;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#0A0B0D;box-shadow:inset 0 -8px 0 rgba(0,0,0,.06)"><img src="assets/gravity-lab/newton-tinbergen.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%" loading="lazy"></span>
+        <span style="padding:16px 10px 10px;display:flex;flex-direction:column;gap:8px;flex:1">
+          <span style="font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--clay-accent)" data-en="LAB · INTERNATIONAL ECONOMICS">LAB · KINH TẾ QUỐC TẾ</span>
+          <span style="font-family:var(--clay-head);font-weight:800;font-size:26px;line-height:1.14">Gravity Lab</span>
+          <span style="font-size:15px;line-height:1.55;color:var(--clay-sub);flex:1" data-en="From Newton’s apple to the gravity model of trade and FDI into Viet Nam; estimate OLS and PPML right in the browser.">Từ quả táo của Newton đến mô hình lực hấp dẫn của thương mại và FDI vào Việt Nam; ước lượng OLS và PPML ngay trên trình duyệt.</span>
+          <span style="font-size:13px;color:var(--clay-sub)">DOI 10.5281/zenodo.23307832</span>
+          <span style="align-self:flex-start;margin-top:4px;padding:9px 14px;border-radius:999px;background:var(--clay-tray);font-weight:800;font-size:14px" data-en="Open Gravity Lab →">Mở Gravity Lab →</span>
+        </span>
+      </a>
+      <a href="lab/nha-may-fdi.html" style="display:flex;flex-direction:column;border-radius:32px;background:var(--clay-card);padding:12px;color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 rgba(255,255,255,.95),0 26px 36px -22px rgba(110,70,30,.5))">
+        <span style="position:relative;display:block;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#CFE3DA;box-shadow:inset 0 -8px 0 rgba(0,0,0,.06)"><img src="assets/cvp-lab/dragon-boat.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%" loading="lazy"></span>
+        <span style="padding:16px 10px 10px;display:flex;flex-direction:column;gap:8px;flex:1">
+          <span style="font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--clay-accent)" data-en="LAB · INTERNATIONAL BUSINESS">LAB · KINH DOANH QUỐC TẾ</span>
+          <span style="font-family:var(--clay-head);font-weight:800;font-size:26px;line-height:1.14">FDI Lab</span>
+          <span data-gia="ma-lop" style="align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--clay-tray);font-size:13px;font-weight:800;color:var(--clay-ink-2)" data-en="🔑 Class code">🔑 Cần mã lớp</span>
+          <span style="font-size:15px;line-height:1.55;color:var(--clay-sub);flex:1" data-en="FDI Factory: 8 quarters of decisions on local content, rules of origin and transshipment risk; team XP and a teacher projector view.">Nhà máy FDI: 8 quý ra quyết định nội địa hóa, quy tắc xuất xứ và rủi ro trung chuyển; XP theo đội và màn chiếu cho giảng viên.</span>
+          <span style="font-size:13px;color:var(--clay-sub)">DOI 10.5281/zenodo.23307829</span>
+          <span style="align-self:flex-start;margin-top:4px;padding:9px 14px;border-radius:999px;background:var(--clay-tray);font-weight:800;font-size:14px" data-en="Open FDI Lab →">Mở FDI Lab →</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section style="margin:64px 0 72px">
+    <div class="ar-tag" id="ar-minitag">Trò chơi nhỏ · demo &amp; ôn luyện</div>
+    <h2 class="ar-title" id="ar-minititle">Luyện một kỹ năng trong vài phút</h2>
+    <div class="ar-mini">
+      <div id="ar-quiz"></div>
+      <div id="ar-price"></div>
+      <div id="ar-h2h"></div>
+      <div id="ar-ext"></div>
+    </div>
+  </section>
+
+  <!-- Game mở rộng: sản phẩm riêng của tác giả, nằm ngoài BizOn (nội dung do js/games-clay.js dựng) -->
+  <section style="margin:0 0 72px">
+    <div class="ar-tag" id="ar-moretag">Game mở rộng · ngoài BizOn</div>
+    <h2 class="ar-title" id="ar-moretitle">Vân Đồn 1149: thương cảng triều Lý lập giữa vịnh</h2>
+    <div id="ar-more"></div>
+  </section>
+
+  <noscript><p style="text-align:center;color:var(--clay-sub);margin:40px 0">Cần bật JavaScript để chơi Arcade. · Enable JavaScript to play the Arcade.</p></noscript>
+</main>
+
+<script src="js/site-vnmap.js" defer></script>
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/quiz-bank.js" defer></script>
+<script src="js/quiz-bank-en.js" defer></script>
+<script src="js/games-clay.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>

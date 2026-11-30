@@ -1,0 +1,81 @@
+{
+  "schema": "bizon-approved-existing-assets-v1",
+  "policy": {
+    "source": "existing-repository-assets-only",
+    "preserve_originals": true,
+    "allow_generated_replacements": false,
+    "exclude_food_truck": true
+  },
+  "assets": {
+    "huong_lumina_classroom": {
+      "path": "assets/illustrations/lumina-holo-classroom.webp",
+      "classification": "founder-lumina-scene",
+      "allowed_pages": ["index.html", "app/release.html", "giang-vien.html", "app/instructor-studio.html", "lumina.html"],
+      "vi_alt": "Hương trong vai Lumina hướng dẫn lớp học mô phỏng kinh doanh",
+      "en_alt": "Hương as Lumina guiding a business simulation classroom"
+    },
+    "tu_phan_lecture_hall": {
+      "path": "assets/illustrations/anh-tu-lecture-hall.webp",
+      "classification": "academic-advisor-scene",
+      "allowed_pages": ["index.html", "app/release.html", "giang-vien.html", "app/instructor-studio.html", "gioi-thieu.html"],
+      "vi_alt": "Tu Phan trong không gian giảng dạy và cố vấn học thuật",
+      "en_alt": "Tu Phan in an academic teaching and advisory setting"
+    },
+    "lumina_office_present": {
+      "path": "assets/character/lumina-office-present.webp",
+      "classification": "lumina-advisor-character",
+      "allowed_pages": ["app/command-center.html", "app/aibis.html", "lumina.html", "brand-passport-learning.html"],
+      "vi_alt": "Lumina trình bày gợi ý phản tư cho người học",
+      "en_alt": "Lumina presenting reflective guidance to the learner"
+    },
+    "lumina_ao_dai": {
+      "path": "assets/character/lumina-ao-dai.webp",
+      "classification": "lumina-vietnamese-character",
+      "allowed_pages": ["game.html", "lumina.html", "gioi-thieu.html", "thu-vien.html"],
+      "vi_alt": "Lumina trong trang phục áo dài trắng của hệ sinh thái BizOn",
+      "en_alt": "Lumina in the white ao dai of the BizOn ecosystem"
+    },
+    "bizon_music_studio": {
+      "path": "assets/illustrations/phong-thu-bizon.webp",
+      "classification": "music-studio-scene",
+      "allowed_pages": ["am-nhac.html", "index.html"],
+      "vi_alt": "Không gian phòng thu âm nhạc BizOn",
+      "en_alt": "BizOn music studio environment"
+    },
+    "bizon_music_duo": {
+      "path": "assets/character/bizon-duo-phong-thu-cut.webp",
+      "classification": "music-duo-character",
+      "allowed_pages": ["am-nhac.html", "index.html"],
+      "vi_alt": "Đôi nhân vật BizOn biểu diễn trong phòng thu",
+      "en_alt": "BizOn character duo performing in the studio"
+    },
+    "vietnam_journey_map": {
+      "path": "assets/illustrations/arena-vietnam-map-v2.webp",
+      "classification": "vietnam-map",
+      "allowed_pages": ["index.html", "app/release.html", "game.html", "global.html", "am-nhac.html"],
+      "vi_alt": "Bản đồ Việt Nam đất sét dùng cho hành trình mô phỏng BizOn",
+      "en_alt": "Clay-style Vietnam map used for the BizOn simulation journey"
+    },
+    "vietnam_startup_hero": {
+      "path": "assets/illustrations/hero-vietnam-2026.webp",
+      "classification": "startup-lab-scene",
+      "allowed_pages": ["index.html", "app/release.html", "game.html", "am-nhac.html"],
+      "vi_alt": "Không gian Bật Nghiệp 2026 với bản sắc Việt Nam",
+      "en_alt": "BizOn Startup Lab 2026 scene with Vietnamese identity"
+    },
+    "brand_passport_cast_sheet": {
+      "path": "assets/illustrations/cast-sheet-brand-passport.webp",
+      "classification": "brand-passport-cast-sheet",
+      "allowed_pages": ["app/release.html", "app/brand-passport.html", "brand-passport.html", "brand-passport-learning.html", "thu-vien.html", "am-nhac.html"],
+      "vi_alt": "Bộ nhân vật gốc của trò chơi Hộ Chiếu Thương Hiệu",
+      "en_alt": "Original character cast of the Brand Passport simulation"
+    },
+    "bizon_music_cover": {
+      "path": "assets/illustrations/giai-dieu-bizon.webp",
+      "classification": "music-cover",
+      "allowed_pages": ["app/release.html", "am-nhac.html", "index.html", "games.html"],
+      "vi_alt": "Ảnh bìa Giai điệu BizOn trong thư viện sáng tạo",
+      "en_alt": "BizOn Melodies cover artwork in the creative library"
+    }
+  }
+}

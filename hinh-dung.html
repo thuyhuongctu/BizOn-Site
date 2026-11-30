@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!-- [html-validate-disable attr-case, attribute-allowed-values, element-name, valid-id: cú pháp mẫu của bộ khung x-dc (support.js): onClick/onChange, <helmet>, {{ }}, nhiều <main> trong <sc-if>. Trình duyệt và support.js đọc đúng; đổi sẽ hỏng trang.] -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- SEO/PWA: canonical, Open Graph, cài thành ứng dụng -->
+<link rel="canonical" href="https://bizonland.com/hinh-dung.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/hinh-dung.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/hinh-dung.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/hinh-dung.html">
+<meta property="og:url" content="https://bizonland.com/hinh-dung.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hình dung · BizOn">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hình dung · BizOn</title>
+<meta name="description" content="Ba bậc kể bằng hình: hướng hình ảnh đất sét của hệ sinh thái BizOn (concept art, chưa phải giao diện cuối).">
+<script>window.__resources=Object.assign({},window.__resources,{"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react/react-dom.production.min.js"});</script>
+<script src="./support.js"></script>
+<script src="js/capture-guard.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<style>
+body{margin:0;background:#FBF4E8;color:#033337;font-family:'Be Vietnam Pro','BVP Fallback',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#006687;text-decoration:none}
+a:hover{color:#033337}
+*{box-sizing:border-box}
+nav::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="min-height:100vh;overflow-x:hidden">
+
+<header style="position:sticky;top:12px;z-index:50;max-width:1200px;margin:12px auto 0;padding:0 16px">
+  <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:68px;padding:8px 10px 8px 20px;border-radius:999px;background:#FFFBF4;box-shadow:0 18px 30px -16px rgba(110,70,30,.35),inset 0 -6px 0 rgba(0,0,0,.05),inset 0 4px 0 rgba(255,255,255,.9)">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;color:#033337">
+      <span style="display:flex;align-items:center;font-family:'Be Vietnam Pro',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.045em;line-height:1">Biz<span style="position:relative;display:inline-block;width:.86em;height:.72em;border:.15em solid currentColor;border-radius:50%;margin:0 .02em 0 .04em"><span style="position:absolute;right:.06em;top:50%;width:.26em;height:.26em;margin-top:-.13em;border-radius:50%;background:#FDA127"></span></span>n</span>
+    </a>
+    <nav aria-label="{{ t.ariaNav }}" style="justify-self:center;max-width:clamp(0px,calc((100vw - 1040px) * 999),100%);display:flex;gap:4px;padding:clamp(0px,calc((100vw - 1040px) * 999),5px);border-radius:999px;background:#F3E6CF;box-shadow:inset 0 3px 6px rgba(110,70,30,.18);overflow-x:auto;scrollbar-width:none;font-size:14px;font-weight:700;white-space:nowrap">
+      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="7">
+        <a href="{{ l.href }}" style="flex:none;padding:8px 14px;border-radius:999px;color:{{ l.color }};background:{{ l.bg }};box-shadow:{{ l.sh }}" style-hover="color:#006687">{{ l.label }}</a>
+      </sc-for>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;padding:4px;border-radius:999px;background:#F3E6CF;box-shadow:inset 0 3px 5px rgba(110,70,30,.18);font-size:12px;font-weight:800">
+        <button type="button" onClick="{{ setVi }}" style="border:0;cursor:pointer;padding:7px 12px;border-radius:999px;font:inherit;background:{{ viBg }};color:{{ viFg }};box-shadow:{{ viSh }}">VI</button>
+        <button type="button" onClick="{{ setEn }}" style="border:0;cursor:pointer;padding:7px 12px;border-radius:999px;font:inherit;background:{{ enBg }};color:{{ enFg }};box-shadow:{{ enSh }}">EN</button>
+      </div>
+      <a href="game.html" style="white-space:nowrap;padding:11px 18px;border-radius:999px;background:#E8762D;color:#fff;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:16px;font-weight:700;box-shadow:inset 0 -5px 0 rgba(0,0,0,.16),inset 0 3px 0 rgba(255,255,255,.35),0 10px 18px -8px rgba(232,118,45,.7)" style-hover="color:#fff">{{ t.navCta }}</a>
+    </div>
+  </div>
+  <nav aria-label="{{ t.ariaNav2 }}" style="margin:8px auto 0;width:fit-content;max-width:100%;max-height:clamp(0px,calc((1040px - 100vw) * 999),64px);padding:clamp(0px,calc((1040px - 100vw) * 999),5px);display:flex;gap:4px;border-radius:999px;background:#F3E6CF;box-shadow:inset 0 3px 6px rgba(110,70,30,.18),0 12px 20px -14px rgba(110,70,30,.5);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;font-size:14px;font-weight:700;white-space:nowrap">
+    <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="7">
+      <a href="{{ l.href }}" style="flex:none;padding:8px 14px;border-radius:999px;color:{{ l.color }};background:{{ l.bg }};box-shadow:{{ l.sh }}" style-hover="color:#006687">{{ l.label }}</a>
+    </sc-for>
+  </nav>
+</header>
+
+<main style="max-width:1120px;margin:0 auto;padding:0 24px">
+<section style="position:relative;overflow:hidden;margin:28px 0 18px;padding:clamp(26px,4vw,48px);border-radius:40px;background:#FFF3DA;box-shadow:inset 0 -10px 0 rgba(140,80,20,.1),inset 0 6px 0 rgba(255,255,255,.7),0 30px 44px -30px rgba(110,70,30,.6)">
+  <div style="position:absolute;right:-8%;top:-40%;width:min(500px,58%);aspect-ratio:1;background:url(assets/brand/trong-dong.svg) center/contain no-repeat;opacity:.35;pointer-events:none"></div>
+  <div style="position:relative;max-width:max(min(40em,62%),min(100%,480px))">
+    <div style="display:inline-flex;padding:7px 14px;border-radius:999px;background:#FFFBF4;color:#7A4A0E;font-size:13px;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.07)">{{ t.eyebrow }}</div>
+    <h1 style="margin:18px 0 0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-weight:800;font-size:clamp(38px,5.2vw,64px);line-height:1.1;letter-spacing:-.02em">{{ t.h1a }}<span style="color:#006687">{{ t.h1b }}</span></h1>
+    <p style="margin:16px 0 0;font-size:17px;line-height:1.65;color:#3E5A5C;text-wrap:pretty">{{ t.lead }}</p>
+  </div>
+</section>
+
+<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:baseline;margin-bottom:48px;padding:16px 22px;border-radius:24px;background:#FFE3A8;box-shadow:inset 0 -5px 0 rgba(140,80,20,.12)">
+  <strong style="font-size:13px;color:#7A4A0E">{{ t.noteK }}</strong>
+  <span style="font-size:14px;line-height:1.6;color:#4A3410">{{ t.note }}</span>
+</div>
+
+<sc-for list="{{ tiers }}" as="tr" hint-placeholder-count="4">
+  <section id="{{ tr.id }}" style="margin-bottom:56px;padding:{{ tr.pad }};border-radius:36px;background:{{ tr.bg }}">
+    <div style="max-width:44em;margin-bottom:20px">
+      <span style="display:inline-flex;padding:6px 12px;border-radius:999px;background:#FFFBF4;font-size:12px;font-weight:800;color:#00506A;box-shadow:inset 0 -2px 0 rgba(0,0,0,.06)">{{ tr.rung }}</span>
+      <h2 style="margin:12px 0 0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.15">{{ tr.h }}</h2>
+      <p style="margin:10px 0 0;font-size:16px;line-height:1.65;color:#3E5A5C;text-wrap:pretty">{{ tr.p }}</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,{{ tr.min }}),1fr));gap:20px;align-items:start">
+      <sc-for list="{{ tr.shots }}" as="s" hint-placeholder-count="2">
+        <figure style="margin:0;overflow:hidden;border-radius:28px;background:#FFFBF4;box-shadow:inset 0 -7px 0 rgba(110,70,30,.08),0 24px 34px -24px rgba(110,70,30,.55)">
+          <div style="margin:10px 10px 0;border-radius:20px;overflow:hidden;border:3px solid #FFFBF4;box-shadow:0 0 0 1px rgba(110,70,30,.15)"><img src="{{ s.src }}" alt="{{ s.alt }}" loading="lazy" style="display:block;width:100%;height:auto"></div>
+          <figcaption style="padding:14px 18px 18px;font-size:14px;line-height:1.6;color:#3E5A5C"><span style="display:inline-flex;margin-bottom:6px;padding:3px 9px;border-radius:999px;background:#F3E6CF;font-size:11px;font-weight:800;color:#7A4A0E">Concept</span><br><strong style="color:#033337">{{ s.b }}</strong> {{ s.c }}</figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+</sc-for>
+
+<section style="margin-bottom:48px;display:grid;grid-template-columns:12px minmax(0,1fr);gap:22px;padding:clamp(22px,3vw,34px);border-radius:32px;background:#FFFBF4;box-shadow:inset 0 -8px 0 rgba(110,70,30,.08),0 24px 34px -24px rgba(110,70,30,.5)">
+  <span style="border-radius:999px;background:#1E7E8C"></span>
+  <div>
+    <div style="font-size:12px;font-weight:800;color:#00506A">{{ t.spK }}</div>
+    <h2 style="margin:6px 0 0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:clamp(24px,3vw,32px);font-weight:800">{{ t.spH }}</h2>
+    <p style="margin:12px 0 0;max-width:46em;font-size:16px;line-height:1.7;color:#24403F">{{ t.sp1 }}<strong style="color:#033337">{{ t.spB }}</strong>{{ t.sp2 }}</p>
+  </div>
+</section>
+
+<section style="margin-bottom:72px;padding:clamp(26px,4vw,40px);border-radius:36px;background:#033337;color:#fff;box-shadow:inset 0 -10px 0 rgba(0,0,0,.25),0 30px 44px -30px rgba(3,51,55,.8)">
+  <div style="font-size:12px;font-weight:800;color:#FFD58A">{{ t.nxK }}</div>
+  <h2 style="margin:6px 0 0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:clamp(26px,3.2vw,38px);font-weight:800">{{ t.nxH }}</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+    <a href="universe.html" style="padding:14px 22px;border-radius:20px;background:#FDA127;color:#033337;font:800 16px 'Plus Jakarta Sans','PJS Fallback',sans-serif;box-shadow:inset 0 -5px 0 rgba(0,0,0,.16)" style-hover="color:#033337">{{ t.nx1 }}</a>
+    <a href="thu-vien-clip.html" style="padding:14px 20px;border-radius:20px;background:#0B4A4F;color:#FFD58A;font:700 16px 'Plus Jakarta Sans','PJS Fallback',sans-serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)">{{ t.nx2 }}</a>
+    <a href="doi-ngu.html" style="padding:14px 20px;border-radius:20px;background:#0B4A4F;color:#FFD58A;font:700 16px 'Plus Jakarta Sans','PJS Fallback',sans-serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)">{{ t.nx3 }}</a>
+  </div>
+</section>
+</main>
+
+<footer style="background:#033337;color:#9CC9C9">
+  <div style="height:30px;background:radial-gradient(circle at 30px 0,#FBF4E8 29px,transparent 30px) 0 0/60px 30px repeat-x"></div>
+  <div style="max-width:1080px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.6">
+    <div>{{ t.foot }}</div>
+    <div>{{ t.copy }}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px"><a href="chinh-sach.html" style="color:#FFD58A">Privacy</a><a href="lien-he.html" style="color:#FFD58A">Contact</a></div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;vi&quot;,&quot;en&quot;],&quot;default&quot;:&quot;vi&quot;,&quot;tsType&quot;:&quot;'vi'|'en'&quot;}}">
+const NAV7=[["Vũ trụ","Universe","universe.html"],["Trò chơi","Games","games.html"],["Lớp học","Classroom","lop-hoc.html"],["Học thuật","Academic","truong-hoc-thuat.html"],["Bằng chứng","Evidence","bang-chung.html"],["Pilot","Pilot","giai-phap.html"],["Đội ngũ","About","doi-ngu.html"]];
+const NAVX7=(lang,me)=>NAV7.map(([vi,en,href])=>{const on=href===me;return{label:lang==='en'?en:vi,href:on?'#':href,color:on?'#006687':'#3E5A5C',bg:on?'#FFFBF4':'transparent',sh:on?'0 4px 8px -4px rgba(110,70,30,.5),inset 0 -3px 0 rgba(110,70,30,.12)':'none'}});
+const C='assets/concept/';
+const IMG=[[C+'ben-song-cay-beo.jpg',C+'ben-song-mat-ghe.jpg'],[C+'thang-phu-hieu.jpg'],[C+'cua-hang-bat-nghiep.jpg'],[C+'cua-khau-bao-rui-ro.jpg',C+'ho-chieu-thuong-hieu-cat.png']];
+const IDS=['bac-1','nhan-vat','bac-2a','bac-2b'];
+const T={
+vi:{copy:'© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú – BizOn Bật Nghiệp',ariaNav:'Menu chính',ariaNav2:'Menu phụ',ariaToc:'Mục lục',navCta:'Bắt đầu',eyebrow:'Hình dung',h1a:'Ba bậc, kể bằng ',h1b:'hình',lead:'Từ ghe hàng bông trên chợ nổi đến hộ chiếu thương hiệu ra thế giới – đây là hướng hình ảnh của hệ sinh thái, dựng bằng ngôn ngữ đất sét thủ công. Mỗi bậc giữ một tín hiệu bản địa riêng.',
+noteK:'Lưu ý',note:'Những hình dưới đây là hình dung (concept art) do nhóm dựng thử bằng công cụ tạo ảnh, để chốt hướng thiết kế. Đây chưa phải giao diện sản phẩm cuối, và các con số trên hình chỉ là minh hoạ. Theo quy ước giao diện của BizOn, ảnh game luôn đặt trong khung viền mảnh, không tràn ra nền của trang giới thiệu.',
+tiers:[
+['Bậc 1 · Bến Phù Sa','Hai tín hiệu chỉ đồng bằng mới có','Noir đen trắng, nhưng chừa lại hai màu có nghĩa: đỏ cho đôi mắt ghe, vàng cho đèn dầu. Và cây bẹo – cột tre cắm mũi ghe treo nông sản – là cách ghe hàng bông rao hàng, cũng là bài học đầu tiên của người học.',[['Hình dung claymation noir: một người đàn ông đất sét ngồi trên ghe gỗ đêm mưa, mũi ghe dựng cây bẹo cao treo dứa và nông sản, đèn dầu toả sáng ấm.','Cây bẹo','dựng ở mũi ghe – treo dứa, bầu, củ cải – cách rao hàng của thương hồ. Bài học nhập môn của bậc 1.'],['Hình dung claymation noir đen trắng: chiếc ghe với đôi mắt vẽ đỏ-trắng ở mũi giữ nguyên màu, đèn dầu vàng.','Đôi mắt ghe','đỏ-trắng giữ nguyên màu giữa khung đen trắng – biểu tượng để ghe “nhìn thấy đường”. Tín hiệu bản địa mạnh nhất của cả hướng hình ảnh.']]],
+['Nhân vật','Người chơi thấy mình lên bậc','Cùng một nhân vật đất sét, thăng tiến qua bốn cấp phù hiệu – và phù hiệu đổi ngay trên ngực áo, không cần bảng số.',[['Hình dung đất sét: bốn bậc tiến hoá nhân vật – Gánh hàng rong, Chủ hộ, Giám đốc, CEO.','Thang phù hiệu:','Gánh hàng rong → Chủ hộ → Giám đốc → CEO. Áo rách thành vest, xe đẩy thành cao ốc.']]],
+['Bậc 2 · Phố thị','Từ ghe lên cửa hàng','Bước vào Bật Nghiệp: mở cửa hàng trong bối cảnh phố thị Việt Nam, quản lý vốn, danh tiếng và từng quyết định giá.',[['Hình dung đất sét ấm: màn hình chủ «Cửa hàng Bật Nghiệp» với cửa tiệm đất sét, các chỉ số Vốn / Danh tiếng / Trạng thái.','Cửa hàng Bật Nghiệp','– chất đất sét, chữ tiếng Việt, phù hiệu CEO nối với thang phù hiệu. Con số chỉ là minh hoạ.']]],
+['Bậc 3 · Cửa khẩu → Hộ Chiếu Thương Hiệu','Ra thế giới bằng những quyết định đánh đổi','Đưa doanh nghiệp qua biên giới: chọn thị trường, cân rủi ro. Động từ lõi là đánh đổi – an toàn hàng hoá hay kịp tiến độ – chứ không phải chinh phục.',[['Hình dung đất sét noir: bản đồ thế giới với cơn «Bão Rủi Ro», tàu hàng qua vùng nguy hiểm, hai thanh đánh đổi An toàn hàng và Kịp tiến độ.','Bão Rủi Ro','– thuê tàu hộ tống hay mạo hiểm vượt qua, hai thanh đánh đổi An toàn ↔ Tiến độ. Đây mới đúng là tinh thần của Bậc 3.'],['Hình dung đất sét: một đội ngũ đa dạng đứng trên quả địa cầu với dải băng «Vietnam to the world!».','Hộ chiếu Thương hiệu','– đích đến của trụ cột quốc tế hóa: “Vietnam to the world”. Thành công là đưa thương hiệu ra ngoài.']]]],
+spK:'Xương sống',spH:'Đẹp, nhưng luôn là mô phỏng ra quyết định',sp1:'Giữ đất sét, giữ nhân vật, giữ mọi con số có thật – thị phần, giá đối thủ, dòng tiền, rủi ro. Nhưng động từ lõi của mọi màn hình luôn là ',spB:'quyết định và đánh đổi',sp2:', không phải chiếm hay thống trị. Đó là ranh giới giữa một công cụ dạy học và một game giải trí gắn nhãn giáo dục.',
+nxK:'Tiếp theo',nxH:'Xem toàn hệ sinh thái',nx1:'Về Vũ trụ',nx2:'Thư viện clip',nx3:'Giới thiệu dự án',foot:'Mô phỏng kinh doanh cho lớp học đại học · Đại học Cần Thơ · Trường Kinh tế.'},
+en:{copy:'© 2026 Đỗ Thùy Hương & Assoc. Prof. Phan Anh Tú – BizOn Bật Nghiệp',ariaNav:'Main menu',ariaNav2:'Secondary menu',ariaToc:'Contents',navCta:'Launch',eyebrow:'The vision',h1a:'Three levels, told in ',h1b:'images',lead:'From a produce boat at the floating market to a brand passport onto the world stage – this is the ecosystem\'s visual direction, built in a handmade clay language. Each level keeps its own local signature.',
+noteK:'Note',note:'The images below are concept art the team generated to settle the design direction. They are not the final product UI, and any numbers shown are illustrative only. Per the interface rule, game imagery always sits inside a thin frame, never bleeding onto the institutional page.',
+tiers:[
+['Level 1 · Bến Phù Sa','Two signatures only the delta has','Black-and-white noir, but keeping two meaningful colours: red for the painted boat eyes, amber for the oil lamp. And the bẹo pole – bamboo at the bow hung with produce – is how a Mekong boat advertises, and the learner\'s first lesson.',[['Claymation noir concept: a clay man on a wooden boat on a rainy night, a tall bẹo pole at the bow hung with pineapples and produce, a warm oil lamp.','The bẹo pole','at the bow – pineapples, gourds, radishes – the floating trader\'s way of advertising. Level 1\'s entry lesson.'],['Black-and-white claymation noir concept: a boat with red-and-white painted eyes kept in colour, an amber oil lamp.','Red-and-white boat eyes','keep their colour in the monochrome frame – painted so the boat can “see its way”. The strongest local signature of the whole look.']]],
+['Character','The player sees themselves rise','One clay character, advancing through four ranks – and the badge changes right on the chest, no scoreboard needed.',[['Clay concept: four stages of a character – street vendor, shop owner, director, CEO.','The badge ladder:','street vendor → shop owner → director → CEO. Ragged clothes become a suit, a cart becomes a tower.']]],
+['Level 2 · Town','From boat to shop','Entering Bật Nghiệp: opening a shop in a Vietnamese town, managing capital, reputation and each pricing decision.',[['Warm clay concept: the «Bật Nghiệp Shop» home screen with a clay shopfront and Capital / Reputation / Status meters.','Cửa hàng Bật Nghiệp','– the clay register, Vietnamese, and a CEO badge tied to the ladder. Numbers are illustrative only.']]],
+['Level 3 · Border → Brand Passport','Onto the world through trade-off decisions','Taking a business across borders: choosing markets, weighing risk. The core verb is trade-off – cargo safety versus delivery time – not conquest.',[['Clay noir concept: a world map with a «Risk Storm», a cargo ship crossing danger, two trade-off meters for cargo safety and schedule.','“Risk Storm”','– hire an escort or risk the crossing, with two trade-off meters, safety ↔ schedule. This is Level 3 done right.'],['Clay concept: a diverse team standing on a globe with a «Vietnam to the world!» banner.','Brand Passport','– the international pillar\'s destination: “Vietnam to the world”. Success is taking a brand outward, not defeating anyone.']]]],
+spK:'The spine',spH:'Beautiful, but always a decision simulation',sp1:'Keep the clay, keep the character, keep every real number – market share, rival pricing, cash flow, risk. But the core verb of every screen is always ',spB:'decide and trade off',sp2:', never conquer or dominate. That is the line between a teaching tool and entertainment wearing an educational label.',
+nxK:'Next',nxH:'See the whole ecosystem',nx1:'To the Universe',nx2:'Clip library',nx3:'About the project',foot:'Business simulation for university classrooms · Can Tho University · School of Economics.'}};
+class Component extends DCLogic{
+  /* Ngôn ngữ chung toàn site: mở trang theo bizon-lang đã chọn ở trang khác, bấm VI/EN thì lưu lại */
+  state={lang:(()=>{try{return localStorage.getItem('bizon-lang')==='en'?'en':null}catch(e){return null}})()};
+  setLang(l){try{localStorage.setItem('bizon-lang',l)}catch(e){}this.setState({lang:l});}
+  renderVals(){
+    const lang=this.state.lang||this.props.lang||'vi';document.documentElement.lang=lang;document.title=lang==='en'?'The vision · BizOn':'Hình dung · BizOn';const t=T[lang];
+    const on='inset 0 -3px 0 rgba(0,0,0,.2),0 4px 8px -3px rgba(0,60,80,.5)';
+    return{t,
+      setVi:()=>this.setLang('vi'),setEn:()=>this.setLang('en'),
+      viBg:lang==='vi'?'#006687':'transparent',viFg:lang==='vi'?'#fff':'#3E5A5C',viSh:lang==='vi'?on:'none',
+      enBg:lang==='en'?'#006687':'transparent',enFg:lang==='en'?'#fff':'#3E5A5C',enSh:lang==='en'?on:'none',
+      navLinks:NAVX7(lang,''),
+      tiers:t.tiers.map(([rung,h,p,shots],i)=>({rung,h,p,id:IDS[i],bg:i%2?'#F3E6CF':'transparent',pad:i%2?'clamp(20px,3vw,32px)':'0',min:shots.length>1?'380px':'100%',shots:shots.map(([alt,b,c],j)=>({alt,b,c,src:IMG[i][j]}))}))};
+  }
+}
+</script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>

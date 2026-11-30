@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- [html-validate-disable element-required-content: cú pháp mẫu của bộ khung x-dc (support.js): onClick/onChange, <helmet>, {{ }}, nhiều <main> trong <sc-if>. Trình duyệt và support.js đọc đúng; đổi sẽ hỏng trang.] -->
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.__resources=Object.assign({},window.__resources,{"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react/react-dom.production.min.js"});</script>
+<script src="./support.js"></script>
+<script src="js/capture-guard.js"></script>
+</head>
+<body>
+<x-dc>
+<dc-import name="Ho Chieu Mini" edition="indo" quarters="{{ q }}" quarter-minutes="{{ m }}" show-facilitator="{{ f }}" hint-size="100%,100vh"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;quarters&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;min&quot;: 3, &quot;max&quot;: 6, &quot;default&quot;: 5, &quot;tsType&quot;: &quot;number&quot;}, &quot;quarterMinutes&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;min&quot;: 0, &quot;max&quot;: 15, &quot;default&quot;: 7, &quot;tsType&quot;: &quot;number&quot;, &quot;unit&quot;: &quot;min&quot;}, &quot;showFacilitator&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() { return { q: this.props.quarters ?? 5, m: this.props.quarterMinutes ?? 7, f: this.props.showFacilitator ?? true }; }
+}
+</script>
+</body>
+</html>

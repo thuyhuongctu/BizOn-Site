@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!-- [html-validate-disable attr-case, element-name: cú pháp mẫu của bộ khung x-dc (support.js): onClick/onChange, <helmet>, {{ }}, nhiều <main> trong <sc-if>. Trình duyệt và support.js đọc đúng; đổi sẽ hỏng trang.] -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- SEO/PWA: canonical, Open Graph, cài thành ứng dụng -->
+<link rel="canonical" href="https://bizonland.com/huong-dan-cai-dat.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/huong-dan-cai-dat.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/huong-dan-cai-dat.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/huong-dan-cai-dat.html">
+<meta property="og:url" content="https://bizonland.com/huong-dan-cai-dat.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hướng dẫn cài đặt BizOn &amp; EnQuiz">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn cài đặt BizOn &amp; EnQuiz</title>
+<meta name="description" content="Cách cài hai ứng dụng học tập BizOn và EnQuiz lên điện thoại Android và iPhone: không cần tài khoản, không quảng cáo, dùng được khi không có mạng.">
+<script>window.__resources=Object.assign({},window.__resources,{"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react/react-dom.production.min.js"});</script>
+<!-- Ẩn khối template thô (<x-dc>) trước khi runtime dựng trang: ảnh lazy có src «{{ … }}» sẽ không bị tải nhầm (404) -->
+<style>x-dc{display:none}</style>
+<script src="./support.js"></script>
+<script src="js/capture-guard.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<style>
+body{margin:0;background:#FBF4E8;color:#033337;font-family:'Be Vietnam Pro','BVP Fallback',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#006687;text-decoration:none}
+a:hover{color:#033337}
+*{box-sizing:border-box}
+nav::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="min-height:100vh;overflow-x:hidden">
+
+<header style="position:sticky;top:12px;z-index:50;max-width:1200px;margin:12px auto 0;padding:0 16px">
+  <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:68px;padding:8px 10px 8px 20px;border-radius:999px;background:#FFFBF4;box-shadow:0 18px 30px -16px rgba(110,70,30,.35),inset 0 -6px 0 rgba(0,0,0,.05),inset 0 4px 0 rgba(255,255,255,.9)">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;color:#033337">
+      <span style="display:flex;align-items:center;font-family:'Be Vietnam Pro',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.045em;line-height:1">Biz<span style="position:relative;display:inline-block;width:.86em;height:.72em;border:.15em solid currentColor;border-radius:50%;margin:0 .02em 0 .04em"><span style="position:absolute;right:.06em;top:50%;width:.26em;height:.26em;margin-top:-.13em;border-radius:50%;background:#FDA127"></span></span>n</span>
+    </a>
+    <nav aria-label="{{ t.ariaNav }}" style="justify-self:center;max-width:clamp(0px,calc((100vw - 1040px) * 999),100%);display:flex;gap:4px;padding:clamp(0px,calc((100vw - 1040px) * 999),5px);border-radius:999px;background:#F3E6CF;box-shadow:inset 0 3px 6px rgba(110,70,30,.18);overflow-x:auto;scrollbar-width:none;font-size:14px;font-weight:700;white-space:nowrap">
+      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="7">
+        <a href="{{ l.href }}" style="flex:none;padding:8px 14px;border-radius:999px;color:{{ l.color }};background:{{ l.bg }};box-shadow:{{ l.sh }}" style-hover="color:#006687">{{ l.label }}</a>
+      </sc-for>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;padding:4px;border-radius:999px;background:#F3E6CF;box-shadow:inset 0 3px 5px rgba(110,70,30,.18);font-size:12px;font-weight:800">
+        <button type="button" onClick="{{ setVi }}" style="border:0;cursor:pointer;padding:7px 12px;border-radius:999px;font:inherit;background:{{ viBg }};color:{{ viFg }};box-shadow:{{ viSh }}">VI</button>
+        <button type="button" onClick="{{ setEn }}" style="border:0;cursor:pointer;padding:7px 12px;border-radius:999px;font:inherit;background:{{ enBg }};color:{{ enFg }};box-shadow:{{ enSh }}">EN</button>
+      </div>
+      <a href="game.html" style="white-space:nowrap;padding:11px 18px;border-radius:999px;background:#E8762D;color:#fff;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:16px;font-weight:700;box-shadow:inset 0 -5px 0 rgba(0,0,0,.16),inset 0 3px 0 rgba(255,255,255,.35),0 10px 18px -8px rgba(232,118,45,.7)" style-hover="color:#fff">{{ t.navCta }}</a>
+    </div>
+  </div>
+  <nav aria-label="{{ t.ariaNav2 }}" style="margin:8px auto 0;width:fit-content;max-width:100%;max-height:clamp(0px,calc((1040px - 100vw) * 999),64px);padding:clamp(0px,calc((1040px - 100vw) * 999),5px);display:flex;gap:4px;border-radius:999px;background:#F3E6CF;box-shadow:inset 0 3px 6px rgba(110,70,30,.18),0 12px 20px -14px rgba(110,70,30,.5);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;font-size:14px;font-weight:700;white-space:nowrap">
+    <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="7">
+      <a href="{{ l.href }}" style="flex:none;padding:8px 14px;border-radius:999px;color:{{ l.color }};background:{{ l.bg }};box-shadow:{{ l.sh }}" style-hover="color:#006687">{{ l.label }}</a>
+    </sc-for>
+  </nav>
+</header>
+
+<main style="max-width:880px;margin:0 auto;padding:0 20px">
+<section style="position:relative;overflow:hidden;margin:28px 0 24px;padding:clamp(26px,4vw,44px);border-radius:40px;background:#FFF3DA;box-shadow:inset 0 -10px 0 rgba(140,80,20,.1),inset 0 6px 0 rgba(255,255,255,.7),0 30px 44px -30px rgba(110,70,30,.6)">
+  <div style="position:absolute;right:-12%;top:-50%;width:min(440px,60%);aspect-ratio:1;background:url(assets/brand/trong-dong.svg) center/contain no-repeat;opacity:.5;pointer-events:none"></div>
+  <div style="position:relative">
+    <div style="display:inline-flex;padding:7px 14px;border-radius:999px;background:#FFFBF4;color:#7A4A0E;font-size:13px;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.07)">{{ t.eyebrow }}</div>
+    <h1 style="margin:16px 0 0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance">{{ t.h1 }}</h1>
+    <p style="margin:14px 0 0;max-width:34em;font-size:17px;line-height:1.65;color:#3E5A5C;text-wrap:pretty">{{ t.lead1 }}<strong style="color:#033337">{{ t.leadB }}</strong>.</p>
+    <p style="margin:12px 0 0;font-size:14px;line-height:1.6;color:#5A6B5E">{{ t.who }}</p>
+  </div>
+</section>
+
+<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:24px;padding:18px 20px;border-radius:26px;background:#A9DCC4;box-shadow:inset 0 -7px 0 rgba(0,0,0,.07),inset 0 4px 0 rgba(255,255,255,.5)">
+  <span style="width:44px;height:44px;border-radius:14px;background:#FFFBF4;display:grid;place-items:center;font-size:22px;font-weight:900;color:#128A5A;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)">⚡</span>
+  <div><strong style="font-size:16px;color:#0F4A35">{{ t.fastT }}</strong><p style="margin:4px 0 0;font-size:14px;line-height:1.6;color:#123B2E">{{ t.fastP }}</p></div>
+</div>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-bottom:14px">
+  <sc-for list="{{ apps }}" as="a" hint-placeholder-count="2">
+    <div style="display:flex;flex-direction:column;padding:24px;border-radius:30px;background:#FFFBF4;box-shadow:inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 26px 36px -24px rgba(110,70,30,.5)">
+      <span style="align-self:flex-start;padding:5px 11px;border-radius:999px;background:{{ a.soft }};color:{{ a.ink }};font-size:12px;font-weight:800">{{ a.tag }}</span>
+      <h2 style="margin:12px 0 0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:22px;font-weight:800">{{ a.name }}</h2>
+      <p style="margin:6px 0 16px;font-size:14px;line-height:1.6;color:#3E5A5C">{{ a.desc }}</p>
+      <div style="align-self:center;width:150px;height:150px;padding:10px;border-radius:22px;background:#fff;box-shadow:inset 0 -4px 0 rgba(110,70,30,.1),0 10px 18px -12px rgba(110,70,30,.5)"><img src="{{ a.qr }}" alt="{{ a.qrAlt }}" loading="lazy" style="display:block;width:100%;height:100%;image-rendering:pixelated"></div>
+      <div style="margin:10px 0 16px;text-align:center;font-size:12px;color:#5A6B5E;overflow-wrap:anywhere">{{ a.link }}</div>
+      <a href="{{ a.href }}" style="margin-top:auto;padding:14px;border-radius:18px;background:{{ a.c }};color:#fff;text-align:center;font:800 16px 'Plus Jakarta Sans','PJS Fallback',sans-serif;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.25)" style-hover="color:#fff">{{ a.btn }}</a>
+    </div>
+  </sc-for>
+</section>
+<p style="margin:0 0 44px;padding:12px 16px;border-radius:18px;background:#F3E6CF;font-size:14px;line-height:1.6;color:#3E5A5C;box-shadow:inset 2px 3px 6px rgba(110,70,30,.14)">{{ t.qrNote }}</p>
+
+<section style="margin-bottom:44px">
+  <div style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#006687;color:#fff;display:grid;place-items:center;font:800 18px 'Plus Jakarta Sans',sans-serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)">1</span><h2 style="margin:0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:clamp(22px,3vw,28px);font-weight:800">{{ t.s1 }}</h2></div>
+  <p style="margin:8px 0 16px 52px;font-size:14px;color:#3E5A5C">{{ t.s1sub }}</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px">
+    <sc-for list="{{ os }}" as="o" hint-placeholder-count="2">
+      <div style="padding:22px;border-radius:26px;background:#FFFBF4;box-shadow:inset 0 -7px 0 rgba(110,70,30,.08),0 20px 30px -22px rgba(110,70,30,.5)">
+        <h3 style="margin:0 0 12px;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:18px;font-weight:800">{{ o.h }}</h3>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ o.steps }}" as="s" hint-placeholder-count="4">
+            <div style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.55"><span style="width:28px;height:28px;border-radius:50%;background:#F3E6CF;color:#033337;display:grid;place-items:center;font-size:13px;font-weight:800;box-shadow:inset 0 -2px 0 rgba(110,70,30,.15)">{{ s.n }}</span><span>{{ s.t }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <p style="margin:14px 0 0;font-size:14px;line-height:1.6;color:#3E5A5C"><strong style="color:#033337">{{ t.pcB }}</strong>{{ t.pc }}</p>
+</section>
+
+<section style="margin-bottom:44px">
+  <div style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#006687;color:#fff;display:grid;place-items:center;font:800 18px 'Plus Jakarta Sans',sans-serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)">2</span><h2 style="margin:0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:clamp(22px,3vw,28px);font-weight:800">{{ t.s2 }}</h2></div>
+  <p style="margin:8px 0 16px 52px;font-size:14px;color:#3E5A5C">{{ t.s2sub }}</p>
+  <div style="padding:24px;border-radius:28px;background:#FFE3A8;box-shadow:inset 0 -8px 0 rgba(140,80,20,.12),inset 0 5px 0 rgba(255,255,255,.6)">
+    <p style="margin:0;font-size:15px;line-height:1.6;color:#4A3410">{{ t.codeIntro }}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;margin:16px 0">
+      <sc-for list="{{ codes }}" as="c" hint-placeholder-count="2">
+        <div style="flex:1 1 150px;padding:14px;border-radius:20px;background:#FFFBF4;text-align:center;box-shadow:inset 0 -4px 0 rgba(140,80,20,.15)">
+          <div style="font-size:12px;font-weight:800;color:#8A6A1C">{{ t.classLbl }}</div>
+          <div style="margin-top:2px;font:800 28px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:#7A4A0E">{{ c }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin:0;font-size:13px;line-height:1.6;color:#6A4E12">{{ t.codeWarn }}</p>
+  </div>
+</section>
+
+<section style="margin-bottom:44px">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#006687;color:#fff;display:grid;place-items:center;font:800 18px 'Plus Jakarta Sans',sans-serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)">3</span><h2 style="margin:0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:clamp(22px,3vw,28px);font-weight:800">{{ t.s3 }}</h2></div>
+  <div style="padding:24px;border-radius:28px;background:#033337;color:#fff;box-shadow:inset 0 -8px 0 rgba(0,0,0,.25),0 26px 36px -24px rgba(3,51,55,.7)">
+    <strong style="font-size:17px;color:#FFD58A">{{ t.gpT }}</strong>
+    <p style="margin:8px 0 18px;font-size:14px;line-height:1.6;color:#BFE6EE">{{ t.gpP }}</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">
+      <sc-for list="{{ gpApps }}" as="g" hint-placeholder-count="2">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px;border-radius:22px;background:#0B4A4F">
+          <div style="flex:none;width:104px;height:104px;padding:8px;border-radius:18px;background:#fff"><img src="{{ g.qr }}" alt="{{ g.qrAlt }}" loading="lazy" style="display:block;width:100%;height:100%;image-rendering:pixelated"></div>
+          <div style="flex:1 1 140px;min-width:0">
+            <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9CC9C9">{{ g.lbl }}</div>
+            <div style="margin-top:2px;font:800 16px/1.3 'Plus Jakarta Sans','PJS Fallback',sans-serif;color:#fff">{{ g.name }}</div>
+            <p style="margin:6px 0 0;font-size:13px;line-height:1.5;color:#BFE6EE">{{ g.desc }}</p>
+            <a href="{{ g.href }}" target="_blank" rel="noopener" style="display:inline-flex;margin-top:10px;padding:10px 16px;border-radius:999px;background:#FDA127;color:#033337;font-size:14px;font-weight:800;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)" style-hover="color:#033337">▶ {{ g.btn }}</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="margin-bottom:72px">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#006687;color:#fff;display:grid;place-items:center;font:800 18px 'Plus Jakarta Sans',sans-serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)">4</span><h2 style="margin:0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:clamp(22px,3vw,28px);font-weight:800">{{ t.s4 }}</h2></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <sc-for list="{{ t.know }}" as="k" hint-placeholder-count="4">
+      <div style="display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:14px 18px;border-radius:20px;background:#FFFBF4;font-size:14px;line-height:1.6;box-shadow:inset 0 -4px 0 rgba(110,70,30,.08)"><span style="color:#128A5A;font-weight:900">✓</span><span>{{ k }}</span></div>
+    </sc-for>
+    <a href="chinh-sach.html" style="align-self:flex-start;padding:9px 14px;border-radius:999px;background:#F3E6CF;font-size:13px;font-weight:800;box-shadow:inset 0 -3px 0 rgba(110,70,30,.12)">{{ t.privacy }} →</a>
+  </div>
+  <div style="margin-top:18px;padding:18px 20px;border-radius:22px;background:#F3E6CF;box-shadow:inset 3px 4px 8px rgba(110,70,30,.16)">
+    <strong style="font-size:15px">{{ t.trbT }}</strong>
+    <p style="margin:6px 0 0;font-size:14px;line-height:1.6;color:#3E5A5C">{{ t.trbP }}</p>
+  </div>
+</section>
+</main>
+
+<footer style="background:#033337;color:#9CC9C9">
+  <div style="height:30px;background:radial-gradient(circle at 30px 0,#FBF4E8 29px,transparent 30px) 0 0/60px 30px repeat-x"></div>
+  <div style="max-width:1080px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.6">
+    <div>{{ t.support }} <a href="mailto:bricoleur@bizonland.com" style="color:#FFD58A">bricoleur@bizonland.com</a></div>
+    <div>© 2026 Đỗ Thùy Hương & Phan Anh Tú · BizOn & EnQuiz</div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px"><a href="chinh-sach.html" style="color:#FFD58A">Privacy</a><a href="lien-he.html" style="color:#FFD58A">Contact</a></div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;vi&quot;,&quot;en&quot;],&quot;default&quot;:&quot;vi&quot;,&quot;tsType&quot;:&quot;'vi'|'en'&quot;}}">
+const NAV7=[["Vũ trụ","Universe","universe.html"],["Trò chơi","Games","games.html"],["Lớp học","Classroom","lop-hoc.html"],["Học thuật","Academic","truong-hoc-thuat.html"],["Bằng chứng","Evidence","bang-chung.html"],["Pilot","Pilot","giai-phap.html"],["Đội ngũ","About","doi-ngu.html"]];
+const NAVX7=(lang,me)=>NAV7.map(([vi,en,href])=>{const on=href===me;return{label:lang==='en'?en:vi,href:on?'#':href,color:on?'#006687':'#3E5A5C',bg:on?'#FFFBF4':'transparent',sh:on?'0 4px 8px -4px rgba(110,70,30,.5),inset 0 -3px 0 rgba(110,70,30,.12)':'none'}});
+const T={
+vi:{ariaNav:'Menu chính',ariaNav2:'Menu phụ',ariaToc:'Mục lục',navCta:'Bắt đầu',eyebrow:'Ứng dụng học tập',h1:'Hướng dẫn cài đặt BizOn & EnQuiz',lead1:'Hai ứng dụng học tập chạy trực tiếp trên điện thoại – ',leadB:'không cần tài khoản, dùng được cả khi không có mạng',who:'Dành cho sinh viên lớp KT330H và KT338 · Giảng viên: PGS.TS. Phan Anh Tú & PhD Candidate Đỗ Thùy Hương',
+fastT:'Cách nhanh nhất (dùng được ngay):',fastP:'Mở đường link của mỗi ứng dụng bằng trình duyệt trên điện thoại rồi chọn “Thêm vào Màn hình chính”. Ứng dụng sẽ nằm ở màn hình chính giống một app bình thường – không cần vào CH Play.',
+apps:[['Mô phỏng kinh doanh','BizOn – Bật Nghiệp','Trò chơi mô phỏng khởi sự & điều hành doanh nghiệp: ra quyết định qua từng vòng, ghi lại lý do và cùng thảo luận trong lớp.','Mã QR mở BizOn','Mở BizOn →'],['Ôn thi trắc nghiệm','EnQuiz: Khởi sự doanh nghiệp','Ôn thi trắc nghiệm môn Khởi sự doanh nghiệp: 300 câu có giải thích, thi thử bấm giờ, tự luyện lại câu sai – chạy hoàn toàn ngoại tuyến.','Mã QR mở EnQuiz','Mở EnQuiz →']],
+qrNote:'Dùng camera điện thoại quét mã QR ở trên, hoặc gõ đúng đường link để mở. Nên mở bằng Chrome (Android) hoặc Safari (iPhone).',
+s1:'Cài đặt lên điện thoại',s1sub:'Làm lần lượt cho từng ứng dụng (BizOn và EnQuiz).',os:[['Điện thoại Android',['Mở đường link ứng dụng bằng Chrome (quét QR hoặc gõ link ở trên).','Bấm nút menu ⋮ ở góc trên bên phải.','Chọn «Thêm vào Màn hình chính» (hoặc «Cài đặt ứng dụng»), rồi xác nhận «Thêm».','Biểu tượng ứng dụng xuất hiện ở màn hình chính – mở lên là dùng như một app.']],['iPhone / iPad',['Mở đường link ứng dụng bằng Safari.','Bấm nút Chia sẻ ⬆︎ ở thanh dưới màn hình.','Kéo xuống chọn «Thêm vào MH chính» (Add to Home Screen), rồi bấm «Thêm».','Mở ứng dụng từ màn hình chính như bình thường.']]],
+pcB:'Trên máy tính',pc:' cũng dùng được: chỉ cần mở đường link bằng trình duyệt, không cần cài gì thêm.',
+s2:'Nhập mã lớp (chỉ với BizOn)',s2sub:'Khi giảng viên yêu cầu nộp kết quả hoạt động trong lớp qua BizOn.',codeIntro:'Trong BizOn, ở màn hình có chức năng lớp học / nộp kết quả, hãy nhập đúng mã lớp của bạn:',classLbl:'Lớp',codeWarn:'Nhập sai mã lớp thì kết quả sẽ không vào đúng lớp của bạn. EnQuiz là app tự ôn nên không cần mã lớp.',
+s3:'Trên Google Play',gpT:'Hai ứng dụng riêng trên Google Play (điện thoại Android)',gpP:'BizOn và EnQuiz là hai app độc lập, mỗi app có trang riêng trên CH Play. Cài app nào thì tìm đúng tên app đó hoặc quét mã QR của app đó. Bản Google Play mở đúng ứng dụng web ở trên nên luôn là bản mới nhất. iPhone chưa có bản trên App Store: hãy cài trực tiếp từ web như hướng dẫn ở trên.',gpApps:[['BizOn – Bật Nghiệp','Mô phỏng khởi sự & điều hành doanh nghiệp; nhập mã lớp để nộp kết quả.','Mở BizOn trên Google Play','Mã QR mở BizOn trên Google Play'],['EnQuiz: Khởi sự doanh nghiệp','App ôn thi trắc nghiệm môn Khởi sự doanh nghiệp; không cần mã lớp.','Mở EnQuiz trên Google Play','Mã QR mở EnQuiz trên Google Play']],gpNameLbl:'Tên trên CH Play',
+s4:'Những điều nên biết',know:['EnQuiz miễn phí trọn gói. Trong BizOn, Gói Khám phá (Bến Phù Sa, Arcade, CVP Lab…) miễn phí; các game khác cần mã lớp do giảng viên cấp. Cả hai không quảng cáo, không cần đăng nhập/tài khoản.','Sau lần mở đầu có mạng, ứng dụng chạy được ngoại tuyến (không cần Internet).','Tiến trình học lưu ngay trên máy của bạn. Riêng BizOn: khi bạn nhập mã lớp, kết quả từng vòng và email bạn điền được gửi cho giảng viên để chấm điểm.','Muốn cập nhật bản mới: mở ứng dụng khi có mạng và tải lại trang một lần.'],privacy:'Chính sách quyền riêng tư',
+trbT:'Không thấy nút “Thêm vào Màn hình chính”?',trbP:'Hãy đảm bảo đang mở bằng Chrome (Android) hoặc Safari (iPhone), không phải trình duyệt trong Facebook/Zalo. Bạn vẫn có thể dùng ứng dụng ngay trong trình duyệt mà không cần cài.',support:'Hỗ trợ:'},
+en:{ariaNav:'Main menu',ariaNav2:'Secondary menu',ariaToc:'Contents',navCta:'Launch',eyebrow:'Learning apps',h1:'Installing BizOn & EnQuiz',lead1:'Two learning apps that run right on your phone – ',leadB:'no account needed, and usable offline',who:'For students in KT330H and KT338 · Instructors: Assoc. Prof. Phan Anh Tú & PhD Candidate Đỗ Thùy Hương',
+fastT:'Fastest way (ready immediately):',fastP:'Open each app\'s link in your phone browser and choose “Add to Home Screen”. The app then sits on your home screen like any other app – no store needed.',
+apps:[['Business simulation','BizOn: Business Simulation','A startup and management simulation: make decisions round by round, record your reasoning and discuss in class.','QR code to open BizOn','Open BizOn →'],['Quiz revision','EnQuiz: Entrepreneurship','Multiple-choice revision for the Entrepreneurship course: 300 explained questions, timed mock exams, retry missed questions – fully offline.','QR code to open EnQuiz','Open EnQuiz →']],
+qrNote:'Scan the QR code with your phone camera, or type the link exactly. Use Chrome (Android) or Safari (iPhone).',
+s1:'Install on your phone',s1sub:'Do this once for each app (BizOn and EnQuiz).',os:[['Android phone',['Open the app link in Chrome (scan the QR or type the link).','Tap the ⋮ menu in the top-right corner.','Choose «Add to Home screen» (or «Install app»), then confirm «Add».','The app icon appears on your home screen – open it like any app.']],['iPhone / iPad',['Open the app link in Safari.','Tap the Share button ⬆︎ in the bottom bar.','Scroll down to «Add to Home Screen», then tap «Add».','Open the app from your home screen as usual.']]],
+pcB:'On a computer',pc:' it works too: just open the link in a browser, nothing to install.',
+s2:'Enter your class code (BizOn only)',s2sub:'When your instructor asks you to submit in-class results through BizOn.',codeIntro:'In BizOn, on the class / submit screen, enter your exact class code:',classLbl:'Class',codeWarn:'A wrong class code sends your results to the wrong class. EnQuiz is for self-study and needs no class code.',
+s3:'On Google Play',gpT:'Two separate apps on Google Play (Android phones)',gpP:'BizOn and EnQuiz are independent apps, each with its own Google Play page. Search for the exact name of the app you want, or scan that app\'s QR code. The Play versions open the same web apps, so they are always up to date. There is no App Store version yet: on iPhone, install from the web as above.',gpApps:[['BizOn: Business Simulation','Business start-up & management simulation; enter a class code to submit results.','Open BizOn on Google Play','QR code to open BizOn on Google Play'],['EnQuiz: Entrepreneurship','Multiple-choice revision app for the Entrepreneurship course; no class code needed.','Open EnQuiz on Google Play','QR code to open EnQuiz on Google Play']],gpNameLbl:'Name on Google Play',
+s4:'Good to know',know:['EnQuiz is entirely free. In BizOn the Discovery Pack (Bến Phù Sa, Arcade, CVP Lab…) is free; the other games need a class code from your instructor. Neither app shows ads or needs a login or account.','After the first online visit, the apps run offline.','Progress is saved on your device. For BizOn only: when you enter a class code, per-round results and the email you provide go to your instructor for grading.','To update: open the app while online and reload the page once.'],privacy:'Privacy policy',
+trbT:'Can\'t find “Add to Home Screen”?',trbP:'Make sure you are in Chrome (Android) or Safari (iPhone), not the in-app browser of Facebook or Zalo. You can still use the apps in the browser without installing.',support:'Support:'}};
+class Component extends DCLogic{
+  /* Ngôn ngữ chung toàn site: mở trang theo bizon-lang đã chọn ở trang khác, bấm VI/EN thì lưu lại */
+  state={lang:(()=>{try{return localStorage.getItem('bizon-lang')==='en'?'en':null}catch(e){return null}})()};
+  setLang(l){try{localStorage.setItem('bizon-lang',l)}catch(e){}this.setState({lang:l});}
+  renderVals(){
+    const lang=this.state.lang||this.props.lang||'vi';document.documentElement.lang=lang;document.title=lang==='en'?'Installing BizOn & EnQuiz':'Hướng dẫn cài đặt BizOn & EnQuiz';const t=T[lang];
+    const on='inset 0 -3px 0 rgba(0,0,0,.2),0 4px 8px -3px rgba(0,60,80,.5)';
+    const meta=[{c:'#006687',soft:'#BFE6EE',ink:'#00506A',qr:'assets/qr/qr-bizon.png',link:'bizonland.com',href:'https://bizonland.com/'},{c:'#C53F86',soft:'#F4B6C2',ink:'#8A1F55',qr:'assets/qr/qr-enquiz.png',link:'thuyhuongctu.github.io/EnQuiz',href:'https://thuyhuongctu.github.io/EnQuiz/'}];
+    return{t,
+      setVi:()=>this.setLang('vi'),setEn:()=>this.setLang('en'),
+      viBg:lang==='vi'?'#006687':'transparent',viFg:lang==='vi'?'#fff':'#3E5A5C',viSh:lang==='vi'?on:'none',
+      enBg:lang==='en'?'#006687':'transparent',enFg:lang==='en'?'#fff':'#3E5A5C',enSh:lang==='en'?on:'none',
+      navLinks:NAVX7(lang,''),
+      gpApps:t.gpApps.map(([name,desc,btn,qrAlt],i)=>({name,desc,btn,qrAlt,lbl:t.gpNameLbl,qr:['assets/qr/qr-google-play.png','assets/qr/qr-google-play-enquiz.png'][i],href:'https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.'+['bizon','enquiz'][i]})),
+      apps:t.apps.map(([tag,name,desc,qrAlt,btn],i)=>Object.assign({tag,name,desc,qrAlt,btn},meta[i])),
+      os:t.os.map(([h,s])=>({h,steps:s.map((x,i)=>({n:i+1,t:x}))})),
+      codes:['KT330H','KT338']};
+  }
+}
+</script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>

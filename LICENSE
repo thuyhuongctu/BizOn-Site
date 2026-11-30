@@ -1,0 +1,122 @@
+GIẤY PHÉP ĐỘC QUYỀN — PROPRIETARY LICENSE
+
+BizOn Bật Nghiệp — Business Simulation Game Ecosystem
+Bản quyền © 2026 Đỗ Thùy Hương và Phan Anh Tú.
+BẢO LƯU MỌI QUYỀN — ALL RIGHTS RESERVED.
+
+Mã định danh công bố (DOI): 10.5281/zenodo.21592241
+
+1. PHẠM VI BẢO HỘ
+   Toàn bộ nội dung trong kho mã nguồn này, bao gồm nhưng không giới hạn:
+   - Mã nguồn phần mềm (HTML, CSS, JavaScript), engine mô phỏng kinh doanh
+     6 vòng, BizOn GO GlObal, IE Lab và các trò chơi BizOn Arcade;
+   - Tạo hình các nhân vật: Lumina (Je m'appelle Hương), Tú Phan, Đội Demo
+     5 thành viên, cùng mọi tài sản đồ họa 3D claymorphism trong assets/;
+   - Kho âm nhạc gốc («Hương on Return», «Vừa Đủ Để Bay Cao»,
+     «Hương sans frontières» các phiên bản, «Bật Nghiệp» và các bản thu khác)
+     cùng toàn bộ ca từ;
+   - Tên gọi "BizOn", "BizOn Bật Nghiệp", "BizOn GO GlObal", nhận diện
+     thương hiệu, thiết kế cài áo Bản đồ Việt Nam;
+   - Tài liệu giảng viên, bộ phiếu khảo sát, kịch bản biến cố thị trường
+     và nội dung hướng dẫn trong docs/;
+   là tài sản trí tuệ thuộc sở hữu chung của hai tác giả nêu trên, được bảo hộ
+   theo Luật Sở hữu trí tuệ Việt Nam và các điều ước quốc tế liên quan
+   (Công ước Berne, Hiệp định TRIPS).
+
+2. QUYỀN ĐƯỢC PHÉP (không cần xin phép trước)
+   - Chơi và sử dụng GÓI KHÁM PHÁ tại địa chỉ chính thức
+     https://bizonland.com/ , miễn phí, không cần tài khoản:
+     BizOn Arcade; Bến Phù Sa (mọi phiên bản); video và trailer;
+     các trang Bằng chứng và Học thuật; CVP Lab; Bản đồ tiên quyết;
+     các trang giới thiệu (trang chủ, Bến BizOn 3D, Văn phòng đội);
+   - Giảng viên dùng Gói Khám phá trong giảng dạy, kể cả in bộ phiếu
+     khảo sát kèm theo;
+   - Đọc phần mã được công bố cho mục đích học tập, tham khảo cá nhân;
+   - Trích dẫn học thuật kèm ghi công tác giả và DOI nêu trên;
+   - Chụp ảnh màn hình, quay video giới thiệu/đánh giá có ghi rõ nguồn.
+
+2a. NỘI DUNG CẦN GIẤY PHÉP (có hiệu lực từ 04/01/2027)
+   Bật Nghiệp (gồm Cảng Cái Mép), Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng,
+   Hành trình 3 bậc, các Lab khác ngoài CVP Lab, Phòng luyện pitch và công
+   cụ giảng viên (tạo lớp, màn hình lớp học, xuất dữ liệu, chứng nhận) chỉ
+   được dùng qua:
+   - mã lớp do giảng viên thuộc một giấy phép còn hạn tạo (giấy phép cấp
+     cho trường theo tên miền email, hoặc cho từng giảng viên); hoặc
+   - mã dùng thử có hạn một học kỳ do chủ sở hữu cấp. Xin mã dùng thử:
+     https://bizonland.com/lien-he.html .
+   Mọi mã lớp đã tạo trước 04/01/2027 được giấy phép chuyển tiếp đến hết
+   ngày 30/6/2027.
+
+3. HÀNH VI BỊ CẤM (khi chưa có văn bản cho phép của chủ sở hữu)
+   - Sao chép, phân phối, công bố lại toàn bộ hoặc một phần mã nguồn,
+     kể cả triển khai ứng dụng tại tên miền/kho khác;
+   - Chỉnh sửa, tạo tác phẩm phái sinh, dịch ngược hoặc khai thác engine
+     mô phỏng dưới bất kỳ hình thức nào;
+   - Tách riêng để sử dụng: hình ảnh nhân vật, âm nhạc, ca từ, tài sản
+     đồ họa hoặc thương hiệu BizOn;
+   - Sử dụng nội dung nêu ở mục 2a mà không có mã lớp hoặc mã dùng thử
+     hợp lệ, kể cả bằng cách vượt qua bước kiểm tra mã trên trình duyệt;
+   - Sử dụng trong sản phẩm, dịch vụ hoặc hoạt động đào tạo CÓ THU PHÍ
+     cho việc dùng phần mềm (cần hợp đồng cấp phép — xem mục 5);
+   - Dùng nội dung kho này làm dữ liệu huấn luyện hệ thống AI thương mại.
+
+4. NGOẠI LỆ — THÀNH PHẦN BÊN THỨ BA
+   Các thành phần bên thứ ba được sử dụng theo giấy phép riêng của chúng và
+   không thuộc phạm vi giấy phép này. Danh mục đầy đủ (thư viện three.js,
+   GSAP, D3, React, PeerJS, auto-animate, Tailwind CSS; các phông chữ theo
+   SIL Open Font License 1.1; dữ liệu bản đồ, mô hình 3D, dịch vụ) nằm trong
+   tệp THIRD-PARTY-NOTICES.md ở gốc kho.
+
+5. CẤP PHÉP THƯƠNG MẠI
+   Nhu cầu cấp phép cho khoa/trường, tùy biến nội dung, đồng thương hiệu
+   hoặc mọi hình thức thương mại hóa khác: bricoleur@bizonland.com
+   (cấp phép KHÔNG ĐỘC QUYỀN theo thỏa thuận bằng văn bản).
+
+6. MIỄN TRỪ TRÁCH NHIỆM
+   Phần mềm được cung cấp "nguyên trạng", không kèm bất kỳ bảo đảm nào.
+   Số liệu trong trò chơi là MÔ PHỎNG phục vụ giáo dục, không phải
+   khuyến nghị đầu tư hay kinh doanh.
+
+---
+
+ENGLISH SUMMARY
+
+BizOn Bật Nghiệp — Business Simulation Game Ecosystem
+Copyright © 2026 Do Thuy Huong and Phan Anh Tu. All rights reserved.
+Publication identifier (DOI): 10.5281/zenodo.21592241
+
+PERMITTED without prior permission: using the DISCOVERY PACK at the
+official URL (https://bizonland.com/), free of charge and with no account:
+BizOn Arcade; Bến Phù Sa (all versions); videos and trailers; the Evidence
+and Academic pages; CVP Lab; the Prerequisite Map; and the introductory
+pages. Instructors may use the Discovery Pack in teaching, including
+printing the bundled survey forms. Also permitted: reading the published
+code for personal learning; academic citation with attribution and the DOI
+above; screenshots and review videos with credit.
+
+LICENCE REQUIRED (effective 4 January 2027): Bật Nghiệp (including the
+Cái Mép port scene), Brand Passport, Durian Passport, the 3-Level Journey,
+the Labs other than CVP Lab, the Pitch Room and the instructor tools may be
+used only with a class code created by an instructor covered by a valid
+licence (granted to an institution by e-mail domain, or to an individual
+instructor), or with a one-semester trial code issued by the owners
+(request one at https://bizonland.com/lien-he.html). Every class code
+created before 4 January 2027 holds a transitional licence until
+30 June 2027.
+
+PROHIBITED without prior written permission: copying, redistributing, or
+re-deploying the source in whole or in part at any other domain/repository;
+modifying, creating derivative works, or exploiting the simulation engine;
+extracting the character designs, music, lyrics, artwork, or the BizOn brand
+for separate use; using licensed content without a valid class or trial
+code, including by bypassing the in-browser code check; any use in paid
+products, services, or fee-charging training; using this repository as training data for commercial AI systems.
+
+Third-party components remain under their respective licenses; the full
+list is in THIRD-PARTY-NOTICES.md at the repository root.
+
+Commercial, institutional, or co-branding licensing (non-exclusive, by
+written agreement): bricoleur@bizonland.com
+
+Provided "as is", without warranty of any kind. All in-game figures are
+educational SIMULATIONS, not investment or business advice.

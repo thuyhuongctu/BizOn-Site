@@ -1,0 +1,297 @@
+/* BizOn – Tình huống khởi nghiệp (đặc tả specs/011-tinh-huong-khoi-nghiep).
+ * © 2026 PGS.TS. Phan Anh Tú & NCS. Đỗ Thùy Hương. Bảo lưu mọi quyền.
+ *
+ * TÌNH HUỐNG GIẢ ĐỊNH, dựng từ các mẫu thường gặp ở ĐBSCL; số liệu là số minh họa, không gắn doanh nghiệp có thật.
+ * Không chấm điểm, không có «đáp án đúng» trên màn hình: mỗi phương án có hệ quả, «Vì sao?» (khung lý thuyết, có trích
+ * dẫn) và câu hỏi phản biện. `logic` là nhãn dùng khi phân tích CSV, không hiện cho sinh viên.
+ * KHÔNG dùng lại bề mặt câu chuyện của bộ đo trước – sau ct-v1 (js/case-task-data.js). Sửa nội dung = đổi PHIEN_BAN. */
+(function (root) {
+  'use strict';
+  const PHIEN_BAN = 'kn-v1';
+  const L = (vi, en) => ({ vi, en });
+  const pa = (id, logic, nhan, heQua, viSao, phanBien) => ({ id, logic, nhan, heQua, viSao, phanBien });
+
+  const NGUON = {
+    camuffo2020: 'Camuffo, A., Cordova, A., Gambardella, A., & Spina, C. (2020). A scientific approach to entrepreneurial decision making: Evidence from a randomized control trial. *Management Science, 66*(2), 564–586. https://doi.org/10.1287/mnsc.2018.3249',
+    sarasvathy2001: 'Sarasvathy, S. D. (2001). Causation and effectuation: Toward a theoretical shift from economic inevitability to entrepreneurial contingency. *Academy of Management Review, 26*(2), 243–263. https://doi.org/10.5465/amr.2001.4378020',
+    nickerson1998: 'Nickerson, R. S. (1998). Confirmation bias: A ubiquitous phenomenon in many guises. *Review of General Psychology, 2*(2), 175–220. https://doi.org/10.1037/1089-2680.2.2.175',
+    blank2013: 'Blank, S. (2013). Why the lean start-up changes everything. *Harvard Business Review, 91*(5), 63–72.',
+    fitzpatrick2013: 'Fitzpatrick, R. (2013). *The Mom Test: How to talk to customers and learn if your business is a good idea when everyone is lying to you*. CreateSpace.',
+    ries2011: 'Ries, E. (2011). *The lean startup*. Crown Business.',
+    moore2014: 'Moore, G. A. (2014). *Crossing the chasm: Marketing and selling disruptive products to mainstream customers* (3rd ed.). HarperBusiness.',
+    aulet2013: 'Aulet, B. (2013). *Disciplined entrepreneurship: 24 steps to a successful startup*. Wiley.',
+    gupta2004: 'Gupta, S., Lehmann, D. R., & Stuart, J. A. (2004). Valuing customers. *Journal of Marketing Research, 41*(1), 7–18. https://doi.org/10.1509/jmkr.41.1.7.25084',
+    nagle2018: 'Nagle, T. T., & Müller, G. (2018). *The strategy and tactics of pricing: A guide to growing more profitably* (6th ed.). Routledge.',
+    johanson1977: 'Johanson, J., & Vahlne, J.-E. (1977). The internationalization process of the firm: A model of knowledge development and increasing foreign market commitments. *Journal of International Business Studies, 8*(1), 23–32. https://doi.org/10.1057/palgrave.jibs.8490676',
+  };
+
+  const KIEM_DINH = {
+    id: 'kiem-dinh',
+    ten: L('Kiểm định ý tưởng', 'Validating an idea'),
+    moTa: L('Bốn quyết định từ một ý tưởng đến lần thử đầu tiên với khách thật.', 'Four decisions from an idea to the first test with real customers.'),
+    nhanVat: L('Đội «Rổ Rau Xanh»: bốn sinh viên ở Cần Thơ muốn giao rau sạch theo tuần cho nhân viên văn phòng.',
+      'Team «Green Basket»: four students in Cần Thơ who want to deliver clean vegetables weekly to office workers.'),
+    tinhHuong: [
+      {
+        id: 'kd1', nguon: ['camuffo2020', 'ries2011'],
+        tieuDe: L('Vấn đề có thật không?', 'Is the problem real?'),
+        boiCanh: L('Đội tin rằng nhân viên văn phòng ở Cần Thơ lo rau ngoài chợ không sạch nhưng không có thời gian đi chợ. Chưa ai trong đội hỏi một khách hàng nào. Một người quen sẵn sàng cho thuê bếp với giá 6 triệu đồng một tháng.',
+          'The team believes office workers in Cần Thơ worry that market vegetables are not clean but have no time to shop. Nobody on the team has asked a single customer yet. An acquaintance offers to rent them a kitchen for 6 million đồng a month.'),
+        cauHoi: L('Đội nên làm gì trước tiên?', 'What should the team do first?'),
+        phuongAn: [
+          pa('a', 'build-first', L('Thuê bếp, mua 200 thùng giữ lạnh, ra mắt ngay để chiếm thị trường trước đối thủ.', 'Rent the kitchen, buy 200 cool boxes and launch now to beat competitors to the market.'),
+            L('Sau ba tháng, đội có 41 khách, phần lớn chỉ đặt một tuần rồi thôi. Tiền thuê bếp và thùng đã tiêu hết số vốn ban đầu, nhưng đội vẫn chưa biết vì sao khách bỏ đi.', 'After three months the team has 41 customers, most of whom order once and stop. Kitchen rent and boxes have used up the starting capital, and the team still does not know why customers leave.'),
+            L('Bỏ tiền làm trước khi kiểm là đặt cược cả vốn vào một giả thuyết chưa ai thử. Khi thất bại, đội không biết sai ở chỗ nào: sai khách, sai nỗi đau, sai giá hay sai cách giao. Cách làm «xây trước, hỏi sau» là thứ lean startup muốn tránh (Ries, 2011).', 'Spending before testing bets all the capital on an untested hypothesis. When it fails, the team cannot tell what was wrong: the customer, the pain, the price or the delivery. "Build first, ask later" is exactly what the lean startup approach warns against (Ries, 2011).'),
+            L('Có trường hợp nào ra mắt thật nhanh là hợp lý không? Khi đó cái giá của việc chậm phải lớn đến mức nào?', 'Is there a case where launching fast makes sense? How large would the cost of waiting need to be?')),
+          pa('b', 'hypothesis', L('Viết ra giả thuyết cụ thể: ai, nỗi đau gì, đang tự xoay xở ra sao, sẵn sàng trả bao nhiêu; đặt trước ngưỡng nào thì coi là đúng.', 'Write down specific hypotheses (who, which pain, how they cope today, what they would pay) and set in advance the threshold that counts as "true".'),
+            L('Đội ghi được bốn giả thuyết và một ngưỡng: «ít nhất 10 trên 20 người được hỏi đang tự đi chợ sáng sớm và than mất thời gian». Đội chưa tốn đồng nào, và biết rõ cần hỏi ai, hỏi gì.', 'The team writes four hypotheses and one threshold: "at least 10 of 20 people interviewed shop at dawn themselves and complain about the time". Nothing has been spent, and the team knows whom to ask and what.'),
+            L('Coi ý tưởng như giả thuyết cần kiểm giúp ra quyết định tốt hơn. Trong một thử nghiệm ngẫu nhiên với các công ty khởi nghiệp ở Ý, nhóm được huấn luyện cách làm này đổi hướng hoặc dừng ý tưởng kém sớm hơn và có doanh thu cao hơn nhóm đối chứng (Camuffo et al., 2020). Ngưỡng đặt trước giúp đội không tự diễn giải kết quả cho vừa ý mình.', 'Treating an idea as a hypothesis to test leads to better decisions. In a randomized trial with Italian start-ups, the group trained this way pivoted or dropped weak ideas earlier and earned more revenue than the control group (Camuffo et al., 2020). A threshold set in advance stops the team from reading results the way it hopes.'),
+            L('Ngưỡng «10 trên 20» đặt cao hay thấp quá thì điều gì xảy ra? Ai trong đội nên giữ ngưỡng này?', 'What happens if the "10 of 20" threshold is set too high or too low? Who on the team should guard it?')),
+          pa('c', 'survey-intent', L('Đăng khảo sát online «Bạn có quan tâm đến rau sạch không?» lên các nhóm Facebook.', 'Post an online survey, "Are you interested in clean vegetables?", in Facebook groups.'),
+            L('Có 230 người trả lời, 87 % chọn «rất quan tâm». Đội gửi lời mời đặt thử tuần đầu cho tất cả, nhưng chỉ có 3 người để lại số điện thoại.', '230 people reply and 87 % choose "very interested". The team invites all of them to order a first week, but only 3 leave a phone number.'),
+            L('«Quan tâm» không tốn gì của người trả lời, nên không phải bằng chứng họ sẽ trả tiền. Câu hỏi về ý định và mẫu tự chọn trên mạng thường cho con số đẹp hơn hành vi thật. Cần bằng chứng có cái giá: thời gian, số điện thoại, tiền đặt cọc.', '"Interest" costs the respondent nothing, so it is not evidence they will pay. Questions about intention, answered by a self-selected online sample, usually look better than real behaviour. Look for evidence that costs something: time, a phone number, a deposit.'),
+            L('Khảo sát online có thể dùng vào việc gì cho đúng, ví dụ đo quy mô một nhóm khách đã biết?', 'What could an online survey be used for properly, for example sizing a customer group you already know?')),
+          pa('d', 'opinion', L('Hỏi giảng viên, gia đình và bạn bè xem ý tưởng có hay không.', 'Ask lecturers, family and friends whether the idea is good.'),
+            L('Ai cũng khen ý tưởng hay, vài người góp thêm tên thương hiệu. Không ai trong số họ là nhân viên văn phòng đi chợ hằng tuần.', 'Everyone says the idea is great, and a few suggest brand names. None of them is an office worker who shops every week.'),
+            L('Người thân muốn động viên, nên lời khen của họ cho biết họ quý đội, không cho biết khách có cần sản phẩm không. Ý kiến chuyên gia có ích cho việc soạn giả thuyết, nhưng không thay được việc hỏi đúng người.', 'People close to you want to encourage you, so their praise shows they like the team, not that customers need the product. Expert opinion helps you draft hypotheses but cannot replace talking to the right people.'),
+            L('Giảng viên có thể giúp đội ở bước nào thì hữu ích nhất?', 'At which step could a lecturer help the team most?')),
+        ],
+      },
+      {
+        id: 'kd2', nguon: ['fitzpatrick2013', 'blank2013'],
+        tieuDe: L('Hỏi khách thế nào cho đúng?', 'How should you ask customers?'),
+        boiCanh: L('Đội hẹn được 20 nhân viên văn phòng ở hai tòa nhà gần bến Ninh Kiều, mỗi người 15 phút giờ nghỉ trưa. Đội chỉ có một lần gặp với mỗi người.', 'The team has booked 20 office workers in two buildings near Ninh Kiều wharf, 15 minutes each over lunch. Each person can be met only once.'),
+        cauHoi: L('Đội nên hỏi theo cách nào?', 'How should the team ask?'),
+        phuongAn: [
+          pa('a', 'intent', L('Hỏi thẳng: «Nếu có dịch vụ giao rau sạch 150.000 đ một tuần, anh chị có mua không?»', 'Ask directly: "If there were a clean-vegetable delivery for 150,000 đ a week, would you buy it?"'),
+            L('17 trên 20 người nói «có». Khi đội mở nhận đơn, chỉ 2 người trong số đó đặt.', '17 of 20 say "yes". When the team opens orders, only 2 of them buy.'),
+            L('Hỏi về tương lai thì người ta đoán, và thường đoán theo hướng lịch sự. Lời hứa không tốn gì. Cách hỏi này cho đội con số đẹp nhưng sai (Fitzpatrick, 2013).', 'Asking about the future makes people guess, and they guess politely. A promise costs nothing. This question gives the team a nice but wrong number (Fitzpatrick, 2013).'),
+            L('Vì sao người được hỏi không cố ý nói dối mà kết quả vẫn sai?', 'Why is the result wrong even though nobody is deliberately lying?')),
+          pa('b', 'past-behaviour', L('Hỏi về chuyện đã xảy ra: lần gần nhất mua rau là khi nào, ở đâu, mất bao lâu, tốn bao nhiêu, đã thử cách nào khác.', 'Ask about what already happened: when they last bought vegetables, where, how long it took, how much it cost, what else they have tried.'),
+            L('Đội biết 9 trên 20 người tự đi chợ trước 6 giờ sáng. 5 người từng đặt rau qua nhóm Zalo nhưng bỏ vì giao trễ. Những người còn lại để người nhà đi chợ và không thấy phiền.', 'The team learns that 9 of 20 shop before 6 a.m. themselves; 5 once ordered through a Zalo group but quit because deliveries were late; the rest have a family member shop and are not bothered.'),
+            L('Hành vi đã xảy ra là bằng chứng mạnh hơn ý định. Người đã tốn thời gian, đã thử cách khác và đã bỏ cuộc mới là người có nỗi đau thật. Phỏng vấn khách hàng theo hướng «khám phá khách hàng» bắt đầu từ chuyện có thật, không bắt đầu từ sản phẩm (Blank, 2013).', 'Past behaviour is stronger evidence than intention. People who have spent time, tried alternatives and given up are the ones with a real pain. Customer-discovery interviews start from real events, not from the product (Blank, 2013).'),
+            L('Con số «9 trên 20» đã vượt ngưỡng đội đặt ra chưa? Đội có nên đếm cả 5 người từng bỏ nhóm Zalo không?', 'Does "9 of 20" pass the team\'s threshold? Should the 5 who quit the Zalo group count?')),
+          pa('c', 'pitch', L('Trình bày ý tưởng 5 phút cho thật hấp dẫn, rồi hỏi «anh chị thấy thế nào?».', 'Pitch the idea for 5 minutes, as attractively as possible, then ask "what do you think?".'),
+            L('Người nghe gật đầu, khen bao bì đẹp, hỏi ngày ra mắt. Đội có nhiều lời khen nhưng không biết gì thêm về việc họ mua rau ra sao.', 'Listeners nod, praise the packaging and ask about the launch date. The team gets plenty of praise but learns nothing about how they buy vegetables.'),
+            L('Khi nghe đội trình bày trước, người được hỏi sẽ phản hồi về bài trình bày, không kể về cuộc sống của họ. Nhận lời khen không phải mục tiêu của buổi phỏng vấn.', 'Pitching first makes people react to the pitch rather than describe their own lives. Collecting compliments is not the goal of an interview.'),
+            L('Khi nào thì đội nên trình bày sản phẩm, trước hay sau khi đã hiểu nỗi đau?', 'When should the team show the product: before or after understanding the pain?')),
+          pa('d', 'convenience', L('Hỏi người thân và bạn cùng lớp vì dễ hẹn, đủ 20 người trong một buổi chiều.', 'Ask relatives and classmates because they are easy to reach: 20 people in one afternoon.'),
+            L('Đội có đủ 20 câu trả lời rất nhanh. Nhưng chỉ 3 người đi làm văn phòng, và cả 3 đều ăn ở căng tin công ty.', 'The team gets 20 answers quickly, but only 3 are office workers, and all 3 eat at a company canteen.'),
+            L('Mẫu tiện lợi trả lời câu hỏi của một nhóm khác với nhóm khách đội nhắm tới. Số lượng không bù được việc hỏi sai người.', 'A convenience sample answers for a different group from the one the team is targeting. Quantity does not make up for asking the wrong people.'),
+            L('Làm sao tìm được đúng nhóm khách mà không tốn nhiều tiền?', 'How can the team reach the right customers without spending much?')),
+        ],
+      },
+      {
+        id: 'kd3', nguon: ['sarasvathy2001', 'ries2011'],
+        tieuDe: L('Thử rẻ trước', 'Test cheaply first'),
+        boiCanh: L('Sau phỏng vấn, đội thấy có một nhóm khách đáng thử. Quỹ của đội có 5 triệu đồng. Một bạn trong đội đề nghị làm app riêng, báo giá 60 triệu đồng.', 'After the interviews the team sees a group worth testing. It has 5 million đồng. One member proposes building a dedicated app, quoted at 60 million đồng.'),
+        cauHoi: L('Lần thử đầu tiên nên là gì?', 'What should the first test be?'),
+        phuongAn: [
+          pa('a', 'smoke-test-paid', L('Mở trang đặt trước và nhóm Zalo, nhận đặt cọc 50.000 đ cho tuần đầu, tự giao bằng xe máy cho 15 khách.', 'Open a pre-order page and a Zalo group, take a 50,000 đ deposit for the first week, and deliver to 15 customers by motorbike.'),
+            L('Có 15 người đặt cọc trong 6 ngày. Tổng chi cho rau, túi và xăng là 3,1 triệu đồng. Đội biết khách đặt lúc mấy giờ, chê gì, và mỗi đơn giao mất bao lâu.', '15 people pay a deposit within 6 days. Vegetables, bags and fuel cost 3.1 million đồng in total. The team learns when customers order, what they complain about and how long each delivery takes.'),
+            L('Một lần thử nhỏ với tiền thật đo đúng hành vi cần biết, mà khoản lỗ tối đa đội chấp nhận được (Sarasvathy, 2001). Đây là một sản phẩm khả dụng tối thiểu: đủ để học, chưa cần đẹp (Ries, 2011).', 'A small test with real money measures the behaviour that matters, with a maximum loss the team can afford (Sarasvathy, 2001). It is a minimum viable product: enough to learn, not yet polished (Ries, 2011).'),
+            L('Tự giao bằng xe máy không nhân rộng được. Vậy vì sao vẫn nên làm ở bước này?', 'Delivering by motorbike does not scale. Why do it at this stage anyway?')),
+          pa('b', 'build-app', L('Vay thêm để làm app 60 triệu đồng, vì khách văn phòng quen dùng app.', 'Borrow to build the 60-million-đồng app, because office workers are used to apps.'),
+            L('App làm mất bốn tháng. Trong lúc chờ, hai trong số năm khách từng bỏ nhóm Zalo đã tìm được một sạp rau giao tận nơi.', 'The app takes four months. Meanwhile two of the five customers who had quit the Zalo group find a market stall that delivers.'),
+            L('Làm app là làm phần đắt nhất trước khi biết khách có trả tiền không. Nếu ý tưởng sai, khoản lỗ vượt xa mức đội chịu được.', 'Building the app does the most expensive part before knowing whether customers will pay. If the idea is wrong, the loss is far beyond what the team can bear.'),
+            L('Tín hiệu nào cần thấy trước, để làm app trở thành quyết định hợp lý?', 'What signal would make building the app a sensible decision?')),
+          pa('c', 'flyer-interest', L('In 2.000 tờ rơi phát ở cổng các tòa văn phòng, đếm số người gọi điện hỏi.', 'Print 2,000 flyers for office-building entrances and count the calls.'),
+            L('Có 38 cuộc gọi hỏi giá, 4 người đặt thử. Tờ rơi tốn 1,8 triệu đồng.', '38 people call to ask the price and 4 place a trial order. The flyers cost 1.8 million đồng.'),
+            L('Tờ rơi đo được mức quan tâm và chi phí để có một khách hỏi, nhưng một cuộc gọi chưa phải là trả tiền. Có thể ghép tờ rơi với nhận đặt cọc để đo cả hai.', 'Flyers measure interest and the cost of getting someone to ask, but a call is not a payment. Combine flyers with deposits to measure both.'),
+            L('Từ số liệu này, chi phí để có một khách đặt thử là bao nhiêu? So với lãi mỗi tuần của một khách thì sao?', 'From these numbers, what does one trial customer cost? How does that compare with the weekly margin per customer?')),
+          pa('d', 'over-research', L('Chờ thêm hai tháng để khảo sát 300 người cho chắc.', 'Wait two more months to survey 300 people and be sure.'),
+            L('Đội có thêm nhiều số liệu về ý định, nhưng vẫn chưa ai trả đồng nào. Học kỳ sắp hết.', 'The team collects more data on intentions, but still nobody has paid a đồng. The semester is almost over.'),
+            L('Thêm số liệu về ý định không trả lời được câu hỏi «khách có trả tiền không». Hỏi thêm cũng có cái giá của nó: thời gian và cơ hội bị mất.', 'More data on intentions cannot answer "will customers pay?". More research also has a cost: time and lost opportunities.'),
+            L('Khi nào thì hỏi thêm là đúng, khi nào là cách để né một lần thử?', 'When is more research right, and when is it a way to avoid testing?')),
+        ],
+      },
+      {
+        id: 'kd4', nguon: ['nickerson1998', 'camuffo2020'],
+        tieuDe: L('Đổi hướng hay đi tiếp?', 'Pivot or persevere?'),
+        boiCanh: L('Sau bốn tuần thử: tuần 1 có 15 khách, tuần 4 còn 6. Cả 6 người ở lại đều là gia đình có con nhỏ, không phải nhân viên văn phòng. Mỗi đơn 150.000 đ lãi gộp 12.000 đ, nhưng giao mất 25 phút. Ngưỡng đội đặt trước là giữ được ít nhất một nửa số khách sau bốn tuần.', 'After four weeks of testing: 15 customers in week 1, 6 in week 4. All 6 who stayed are families with young children, not office workers. Each 150,000 đ order leaves a 12,000 đ gross margin but takes 25 minutes to deliver. The team\'s preset threshold was keeping at least half of its customers after four weeks.'),
+        cauHoi: L('Đội quyết định thế nào?', 'What does the team decide?'),
+        phuongAn: [
+          pa('a', 'persevere', L('Đi tiếp như cũ và tăng quảng cáo, vì «mới có bốn tuần».', 'Carry on as before and advertise more, because "it has only been four weeks".'),
+            L('Quảng cáo kéo thêm 12 khách văn phòng. Bốn tuần sau họ cũng rời đi giống nhóm đầu, và tiền quảng cáo bị mất.', 'Advertising brings 12 more office workers, who leave after four weeks just like the first group. The ad money is lost.'),
+            L('Đổi luật sau khi đã thấy kết quả là dấu hiệu của thiên kiến xác nhận: người ta tìm lý do để tin vào điều mình muốn tin (Nickerson, 1998). Ngưỡng đặt trước có tác dụng chính là ngăn điều này.', 'Moving the goalposts after seeing results is a sign of confirmation bias: people look for reasons to believe what they want (Nickerson, 1998). Preventing this is the main job of a preset threshold.'),
+            L('Có lý do chính đáng nào để kéo dài lần thử không? Lý do đó nên được ghi ra từ lúc nào?', 'Is there a legitimate reason to extend the test? When should that reason have been written down?')),
+          pa('b', 'pivot-segment', L('Đổi nhóm khách sang gia đình có con nhỏ, gom đơn giao theo cụm phường, đặt ngưỡng mới cho bốn tuần tiếp.', 'Switch the target to families with young children, batch deliveries by ward, and set a new threshold for the next four weeks.'),
+            L('Gom đơn theo cụm giúp thời gian giao giảm còn khoảng 9 phút một đơn. Ở lần thử thứ hai, 11 trên 16 gia đình ở lại sau bốn tuần.', 'Batching by ward cuts delivery to about 9 minutes per order. In the second test, 11 of 16 families stay after four weeks.'),
+            L('Đổi hướng là đổi một thành phần của mô hình, ở đây là nhóm khách, và giữ lại những gì đã học. Dữ liệu cho thấy nỗi đau thật nằm ở nhóm khác với giả thuyết ban đầu. Đây là kết quả tốt của việc kiểm định, không phải thất bại (Camuffo et al., 2020).', 'A pivot changes one element of the model (here, the customer group) and keeps what has been learned. The data showed the real pain sits with a different group from the original hypothesis. That is a good outcome of testing, not a failure (Camuffo et al., 2020).'),
+            L('Còn giả thuyết nào khác chưa kiểm, ví dụ giá hoặc tần suất giao?', 'Which hypotheses remain untested, for example price or delivery frequency?')),
+          pa('c', 'stop', L('Dừng hẳn vì không đạt ngưỡng.', 'Stop entirely because the threshold was missed.'),
+            L('Đội dừng, tổng lỗ khoảng 3 triệu đồng, và viết lại những gì đã học. Hai tháng sau, một bạn trong đội dùng chính cách làm này để kiểm một ý tưởng khác.', 'The team stops with a total loss of about 3 million đồng and writes up what it learned. Two months later a member uses the same method to test another idea.'),
+            L('Dừng sớm với khoản lỗ nhỏ cũng là một quyết định tốt, vì giữ được vốn và thời gian cho ý tưởng khác. Tuy vậy, dữ liệu vẫn để ngỏ một hướng chưa thử: nhóm gia đình có con nhỏ.', 'Stopping early with a small loss is also a good decision, because it saves capital and time for other ideas. Still, the data left one direction untried: families with young children.'),
+            L('Dừng hay đổi hướng: cần thêm thông tin gì để chọn?', 'Stop or pivot: what extra information would help choose?')),
+          pa('d', 'discount', L('Giảm giá 30 % để giữ khách.', 'Cut the price by 30 % to keep customers.'),
+            L('Mức giảm 45.000 đ mỗi đơn lớn hơn khoản lãi gộp 12.000 đ, nên càng bán càng lỗ. Số khách tăng nhẹ rồi lại giảm.', 'The 45,000 đ discount per order is larger than the 12,000 đ gross margin, so every sale loses money. Customer numbers rise slightly, then fall again.'),
+            L('Giảm giá khi chưa biết vì sao khách bỏ đi là chữa sai bệnh. Theo số liệu, khách văn phòng rời đi vì hợp với nhóm khác hơn, không vì giá. Phải kiểm biên đóng góp trước mỗi lần giảm giá.', 'Discounting without knowing why customers leave treats the wrong illness. The data says office workers left because the service fits another group better, not because of price. Check the contribution margin before any discount.'),
+            L('Giảm giá bao nhiêu thì vẫn chưa lỗ trên mỗi đơn? Nếu muốn giảm giá, đội cần thử gì trước?', 'How big a discount still keeps each order profitable? What should the team test before cutting prices?')),
+        ],
+      },
+    ],
+  };
+
+  /* Bộ 2 · «Ra thị trường» (đặc tả 011, PR 2). Số liệu minh họa; biên đóng góp tính đúng để dùng với CMR Lab, CVP Lab. */
+  const RA_THI_TRUONG = {
+    id: 'ra-thi-truong',
+    ten: L('Ra thị trường', 'Going to market'),
+    moTa: L('Bốn quyết định sau khi ý tưởng đã có khách mua lại: bán cho ai trước, qua kênh nào, giá bao nhiêu, nước ngoài nào đầu tiên.', 'Four decisions once an idea has repeat buyers: whom to sell to first, through which channel, at what price, and which foreign market first.'),
+    nhanVat: L('Đội «Lá Mát»: ba sinh viên ở Cần Thơ bán bột rau má sấy lạnh, hộp 30 gói; biến phí 32.000 đ một hộp.',
+      'Team «Cool Leaf»: three students in Cần Thơ selling freeze-dried pennywort powder in boxes of 30 sachets; variable cost 32,000 đ per box.'),
+    tinhHuong: [
+      {
+        id: 'rt1', nguon: ['moore2014', 'aulet2013'],
+        tieuDe: L('Bán cho ai trước?', 'Whom to sell to first?'),
+        boiCanh: L('Sau ba tháng bán thử, đội có 60 khách mua lại đều. Đa số là phụ nữ 25–35 tuổi đi tập yoga hoặc gym ở Ninh Kiều, pha bột với sữa chua sau buổi tập. Đội có 120 triệu đồng và hai người làm toàn thời gian. Ai cũng góp ý: «Rau má ai cũng uống, sao bán ít vậy?»',
+          'After three months of test sales the team has 60 customers who buy again regularly. Most are women aged 25–35 who go to yoga or the gym in Ninh Kiều and mix the powder with yoghurt after training. The team has 120 million đồng and two people working full time. Everyone says: "Everybody drinks pennywort, why are you selling so little?"'),
+        cauHoi: L('Sáu tháng tới, đội nên dồn sức vào nhóm khách nào?', 'Which customer group should the team focus on for the next six months?'),
+        phuongAn: [
+          pa('a', 'mass-market', L('Mọi người quan tâm sức khỏe trên cả nước: quảng cáo thật rộng, càng nhiều người biết càng tốt.', 'Everyone in the country who cares about health: advertise as widely as possible so that many people hear about it.'),
+            L('Tiền quảng cáo chia mỏng cho quá nhiều nhóm. Lượt xem nhiều nhưng dưới 0,3 % người xem mua hàng. Sau bốn tháng, 80 triệu đồng đã tiêu, khách mua lại chỉ tăng từ 60 lên 85, và đội vẫn không biết nhóm nào đáng theo.', 'The advertising money is spread thinly across too many groups. Views are high, but fewer than 0.3 % of viewers buy. After four months, 80 million đồng is gone, repeat customers have grown only from 60 to 85, and the team still does not know which group is worth pursuing.'),
+            L('Khi nguồn lực ít, nhắm «mọi người» thường nghĩa là không thắng được ai. Moore (2014) khuyên chọn một nhóm hẹp làm «đầu cầu», thắng hẳn ở đó, rồi dùng nhóm ấy làm bàn đạp sang nhóm kế bên.', 'With few resources, aiming at "everyone" usually means winning no one. Moore (2014) advises choosing one narrow group as a "beachhead", winning it completely, then using it as a stepping stone to the neighbouring group.'),
+            L('Nếu đội có 5 tỉ đồng thay vì 120 triệu, cách phủ rộng có hợp lý hơn không? Vì sao?', 'If the team had 5 billion đồng instead of 120 million, would advertising widely make more sense? Why?')),
+          pa('b', 'beachhead', L('Phụ nữ đi tập ở các phòng yoga, gym tại Cần Thơ: đúng nhóm đang mua lại, đến được bằng buổi pha thử và lời giới thiệu.', 'Women who train at yoga studios and gyms in Cần Thơ: the very group that buys again, reachable through tasting sessions and word of mouth.'),
+            L('Đội hợp tác với 8 phòng tập, mở buổi pha thử sau giờ tập. Sau bốn tháng có 310 khách mua lại; một phần ba khách mới đến từ lời giới thiệu của hội viên cùng phòng. Đội biết rõ nhóm này cần gì: gói nhỏ mang theo, vị ít ngọt.', 'The team partners with 8 studios and runs tastings after classes. After four months it has 310 repeat customers; a third of new customers come from referrals by fellow members. The team knows exactly what this group wants: small take-away sachets and a less sweet taste.'),
+            L('Nhóm đầu tiên tốt là nhóm có nhu cầu rõ, đến được với chi phí thấp, và người trong nhóm giới thiệu cho nhau (Aulet, 2013; Moore, 2014). Việc 60 khách tự mua lại là bằng chứng hành vi, đáng tin hơn lời góp ý chung chung.', 'A good first group has a clear need, can be reached cheaply, and its members refer each other (Aulet, 2013; Moore, 2014). The fact that 60 customers buy again on their own is behavioural evidence, more reliable than general advice.'),
+            L('Khi nào đội biết đã «thắng» nhóm này và nên sang nhóm kế bên? Nhóm kế bên hợp lý nhất là nhóm nào?', 'When will the team know it has "won" this group and should move to the next one? Which neighbouring group makes most sense?')),
+          pa('c', 'big-channel-first', L('Đưa vào một chuỗi bán lẻ lớn toàn quốc để có mặt khắp nơi ngay.', 'Get into a large national retail chain so the product is everywhere at once.'),
+            L('Chuỗi đòi phí lên kệ 40 triệu đồng, chiết khấu 30 % và trả tiền sau 60 ngày. Hộp nằm giữa hàng chục loại bột uống khác, không ai giải thích sản phẩm; sau ba tháng chuỗi trả lại 60 % số hàng.', 'The chain asks for a 40 million đồng listing fee, a 30 % discount and payment after 60 days. The box sits among dozens of other drink powders with nobody to explain it; after three months the chain returns 60 % of the stock.'),
+            L('Vào kênh lớn khi chưa có nhóm khách trung thành là để sản phẩm tự bán trong khi chưa ai biết nó. Kênh lớn khuếch đại sức kéo sẵn có chứ không tạo ra sức kéo (Moore, 2014). Phí lên kệ và chiết khấu còn làm biên đóng góp mỏng đi.', 'Entering a big channel without a loyal customer group leaves the product to sell itself while nobody knows it. A big channel amplifies existing pull; it does not create it (Moore, 2014). Listing fees and discounts also thin the contribution margin.'),
+            L('Đội cần bằng chứng gì để một chuỗi lớn chủ động mời, thay vì đội phải xin vào?', 'What evidence would make a big chain invite the team, instead of the team asking to get in?')),
+          pa('d', 'one-off-buyers', L('Khách du lịch: làm hộp quà đặc sản Cần Thơ bán ở bến Ninh Kiều.', 'Tourists: make a Cần Thơ souvenir gift box and sell it at the Ninh Kiều wharf.'),
+            L('Khách du lịch mua một lần làm quà, rất ít người mua lại. Doanh thu tăng vào dịp lễ rồi tụt; đội phải giữ hàng tồn và thiết kế hộp quà mới mỗi mùa.', 'Tourists buy once as a gift and very few buy again. Sales jump at holidays and then drop; the team has to hold stock and design a new gift box every season.'),
+            L('Nhóm khách mua một lần không cho đội vòng phản hồi để cải tiến, và không tạo lời giới thiệu trong nhóm. Đây là thị trường có thật nhưng khó làm đầu cầu vì khách không quay lại (Aulet, 2013).', 'One-off buyers give the team no feedback loop for improvement and create no referrals within a group. The market is real, but it makes a poor beachhead because customers do not come back (Aulet, 2013).'),
+            L('Có cách nào biến người mua quà thành người mua lại không, ví dụ nhắm vào người nhận quà?', 'Is there a way to turn gift buyers into repeat buyers, for example by targeting the people who receive the gift?')),
+        ],
+      },
+      {
+        id: 'rt2', nguon: ['gupta2004', 'nagle2018'],
+        tieuDe: L('Đến với khách bằng đường nào?', 'Which channel reaches the customer?'),
+        boiCanh: L('Hộp 30 gói bán 60.000 đ, biến phí 32.000 đ, nên biên đóng góp là 28.000 đ mỗi hộp (tỉ lệ biên đóng góp khoảng 47 %). Một khách mua lại trung bình 5 hộp mỗi năm. Đội có 40 triệu đồng để tìm khách trong ba tháng.',
+          'A box of 30 sachets sells for 60,000 đ with a variable cost of 32,000 đ, so the contribution margin is 28,000 đ per box (a contribution margin ratio of about 47 %). A repeat customer buys 5 boxes a year on average. The team has 40 million đồng to find customers over three months.'),
+        cauHoi: L('Đội nên dồn tiền vào kênh nào?', 'Which channel should the team put its money into?'),
+        lienKet: [
+          { href: 'cmr-lab.html', nhan: L('Tính tỉ lệ biên đóng góp sau hoa hồng, phí sàn trong CMR Lab', 'Work out the contribution margin ratio after commissions and platform fees in CMR Lab') },
+          { href: 'cvp-studio.html', nhan: L('Tính điểm hòa vốn của một ki-ốt trong CVP Lab', 'Work out a kiosk’s break-even point in CVP Lab') },
+        ],
+        phuongAn: [
+          pa('a', 'paid-ads-broad', L('Chạy quảng cáo mạng xã hội nhắm rộng theo độ tuổi.', 'Run social media ads targeted broadly by age.'),
+            L('Chi phí có một khách là 160.000 đ, và nhiều khách chỉ mua 1–2 hộp. Một khách mang về trung bình 2 hộp × 28.000 đ = 56.000 đ biên đóng góp, thấp hơn nhiều so với 160.000 đ bỏ ra: càng chạy quảng cáo càng hụt tiền.', 'Acquiring one customer costs 160,000 đ, and many buy only 1–2 boxes. A customer brings in on average 2 boxes × 28,000 đ = 56,000 đ of contribution, far less than the 160,000 đ spent: the more ads the team runs, the more money it loses.'),
+            L('Một kênh chỉ đáng khi chi phí có một khách nhỏ hơn tổng biên đóng góp khách đó mang lại trong suốt thời gian mua, tức giá trị vòng đời khách hàng (Gupta et al., 2004). Phải tính bằng biên đóng góp, không bằng doanh thu.', 'A channel is only worth it when the cost of acquiring a customer is lower than the total contribution that customer brings over their buying life, the customer lifetime value (Gupta et al., 2004). Calculate with contribution margin, not revenue.'),
+            L('Nếu nhắm hẹp vào người theo các trang yoga ở Cần Thơ, chi phí có một khách phải xuống dưới bao nhiêu thì quảng cáo mới có lời?', 'If the ads targeted followers of yoga pages in Cần Thơ, how low would the cost per customer need to fall for the ads to pay off?')),
+          pa('b', 'partner-channel', L('Gửi bán tại các phòng tập, trả phòng tập 15 % giá bán mỗi hộp.', 'Sell through gyms and studios, paying them 15 % of the price of each box.'),
+            L('Mỗi hộp phòng tập giữ 9.000 đ, biên đóng góp còn 19.000 đ. Chi phí có khách gần như chỉ là buổi pha thử, khoảng 30.000 đ một khách; khách mua trung bình 5 hộp, mang về 95.000 đ biên đóng góp. Kênh có lời, và đội gặp khách trực tiếp mỗi tuần.', 'The studio keeps 9,000 đ per box, leaving a contribution of 19,000 đ. Acquiring a customer costs little more than a tasting session, about 30,000 đ each; customers buy 5 boxes on average and bring in 95,000 đ of contribution. The channel is profitable, and the team meets customers in person every week.'),
+            L('Hoa hồng là biến phí của kênh: nó làm biên đóng góp mỗi hộp giảm, nhưng kênh vẫn tốt hơn nếu chi phí có khách giảm nhiều hơn và khách ở lại lâu hơn (Gupta et al., 2004).', 'The commission is a variable cost of the channel: it lowers the contribution per box, but the channel can still win if the cost of acquiring customers falls by more and customers stay longer (Gupta et al., 2004).'),
+            L('Nếu phòng tập đòi tăng lên 30 %, kênh này còn lời không? Đội có thể làm gì để không phụ thuộc hẳn vào phòng tập?', 'If the studios asked for 30 %, would the channel still pay? What could the team do to avoid depending entirely on them?')),
+          pa('c', 'marketplace-discount', L('Mở gian hàng trên sàn thương mại điện tử, chạy mã giảm giá để lên top.', 'Open a shop on an e-commerce platform and run discount codes to reach the top of the rankings.'),
+            L('Sàn thu phí khoảng 15 % giá bán, thêm mã giảm 10.000 đ mỗi hộp; biên đóng góp chỉ còn khoảng 9.000 đ. Đơn tăng vọt trong tuần có mã rồi rơi khi hết mã; nhiều khách chỉ săn giảm giá, ít người mua lại.', 'The platform charges about 15 % of the price, plus a 10,000 đ discount code per box; the contribution falls to about 9,000 đ. Orders spike in discount weeks and collapse afterwards; many customers only hunt for discounts and few buy again.'),
+            L('Phí sàn và giảm giá đều là biến phí, cộng lại có thể ăn gần hết biên đóng góp. Khách đến vì mã giảm giá thường có giá trị vòng đời thấp và quen chờ giảm giá (Gupta et al., 2004; Nagle & Müller, 2018).', 'Platform fees and discounts are both variable costs and together can eat almost the whole contribution. Customers who come for discount codes usually have a low lifetime value and learn to wait for the next discount (Gupta et al., 2004; Nagle & Müller, 2018).'),
+            L('Nếu chỉ dùng sàn để khách cũ mua lại, không chạy mã giảm giá, thì bài toán khác thế nào?', 'If the platform were used only for existing customers to reorder, without discount codes, how would the calculation change?')),
+          pa('d', 'own-store', L('Thuê một ki-ốt ở trung tâm thương mại với giá 15 triệu đồng một tháng.', 'Rent a kiosk in a shopping centre for 15 million đồng a month.'),
+            L('Tiền thuê là định phí: phải bán thêm khoảng 536 hộp mỗi tháng (15.000.000 ÷ 28.000) chỉ để bù tiền thuê. Tháng đầu bán được 140 hộp; sau ba tháng 40 triệu đồng đã hết mà ki-ốt vẫn lỗ.', 'The rent is a fixed cost: the kiosk must sell about 536 extra boxes a month (15,000,000 ÷ 28,000) just to cover it. It sells 140 boxes in the first month; after three months the 40 million đồng is gone and the kiosk is still losing money.'),
+            L('Cửa hàng riêng biến chi phí tìm khách thành định phí: an toàn khi đã có lượng khách ổn định, nguy hiểm khi chưa có. Điểm hòa vốn bằng định phí chia cho biên đóng góp mỗi hộp, và mặt bằng đẹp không thay được nhóm khách quen (Nagle & Müller, 2018).', 'A store of your own turns customer acquisition into a fixed cost: safe once there is a steady customer base, risky before. The break-even point is fixed cost divided by contribution per box, and a good location does not replace a loyal customer group (Nagle & Müller, 2018).'),
+            L('Đội cần bao nhiêu khách mua lại đều đặn thì ki-ốt bắt đầu có lý?', 'How many regular repeat customers would the team need before a kiosk makes sense?')),
+        ],
+      },
+      {
+        id: 'rt3', nguon: ['nagle2018'],
+        tieuDe: L('Giá ra mắt bao nhiêu?', 'What launch price?'),
+        boiCanh: L('Đội ra hộp mới vị chanh dây cho cả Cần Thơ và TP.HCM. Biến phí vẫn là 32.000 đ một hộp; định phí (lương hai người, máy sấy, thuê kho) là 42 triệu đồng một tháng. Một hãng bột uống lớn bán hộp tương tự giá 45.000 đ.',
+          'The team launches a new passion-fruit box for Cần Thơ and Ho Chi Minh City. The variable cost is still 32,000 đ per box; fixed costs (two salaries, the dryer, warehouse rent) are 42 million đồng a month. A large drinks brand sells a similar box for 45,000 đ.'),
+        cauHoi: L('Giá ra mắt nên là bao nhiêu?', 'What should the launch price be?'),
+        lienKet: [{ href: 'cvp-studio.html', nhan: L('Thử từng mức giá và xem điểm hòa vốn trong CVP Lab', 'Try each price and see the break-even point in CVP Lab') }],
+        phuongAn: [
+          pa('a', 'below-variable-cost', L('29.000 đ, thấp hơn mọi đối thủ, để chiếm thị phần thật nhanh rồi tăng giá sau.', '29,000 đ, cheaper than every rival, to grab market share fast and raise the price later.'),
+            L('Biên đóng góp = giá − biến phí = 29.000 − 32.000 = −3.000 đ mỗi hộp. Bán 1.000 hộp là lỗ thêm 3 triệu đồng, chưa kể định phí 42 triệu: càng bán nhiều càng lỗ nhiều. Khi tăng giá lên 60.000 đ, phần lớn khách mới bỏ đi vì đã quen giá rẻ.', 'Contribution margin = price − variable cost = 29,000 − 32,000 = −3,000 đ per box. Selling 1,000 boxes loses another 3 million đồng before the 42 million of fixed costs: the more the team sells, the more it loses. When the price rises to 60,000 đ, most new customers leave because they are used to the low price.'),
+            L('Dưới biến phí thì không có sản lượng nào hòa vốn, vì điểm hòa vốn = định phí ÷ biên đóng góp mà biên đóng góp âm. Giá ra mắt còn neo kỳ vọng của khách, nên tăng giá sau rất khó (Nagle & Müller, 2018).', 'Below variable cost no volume ever breaks even, because the break-even point = fixed cost ÷ contribution margin and the contribution margin is negative. A launch price also anchors customers’ expectations, so raising it later is hard (Nagle & Müller, 2018).'),
+            L('Có khi nào bán dưới biến phí là có chủ đích, ví dụ gói dùng thử nhỏ? Khi đó phải giới hạn thế nào?', 'Is selling below variable cost ever deliberate, for example a small trial pack? How would it have to be limited?')),
+          pa('b', 'match-competitor', L('45.000 đ, bằng giá hãng lớn, để khách khỏi so giá.', '45,000 đ, the same as the big brand, so customers do not compare prices.'),
+            L('Biên đóng góp 13.000 đ; điểm hòa vốn là 42.000.000 ÷ 13.000 ≈ 3.231 hộp mỗi tháng, gấp ba số đội đang bán. Khi giá bằng nhau, khách chọn hãng quen tên; đội lỗ đều mỗi tháng.', 'The contribution is 13,000 đ; break-even is 42,000,000 ÷ 13,000 ≈ 3,231 boxes a month, three times what the team sells. At equal prices customers choose the familiar brand; the team loses money every month.'),
+            L('Theo giá hãng lớn là chơi trên sân của họ: họ có quy mô và biến phí thấp hơn. Giá nên xuất phát từ giá trị khách nhận được và biên đóng góp đội cần, không chỉ từ giá đối thủ (Nagle & Müller, 2018).', 'Copying the big brand’s price means playing on its field: it has scale and lower variable costs. Price should start from the value customers receive and the contribution the team needs, not only from rivals’ prices (Nagle & Müller, 2018).'),
+            L('Đội khác hãng lớn ở điểm nào mà khách sẵn lòng trả thêm?', 'In what way does the team differ from the big brand that customers would pay more for?')),
+          pa('c', 'value-based', L('65.000 đ, kèm gói dùng thử 3 gói giá 10.000 đ chỉ phát cho người mới ở phòng tập.', '65,000 đ, with a 3-sachet trial pack for 10,000 đ offered only to newcomers at the studios.'),
+            L('Biên đóng góp 33.000 đ; hòa vốn khoảng 1.273 hộp mỗi tháng (42.000.000 ÷ 33.000). Gói dùng thử lỗ nhẹ nhưng mỗi người chỉ mua được một lần; 40 % người dùng thử mua hộp lớn. Sau năm tháng, đội vượt điểm hòa vốn.', 'The contribution is 33,000 đ; break-even is about 1,273 boxes a month (42,000,000 ÷ 33,000). The trial pack loses a little, but each person can buy it only once; 40 % of triers go on to buy the full box. After five months the team passes break-even.'),
+            L('Định giá theo giá trị: nhóm khách đầu cầu trả thêm cho điều họ thấy rõ (ít ngọt, sấy lạnh, có ngay sau buổi tập). Giảm rào cản dùng thử bằng một gói nhỏ có giới hạn, thay vì hạ giá cho tất cả mọi người (Nagle & Müller, 2018).', 'Value-based pricing: the beachhead customers pay more for what they clearly see (less sugar, freeze-dried, available right after training). Lower the barrier to trying with a small, limited pack instead of cutting the price for everyone (Nagle & Müller, 2018).'),
+            L('Nếu chỉ 10 % người dùng thử mua hộp lớn thì cách này còn đúng không? Đội nên đo con số này thế nào?', 'If only 10 % of triers bought the full box, would this still work? How should the team measure that figure?')),
+          pa('d', 'cost-plus', L('Lấy biến phí cộng 50 %: 48.000 đ, cho dễ tính.', 'Variable cost plus 50 %: 48,000 đ, because it is easy to calculate.'),
+            L('Biên đóng góp 16.000 đ; hòa vốn khoảng 2.625 hộp mỗi tháng. Công thức «cộng 50 %» quên mất định phí 42 triệu đồng: đội bán được 1.400 hộp một tháng mà vẫn lỗ khoảng 19,6 triệu đồng.', 'The contribution is 16,000 đ; break-even is about 2,625 boxes a month. The "plus 50 %" rule forgets the 42 million đồng of fixed costs: the team sells 1,400 boxes a month and still loses about 19.6 million đồng.'),
+            L('Giá «biến phí cộng một tỉ lệ» trông an toàn nhưng không trả lời hai câu hỏi: bán bao nhiêu thì hòa vốn, và khách có sẵn lòng trả giá đó vì giá trị họ nhận được không (Nagle & Müller, 2018).', 'A "variable cost plus a percentage" price looks safe but answers neither question: how many must be sold to break even, and whether customers will pay that price for the value they get (Nagle & Müller, 2018).'),
+            L('Với 1.400 hộp một tháng, giá tối thiểu để hòa vốn là bao nhiêu?', 'At 1,400 boxes a month, what is the minimum price that breaks even?')),
+        ],
+      },
+      {
+        id: 'rt4', nguon: ['johanson1977'],
+        tieuDe: L('Nước ngoài: đi đâu trước?', 'Abroad: where first?'),
+        boiCanh: L('Đội đã có lãi ở Cần Thơ và TP.HCM. Một cửa hàng thực phẩm Việt ở Singapore thấy đội trên mạng và đặt thử 200 hộp. Cùng lúc, một hội chợ thực phẩm ở châu Âu mời đội tham gia với phí gian hàng 180 triệu đồng.',
+          'The team is profitable in Cần Thơ and Ho Chi Minh City. A Vietnamese grocery in Singapore finds the team online and orders 200 boxes as a trial. At the same time, a food fair in Europe invites the team to exhibit for a stand fee of 180 million đồng.'),
+        cauHoi: L('Thị trường nước ngoài đầu tiên nên là đâu, và vào bằng cách nào?', 'Which foreign market should come first, and how should the team enter it?'),
+        lienKet: [
+          { href: '../global.html', nhan: L('Chơi tiếp: chọn thị trường và phương thức vào trong Go Global', 'Play on: choose a market and an entry mode in Go Global') },
+          { href: '../ho-chieu-sau-rieng.html', nhan: L('Hộ Chiếu Sầu Riêng: chính ngạch và tiểu ngạch', 'Durian Passport: formal and informal export') },
+        ],
+        phuongAn: [
+          pa('a', 'stepwise-near', L('Bán thử 200 hộp sang Singapore theo đơn nhỏ, học luật nhãn mác và thói quen khách ở đó trước.', 'Ship the 200-box trial order to Singapore in small lots, learning the labelling rules and local habits first.'),
+            L('Lô đầu chậm hai tuần vì nhãn phải ghi tiếng Anh và thành phần theo quy định nước nhập. Đến lô thứ ba mọi việc đã suôn sẻ, và đội biết khách ở đó thích hộp nhỏ hơn. Vốn bỏ ra ít, sai thì sửa được.', 'The first lot is two weeks late because the label must be in English with ingredients listed as the importing country requires. By the third lot everything runs smoothly, and the team has learned that customers there prefer smaller boxes. Little capital is at stake, and mistakes can be fixed.'),
+            L('Theo mô hình Uppsala, doanh nghiệp thường đi từ thị trường gần về khoảng cách tâm lý (ngôn ngữ, cách làm ăn, thói quen tiêu dùng) và tăng cam kết theo từng bước khi đã hiểu thêm về thị trường (Johanson & Vahlne, 1977).', 'In the Uppsala model, firms tend to start with markets that are close in psychic distance (language, business practice, consumer habits) and raise their commitment step by step as they learn about the market (Johanson & Vahlne, 1977).'),
+            L('Thị trường gần về địa lý có luôn gần về tâm lý không? Hãy nêu một ví dụ ngược lại.', 'Is a market that is close geographically always close psychologically? Give a counter-example.')),
+          pa('b', 'far-big-commitment', L('Đi thẳng hội chợ châu Âu và nhận đơn lớn ngay để vào thị trường lớn nhất.', 'Go straight to the European fair and take a large order at once to enter the biggest market.'),
+            L('Đội nhận đơn 5.000 hộp nhưng phải chứng minh an toàn thực phẩm và làm lại nhãn theo quy định của nước nhập, mất bảy tháng và nhiều tiền kiểm nghiệm. Phí gian hàng cùng tiền kiểm nghiệm ngốn hết lãi của một năm; người mua huỷ đơn vì quá hạn giao.', 'The team takes an order for 5,000 boxes but must prove food safety and redo the labels to the importing country’s rules, which takes seven months and costly lab tests. The stand fee and testing eat a whole year’s profit; the buyer cancels because delivery is too late.'),
+            L('Một thị trường cách xa về tâm lý và quy định đòi hỏi hiểu biết mà đội chưa có; cam kết lớn khi chưa hiểu thị trường làm rủi ro tăng vọt (Johanson & Vahlne, 1977). Quy định nhập khẩu thực phẩm cũng là một phần của khoảng cách ấy.', 'A market that is distant in psychic and regulatory terms needs knowledge the team does not yet have; a big commitment before learning about the market makes the risk soar (Johanson & Vahlne, 1977). Food import rules are part of that distance.'),
+            L('Đội cần chuẩn bị gì để một thị trường ở xa trở thành bước thứ hai hợp lý?', 'What should the team prepare so that a distant market becomes a sensible second step?')),
+          pa('c', 'everywhere-online', L('Mở bán online cho khách khắp thế giới cùng lúc, ai đặt cũng giao.', 'Sell online to the whole world at once and ship to anyone who orders.'),
+            L('Có đơn lẻ từ 9 nước, nhưng mỗi nước một luật nhập khẩu thực phẩm; nhiều gói bị hải quan giữ, phí gửi lẻ còn cao hơn giá hộp. Đội phải hoàn tiền cho một phần ba số đơn và không hiểu sâu được thị trường nào.', 'Single orders arrive from 9 countries, but each has its own food import rules; many parcels are held at customs, and shipping one box costs more than the box itself. The team refunds a third of the orders and learns no market in depth.'),
+            L('Bán online tạo cảm giác không còn khoảng cách, nhưng luật nhập khẩu, vận chuyển và thói quen tiêu dùng vẫn khác ở từng nước. Dàn mỏng khiến đội không tích luỹ được hiểu biết ở thị trường nào, trong khi mô hình Uppsala coi hiểu biết ấy là điều kiện để tăng cam kết (Johanson & Vahlne, 1977).', 'Selling online feels as if distance has disappeared, but import rules, shipping and consumer habits still differ country by country. Spreading thin stops the team building knowledge of any market, which the Uppsala model treats as the condition for raising commitment (Johanson & Vahlne, 1977).'),
+            L('Loại sản phẩm nào bán online qua biên giới dễ hơn bột rau má? Vì sao?', 'What kind of product sells online across borders more easily than pennywort powder? Why?')),
+          pa('d', 'informal-border', L('Gửi hàng theo người buôn qua biên giới sang Campuchia, không cần giấy tờ, cho nhanh.', 'Send the goods with cross-border traders to Cambodia, without paperwork, because it is fast.'),
+            L('Hàng đi nhanh nhưng giá do người buôn quyết, và đội không biết ai là khách cuối. Một lần hàng bị giữ ở cửa khẩu, đội mất trắng cả lô mà không có hợp đồng để đòi.', 'The goods move fast, but the traders set the price and the team never learns who the final customers are. Once a lot is held at the border, the team loses it entirely, with no contract to claim against.'),
+            L('Đi tiểu ngạch (không chính thức) nhanh lúc đầu, nhưng đội không xây được quan hệ với khách, không có chứng từ, và hàng có thể bị chặn bất cứ lúc nào. Gần về địa lý chưa chắc là đội học được gì về thị trường (Johanson & Vahlne, 1977).', 'Informal trade is fast at first, but the team builds no relationship with customers, has no documents, and the goods can be stopped at any time. Being geographically close does not mean the team learns anything about the market (Johanson & Vahlne, 1977).'),
+            L('Nếu vẫn muốn sang Campuchia, đi chính ngạch thì cần những bước nào?', 'If the team still wants to sell in Cambodia, what steps would formal export involve?')),
+        ],
+      },
+    ],
+  };
+
+  /* Ghi chú giảng viên (đặc tả 011, PR 3): chỉ hiện ở màn ?gv=1. «hayChon» là dự đoán của người soạn từ các mẫu
+     thường gặp, không phải số liệu đo; gộp CSV của lớp để thấy lớp mình thật sự chọn gì. */
+  const GV = {
+    'kiem-dinh': {
+      mucTieu: L('Sinh viên phân biệt được giả thuyết với niềm tin, bằng chứng hành vi với lời khen, và biết đặt ngưỡng trước khi đọc kết quả (CLO-A, mức Phân tích).',
+        'Students distinguish hypotheses from beliefs and behavioural evidence from compliments, and set thresholds before reading results (CLO-A, Analysis level).'),
+      thoiLuong: L('30 phút: 20 phút đội làm 4 tình huống, 10 phút thảo luận bảng phân bố của lớp.', '30 minutes: 20 for teams to work through the 4 cases, 10 to discuss the class distribution.'),
+      tinhHuong: {
+        kd1: { hayChon: L('Nhiều đội chọn «khảo sát online» vì thấy nhanh và «có số liệu».', 'Many teams pick the online survey because it feels quick and "has data".'),
+          cauHoi: [L('Bằng chứng nào trong bốn phương án tốn một cái giá thật của khách?', 'Which evidence in the four options costs the customer something real?'), L('Ai trong đội nên giữ ngưỡng đặt trước, và vì sao?', 'Who on the team should guard the pre-set threshold, and why?')] },
+        kd2: { hayChon: L('Câu hỏi «bạn có mua không?» rất phổ biến; hãy cho lớp đếm xem bao nhiêu đội chọn nó.', '"Would you buy it?" is very common; have the class count how many teams chose it.'),
+          cauHoi: [L('Viết lại một câu hỏi về ý định thành câu hỏi về việc đã xảy ra.', 'Rewrite an intention question as a question about something that already happened.'), L('Khi nào lời khen vẫn có ích?', 'When is a compliment still useful?')] },
+        kd3: { hayChon: L('Các đội ít vốn thường chọn bán thử ở chợ; đội nhiều tự tin hay chọn làm lớn ngay.', 'Low-budget teams often choose the market stall; confident teams often scale at once.'),
+          cauHoi: [L('Tổn thất chấp nhận được của đội là bao nhiêu tiền và bao nhiêu tuần?', 'What is the team’s affordable loss in money and in weeks?'), L('Thử nghiệm rẻ nhất trả lời được câu hỏi nào, và không trả lời được câu hỏi nào?', 'Which question can the cheapest test answer, and which can it not?')] },
+        kd4: { hayChon: L('Sinh viên hay chọn «cố thêm» vì đã bỏ nhiều công; đây là chỗ nói về chi phí chìm.', 'Students often choose to "push on" because of the effort already spent; a good moment to discuss sunk costs.'),
+          cauHoi: [L('Tín hiệu nào đủ để đổi hướng, tín hiệu nào chỉ là nhiễu?', 'Which signal is enough to pivot, and which is only noise?'), L('Đội tự lừa mình bằng cách nào khi đọc số liệu?', 'How might the team fool itself when reading the data?')] },
+      },
+    },
+    'ra-thi-truong': {
+      mucTieu: L('Sinh viên chọn nhóm khách đầu tiên, so chi phí có khách với biên đóng góp, định giá từ biến phí và giá trị, và lý giải thị trường nước ngoài đầu tiên (CLO-A; CLO-D, mức Đánh giá).',
+        'Students choose a first customer group, compare acquisition cost with contribution margin, price from variable cost and value, and justify a first foreign market (CLO-A; CLO-D, Evaluation level).'),
+      thoiLuong: L('30 phút; nếu có thêm 15 phút, cho đội kiểm con số trong CMR Lab hoặc CVP Lab.', '30 minutes; with 15 more, let teams check the figures in CMR Lab or CVP Lab.'),
+      luuYDoDo: L('Bộ này dạy khoảng cách tâm lý và cam kết theo bước, cùng nhóm cơ chế quốc tế hóa với bộ đo trước – sau ct-v1. Nếu lớp đang trong đợt đo, ghi ngày dùng bộ này vào nhật ký lớp để khi phân tích còn tách được.',
+        'This set teaches psychic distance and stepwise commitment, the same family of internationalisation mechanisms as the ct-v1 pre/post measure. If the class is in a measurement period, record the date the set was used in the class log so it can be separated in the analysis.'),
+      tinhHuong: {
+        rt1: { hayChon: L('Lời khuyên «ai cũng uống» kéo nhiều đội về phương án phủ rộng.', 'The "everybody drinks it" advice pulls many teams towards advertising widely.'),
+          cauHoi: [L('Ba tiêu chí của một nhóm khách đầu cầu tốt là gì?', 'What are three criteria for a good beachhead group?'), L('Nhóm kế bên nhóm đầu cầu nên là ai?', 'Who should the group next to the beachhead be?')] },
+        rt2: { hayChon: L('Quảng cáo mạng xã hội là lựa chọn quen thuộc nhất; hãy để đội tự tính giá trị vòng đời trước khi cãi.', 'Social media ads are the most familiar choice; let teams compute lifetime value before they argue.'),
+          cauHoi: [L('Viết công thức so chi phí có khách với biên đóng góp vòng đời cho kênh đội chọn.', 'Write the formula comparing acquisition cost with lifetime contribution for the chosen channel.'), L('Hoa hồng tăng đến mức nào thì kênh gửi bán hết lời?', 'At what commission does the partner channel stop paying?')] },
+        rt3: { hayChon: L('Giá dưới biến phí «để chiếm thị phần» xuất hiện thường xuyên; dùng CVP Lab để cả lớp nhìn đường lợi nhuận đi xuống.', 'Pricing below variable cost "to grab share" comes up often; use CVP Lab so the class sees the profit line fall.'),
+          cauHoi: [L('Tính điểm hòa vốn cho bốn mức giá và xếp hạng.', 'Compute break-even for all four prices and rank them.'), L('Gói dùng thử cần giới hạn gì để không thành giảm giá đại trà?', 'What limits keep a trial pack from becoming a general discount?')] },
+        rt4: { hayChon: L('Hội chợ châu Âu hấp dẫn các đội thích «làm lớn»; tiểu ngạch hấp dẫn các đội thích nhanh.', 'The European fair attracts teams that like to go big; informal trade attracts teams that like speed.'),
+          cauHoi: [L('Khoảng cách tâm lý giữa đội với từng thị trường gồm những gì?', 'What makes up the psychic distance between the team and each market?'), L('Bước thứ hai sau Singapore nên là gì, và đội cần học gì trước?', 'What should the step after Singapore be, and what must the team learn first?')] },
+      },
+    },
+  };
+
+  const BO = [KIEM_DINH, RA_THI_TRUONG];
+  const LUAT = { lyDoToiThieu: 10 };
+  const DATA = { PHIEN_BAN, NGUON, BO, LUAT, GV };
+  if (typeof module === 'object' && module.exports) module.exports = DATA;
+  else root.KhoiNghiepData = DATA;
+})(typeof self !== 'undefined' ? self : this);

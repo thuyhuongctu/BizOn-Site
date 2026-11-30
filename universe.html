@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú
+     Trang "Vũ trụ" — bản đồ ba bậc, chuyển sang bộ giao diện đất sét (clay)
+     dùng chung với phần còn lại của site (trước đây dùng vỏ thể chế riêng). -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- SEO/PWA: canonical, Open Graph, cài thành ứng dụng -->
+<link rel="canonical" href="https://bizonland.com/universe.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/universe.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/universe.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/universe.html">
+<meta property="og:url" content="https://bizonland.com/universe.html">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="BizOn – Learn Business by Making Decisions">BizOn – Học kinh doanh bằng quyết định</title>
+<meta name="description" data-en-content="Three levels of business simulation for university classrooms: venture start-up, running a business, internationalisation. A deterministic engine with published parameters." content="Ba bậc mô phỏng kinh doanh cho lớp học đại học: khởi sự kinh doanh, vận hành doanh nghiệp, quốc tế hóa. Engine tất định, tham số công bố.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<style>
+  .vu-wide{max-width:1160px}
+  .vu-path{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;background:var(--clay-tray);font-size:12px;font-weight:800;color:var(--clay-teal)}
+  .vu-deep a.vu-inp{display:block;color:var(--clay-ink);text-decoration:none;transition:transform .15s ease}
+  .vu-deep a.vu-inp:hover{transform:translateY(-3px)}
+  .vu-inp .d{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--clay-sub)}
+  .vu-deep .go{display:block;margin-top:10px;font-size:13px;font-weight:800;color:var(--clay-teal)}
+
+  /* Bản đồ dòng chảy châu thổ — lại màu đất sét */
+  .vu-map{padding:28px clamp(16px,4vw,32px);margin:32px 0}
+  .vu-map svg{width:100%;height:auto;display:block;overflow:visible}
+  .vu-bed{fill:none;stroke:rgba(3,51,55,.12);stroke-width:2.5;stroke-linecap:round}
+  .vu-flow{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:38 250}
+  .vu-lab{font-family:var(--clay-head);font-size:12.5px;font-weight:700;fill:var(--clay-ink)}
+  .vu-cap{font-family:var(--clay-mono);font-size:8px;fill:var(--clay-sub);letter-spacing:.14em}
+  .vu-sea{fill:rgba(0,102,135,.06)}
+  .vu-coast{fill:none;stroke:rgba(0,102,135,.3);stroke-width:1.5;stroke-dasharray:2 4}
+  @media (prefers-reduced-motion:no-preference){
+    .vu-flow{animation:vuDrift 17s linear infinite}
+    .vu-flow.f2{animation-duration:20s;animation-delay:-5s}
+    .vu-flow.f3{animation-duration:23s;animation-delay:-10s}
+    @keyframes vuDrift{to{stroke-dashoffset:-288}}
+  }
+
+  /* Hệ sinh thái: 4 đầu vào */
+  .vu-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:22px}
+  .vu-inp{padding:18px 18px 20px;border-radius:24px;background:var(--clay-card);box-shadow:var(--clay-shadow-sm)}
+  .vu-inp .ic{font-size:1.4rem;display:block;margin-bottom:.6rem}
+  .vu-inp .k{font-family:var(--clay-head);font-weight:800;font-size:.98rem;display:block;color:var(--clay-ink)}
+  .vu-inp .s{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--clay-teal);margin-top:.3rem;display:block}
+  .vu-arrow{text-align:center;margin:22px 0;font-family:var(--clay-mono);font-size:.82rem;color:var(--clay-sub)}
+  .vu-reel{border-radius:28px;overflow:hidden;box-shadow:var(--clay-shadow);max-width:880px;margin:0 auto}
+  .vu-reel video{display:block;width:100%;height:auto;background:var(--clay-ink)}
+
+  /* Bậc thang — 3 thẻ */
+  .vu-ladder{display:flex;flex-direction:column;gap:20px;margin-top:24px}
+  .vu-rung{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:22px;align-items:center;padding:24px;border-radius:30px;background:var(--clay-card);box-shadow:var(--clay-shadow)}
+  .vu-rung .shot{aspect-ratio:16/10;max-width:300px;overflow:hidden;border-radius:22px;background:var(--clay-tray)}
+  .vu-rung .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .vu-rung .no{font-family:var(--clay-mono);font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--clay-teal)}
+  .vu-rung h3{margin-top:.3rem;font-size:1.5rem}
+  .vu-rung .body{margin-top:.6rem;font-size:15px;line-height:1.6;color:var(--clay-ink-2)}
+  .vu-rung .go-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .vu-rung .go{padding:10px 16px;border-radius:999px;background:var(--clay-teal);color:#fff;font-size:14px;font-weight:800}
+  .vu-rung .go.alt{background:var(--clay-tray);color:var(--clay-ink)}
+  @media (max-width:680px){ .vu-rung{grid-template-columns:1fr;text-align:center} .vu-rung .shot{margin:0 auto;max-width:100%;width:100%} .vu-rung .go-row{justify-content:center} }
+
+  /* Nhân vật */
+  .vu-cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+  .vu-card3d{border-radius:28px;background:var(--clay-card);box-shadow:var(--clay-shadow-sm);overflow:hidden}
+  .vu-card3d .slot{aspect-ratio:3/4;background:var(--clay-cream-deep);position:relative;overflow:hidden}
+  .vu-card3d .slot img{position:absolute;left:0;right:0;bottom:0;top:7%;width:100%;height:93%;object-fit:contain;object-position:50% 100%}
+  .vu-card3d .slot .glyph{position:absolute;inset:0;display:grid;place-items:center;padding:30px}
+  .vu-card3d .slot .glyph svg{width:100%;height:auto;max-width:140px}
+  .vu-card3d .meta{padding:18px 18px 20px}
+  .vu-card3d .role{font-family:var(--clay-mono);font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--clay-teal);display:block;margin-bottom:.4rem}
+  .vu-card3d .body{margin-top:.5rem;font-size:14px;line-height:1.55;color:var(--clay-ink-2)}
+
+  /* Hạ tầng dùng chung */
+  .vu-mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:22px}
+  .vu-mod{display:flex;flex-direction:column;padding:22px;border-radius:26px;background:var(--clay-card);box-shadow:var(--clay-shadow-sm);text-decoration:none;color:inherit;transition:transform .2s}
+  .vu-mod:hover{transform:translateY(-3px)}
+  .vu-mod .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:.7rem}
+  .vu-mod .no{font-family:var(--clay-mono);font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--clay-sub)}
+  .vu-mod h3{font-size:19px;color:var(--clay-ink)}
+  .vu-mod .body{flex:1;margin-top:.4rem;font-size:14px;line-height:1.55;color:var(--clay-ink-2)}
+  .vu-mod .go{margin-top:.9rem;font-size:13.5px;font-weight:800;color:var(--clay-teal)}
+  .vu-st{font-family:var(--clay-mono);font-size:.62rem;font-weight:800;letter-spacing:.07em;padding:3px 9px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+  .vu-st.live{background:#D7F0E0;color:#0F5C4E}
+  .vu-st.soon{background:#FFE9C2;color:#7A4A0E}
+
+  /* Vì sao tin được */
+  .vu-proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+  .vu-pf{padding:22px;border-radius:26px;background:var(--clay-card);box-shadow:var(--clay-shadow-sm)}
+  .vu-pf .n{font-family:var(--clay-mono);font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--clay-teal);display:block;margin-bottom:.7rem}
+  .vu-pf h3{font-size:18px;color:var(--clay-ink)}
+  .vu-pf .body{margin-top:.5rem;font-size:14px;line-height:1.55;color:var(--clay-ink-2)}
+  .vu-pf .src{display:block;margin-top:.7rem;font-family:var(--clay-mono);font-size:.68rem;color:var(--clay-sub)}
+
+  .vu-head{max-width:46em;margin:0 auto 4px;text-align:center}
+  .vu-head .tag{font-family:var(--clay-mono);font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--clay-teal);text-transform:uppercase}
+  .vu-head h2{margin-top:6px;font-size:clamp(28px,3.4vw,38px)}
+  .vu-head .lede{margin-top:10px;font-size:15.5px;line-height:1.6;color:var(--clay-sub)}
+  /* Bản tối «đất sét đêm» (data-theme do js/bizon-boot.js đặt; bản in giữ sáng) */
+  @media screen{
+    html[data-theme="dark"] .vu-bed{stroke:rgba(255,236,210,.16)}
+    html[data-theme="dark"] .vu-sea{fill:rgba(94,196,214,.08)}
+    html[data-theme="dark"] .vu-coast{stroke:rgba(94,196,214,.4)}
+    html[data-theme="dark"] .vu-rung .go:not(.alt){color:var(--clay-on-teal)}
+    html[data-theme="dark"] .vu-st.live{background:var(--clay-mint-soft);color:#B9E3CE}
+    html[data-theme="dark"] .vu-st.soon{background:var(--clay-amber-soft);color:#F5D29A}
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="BizOn – Học kinh doanh bằng quyết định">
+<meta property="og:description" content="Ba bậc mô phỏng kinh doanh cho lớp học đại học. Đại học Cần Thơ.">
+<meta property="og:image" content="https://bizonland.com/assets/brand/og-truong.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="js/capture-guard.js"></script>
+</head>
+<body class="clay">
+
+<main class="clay-main vu-wide">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="clay-hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="grid">
+      <div class="htext">
+        <span class="clay-eyebrow" data-en="Designed in the Mekong Delta">Thiết kế tại Đồng bằng sông Cửu Long</span>
+        <h1><span data-en="Three levels of decisions,">Ba bậc quyết định,</span> <span style="color:var(--clay-teal)" data-en="one current.">một dòng chảy.</span></h1>
+        <p class="lead" data-en="From a street cart to a domestic firm, then across borders. A deterministic engine with published parameters – every decision traceable to its cause.">Từ gánh hàng rong đến doanh nghiệp trong nước, rồi ra thị trường quốc tế. Engine tính toán tất định, tham số công bố công khai – mỗi quyết định đều truy được lý do.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+          <a class="clay-btn clay-btn-pill" href="#bac-thang" data-en="See the three levels →">Xem ba bậc →</a>
+          <a class="clay-btn clay-btn-pill" style="background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -5px 0 rgba(110,70,30,.12),inset 0 3px 0 #fff,0 10px 18px -12px rgba(110,70,30,.5))" href="truong-hoc-thuat.html" data-en="Academic foundation">Nền tảng học thuật</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+          <span class="clay-chip" style="background:var(--clay-c5);color:#03474F" data-en="Deterministic engine · no randomness">Engine tất định · không ngẫu nhiên</span>
+          <span class="clay-chip" style="background:var(--clay-c2);color:#7A4A0E" data-en="Bilingual · both versions original">Song ngữ · cả hai đều là bản gốc</span>
+          <span class="clay-chip" style="background:#FBD9E0;color:#7A2338" data-en="Works on weak connections">Chạy được khi mạng yếu</span>
+        </div>
+      </div>
+      <div class="art" style="width:min(17vw,170px);aspect-ratio:272/900"><img src="assets/character/advisors/lumina-chap-tay-cut.webp" alt="Lumina – cố vấn học tập (theo luật) của BizOn" data-en-alt="Lumina – BizOn’s rule-based learning advisor" loading="lazy"></div>
+    </div>
+    <div class="wave" aria-hidden="true"></div>
+  </section>
+
+  <!-- ═══ BẢN ĐỒ DÒNG CHẢY ═══ -->
+  <section class="clay-card vu-map">
+    <svg viewBox="0 0 1200 340" role="img" aria-label="Châu thổ sông Cửu Long: engine lõi chảy qua ba bậc rồi ra Biển Đông – thị trường quốc tế" data-en-aria="Mekong Delta: the core engine flows through three tiers out to the East Sea – the international market">
+      <path class="vu-sea" d="M1050,16 C1064,60 1040,102 1054,146 C1066,184 1044,228 1056,270 C1062,296 1052,314 1050,332 L1200,332 L1200,16 Z"/>
+      <path class="vu-coast" d="M1050,16 C1064,60 1040,102 1054,146 C1066,184 1044,228 1056,270 C1062,296 1052,314 1050,332"/>
+
+      <path class="vu-bed" d="M66,176 C170,176 240,176 300,176"/>
+      <path class="vu-bed" d="M300,176 C352,176 362,86 400,84"/>
+      <path class="vu-bed" d="M300,176 C352,176 372,174 400,174"/>
+      <path class="vu-bed" d="M300,176 C352,176 362,262 400,264"/>
+      <path class="vu-bed" d="M400,84 C560,80 648,98 764,94 C884,90 972,76 1050,72"/>
+      <path class="vu-bed" d="M400,174 C560,174 700,176 844,174 C944,173 992,174 1050,174"/>
+      <path class="vu-bed" d="M400,264 C560,268 660,252 782,258 C902,264 980,270 1050,272"/>
+      <path class="vu-bed" d="M902,94 C962,90 1002,60 1050,46"/>
+      <path class="vu-bed" d="M936,174 C994,174 1014,142 1050,132"/>
+      <path class="vu-bed" d="M936,174 C994,174 1014,204 1050,214"/>
+      <path class="vu-bed" d="M902,258 C962,262 1002,290 1050,302"/>
+
+      <path class="vu-flow"    stroke="var(--clay-teal)" d="M66,176 C170,176 240,176 300,176"/>
+      <path class="vu-flow f2" stroke="var(--clay-teal)" d="M300,176 C352,176 362,86 400,84 C560,80 648,98 764,94 C884,90 972,76 1050,72"/>
+      <path class="vu-flow"    stroke="var(--clay-teal-2)" d="M300,176 C352,176 372,174 400,174 C560,174 700,176 844,174 C944,173 992,174 1050,174"/>
+      <path class="vu-flow f3" stroke="var(--clay-orange)" d="M300,176 C352,176 362,262 400,264 C560,268 660,252 782,258 C902,264 980,270 1050,272"/>
+
+      <circle cx="60" cy="176" r="6" fill="var(--clay-teal)"/>
+      <text x="30" y="150" class="vu-cap" data-en="SOURCE">NGUỒN</text>
+      <text x="30" y="164" class="vu-lab" data-en="Core engine">Engine lõi</text>
+
+      <circle cx="400" cy="84" r="5.5" fill="var(--clay-teal)"/>
+      <text x="416" y="60" class="vu-cap" data-en="LEVEL 3">BẬC 3</text>
+      <text x="416" y="74" class="vu-lab" data-en="Passport · international">Hộ chiếu · quốc tế</text>
+
+      <circle cx="400" cy="174" r="5.5" fill="var(--clay-teal-2)"/>
+      <text x="416" y="150" class="vu-cap" data-en="LEVEL 2">BẬC 2</text>
+      <text x="416" y="164" class="vu-lab" data-en="Bật Nghiệp · domestic">Bật Nghiệp · trong nước</text>
+
+      <circle cx="400" cy="264" r="5.5" fill="var(--clay-orange)"/>
+      <text x="416" y="288" class="vu-cap" data-en="LEVEL 1">BẬC 1</text>
+      <text x="416" y="302" class="vu-lab" data-en="Bến Phù Sa · venture start-up">Bến Phù Sa · khởi sự kinh doanh</text>
+
+      <circle cx="1050" cy="174" r="7" fill="var(--clay-teal)"/>
+      <text x="1034" y="150" class="vu-cap" text-anchor="end" data-en="OUTLET · EAST SEA">CỬA RA · BIỂN ĐÔNG</text>
+      <text x="1034" y="164" class="vu-lab" text-anchor="end" data-en="International markets">Thị trường quốc tế</text>
+
+      <text x="66" y="324" class="vu-cap" data-en="MEKONG DELTA">ĐỒNG BẰNG SÔNG CỬU LONG</text>
+    </svg>
+  </section>
+
+  <!-- ═══ HỆ SINH THÁI ═══ -->
+  <section class="clay-section">
+    <div class="vu-head">
+      <p class="tag" data-en="The ecosystem">Hệ sinh thái</p>
+      <h2 data-en="Four inputs, one live class">Bốn đầu vào, một buổi học trên lớp</h2>
+      <p class="lede" data-en="Learner decisions, sourced data, deterministic calculation rules and the class scenario: the core engine combines all four into a session an instructor can grade.">Quyết định của người học, dữ liệu rõ nguồn gốc, quy tắc tính toán tất định và kịch bản của lớp: engine lõi kết hợp cả bốn thành một buổi học mà giảng viên chấm điểm được.</p>
+    </div>
+    <div class="vu-inputs">
+      <div class="vu-inp"><span class="ic" aria-hidden="true">🎯</span><span class="k" data-en="Learner decisions">Quyết định của người học</span><span class="s" data-en="Input">Đầu vào</span></div>
+      <div class="vu-inp"><span class="ic" aria-hidden="true">📊</span><span class="k" data-en="VietLens data">Dữ liệu VietLens</span><span class="s" data-en="With provenance">Rõ nguồn gốc</span></div>
+      <div class="vu-inp"><span class="ic" aria-hidden="true">⚙️</span><span class="k" data-en="Deterministic rules">Quy tắc tính tất định</span><span class="s" data-en="No randomness">Không ngẫu nhiên</span></div>
+      <div class="vu-inp"><span class="ic" aria-hidden="true">📋</span><span class="k" data-en="Class scenario">Kịch bản lớp</span><span class="s" data-en="Versioned">Có số phiên bản</span></div>
+    </div>
+    <p class="vu-arrow" data-en="Four inputs → core engine → one live class">Bốn đầu vào → engine lõi → một buổi học trên lớp</p>
+
+    <div class="vu-reel">
+      <video id="vu-intro" controls playsinline preload="metadata" poster="assets/video/bizon-intro-en-v3-poster.webp" data-vi-src="assets/video/bizon-intro-vi-v4.mp4" data-vi-poster="assets/video/bizon-intro-vi-v3-poster.webp" aria-label="Video giới thiệu BizOn" data-en-aria="BizOn intro video">
+        <source src="assets/video/bizon-intro-en-v3.mp4" type="video/mp4">
+        <p data-en="Your browser cannot play this video.">Trình duyệt của bạn không phát được video này.</p>
+      </video>
+      <script src="js/video-subs.js"></script>
+      <script>/* bản lồng tiếng Việt khi người xem chọn giao diện tiếng Việt; phụ đề VI/EN gắn theo video đang dùng */
+      (function(){ var v=document.getElementById('vu-intro'), l=''; try{ l=localStorage.getItem('bizon-lang')||''; }catch(e){}
+        if(!v) return;
+        if(l==='vi'){ v.poster=v.dataset.viPoster; v.innerHTML=''; var m=v.dataset.viSrc; [[m,'video/mp4']].forEach(function(p){ var s=document.createElement('source'); s.src=p[0]; s.type=p[1]; v.appendChild(s); }); }
+        if(window.BizOnSubs) BizOnSubs.attach(v, l==='vi' ? m : 'assets/video/bizon-intro-en-v3.mp4', l==='vi' ? 'vi' : 'en');
+        if(l==='vi') v.load(); })();</script>
+    </div>
+  </section>
+
+  <!-- ═══ BẬC THANG ═══ -->
+  <section class="clay-section" id="bac-thang">
+    <div class="vu-head">
+      <p class="tag" data-en="Pedagogical structure">Cấu trúc sư phạm</p>
+      <h2 data-en="A ladder others cannot build">Bậc thang mà nơi khác không dựng được</h2>
+      <p class="lede" data-en="Developed economies lack the first rung – no informal sector large enough to teach from. Play the levels in order: one, two, then three.">Nền kinh tế phát triển không có bậc thứ nhất – họ không có khu vực phi chính thức đủ lớn để dạy về nó. Chơi lần lượt: bậc 1, rồi bậc 2, rồi bậc 3.</p>
+    </div>
+
+    <div class="vu-ladder">
+      <article class="vu-rung">
+        <div class="shot"><img src="assets/covers/ben-phu-sa-3d.webp" alt="Chợ nổi phong cách claymation – ghe hàng trái cây, cây bẹo, người buôn bán trên sông" data-en-alt="Claymation floating market – fruit boats, hanging-pole signs and traders on the river" loading="lazy"></div>
+        <div>
+          <span class="no" data-en="LEVEL 1">BẬC 1</span>
+          <h3>Bến Phù Sa</h3>
+          <p class="body" data-en="Probe the market with small bets, then scale at the right moment: each week pick your method, product and location; read hidden demand and dodge clashes to maximize five-week profit.">Dò thị trường bằng thử nghiệm nhỏ rồi nhân rộng đúng lúc: mỗi tuần chọn phương thức, món hàng và địa điểm; đọc nhu cầu ẩn và né đụng độ để tối đa lợi nhuận sau 5 tuần.</p>
+          <div class="go-row">
+            <a class="go" href="ben-phu-sa.html" data-en="Play →">Vào chơi →</a>
+            <a class="go alt" href="ben-phu-sa-v8.html" data-en="🧊 3D version →">🧊 Bản 3D →</a>
+          </div>
+        </div>
+      </article>
+      <article class="vu-rung">
+        <div class="shot"><img src="assets/covers/bat-nghiep-3d-v4.webp" alt="Đội điều hành Bật Nghiệp cưỡi rồng đất sét bay trên biển lúc hoàng hôn" data-en-alt="The Bật Nghiệp executive team riding a clay dragon over the sea at sunset" loading="lazy"></div>
+        <div>
+          <span class="no" data-en="LEVEL 2">BẬC 2</span>
+          <h3>Bật Nghiệp</h3>
+          <p class="body" data-en="Six rounds in a familiar market: pricing, demand estimation, cost structure, cash flow. All attention goes to reasoning.">Sáu vòng quyết định trong thị trường quen thuộc: định giá, ước lượng cầu, cơ cấu chi phí, dòng tiền. Toàn bộ sức chú ý dồn vào lập luận.</p>
+          <div class="go-row">
+            <a class="go" href="game.html" data-en="Run a company →">Điều hành doanh nghiệp →</a>
+            <a class="go alt" href="BizOn Game 3D.html" data-en="🧊 3D version →">🧊 Bản 3D →</a>
+          </div>
+        </div>
+      </article>
+      <article class="vu-rung">
+        <div class="shot"><img src="assets/covers/ho-chieu-thuong-hieu-3d-v2.webp" alt="Hộ chiếu thương hiệu đất sét – đưa thương hiệu Việt ra thế giới" data-en-alt="Clay brand passport – taking Vietnamese brands to the world" loading="lazy"></div>
+        <div>
+          <span class="no" data-en="LEVEL 3">BẬC 3</span>
+          <h3 data-en="Brand Passport">Hộ chiếu Thương hiệu</h3>
+          <p class="body" data-en="Across the border. Pick one of four Vietnamese firms and take its brand out to seven fictional markets, reading foggy information and negotiating with partners.">Qua biên giới. Chọn 1 trong 4 doanh nghiệp Việt, đưa thương hiệu ra 7 thị trường giả tưởng – đọc thông tin mù mờ và đàm phán với đối tác.</p>
+          <div class="go-row">
+            <a class="go" href="brand-passport.html" data-en="Take a brand global →">Đưa thương hiệu ra thế giới →</a>
+            <a class="go alt" href="Ho Chieu Thuong Hieu 3D.html" data-en="🧊 3D version →">🧊 Bản 3D →</a>
+          </div>
+        </div>
+      </article>
+      <article class="vu-rung">
+        <div class="shot"><img src="assets/covers/ho-chieu-sau-rieng-cho-noi.webp" alt="Hộ chiếu sầu riêng đất sét – đưa sầu riêng Việt ra thế giới" data-en-alt="Clay durian passport – taking Vietnamese durian to the world" loading="lazy"></div>
+        <div>
+          <span class="no" data-en="LEVEL 3">BẬC 3</span>
+          <h3 data-en="Durian Passport">Hộ Chiếu Sầu Riêng</h3>
+          <p class="body" data-en="Take Vietnamese durian to the world over 6 seasons on a walkable 3D map: planting-area codes, the China phytosanitary protocol, official vs border trade, frozen and premium markets. Teams of 5 roles compete against rule-based virtual rivals.">Đưa sầu riêng Việt ra thế giới qua 6 vụ trên bản đồ 3D đi lại được: mã số vùng trồng, nghị định thư kiểm dịch với Trung Quốc, chính ngạch – tiểu ngạch, đông lạnh và thị trường cao cấp. Đội 5 vai đấu với các đối thủ ảo theo luật tất định.</p>
+          <div class="go-row">
+            <a class="go" href="lab/ho-chieu-sau-rieng-3d.html" data-en="Export durian →">Xuất khẩu sầu riêng →</a>
+            <a class="go alt" href="lab/ho-chieu-sau-rieng.html" data-en="2D version →">Bản 2D →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══ NHÂN VẬT ═══ -->
+  <section class="clay-section">
+    <div class="vu-head">
+      <p class="tag" data-en="The cast">Nhân vật</p>
+      <h2 data-en="Two guides and a passport">Hai người dẫn đường và một cuốn hộ chiếu</h2>
+      <p class="lede" data-en="The characters and the passport are not decoration – each holds a distinct pedagogical role, and none supplies the answer for the learner.">Nhân vật và cuốn hộ chiếu không phải trang trí – mỗi thứ giữ một vai sư phạm riêng, và không ai đưa ra đáp án thay người học.</p>
+    </div>
+
+    <div class="vu-cast">
+      <article class="vu-card3d">
+        <div class="slot"><img src="assets/character/lumina-ao-dai-present-cut.webp" alt="Lumina – cố vấn học tập, mặc áo dài" data-en-alt="Lumina – learning advisor, in áo dài" loading="lazy"></div>
+        <div class="meta">
+          <span class="role" data-en="Learning advisor">Cố vấn học tập</span>
+          <h3>Lumina</h3>
+          <p class="body" data-en="Explains trade-offs, asks reflective questions. Never chooses for you – the decision stays with the learner.">Giải thích đánh đổi, đặt câu hỏi phản tư. Không bao giờ chọn giúp – quyết định vẫn thuộc về người học.</p>
+        </div>
+      </article>
+      <article class="vu-card3d">
+        <div class="slot"><img src="assets/character/anh-tu-ao-dai-cut-v2.webp" alt="PGS.TS Phan Anh Tú – cố vấn học thuật, mặc áo dài" data-en-alt="Assoc. Prof. Phan Anh Tú – academic advisor, in áo dài" loading="lazy"></div>
+        <div class="meta">
+          <span class="role" data-en="Academic advisor">Cố vấn học thuật</span>
+          <h3 data-en="Tu Phan">Tu Phan</h3>
+          <p class="body" data-en="Connects in-game decisions to management theory and to the course learning outcomes.">Nối quyết định trong game với lý thuyết quản trị và với chuẩn đầu ra của học phần.</p>
+        </div>
+      </article>
+      <article class="vu-card3d">
+        <div class="slot"><div class="glyph"><svg viewBox="0 0 120 152" role="img" aria-label="Thẻ Hộ chiếu Thương hiệu" data-en-aria="Brand Passport card">
+          <rect x="16" y="12" width="88" height="128" rx="9" fill="none" stroke="var(--clay-teal)" stroke-width="2"/>
+          <ellipse cx="60" cy="56" rx="25" ry="20" fill="none" stroke="var(--clay-teal)" stroke-width="4"/>
+          <circle cx="69" cy="56" r="6.5" fill="var(--clay-teal)"/>
+          <line x1="36" y1="98" x2="84" y2="98" stroke="var(--clay-teal)" stroke-width="2" opacity=".55"/>
+          <line x1="36" y1="110" x2="84" y2="110" stroke="var(--clay-teal)" stroke-width="2" opacity=".38"/>
+          <line x1="36" y1="122" x2="70" y2="122" stroke="var(--clay-teal)" stroke-width="2" opacity=".24"/>
+        </svg></div></div>
+        <div class="meta">
+          <span class="role" data-en="Cross-level artefact">Vật phẩm xuyên bậc</span>
+          <h3 data-en="The passport">Hộ chiếu</h3>
+          <p class="body" data-en="Records the learner's decision journey across levels – and travels with them across the border.">Ghi lại hành trình quyết định của người học qua từng bậc – và là thứ họ mang theo khi qua biên giới.</p>
+          <a class="go" href="hanh-trinh.html" style="display:inline-block;margin-top:8px;font-weight:800;color:var(--clay-teal)" data-en="Start the 3-level journey →">Bắt đầu hành trình 3 bậc →</a>
+        </div>
+      </article>
+    </div>
+    <p style="margin:22px 0 0;text-align:center"><a class="clay-btn clay-btn-pill" href="van-phong-doi.html" data-en="Meet the whole team in the 3D office →">Gặp cả đội trong văn phòng 3D →</a></p>
+  </section>
+
+  <!-- ═══ HẠ TẦNG DÙNG CHUNG ═══ -->
+  <section class="clay-section">
+    <div class="vu-head">
+      <p class="tag" data-en="Around the levels">Quanh ba bậc</p>
+      <h2 data-en="Shared infrastructure">Hạ tầng dùng chung</h2>
+      <p class="lede" data-en="The levels are what learners touch. Beneath sit the data layer, instructor tools, and academic foundation – shared by all three.">Ba bậc là phần người học chạm vào. Bên dưới là dữ liệu, công cụ giảng viên và nền học thuật – dùng chung cho cả ba.</p>
+    </div>
+
+    <div class="vu-mods">
+      <a class="vu-mod" href="games.html">
+        <div class="top"><span class="no">01</span><span class="vu-st live">Live</span></div>
+        <h3>Arcade</h3>
+        <p class="body" data-en="Short games drilling single skills. Free – the entry point to everything.">Bộ trò chơi ngắn rèn từng kỹ năng đơn lẻ. Miễn phí – cửa vào của cả hệ sinh thái.</p>
+        <span class="go" data-en="Drill a skill →">Luyện một kỹ năng →</span>
+      </a>
+      <a class="vu-mod" href="truong-hoc-thuat.html">
+        <div class="top"><span class="no">02</span><span class="vu-st live">Live</span></div>
+        <h3>VietLens</h3>
+        <p class="body" data-en="A Vietnam data layer where every indicator carries its source and date. No provenance, no place on the board. DOI 10.5281/zenodo.23616611.">Lớp dữ liệu Việt Nam, mỗi chỉ tiêu kèm nguồn và mốc thời gian. Không có xuất xứ thì không lên bảng. DOI 10.5281/zenodo.23616611.</p>
+        <span class="go" data-en="Data principle →">Nguyên tắc dữ liệu →</span>
+      </a>
+      <a class="vu-mod" href="games.html#lab">
+        <div class="top"><span class="no">03</span><span class="vu-st live">Live</span></div>
+        <h3 data-en="Practicum labs">Lab thực hành</h3>
+        <p class="body" data-en="CMR Lab, CVP Lab, Gravity Lab and FDI Lab – four focused sessions, standalone or attached to the ladder.">CMR Lab, CVP Lab, Gravity Lab và FDI Lab – bốn buổi chuyên đề, dùng độc lập hoặc gắn vào bậc thang.</p>
+        <span class="go" data-en="Open the labs →">Mở lab →</span>
+      </a>
+      <a class="vu-mod" href="instructor-grading.html">
+        <div class="top"><span class="no">04</span><span class="vu-st soon" data-en="Pilot">Thử nghiệm</span></div>
+        <h3 data-en="Instructor gradebook">Sổ điểm giảng viên</h3>
+        <p class="body" data-en="Grades a frozen snapshot, never live state. Supplies numeric evidence so instructors grade reasoning.">Chấm trên số liệu đã chốt của mỗi vòng, không chấm trên trạng thái đang chạy. Cấp bằng chứng số để giảng viên chấm lập luận.</p>
+        <span class="go" data-en="Try it →">Dùng thử →</span>
+      </a>
+      <a class="vu-mod" href="truong-hoc-thuat.html">
+        <div class="top"><span class="no">05</span><span class="vu-st live">Live</span></div>
+        <h3 data-en="Academic foundation">Nền tảng học thuật</h3>
+        <p class="body" data-en="Model Cards publish variables, equations, assumptions – and what the model cannot do.">Model Card công bố biến số, phương trình, giả định – và cả những gì mô hình không làm được.</p>
+        <span class="go" data-en="Read the Model Cards →">Đọc Model Card →</span>
+      </a>
+      <a class="vu-mod" href="chinh-sach.html#quan-tri-du-lieu">
+        <div class="top"><span class="no">06</span><span class="vu-st live">Live</span></div>
+        <h3 data-en="Data policy">Chính sách dữ liệu</h3>
+        <p class="body" data-en="No ads, no data sales. Learning data leaves the device only when the user submits it.">Không quảng cáo, không bán dữ liệu. Dữ liệu học tập chỉ rời máy khi người dùng chủ động nộp.</p>
+        <span class="go" data-en="Read the policy →">Xem chính sách →</span>
+      </a>
+      <a class="vu-mod" href="hinh-dung.html">
+        <div class="top"><span class="no">07</span><span class="vu-st live">Live</span></div>
+        <h3 data-en="The vision">Hình dung</h3>
+        <p class="body" data-en="Three levels told in images: the boat eyes, the badge ladder, trade-off decisions, the brand passport. Visual concept art.">Ba bậc kể bằng hình: đôi mắt ghe, thang phù hiệu, quyết định đánh đổi, hộ chiếu thương hiệu. Tranh ý tưởng định hướng hình ảnh.</p>
+        <span class="go" data-en="See the vision →">Xem hình dung →</span>
+      </a>
+      <a class="vu-mod" href="aibis-entry-mode-preview.html">
+        <div class="top"><span class="no">08</span><span class="vu-st soon" data-en="Preview">Preview</span></div>
+        <h3 data-en="AIBIS Global · research prototype (experimental)">AIBIS Global · nguyên mẫu nghiên cứu (thử nghiệm)</h3>
+        <p class="body" data-en="A deterministic engine for choosing international market-entry modes – 6 modes, 8 priority dimensions, transparent weights. Illustrative data, model validation in progress. DOI 10.5281/zenodo.23317597.">Engine tất định chọn phương thức thâm nhập thị trường quốc tế – 6 phương thức, 8 chiều ưu tiên, trọng số minh bạch. Số liệu minh hoạ, đang kiểm định mô hình. DOI 10.5281/zenodo.23317597.</p>
+        <span class="go" data-en="Open Entry Mode →">Mở Entry Mode →</span>
+      </a>
+      <a class="vu-mod" href="thu-vien.html">
+        <div class="top"><span class="no">09</span><span class="vu-st live">Live</span></div>
+        <h3 data-en="Creative library">Thư viện Sáng tạo</h3>
+        <p class="body" data-en="Original music, scene imagery and the project's story – creative source material reused across all three levels.">Nhạc gốc, hình ảnh bối cảnh và câu chuyện của dự án – nguyên liệu sáng tạo dùng lại trong cả ba bậc.</p>
+        <span class="go" data-en="Open the library →">Mở thư viện →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ VÌ SAO TIN ĐƯỢC ═══ -->
+  <section class="clay-section">
+    <div class="vu-head">
+      <p class="tag" data-en="Why it holds up">Vì sao tin được</p>
+      <h2 data-en="Three things we publish">Ba điều chúng tôi công bố</h2>
+    </div>
+    <div class="vu-proof">
+      <div class="vu-pf">
+        <span class="n">01</span>
+        <h3 data-en="Deterministic, not random">Tất định, không ngẫu nhiên</h3>
+        <p class="body" data-en="The same sequence always yields the same outcome. Learners trace causes; instructors grade reasoning, not luck.">Cùng một chuỗi quyết định luôn cho cùng một kết quả. Người học truy được nguyên nhân, giảng viên chấm được lập luận thay vì chấm may rủi.</p>
+        <span class="src" data-en="Model Cards publish the equations">Model Card công bố phương trình</span>
+      </div>
+      <div class="vu-pf">
+        <span class="n">02</span>
+        <h3 data-en="Citable">Trích dẫn được</h3>
+        <p class="body" data-en="An archived record with a DOI, a machine-readable citation file, and researcher identifiers for the authors.">Bản lưu trữ có mã định danh số, tệp trích dẫn chuẩn, định danh nghiên cứu của nhóm tác giả.</p>
+        <span class="src">DOI · CITATION.cff · ORCID</span>
+      </div>
+      <div class="vu-pf">
+        <span class="n">03</span>
+        <h3 data-en="Limitations published too">Công bố cả giới hạn</h3>
+        <p class="body" data-en="Current evidence of learning gains is retrospective and lacks a control group. A rigorous experimental design is in preparation.">Bằng chứng hiệu quả học tập hiện có mang tính hồi cứu và chưa có nhóm đối chứng. Một thiết kế thực nghiệm chặt chẽ đang được chuẩn bị.</p>
+        <span class="src" data-en="Stated plainly on the academic page">Nêu thẳng trên trang học thuật</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GẮN VÀO HỌC PHẦN (gộp từ truong.html) ═══ -->
+  <section class="clay-section" id="hoc-phan">
+    <div class="vu-head">
+      <p class="tag" data-en="Where it fits">Dùng ở đâu</p>
+      <h2 data-en="Which course it fits">Gắn vào học phần nào</h2>
+    </div>
+    <div class="vu-inputs">
+      <div class="vu-inp">
+        <span class="k" data-en="Entrepreneurship faculty">Khoa dạy khởi nghiệp</span>
+        <p class="d" data-en="Start with venture start-up, then run a firm in a familiar market – the full domestic startup arc.">Bắt đầu từ khởi sự kinh doanh, rồi điều hành một doanh nghiệp trong thị trường quen thuộc – trọn mạch khởi nghiệp trong nước.</p>
+        <span class="vu-path" data-en="Level 1 + Level 2">Bậc 1 + Bậc 2</span>
+      </div>
+      <div class="vu-inp">
+        <span class="k" data-en="International business faculty">Khoa dạy kinh doanh quốc tế</span>
+        <p class="d" data-en="Start with venture start-up, run a company, then take a Vietnamese brand across borders – the full market-entry arc.">Bắt đầu từ khởi sự kinh doanh, vận hành doanh nghiệp, rồi đưa thương hiệu Việt qua biên giới – trọn mạch thâm nhập thị trường.</p>
+        <span class="vu-path" data-en="Level 1 + Level 2 + Level 3">Bậc 1 + Bậc 2 + Bậc 3</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BỐN CÂU HỎI (gộp từ truong.html) ═══ -->
+  <section class="clay-section" id="cau-hoi">
+    <div class="vu-head">
+      <p class="tag" data-en="Go deeper">Tìm hiểu thêm</p>
+      <h2 data-en="Four questions instructors ask">Bốn câu hỏi giảng viên hay hỏi</h2>
+    </div>
+    <div class="vu-inputs vu-deep">
+      <a class="vu-inp" href="truong-giang-vien.html">
+        <span class="k" data-en="How do I run it in class?">Tôi dùng trong lớp thế nào?</span>
+        <p class="d" data-en="Six-step training in the order of a session, ready-to-download toolkit, and how grading works – run it without calling support.">Tập huấn 6 bước theo trình tự một buổi dạy, bộ công cụ tải sẵn, và cách chấm – chạy được mà không cần gọi hỗ trợ.</p>
+        <span class="go" data-en="For instructors →">Cho giảng viên →</span>
+      </a>
+      <a class="vu-inp" href="truong-hoc-thuat.html">
+        <span class="k" data-en="Does it survive scrutiny?">Có chịu được chất vấn không?</span>
+        <p class="d" data-en="Model Cards, a reproducibility contract, learning outcomes – and what the model cannot do.">Model Card, cam kết tái lập kết quả, chuẩn đầu ra – và công bố cả những gì mô hình không làm được.</p>
+        <span class="go" data-en="Academic foundation →">Nền tảng học thuật →</span>
+      </a>
+      <a class="vu-inp" href="doi-ngu.html#vi-sao">
+        <span class="k" data-en="Who's behind it, and why?">Ai đứng sau, vì sao có?</span>
+        <p class="d" data-en="The problem it solves, the regional context, the provenance timeline and the authors.">Vấn đề dự án muốn giải quyết, bối cảnh vùng, các mốc hình thành dự án và nhóm tác giả.</p>
+        <span class="go" data-en="About & team →">Giới thiệu &amp; đội ngũ →</span>
+      </a>
+      <a class="vu-inp" href="chinh-sach.html#quan-tri-du-lieu">
+        <span class="k" data-en="Where does student data go?">Dữ liệu sinh viên đi đâu?</span>
+        <p class="d" data-en="No ads, no data sales; two separate consent purposes; and the limits of withdrawal stated upfront.">Không quảng cáo, không bán dữ liệu; xin đồng thuận riêng cho từng mục đích; và nói rõ từ đầu giới hạn của quyền rút lui.</p>
+        <span class="go" data-en="Data policy →">Chính sách dữ liệu →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="clay-section" style="padding:40px clamp(20px,4vw,44px);border-radius:40px;background:var(--clay-ink);color:#fff;text-align:center">
+    <h2 style="color:#fff" data-en="Try one session with your class">Thử một buổi với lớp của thầy cô</h2>
+    <p style="margin:14px auto 0;max-width:40em;font-size:16px;line-height:1.6;color:#B9D7D7" data-en="We open an instructor account, send the handbook and rubric, and join the first session. After that you run it yourself.">Chúng tôi mở tài khoản giảng viên, gửi sổ tay và rubric, và đồng hành buổi đầu tiên. Sau buổi đó thầy cô tự chạy được.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px">
+      <a class="clay-btn clay-btn-pill clay-btn-orange" href="truong-giang-vien.html" data-en="Book a session →">Đăng ký buổi thử →</a>
+      <a class="clay-btn clay-btn-pill" style="background:rgba(255,255,255,.1);color:#fff" href="truong-giang-vien.html" data-en="Instructor materials">Tài liệu cho giảng viên</a>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/site-vnmap.js" defer></script>
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>

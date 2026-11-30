@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- SEO/PWA: canonical, Open Graph, cài thành ứng dụng -->
+<link rel="canonical" href="https://bizonland.com/am-nhac.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/am-nhac.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/am-nhac.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/am-nhac.html">
+<meta property="og:url" content="https://bizonland.com/am-nhac.html">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="Music Library · BizOn">Kho Âm nhạc · BizOn</title>
+<meta name="description" data-en-content="BizOn Music Library: a vinyl turntable with every original song of the BizOn ecosystem – Bật Nghiệp, Hương sans frontières, Brand Passport, BizOn Theme – plus the voice of advisor Lumina." content="Kho Âm nhạc BizOn: bàn xoay đĩa than với toàn bộ ca khúc gốc của hệ sinh thái BizOn – Bật Nghiệp, Hương sans frontières, Brand Passport, BizOn Theme – cùng giọng nói cố vấn Lumina.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<style>
+  /* Bố cục riêng trang Kho Âm nhạc (bàn xoay) */
+  @keyframes amSpin{to{transform:rotate(360deg)}}
+  @keyframes amEq{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
+  @media (prefers-reduced-motion:reduce){ #am-rec,#am-eq span{animation:none!important} }
+  .am-hero{position:relative;overflow:hidden;margin:28px 0 48px;border-radius:40px;background:var(--clay-cream-deep);box-shadow:var(--clay-night-shadow,inset 0 -10px 0 rgba(140,80,20,.1),inset 0 6px 0 rgba(255,255,255,.7),0 30px 44px -30px rgba(110,70,30,.6))}
+  .am-hero .sun{position:absolute;right:-8%;top:-34%;width:min(520px,60%);aspect-ratio:1;border-radius:50%;background:url(assets/brand/trong-dong.svg) center/contain no-repeat;box-shadow:inset 0 -16px 0 rgba(200,110,20,.2);opacity:.85;pointer-events:none}
+  .am-hero .grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:clamp(24px,4vw,44px) clamp(20px,4vw,44px) 0}
+  .am-hero h1{margin:18px 0 0;font-size:clamp(40px,5.4vw,68px);text-wrap:balance}
+  .am-hero .art{width:min(30vw,280px);aspect-ratio:734/628;position:relative;margin-bottom:26px}
+  .am-hero .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 18px 14px rgba(110,70,30,.35));animation:clayFloat 6s ease-in-out infinite}
+  .am-hero .wave{position:relative;z-index:3;height:44px;margin-top:-44px;background:radial-gradient(circle at 36px 0,transparent 35px,var(--clay-teal-2) 36px) 0 0/72px 36px repeat-x,linear-gradient(var(--clay-teal-2),var(--clay-teal-2)) 0 36px/100% 100% no-repeat}
+  .am-deck{scroll-margin-top:88px;margin-bottom:56px;padding:clamp(20px,3vw,40px);border-radius:40px;background:#033337;color:#fff;box-shadow:inset 0 -14px 0 rgba(0,0,0,.25),inset 0 6px 0 rgba(255,255,255,.08),0 34px 50px -30px rgba(0,30,35,.8)}
+  .am-sec{margin-bottom:56px}
+  .am-sec h2{font-size:clamp(26px,3.2vw,36px)}
+  .am-sec>p{margin:8px 0 22px;max-width:46em;font-size:15px;line-height:1.6;color:var(--clay-sub)}
+  .am-albums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px}
+  .am-shelf-wrap{padding:28px;border-radius:36px;background:var(--clay-tray);box-shadow:inset 0 6px 12px rgba(110,70,30,.15)}
+  .am-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+  .am-voices-sec{display:grid;grid-template-columns:minmax(140px,220px) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:56px}
+  .am-voices-sec .luminart{position:relative;aspect-ratio:1000/1191;width:100%;max-width:240px;justify-self:center}
+  .am-voices-sec .luminart img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 16px 12px rgba(110,70,30,.35))}
+  .am-voices{display:flex;flex-wrap:wrap;gap:12px}
+  .am-bps{position:relative;display:block;border-radius:36px;overflow:hidden;width:100%;aspect-ratio:688/300;min-height:240px;background:#033337 url('assets/illustrations/game/ben-phu-sa-cho-noi.webp') 50% 45%/cover no-repeat;box-shadow:0 30px 44px -28px rgba(0,40,45,.8)}
+  .am-bps:hover{transform:translateY(-4px)}
+  .am-mv{position:relative;aspect-ratio:16/9;border-radius:32px;overflow:hidden;background:#033337;box-shadow:inset 0 -10px 0 rgba(0,0,0,.2),0 18px 30px -18px rgba(3,51,55,.55)}
+  .am-mv button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#033337 url('assets/covers/mv-mekong-sunfire.webp') center/cover no-repeat}
+  .am-mv .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--clay-gold);color:var(--clay-ink);font-size:34px;line-height:84px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.35);transition:transform .15s}
+  .am-mv button:hover .play,.am-mv button:focus-visible .play{transform:translate(-50%,-50%) scale(1.08)}
+  .am-mv .note{position:absolute;left:0;right:0;bottom:0;padding:28px 18px 12px;background:linear-gradient(transparent,rgba(3,51,55,.85));color:#D6EEF2;font-size:12px;font-weight:700;text-align:left}
+  @media (max-width:560px){ .am-hero .grid{grid-template-columns:1fr} .am-hero .art{display:none} .am-voices-sec{grid-template-columns:1fr} .am-voices-sec .luminart{display:none} }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kho Âm nhạc · BizOn">
+<meta property="og:description" content="Bàn xoay đĩa than với toàn bộ ca khúc gốc của BizOn – và giọng nói cố vấn Lumina.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="js/capture-guard.js"></script>
+</head>
+<body class="clay">
+
+<main class="clay-main">
+  <section class="am-hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="grid">
+      <div style="padding-bottom:clamp(28px,5vw,64px)">
+        <span class="clay-eyebrow" data-en="BizOn Music Library">Kho Âm nhạc BizOn</span>
+        <h1 data-en="Soundtrack for deeper learning">Âm nhạc cho trải nghiệm học sâu hơn</h1>
+        <p style="margin:18px 0 0;max-width:34em;font-size:17px;line-height:1.65;color:var(--clay-sub);text-wrap:pretty" data-en="Every original song and voice line in the BizOn universe – written for the games and owned by the authors.">Toàn bộ ca khúc gốc và giọng nói của vũ trụ BizOn – sáng tác riêng cho game, thuộc bản quyền của nhóm tác giả.</p>
+      </div>
+      <div class="art"><img src="assets/character/bizon-duo-phong-thu-cut-v2.webp" alt="" loading="lazy"></div>
+    </div>
+    <div class="wave" aria-hidden="true"></div>
+  </section>
+
+  <!-- Bàn xoay (JS dựng) -->
+  <section id="am-deck" class="am-deck" aria-live="polite"></section>
+
+  <!-- Tuyển tập theo game -->
+  <section class="am-sec">
+    <h2 data-en="Which music for which game?">Nhạc nào cho game nào?</h2>
+    <p data-en="Each game has its own collection and only rotates within it. Pick a sleeve to put it on the turntable.">Mỗi game có tuyển tập riêng và chỉ xoay vòng trong tuyển tập của mình. Chọn một bìa đĩa để đặt lên bàn xoay.</p>
+    <div id="am-albums" class="am-albums"></div>
+  </section>
+
+  <!-- Album YouTube «BizOn Songs – From the Mekong» (đổi tên 02/11/2026, trước là «La Maison de Madame Hương – BizOn Songs») -->
+  <section class="am-sec">
+    <h2 data-en="Album «BizOn Songs – From the Mekong»">Album «BizOn Songs – From the Mekong»</h2>
+    <p data-en="Songs from the BizOn games, from the Mekong riverbank to the world, in one playlist: L’Esprit du Mékong, Mekong Sunfire, Thắp đèn bên sông, Bến Phù Sa, Hương Ngọt Phù Sa and Durian Passport. Words &amp; music: Đỗ Thùy Hương &amp; Phan Anh Tú.">Những bài hát của các game BizOn, từ bến sông Mekong ra thế giới, trong một danh sách phát: L’Esprit du Mékong, Mekong Sunfire, Thắp đèn bên sông, Bến Phù Sa, Hương Ngọt Phù Sa và Durian Passport. Lời và nhạc: Đỗ Thùy Hương &amp; Phan Anh Tú.</p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px">
+      <a class="clay-link" href="https://www.youtube.com/playlist?list=PLXC5_d2VSkr4" target="_blank" rel="noopener"><span class="clay-link-i play" aria-hidden="true">▶</span><span data-en="Play the whole album on YouTube">Nghe cả album trên YouTube</span></a>
+      <a href="https://www.youtube.com/channel/UCNt0O_5hQ5nxsSGeTfRFAgA" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+        <img src="assets/brand/youtube-qr-dat-set.webp" width="96" height="96" loading="lazy" alt="Mã QR kênh YouTube" data-en-alt="YouTube channel QR code" data-en-aria="YouTube channel QR code" style="width:96px;height:96px">
+        <span style="font-size:13px;color:var(--clay-sub)" data-en="Scan to follow the channel">Quét mã để theo dõi kênh</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Hai lyric video: tranh đất sét cù lao Tân Lộc – Cần Thơ, lời karaoke -->
+  <section class="am-sec">
+    <h2 data-en="Lyric videos">Lyric video</h2>
+    <p data-en="Two songs by Đỗ Thùy Hương &amp; Phan Anh Tú, with lyrics that follow the singing. The first is BizOn’s main song, «L’Esprit du Mékong», sung in French, English and Vietnamese; the backdrop is the sand-table models, 3D scenes of the BizOn games and clay illustrations of the Mekong Delta. The second is «Thắp đèn bên sông» from the Bật Nghiệp collection, set against clay illustrations of Tân Lộc islet, Cần Thơ.">Hai bài hát của Đỗ Thùy Hương &amp; Phan Anh Tú, có lời chạy theo giọng hát. Bài thứ nhất là bài hát chính của BizOn, «L’Esprit du Mékong», lời tiếng Pháp, Anh và Việt; hình nền là sa bàn, cảnh 3D các game BizOn và tranh đất sét đồng bằng. Bài thứ hai là «Thắp đèn bên sông» trong tuyển tập Bật Nghiệp, trên nền tranh đất sét cù lao Tân Lộc, Cần Thơ.</p>
+    <div class="am-albums">
+      <figure style="margin:0">
+      <div class="am-mv">
+        <button type="button" data-yt="ANzsAz6Nmyo" aria-label="Phát lyric video L’Esprit du Mékong trên YouTube" data-en-aria="Play the L’Esprit du Mékong lyric video on YouTube" style="background-image:url('assets/video/lyric-lesprit-du-mekong-poster.webp')">
+          <span class="play" aria-hidden="true">▶</span>
+          <span class="note" data-en="Tap to play · the video loads from YouTube">Bấm để phát · video tải từ YouTube</span>
+        </button>
+      </div>
+        <figcaption style="margin-top:10px;font-size:14px;font-weight:700" data-en="L’Esprit du Mékong · 5:17 · on YouTube">L’Esprit du Mékong · 5:17 · trên YouTube</figcaption>
+      </figure>
+      <figure style="margin:0">
+      <div class="am-mv">
+        <button type="button" data-yt="9zsvwnhBMgQ" aria-label="Phát lyric video Thắp đèn bên sông trên YouTube" data-en-aria="Play the «Thắp đèn bên sông» lyric video on YouTube" style="background-image:url('assets/video/lyric-thap-den-ben-song-poster.webp')">
+          <span class="play" aria-hidden="true">▶</span>
+          <span class="note" data-en="Tap to play · the video loads from YouTube">Bấm để phát · video tải từ YouTube</span>
+        </button>
+      </div>
+        <figcaption style="margin-top:10px;font-size:14px;font-weight:700" data-en="Thắp đèn bên sông · 5:05 · on YouTube">Thắp đèn bên sông · 5:05 · trên YouTube</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- MV «Ngọn hải đăng soi đường» (The Northern Shield), BizOnland tri ân Người Thầy 20/11/2026 -->
+  <section class="am-sec" id="ngon-hai-dang">
+    <h2 data-en="Music video «The Guiding Light»">MV «Ngọn hải đăng soi đường»</h2>
+    <p data-en="BizOnland's thank-you song for teachers (The Northern Shield), released for Vietnamese Teachers' Day, 20 November 2026. The audio is in the collection below.">Bài hát BizOnland tri ân Người Thầy (The Northern Shield), ra mắt nhân Ngày Nhà giáo Việt Nam 20/11/2026. Bản thu âm có trong kệ đĩa bên dưới.</p>
+    <div class="am-mv">
+      <button type="button" data-yt="8yottDb7Bg0" aria-label="Phát MV Ngọn hải đăng soi đường (The Northern Shield) trên YouTube" data-en-aria="Play the music video «The Guiding Light» (The Northern Shield) on YouTube" style="background-image:url('assets/video/mv-ngon-hai-dang-soi-duong-v2-poster.webp')">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="note" data-en="Tap to play · the video loads from YouTube">Bấm để phát · video tải từ YouTube</span>
+      </button>
+    </div>
+    <p style="margin-top:10px;font-size:14px;font-weight:700" data-en="«The Guiding Light» · The Northern Shield · BizOnland · 4:23 · on YouTube">«Ngọn hải đăng soi đường» · The Northern Shield · BizOnland · 4:23 · trên YouTube</p>
+    <p class="clay-link-row"><a class="clay-link" href="ngay-nha-giao-20-11.html"><span class="clay-link-i emoji" aria-hidden="true">🌼</span><span data-en="Write a card to your teacher">Viết thiệp tri ân thầy cô</span></a></p>
+  </section>
+
+  <!-- MV «Mekong Sunfire»: bản có phần giới thiệu bài hát và bản quyền, đặt thẳng trên trang -->
+  <section class="am-sec">
+    <h2 data-en="Music video «Mekong Sunfire»">MV «Mekong Sunfire»</h2>
+    <p data-en="From a Mekong workshop to Marina Bay and back to the river at sunset – the BizOn Go Global theme. The audio versions are in the «Bật Nghiệp» collection below.">Từ xưởng gỗ miền Tây tới Marina Bay rồi về lại sông nước lúc hoàng hôn – tinh thần BizOn Go Global. Các bản thu âm nằm trong tuyển tập «Bật Nghiệp» ở trên.</p>
+    <div class="am-mv">
+      <button type="button" data-yt="TjZU6_upFao" aria-label="Phát MV Mekong Sunfire trên YouTube" data-en-aria="Play the Mekong Sunfire music video on YouTube" style="background-image:url('assets/video/mv-mekong-sunfire-poster.webp')">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="note" data-en="Tap to play · the video loads from YouTube">Bấm để phát · video tải từ YouTube</span>
+      </button>
+    </div>
+    <p class="clay-link-row"><a class="clay-link" href="https://music.youtube.com/watch?v=TjZU6_upFao" target="_blank" rel="noopener"><span class="clay-link-i" aria-hidden="true">♪</span><span data-en="Listen on YouTube Music">Nghe trên YouTube Music</span></a></p>
+  </section>
+
+  <!-- MV «Bến Phù Sa»: hoạt hình 3D (bản cảnh chuyển động); bản 3D đầu (Qpqdym6iATY) đã gỡ khỏi YouTube 02/11; bản tranh sáp màu (ynmGb3GqUdU) chị gỡ khỏi album BizOn trên YouTube 22/11/2026 -->
+  <section class="am-sec">
+    <h2 data-en="Music videos «Bến Phù Sa»">MV «Bến Phù Sa»</h2>
+    <p data-en="The song of the Bến Phù Sa game as a 3D animated music video with sung-lyric subtitles. Words &amp; music: Đỗ Thùy Hương &amp; Phan Anh Tú. The audio is in the «Bến Phù Sa» collection above.">Bài hát của game Bến Phù Sa, kể bằng MV hoạt hình 3D có phụ đề lời hát. Lời và nhạc: Đỗ Thùy Hương &amp; Phan Anh Tú. Bản nghe nằm trong tuyển tập «Bến Phù Sa» ở trên.</p>
+    <div class="am-albums">
+      <figure style="margin:0">
+      <div class="am-mv">
+        <button type="button" data-yt="LoIQxNs9ROo" aria-label="Phát MV Bến Phù Sa (hoạt hình 3D) trên YouTube" data-en-aria="Play the Bến Phù Sa music video (3D animation) on YouTube" style="background-image:url('assets/video/mv-ben-phu-sa-chuyen-dong-poster.webp')">
+          <span class="play" aria-hidden="true">▶</span>
+          <span class="note" data-en="Tap to play · the video loads from YouTube">Bấm để phát · video tải từ YouTube</span>
+        </button>
+      </div>
+        <figcaption style="margin-top:10px;font-size:14px;font-weight:700" data-en="3D animation · 6:11 · on YouTube">Hoạt hình 3D · 6:11 · trên YouTube</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Ba MV của game Hộ chiếu sầu riêng (02/11/2026; bản hoạt hình 3D thêm 04/11/2026, đổi sang bản sửa 4Y07yX8BARU cùng ngày) -->
+  <section class="am-sec">
+    <h2 data-en="Music videos «Durian Passport»">MV «Hộ chiếu sầu riêng»</h2>
+    <p data-en="Two songs of the Durian Passport game: «Hương Ngọt Phù Sa», a Mekong folk-hò duet about a family durian orchard and the trust it carries to faraway markets, and «Durian Passport», the English anthem that follows one durian through eight stages from a Dak Lak orchard to a tasting pavilion abroad – as a lyric video and as a 3D animation. Words &amp; music: Đỗ Thùy Hương &amp; Phan Anh Tú.">Hai bài hát của game Hộ chiếu sầu riêng: «Hương Ngọt Phù Sa», bài hò đối đáp về mảnh vườn sầu riêng bên sông và chữ tín theo chuyến hàng đi xa; và «Durian Passport», bài hát tiếng Anh theo một trái sầu riêng qua tám chặng, từ vườn Đắk Lắk tới quầy nếm thử nơi xứ người, có bản lyric video và bản hoạt hình 3D. Lời và nhạc: Đỗ Thùy Hương &amp; Phan Anh Tú.</p>
+    <div class="am-albums">
+      <figure style="margin:0">
+      <div class="am-mv">
+        <button type="button" data-yt="6FgAuEhTZqw" aria-label="Phát MV Hương Ngọt Phù Sa trên YouTube" data-en-aria="Play the «Hương Ngọt Phù Sa» music video on YouTube" style="background-image:url('assets/video/mv-huong-ngot-phu-sa-poster.webp')">
+          <span class="play" aria-hidden="true">▶</span>
+          <span class="note" data-en="Tap to play · the video loads from YouTube">Bấm để phát · video tải từ YouTube</span>
+        </button>
+      </div>
+        <figcaption style="margin-top:10px;font-size:14px;font-weight:700" data-en="«Hương Ngọt Phù Sa» · Mekong folk-hò duet · on YouTube">«Hương Ngọt Phù Sa» · hò đối đáp · trên YouTube</figcaption>
+      </figure>
+      <figure style="margin:0">
+      <div class="am-mv">
+        <button type="button" data-yt="Vy3dhR4ichs" aria-label="Phát MV Durian Passport trên YouTube" data-en-aria="Play the Durian Passport music video on YouTube" style="background-image:url('assets/video/mv-durian-passport-poster.webp')">
+          <span class="play" aria-hidden="true">▶</span>
+          <span class="note" data-en="Tap to play · the video loads from YouTube">Bấm để phát · video tải từ YouTube</span>
+        </button>
+      </div>
+        <figcaption style="margin-top:10px;font-size:14px;font-weight:700" data-en="«Durian Passport» · English lyric video · 5:58 · on YouTube">«Durian Passport» · tiếng Anh · 5:58 · trên YouTube</figcaption>
+      </figure>
+      <figure style="margin:0">
+      <div class="am-mv">
+        <button type="button" data-yt="4Y07yX8BARU" aria-label="Phát MV Durian Passport (hoạt hình 3D) trên YouTube" data-en-aria="Play the Durian Passport music video (3D animation) on YouTube" style="background-image:url('assets/video/mv-durian-passport-3d-poster.webp')">
+          <span class="play" aria-hidden="true">▶</span>
+          <span class="note" data-en="Tap to play · the video loads from YouTube">Bấm để phát · video tải từ YouTube</span>
+        </button>
+      </div>
+        <figcaption style="margin-top:10px;font-size:14px;font-weight:700" data-en="«Durian Passport» · 3D animation · 5:48 · on YouTube">«Durian Passport» · hoạt hình 3D · 5:48 · trên YouTube</figcaption>
+      </figure>
+    </div>
+    <p class="clay-link-row"><a class="clay-link" href="ho-chieu-sau-rieng.html"><span class="clay-link-i emoji" aria-hidden="true">🎮</span><span data-en="Play the Durian Passport game">Chơi game Hộ chiếu sầu riêng</span></a></p>
+  </section>
+
+  <!-- MV «Brand Passport – Vietnam to the World», bản thế giới thu nhỏ 3D (04/11/2026) -->
+  <section class="am-sec">
+    <h2 data-en="Music video «Brand Passport»">MV «Hộ chiếu thương hiệu»</h2>
+    <p data-en="The song of the Brand Passport game as a 3D miniature world: Lumina and Tu Phan sail from the Mekong island, through calm seas and a storm, to seven market islands where partners from around the world are waiting, and come home with a passport full of stamps. Words &amp; music: Đỗ Thùy Hương &amp; Phan Anh Tú.">Bài hát của game Hộ chiếu thương hiệu, kể bằng một thế giới thu nhỏ 3D: Lumina và Tu Phan rời đảo Mekong, qua biển lặng và cơn bão tới bảy đảo thị trường có đối tác khắp thế giới đang chờ, rồi về nhà với cuốn hộ chiếu đầy dấu mộc. Lời và nhạc: Đỗ Thùy Hương &amp; Phan Anh Tú.</p>
+    <div class="am-mv">
+      <button type="button" data-yt="Huf5fw858iQ" aria-label="Phát MV Brand Passport (thế giới thu nhỏ 3D) trên YouTube" data-en-aria="Play the Brand Passport music video (3D miniature world) on YouTube" style="background-image:url('assets/video/mv-brand-passport-3d-v2-poster.webp')">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="note" data-en="Tap to play · the video loads from YouTube">Bấm để phát · video tải từ YouTube</span>
+      </button>
+    </div>
+    <p style="margin-top:10px;font-size:14px;font-weight:700" data-en="«Brand Passport – Vietnam to the World» · 3D miniature world · 5:33 · on YouTube">«Brand Passport – Vietnam to the World» · thế giới thu nhỏ 3D · 5:33 · trên YouTube</p>
+    <p class="clay-link-row"><a class="clay-link" href="ho-chieu-thuong-hieu.html"><span class="clay-link-i emoji" aria-hidden="true">🎮</span><span data-en="Play the Brand Passport game">Chơi game Hộ chiếu thương hiệu</span></a></p>
+  </section>
+
+  <!-- Kệ đĩa ca khúc gốc -->
+  <section class="am-sec">
+    <div class="am-shelf-wrap">
+      <h2 data-en="Original songs shelf">Kệ đĩa ca khúc gốc</h2>
+      <p style="color:var(--clay-sub)" data-en="Each song has several recordings. Pick a record to hear its versions.">Mỗi ca khúc có nhiều bản thu. Chọn một đĩa để nghe các phiên bản.</p>
+      <div id="am-shelf" class="am-shelf"></div>
+    </div>
+  </section>
+
+  <!-- Giọng Lumina -->
+  <section class="am-voices-sec">
+    <div class="luminart"><img src="assets/character/lumina-dj-cut-v2.webp" alt="Lumina" loading="lazy"></div>
+    <div style="padding-bottom:20px">
+      <h2 data-en="Lumina voice">Giọng Lumina</h2>
+      <p style="margin:8px 0 18px;font-size:15px;line-height:1.6;color:var(--clay-sub)" data-en="Vietnamese voice lines of the advisor Lumina used in the games.">Các đoạn giọng nói tiếng Việt của cố vấn Lumina đang dùng trong game.</p>
+      <div id="am-voices" class="am-voices"></div>
+    </div>
+  </section>
+
+  <p style="margin:0 0 56px;font-size:12px;line-height:1.6;color:var(--clay-sub)" data-en="© 2026 Đỗ Thùy Hương &amp; Phan Anh Tú. Music and lyrics written and produced by the BizOn authors; for educational and research use only.">© 2026 Đỗ Thùy Hương &amp; Phan Anh Tú. Nhạc và lời do nhóm tác giả sáng tác, sản xuất tại BizOn; chỉ dùng cho mục đích giáo dục, nghiên cứu.</p>
+
+  <!-- Banner Bến Phù Sa -->
+  <section style="margin:0 0 88px">
+    <a class="am-bps" href="nhac-ben-phu-sa.html">
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,51,55,.9) 0%,rgba(3,51,55,.55) 55%,transparent 100%)"></div>
+      <div style="position:absolute;left:clamp(20px,4vw,44px);top:50%;transform:translateY(-50%);max-width:520px;color:#fff">
+        <div style="font-size:13px;font-weight:800;color:#FFD58A" data-en="New · Bến Phù Sa soundtrack">Mới · Nhạc nền Bến Phù Sa</div>
+        <div style="margin-top:6px;font-family:var(--clay-head);font-size:clamp(28px,4vw,46px);font-weight:800;line-height:1.08">Golden Silt Journey</div>
+        <div style="margin-top:8px;font-size:15px;color:#D6EEF2" data-en="Listen with EN · FR · VI lyrics, synced section by section">Nghe kèm lời Anh · Pháp · Việt, chạy theo từng đoạn</div>
+        <span style="display:inline-flex;margin-top:16px;white-space:nowrap;padding:12px 20px;border-radius:999px;background:var(--clay-gold);color:var(--clay-ink);font-size:15px;font-weight:800;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)" data-en="▶ Open the lyric player">▶ Mở trình phát lời</span>
+      </div>
+    </a>
+  </section>
+
+  <noscript><p style="text-align:center;color:var(--clay-sub);margin:40px 0">Cần bật JavaScript để nghe Kho Âm nhạc. · Enable JavaScript to play the Music Library.</p></noscript>
+</main>
+
+<script src="js/site-vnmap.js" defer></script>
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/music-data.js" defer></script>
+<script src="js/music-lyrics.js" defer></script>
+<script src="js/am-nhac-clay.js" defer></script>
+<script src="js/am-mv.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>

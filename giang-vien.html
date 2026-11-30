@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú. Bảo lưu mọi quyền. -->
+<!--
+  Góc giảng viên: một lối vào duy nhất cho mọi công cụ dành cho giảng viên
+  (bảng điều khiển lớp, Instructor Studio, sổ điểm, bảng tổng kết, hướng dẫn, thang điểm).
+  Menu đất sét có mục «Giảng viên» trỏ về trang này trên mọi trang.
+-->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- SEO/PWA: canonical, Open Graph, cài thành ứng dụng -->
+<meta property="og:url" content="https://bizonland.com/giang-vien.html">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="Instructor corner · BizOn">Góc giảng viên · BizOn</title>
+<meta name="description" data-en-content="Every BizOn tool for instructors in one place: class dashboard, Instructor Studio, gradebook, class summaries, setup guide and grading scales." content="Mọi công cụ BizOn dành cho giảng viên ở một chỗ: bảng điều khiển lớp, Instructor Studio, sổ điểm, bảng tổng kết lớp, hướng dẫn mở lớp và thang điểm.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<link rel="canonical" href="https://bizonland.com/giang-vien.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/giang-vien.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/giang-vien.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/giang-vien.html">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<style>
+  /* Bố cục riêng trang Góc giảng viên */
+  .gv-hero{position:relative;overflow:hidden;margin:28px 0 40px;border-radius:40px;background:var(--clay-cream-deep);box-shadow:var(--clay-night-shadow,inset 0 -10px 0 rgba(140,80,20,.1),inset 0 6px 0 rgba(255,255,255,.7),0 30px 44px -30px rgba(110,70,30,.6))}
+  .gv-hero .grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:clamp(24px,4vw,44px) clamp(20px,4vw,44px) 0}
+  .gv-hero h1{margin:18px 0 0;font-size:clamp(36px,5vw,62px);text-wrap:balance}
+  .gv-hero .lead{margin:16px 0 0;max-width:34em;font-size:17px;line-height:1.65;color:var(--clay-sub);text-wrap:pretty}
+  .gv-hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 clamp(28px,4vw,48px)}
+  .gv-hero .art{width:min(34vw,380px);align-self:end}
+  .gv-hero .art img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 14px rgba(110,70,30,.3))}
+  .gv-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px}
+  .gv-jump a{padding:9px 16px;border-radius:var(--clay-r-pill);background:var(--clay-tray);color:var(--clay-sub);font-size:14px;font-weight:800;box-shadow:var(--clay-tray-shadow)}
+  .gv-jump a:hover{color:var(--clay-teal)}
+  .gv-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(24px,3.5vw,40px);border-radius:36px;background:var(--clay-c2);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -10px 0 rgba(0,0,0,.07),inset 0 6px 0 rgba(255,255,255,.55),0 28px 40px -26px rgba(140,90,20,.6))}
+  .gv-main h2{margin:10px 0 0;font-size:clamp(28px,3.4vw,40px)}
+  .gv-main p{margin:12px 0 0;font-size:16px;line-height:1.6;color:var(--clay-ink-2);text-wrap:pretty}
+  .gv-main ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gv-main li{padding:12px 14px;border-radius:18px;background:rgba(255,251,244,.8);font-size:14px;font-weight:700;line-height:1.35;box-shadow:inset 0 -3px 0 rgba(110,70,30,.1)}
+  .gv-main .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .gv-sec{margin:56px 0 0;scroll-margin-top:110px}
+  .gv-sec>h2{font-size:clamp(26px,3vw,34px)}
+  .gv-sec>p{margin:8px 0 22px;max-width:46em;font-size:15px;line-height:1.6;color:var(--clay-sub);text-wrap:pretty}
+  .gv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px}
+  .gv-tool{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:28px;background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-shadow);transition:transform .15s ease}
+  .gv-tool:hover{color:var(--clay-ink);transform:translateY(-3px)}
+  .gv-tool .th{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:100% 100%;border-radius:20px;background:var(--clay-tray);box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+  .gv-tool h3{margin:6px 0 0;font-size:19px;line-height:1.25}
+  .gv-tool p{margin:0;flex:1;font-size:14px;line-height:1.55;color:var(--clay-sub)}
+  .gv-tool .go{font-size:14px;font-weight:800;color:var(--clay-teal)}
+  .gv-src ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px;flex:1}
+  .gv-src li{font-size:14px;line-height:1.5;color:var(--clay-sub)}
+  .gv-src li a{font-weight:800;color:var(--clay-teal)}
+  .gv-lock{display:flex;flex-direction:column;gap:10px;max-width:640px;padding:24px;border-radius:28px;background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-shadow)}
+  .gv-lock[hidden]{display:none}
+  .gv-lock h3{margin:4px 0 0;font-size:20px;line-height:1.25}
+  .gv-lock p{margin:0;font-size:14.5px;line-height:1.55;color:var(--clay-sub)}
+  .gv-lock-form{display:grid;gap:10px;margin-top:6px}
+  .gv-lock-form>label{font-size:14px;font-weight:800}
+  .gv-lock-form input[type=email]{width:100%;min-height:46px;padding:10px 14px;border:2px solid rgba(0,102,135,.18);border-radius:16px;background:#fff;color:var(--clay-ink);font:inherit;font-size:16px}
+  .gv-lock-form>.gv-lock-ok{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13.5px;line-height:1.5;color:var(--clay-sub)}
+  .gv-lock-ok input{flex:none;width:20px;height:20px;margin-top:1px}
+  .gv-lock-form button{justify-self:start;min-height:46px}
+  .gv-lock-msg:empty{display:none}
+  .gv-lock-msg.err{color:#b3261e;font-weight:700}
+  .gv-lock-alt a:not(.clay-link){font-weight:800;color:var(--clay-teal)}
+  .gv-src-note{margin:18px 0 0;font-size:13.5px;line-height:1.55;color:var(--clay-sub);max-width:52em}
+  .gv-help{margin:64px 0 72px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:26px 30px;border-radius:32px;background:var(--clay-c4);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(0,0,0,.07),inset 0 5px 0 rgba(255,255,255,.5),0 26px 36px -24px rgba(30,90,60,.5))}
+  .gv-help-art{width:min(100%,260px);height:auto;border-radius:22px}
+  .gv-help p{margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--clay-ink-2)}
+  @media (max-width:820px){ .gv-main{grid-template-columns:1fr} }
+  @media (max-width:640px){ .gv-hero .grid{grid-template-columns:1fr} .gv-hero .art{display:none} .gv-main ul{grid-template-columns:1fr} }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Góc giảng viên · BizOn">
+<meta property="og:description" content="Mọi công cụ BizOn dành cho giảng viên ở một chỗ.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="js/capture-guard.js"></script>
+</head>
+<body class="clay">
+
+<main class="clay-main">
+  <section class="gv-hero">
+    <div class="grid">
+      <div>
+        <span class="clay-eyebrow" data-en="Instructor corner">Góc giảng viên</span>
+        <h1 data-en="Every teaching tool, in one place">Mọi công cụ dạy học, ở một chỗ</h1>
+        <p class="lead" data-en="Open your class, lock rounds, time the exam, follow decision traces and grade – all BizOn instructor apps and documents gathered here.">Mở lớp, khóa vòng, tính giờ thi, theo dõi dấu vết quyết định và chấm điểm – mọi ứng dụng và tài liệu BizOn dành cho giảng viên gom về đây.</p>
+        <div class="acts">
+          <a class="clay-btn clay-btn-pill clay-btn-orange" href="Trang Giang Vien.dc.html" data-en="Open class dashboard →">Mở bảng điều khiển lớp →</a>
+          <a class="clay-btn clay-btn-pill" href="truong-giang-vien.html" data-en="New here? 6-step training">Lần đầu? Tập huấn 6 bước</a>
+        </div>
+      </div>
+      <div class="art"><img src="assets/character/anh-tu-desk-laptop-cut-v2.webp" alt="" width="698" height="657"></div>
+    </div>
+  </section>
+
+  <nav class="gv-jump" aria-label="Mục trên trang" data-en-aria="On this page">
+    <a href="#bang-dieu-khien" data-en="Class dashboard">Bảng điều khiển lớp</a>
+    <a href="#theo-doi" data-en="Monitor &amp; grade">Theo dõi &amp; chấm</a>
+    <a href="#chuan-bi" data-en="Prepare a class">Chuẩn bị lớp</a>
+    <a href="#thang-diem" data-en="Grading scales">Thang điểm</a>
+  </nav>
+
+  <!-- Ứng dụng chính -->
+  <section class="gv-main" id="bang-dieu-khien">
+    <div>
+      <span class="clay-chip" style="background:var(--clay-card);color:#7A4A0E" data-en="Main app">Ứng dụng chính</span>
+      <h2 data-en="Instructor page – class dashboard">Trang Giảng viên – Bảng điều khiển lớp</h2>
+      <p data-en="Sign in with your instructor account, create a class code and run the session live: everything students do in Bật Nghiệp and Brand Passport 3D shows up here.">Đăng nhập bằng tài khoản giảng viên, tạo mã lớp và điều khiển buổi học trực tiếp: mọi thao tác của sinh viên trong Bật Nghiệp và Hộ Chiếu Thương Hiệu 3D hiện về đây.</p>
+      <div class="acts">
+        <a class="clay-btn clay-btn-pill clay-btn-orange" href="Trang Giang Vien.dc.html" data-en="Open dashboard →">Mở bảng điều khiển →</a>
+      </div>
+    </div>
+    <ul>
+      <li data-en="🔑 Create class codes">🔑 Tạo mã lớp</li>
+      <li data-en="🔒 Lock rounds for the whole class">🔒 Khóa vòng cho cả lớp</li>
+      <li data-en="⏱️ Exam timer">⏱️ Tính giờ thi</li>
+      <li data-en="📒 Gradebook &amp; rubric">📒 Sổ điểm &amp; rubric</li>
+      <li data-en="📊 Export to Excel">📊 Xuất Excel</li>
+      <li data-en="🎓 Official certificates">🎓 Chứng nhận chính thức</li>
+    </ul>
+  </section>
+
+  <!-- Theo dõi & chấm -->
+  <section class="gv-sec" id="theo-doi">
+    <h2 data-en="Monitor &amp; grade">Theo dõi &amp; chấm điểm</h2>
+    <p data-en="Tools for following each team after class and grading on reproducible evidence. No AI grades students' reflections.">Công cụ xem lại từng đội sau buổi học và chấm trên bằng chứng tái lập được. Không dùng AI để chấm phần phản tư của sinh viên.</p>
+    <div class="gv-grid">
+      <a class="gv-tool" href="app/instructor-studio.html">
+        <img class="th" src="assets/giang-vien/instructor-studio.webp" alt="" width="600" height="448" loading="lazy">
+        <h3>Instructor Studio</h3>
+        <p data-en="Class-scoped view: Bật Nghiệp leaderboard, round-lock timeline, Brand Passport results, Decision Trace &amp; reflection, pre/post survey.">Xem theo mã lớp: bảng xếp hạng Bật Nghiệp, dòng thời gian khóa vòng, kết quả Hộ Chiếu, Decision Trace &amp; phản tư, khảo sát trước–sau.</p>
+        <span class="go" data-en="Open →">Mở →</span>
+      </a>
+      <a class="gv-tool" href="instructor-grading.html">
+        <img class="th" src="assets/giang-vien/so-diem-dong-bang-v2.webp" alt="" width="600" height="448" loading="lazy">
+        <h3 data-en="Gradebook (frozen snapshots)">Sổ điểm (số liệu đã chốt)</h3>
+        <p data-en="Load decision logs, grade on frozen snapshots so results can be reproduced, filter by class/round, export CSV and print.">Nạp nhật ký quyết định, chấm trên số liệu đã chốt của từng vòng để tái lập được, lọc theo lớp/vòng, xuất CSV và bản in.</p>
+        <span class="go" data-en="Open →">Mở →</span>
+      </a>
+      <a class="gv-tool" href="Ho Chieu Thuong Hieu - GV Bang Diem CSV.html">
+        <img class="th" src="assets/giang-vien/bang-diem-csv-v2.webp" alt="" width="600" height="448" loading="lazy">
+        <h3 data-en="Brand Passport class summary (CSV)">Bảng tổng kết Hộ Chiếu (CSV)</h3>
+        <p data-en="Drag and drop the CSV files students export from Brand Passport 3D to see the whole class – works offline.">Kéo-thả các file CSV sinh viên xuất từ Hộ Chiếu Thương Hiệu 3D để xem cả lớp – không cần mạng.</p>
+        <span class="go" data-en="Open →">Mở →</span>
+      </a>
+      <a class="gv-tool" href="Bang Giao Vien.dc.html">
+        <img class="th" src="assets/giang-vien/bang-giao-vien-bps-v2.webp" alt="" width="600" height="448" loading="lazy">
+        <h3 data-en="Bến Phù Sa teacher board">Bảng giáo viên Bến Phù Sa</h3>
+        <p data-en="Paste results students send via Zalo, Messenger or email (mainly team play); the board reads and ranks them.">Dán kết quả sinh viên gửi qua Zalo, Messenger hoặc email (chủ yếu bài chơi nhóm); bảng tự đọc và xếp hạng.</p>
+        <span class="go" data-en="Open →">Mở →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Chuẩn bị lớp -->
+  <section class="gv-sec" id="chuan-bi">
+    <h2 data-en="Prepare a class">Chuẩn bị lớp</h2>
+    <p data-en="Read once before your first session: setup steps, the classroom playbook and the pre/post survey.">Đọc một lần trước buổi đầu tiên: các bước mở lớp, kịch bản lớp học và phiếu khảo sát trước–sau.</p>
+    <div class="gv-grid">
+      <a class="gv-tool" href="truong-giang-vien.html">
+        <img class="th" src="assets/giang-vien/mo-lop-5-buoc-v2.webp" alt="" width="512" height="512" loading="lazy">
+        <h3 data-en="6-step instructor training">Tập huấn 6 bước</h3>
+        <p data-en="One session in order: create the class, send the code, project the screen, follow progress, grade, export certificates – each step with a real screenshot.">Một buổi dạy theo thứ tự: tạo lớp, gửi mã, chiếu màn hình, theo dõi, chấm, xuất chứng nhận – mỗi bước có ảnh màn hình thật.</p>
+        <span class="go" data-en="Read →">Xem →</span>
+      </a>
+      <a class="gv-tool" href="lop-hoc.html">
+        <img class="th" src="assets/giang-vien/kich-ban-lop-hoc.webp" alt="" width="512" height="512" loading="lazy">
+        <h3 data-en="Classroom playbook">Kịch bản lớp học</h3>
+        <p data-en="A session plan for 40–60 students, plus four practicum labs with a teacher projector view.">Kịch bản buổi học cho lớp 40–60 sinh viên, kèm bốn lab thực hành có màn hình chiếu cho giảng viên.</p>
+        <span class="go" data-en="Read →">Xem →</span>
+      </a>
+      <a class="gv-tool" href="khao-sat-online.html">
+        <img class="th" src="assets/giang-vien/khao-sat-online.webp" alt="" width="512" height="512" loading="lazy">
+        <h3 data-en="Pre/post survey (online)">Khảo sát trước–sau (online)</h3>
+        <p data-en="Students answer on their phones with a self-chosen anonymous code; results go to the research system.">Sinh viên làm trên điện thoại với mã ẩn danh tự đặt; kết quả nộp về hệ thống nghiên cứu.</p>
+        <span class="go" data-en="Open →">Mở →</span>
+      </a>
+      <a class="gv-tool" href="xuong-nhan-hieu.html">
+        <img class="th" src="assets/giang-vien/xuong-nhan-hieu-v2.webp" alt="" width="512" height="512" loading="lazy">
+        <h3 data-en="Local Specialty Brand Lab">Xưởng Nhãn Hiệu Đặc Sản</h3>
+        <p data-en="Guided worksheet for the brand + 4P assignment: live tips, a one-page brand card to hand in, and a 10-point marking guide.">Phiếu làm bài nhãn hiệu + 4P có gợi ý khi gõ, xuất Thẻ thương hiệu một trang để nộp, kèm bảng chấm thang 10.</p>
+        <span class="go" data-en="Open →">Mở →</span>
+      </a>
+      <a class="gv-tool" href="cham-homestay.html">
+        <img class="th" src="assets/cham/clay-v2/homestay-diorama.webp" alt="" width="688" height="384" loading="lazy">
+        <h3 data-en="Case: CHAM Homestay">Tình huống: CHAM Homestay</h3>
+        <p data-en="A service-business case on Tân Lộc island (Cần Thơ): eco-homestay, planning assumptions and six discussion questions.">Tình huống doanh nghiệp dịch vụ trên cù lao Tân Lộc (Cần Thơ): homestay sinh thái, giả định lập kế hoạch và sáu câu hỏi thảo luận.</p>
+        <span class="go" data-en="Read →">Xem →</span>
+      </a>
+      <a class="gv-tool" href="cham/">
+        <img class="th" src="assets/cham/clay-v2/du-an-cham.webp" alt="" width="688" height="384" loading="lazy">
+        <h3 data-en="CHAM project: all teaching products">Dự án CHAM: toàn bộ học liệu</h3>
+        <p data-en="Day story, founder game with teacher dashboard, plan review, teaching kit and deck, Tân Lộc Arena and a guest-website mockup, in Vietnamese and English.">Câu chuyện một ngày, trò chơi nhà sáng lập kèm bảng điều khiển giảng viên, thẩm định kế hoạch, bộ công cụ và bài giảng, Đấu trường Tân Lộc và mẫu website cho khách, song ngữ Việt – Anh.</p>
+        <span class="go" data-en="Open →">Mở →</span>
+      </a>
+      <a class="gv-tool" href="khao-sat.html">
+        <img class="th" src="assets/giang-vien/khao-sat-a4.webp" alt="" width="512" height="512" loading="lazy">
+        <h3 data-en="Pre/post survey (print, A4)">Khảo sát trước–sau (bản in A4)</h3>
+        <p data-en="The same questionnaire as a printable A4 sheet for classes without phones.">Cùng bộ câu hỏi, dạng phiếu in khổ A4 cho lớp không dùng điện thoại.</p>
+        <span class="go" data-en="Open →">Mở →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Thang điểm -->
+  <section class="gv-sec" id="thang-diem">
+    <h2 data-en="Grading scales &amp; rubrics">Thang điểm &amp; rubric</h2>
+    <p data-en="Instructor documents and the student-facing scales you can hand out before class.">Tài liệu cho giảng viên và bản thang điểm phát cho sinh viên trước buổi học.</p>
+    <div class="gv-grid">
+      <a class="gv-tool" href="Thang Diem Danh Gia.dc.html">
+        <img class="th" src="assets/giang-vien/thang-diem-10.webp" alt="" width="600" height="448" loading="lazy">
+        <h3 data-en="Assessment scale (10-point)">Thang điểm đánh giá (thang 10)</h3>
+        <p data-en="General principles and the 10-point scale for Brand Passport 3D (individual) and Bật Nghiệp (team).">Nguyên tắc chung và thang 10 cho Hộ Chiếu Thương Hiệu 3D (cá nhân) và Bật Nghiệp (theo đội).</p>
+        <span class="go" data-en="Read →">Xem →</span>
+      </a>
+      <a class="gv-tool" href="Thang Diem Chi Tiet.dc.html">
+        <img class="th" src="assets/giang-vien/huong-dan-cham.webp" alt="" width="600" height="448" loading="lazy">
+        <h3 data-en="Detailed grading guide">Hướng dẫn chấm chi tiết</h3>
+        <p data-en="The grading process and criterion-by-criterion guidance for both games.">Quy trình chấm và hướng dẫn từng tiêu chí cho cả hai game.</p>
+        <span class="go" data-en="Read →">Xem →</span>
+      </a>
+      <a class="gv-tool" href="Thang Diem Bat Nghiep - Sinh Vien.dc.html">
+        <img class="th" src="assets/giang-vien/thang-diem-bat-nghiep-v2.webp" alt="" width="600" height="448" loading="lazy">
+        <h3 data-en="Student scale – Bật Nghiệp">Thang điểm sinh viên – Bật Nghiệp</h3>
+        <p data-en="Hand-out for students (English version available from the language switch).">Bản phát cho sinh viên (có bản tiếng Anh qua nút đổi ngôn ngữ).</p>
+        <span class="go" data-en="Read →">Xem →</span>
+      </a>
+      <a class="gv-tool" href="Thang Diem Ho Chieu - Sinh Vien.dc.html">
+        <img class="th" src="assets/giang-vien/thang-diem-ho-chieu.webp" alt="" width="600" height="448" loading="lazy">
+        <h3 data-en="Student scale – Brand Passport">Thang điểm sinh viên – Hộ Chiếu</h3>
+        <p data-en="Hand-out for students (English version available from the language switch).">Bản phát cho sinh viên (có bản tiếng Anh qua nút đổi ngôn ngữ).</p>
+        <span class="go" data-en="Read →">Xem →</span>
+      </a>
+      <a class="gv-tool" href="Thang Diem Ho Chieu Mini.dc.html">
+        <img class="th" src="assets/giang-vien/thang-diem-ho-chieu-mini.webp" alt="" width="600" height="448" loading="lazy">
+        <h3 data-en="Student scale – Passport Mini">Thang điểm sinh viên – Hộ Chiếu Mini</h3>
+        <p data-en="For the 60-minute International Investment and Indonesia editions; the game computes the score.">Cho bản Đầu tư quốc tế và bản Indonesia 60 phút; điểm do game tính.</p>
+        <span class="go" data-en="Read →">Xem →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Nguồn dữ liệu mở: trang bên ngoài, chỉ đặt liên kết, không nhúng -->
+  <section class="gv-sec" id="nguon-mo">
+    <h2 data-en="Open data sources">Nguồn dữ liệu mở</h2>
+    <p data-en="Live maps and open datasets that link the games to the real world. Open them on the projector when a round needs real figures.">Bản đồ trực tiếp và bộ dữ liệu mở giúp nối các game với thực tế. Mở trên máy chiếu khi một vòng chơi cần số liệu thật.</p>
+    <div class="gv-lock" id="nguon-mo-khoa">
+      <span class="ic" aria-hidden="true">🔒</span>
+      <h3 data-en="For students, instructors and registered guests">Dành cho sinh viên, giảng viên và khách đã đăng ký</h3>
+      <p data-en="Students and instructors: sign in with your school email (in a BizOn game or the class dashboard), then come back here. Guests: leave your email below to open the list.">Sinh viên và giảng viên: đăng nhập bằng email trường (trong một game BizOn hoặc bảng điều khiển lớp) rồi quay lại trang này. Khách: để lại email bên dưới để mở danh sách.</p>
+      <form class="gv-lock-form" id="nguon-mo-form" novalidate>
+        <label for="nguon-mo-email" data-en="Your email">Email của bạn</label>
+        <input id="nguon-mo-email" type="email" name="email" autocomplete="email" maxlength="254" required placeholder="ban@vidu.com" data-en-ph="you@example.com">
+        <label class="gv-lock-ok"><input id="nguon-mo-dongy" type="checkbox" name="consent" required> <span data-en="I agree that BizOn stores this email and may contact me about BizOn. I can ask for it to be deleted at any time.">Tôi đồng ý để BizOn lưu email này và liên hệ tôi về BizOn. Tôi có thể yêu cầu xóa bất cứ lúc nào.</span></label>
+        <button class="clay-btn clay-btn-pill clay-btn-orange" type="submit" data-en="Open the data sources">Mở nguồn dữ liệu</button>
+        <p class="gv-lock-msg" id="nguon-mo-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="gv-lock-alt clay-link-row"><a class="clay-link" href="Trang Giang Vien.dc.html"><span class="clay-link-i emoji" aria-hidden="true">🔑</span><span data-en="Instructor sign-in">Giảng viên đăng nhập</span></a></p>
+    </div>
+    <template id="nguon-mo-tpl">
+    <div class="gv-grid">
+      <div class="gv-tool gv-src">
+        <span class="ic" aria-hidden="true">🚢</span>
+        <h3 data-en="Durian Passport: ports and the cold chain">Hộ Chiếu Sầu Riêng: cảng và chuỗi lạnh</h3>
+        <ul>
+          <li><a href="https://www.marinetraffic.com/en/ais/home/centerx:106.79/centery:10.76/zoom:13" target="_blank" rel="noopener">MarineTraffic ↗</a> – <span data-en="real container ships around Cát Lái port right now">tàu container thật quanh cảng Cát Lái lúc này</span></li>
+          <li><a href="https://www.windy.com/?10.770,106.800,6" target="_blank" rel="noopener">Windy ↗</a> – <span data-en="wind and storms on the sea route, tied to the in-game weather events">gió và bão trên tuyến biển, nối với các biến cố thời tiết trong game</span></li>
+          <li><a href="https://zoom.earth/" target="_blank" rel="noopener">Zoom Earth ↗</a> – <span data-en="near-real-time satellite imagery: clouds, storms, fires">ảnh vệ tinh gần thời gian thực: mây, bão, cháy rừng</span></li>
+        </ul>
+      </div>
+      <div class="gv-tool gv-src">
+        <span class="ic" aria-hidden="true">🌏</span>
+        <h3 data-en="IE Lab, FDI Lab, BizOn Global">IE Lab, FDI Lab, BizOn Global</h3>
+        <ul>
+          <li><a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Open Data ↗</a> – <span data-en="GDP, trade, FDI by country (CC BY 4.0)">GDP, thương mại, FDI theo quốc gia (CC BY 4.0)</span></li>
+          <li><a href="https://ourworldindata.org/" target="_blank" rel="noopener">Our World in Data ↗</a> – <span data-en="long-run sourced charts with downloadable data (CC BY)">biểu đồ dài hạn có nguồn, tải được dữ liệu (CC BY)</span></li>
+          <li><a href="https://www.gapminder.org/tools/" target="_blank" rel="noopener">Gapminder Tools ↗</a> – <span data-en="animated income and population bubble charts">biểu đồ bong bóng thu nhập và dân số theo thời gian</span></li>
+          <li><a href="https://www.thetruesize.com/" target="_blank" rel="noopener">The True Size Of ↗</a> – <span data-en="compare real country sizes when discussing internationalisation">so độ lớn thật của các nước khi bàn về quốc tế hoá</span></li>
+        </ul>
+      </div>
+      <div class="gv-tool gv-src">
+        <span class="ic" aria-hidden="true">🌾</span>
+        <h3 data-en="Bến Phù Sa, CHAM Tân Lộc, the Mekong Delta">Bến Phù Sa, CHAM Tân Lộc, Đồng bằng</h3>
+        <ul>
+          <li><a href="https://www.globalforestwatch.org/map/" target="_blank" rel="noopener">Global Forest Watch ↗</a> – <span data-en="forest and coastal mangrove change in the Delta">biến động rừng, rừng ngập mặn ven biển Đồng bằng</span></li>
+          <li><a href="https://www.windy.com/?10.25,105.58,9" target="_blank" rel="noopener">Windy ↗</a> – <span data-en="rain and wind around Tân Lộc, for the flood-season discussion">mưa, gió quanh cù lao Tân Lộc, dùng khi bàn mùa nước nổi</span></li>
+          <li><a href="https://www.openstreetmap.org/#map=12/10.2453/105.5777" target="_blank" rel="noopener">OpenStreetMap ↗</a> – <span data-en="the open map behind the BizOn river-island map">bản đồ mở mà BizOn dùng cho bản đồ cù lao</span></li>
+        </ul>
+      </div>
+      <div class="gv-tool gv-src">
+        <span class="ic" aria-hidden="true">📊</span>
+        <h3 data-en="Data storytelling">Kể chuyện bằng dữ liệu</h3>
+        <ul>
+          <li><a href="https://pudding.cool/" target="_blank" rel="noopener">The Pudding ↗</a> – <span data-en="visual essays that tell stories with data">bài viết trực quan kể chuyện bằng số liệu</span></li>
+          <li><a href="https://informationisbeautiful.net/" target="_blank" rel="noopener">Information is Beautiful ↗</a> – <span data-en="examples of visualising complex data">ví dụ trực quan hoá dữ liệu phức tạp</span></li>
+          <li><a href="https://observablehq.com/" target="_blank" rel="noopener">Observable ↗</a> – <span data-en="live-code notebooks for charting class data">sổ tay mã trực tiếp để vẽ biểu đồ từ dữ liệu lớp</span></li>
+        </ul>
+      </div>
+      <div class="gv-tool gv-src">
+        <span class="ic" aria-hidden="true">📚</span>
+        <h3 data-en="Open learning and research">Học liệu và nghiên cứu mở</h3>
+        <ul>
+          <li><a href="https://www.openculture.com/" target="_blank" rel="noopener">Open Culture ↗</a> – <span data-en="free courses, books and films">khoá học, sách, phim miễn phí</span></li>
+          <li><a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive ↗</a> – <span data-en="archive of books, documents and software">kho sách, tài liệu, phần mềm lưu trữ</span></li>
+          <li><a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv ↗</a> – <span data-en="open research preprints (economics, computer science…)">bản thảo nghiên cứu mở (kinh tế, khoa học máy tính…)</span></li>
+        </ul>
+      </div>
+    </div>
+    </template>
+    <p class="gv-src-note" data-en="External sites, not part of BizOn: check each site's terms before showing it in class. When you reuse World Bank or Our World in Data figures, cite the source (CC BY 4.0).">Đây là trang bên ngoài, không thuộc BizOn: xem điều khoản của từng trang trước khi chiếu trong lớp. Khi dùng lại số liệu World Bank hoặc Our World in Data, ghi nguồn (CC BY 4.0).</p>
+  </section>
+
+  <section class="gv-help">
+    <img class="gv-help-art" src="assets/giang-vien/ho-tro-giang-vien.webp" alt="" width="688" height="384" loading="lazy">
+    <div style="flex:1;min-width:min(100%,260px)">
+      <h2 style="font-size:24px" data-en="Need an instructor account or a trial session?">Cần tài khoản giảng viên hoặc buổi dạy thử?</h2>
+      <p data-en="Write to the BizOn team – we reply to every instructor.">Viết cho nhóm BizOn – chúng tôi trả lời mọi giảng viên.</p>
+    </div>
+    <a class="clay-btn clay-btn-pill" href="lien-he.html" data-en="Contact us →">Liên hệ →</a>
+  </section>
+</main>
+
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/backend-config.js" defer></script>
+<script src="js/nguon-mo-gate.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>

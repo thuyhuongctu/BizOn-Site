@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú. Bảo lưu mọi quyền. -->
+<!--
+  Văn phòng của đội: trang giới thiệu cuộn tới đâu, nhân vật làm việc tới đó; mở đầu và kết thúc bằng sa bàn văn phòng 3D
+  (js/van-phong-doi-3d.js). Nhân vật là ảnh gốc trong game (assets/character/solid/*-tex.webp), không dựng nhân vật mới.
+  Chuyển động theo cuộn: mỗi mục .canh có biến --p (0→1) do script cuối trang đặt, và lớp .vao khi mục vào khung nhìn.
+  prefers-reduced-motion: bỏ hết chuyển động, mọi thứ hiện sẵn ở trạng thái cuối.
+-->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta property="og:url" content="https://bizonland.com/van-phong-doi.html">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="The team office · BizOn">Văn phòng của đội · BizOn</title>
+<meta name="description" data-en-content="Five team members and two advisors: see what each of them does in Bật Nghiệp, inside a 3D office." content="Năm nhân vật và hai cố vấn: xem mỗi người trong đội Bật Nghiệp làm gì, trong một văn phòng 3D.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<link rel="canonical" href="https://bizonland.com/van-phong-doi.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/van-phong-doi.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/van-phong-doi.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/van-phong-doi.html">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<link rel="stylesheet" href="css/van-phong.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Văn phòng của đội · BizOn">
+<meta property="og:description" content="Năm nhân vật và hai cố vấn, trong một văn phòng 3D.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="js/capture-guard.js"></script>
+</head>
+<body class="clay">
+
+<main class="clay-main dn">
+  <section class="dn-mo" aria-labelledby="dn-h1">
+    <span class="dn-eyebrow" data-en="Bật Nghiệp · the team office">Bật Nghiệp · Văn phòng của đội</span>
+    <h1 id="dn-h1" data-en="Your whole team, in one office.">Cả đội của bạn, trong một văn phòng.</h1>
+    <p class="lead" data-en="Five team members in Bật Nghiệp and two advisors. Each runs their own corner of the company; work flows between the rooms. Scroll down to see who does what.">Năm nhân vật trong đội Bật Nghiệp và hai cố vấn. Mỗi người lo một góc công ty, việc chạy qua lại giữa các phòng. Cuộn xuống để xem ai làm gì.</p>
+    <div class="acts">
+      <a class="clay-btn clay-btn-pill clay-btn-orange" href="game.html" data-en="Play Bật Nghiệp →">Vào chơi Bật Nghiệp →</a>
+      <a class="clay-btn clay-btn-pill" href="#ceo" data-en="Meet them one by one">Gặp từng người</a>
+    </div>
+    <div class="dn-sa" id="sa-dau">
+      <canvas aria-label="Sa bàn văn phòng 3D: bảy phòng nối về trạm Lumina ở giữa. Bấm vào một phòng để đến phần giới thiệu người ấy." data-en-aria="3D office model: seven rooms linked to the Lumina hub in the middle. Click a room to jump to that person."></canvas>
+      <p class="goi" data-en="Drag to turn · click a room to meet who works there">Kéo để xoay · bấm vào một phòng để gặp người làm ở đó</p>
+      <p class="du" data-en="This browser can't show the 3D office. The team is introduced below.">Trình duyệt này chưa hiện được văn phòng 3D. Cả đội được giới thiệu ngay bên dưới.</p>
+    </div>
+  </section>
+
+  <section class="canh" id="ceo" style="--m:#7FD3DC;--nen:#D9F0F2" aria-labelledby="h-ceo">
+    <div class="chu">
+      <span class="so">01 · CEO</span>
+      <h2 id="h-ceo" data-en-html="Every round, <em>one direction.</em>">Mỗi vòng, <em>một hướng đi.</em></h2>
+      <p data-en="The CEO weighs price, marketing and production against each other and locks the round's strategy. Every other room starts from that call.">CEO cân giá, marketing và sản xuất với nhau rồi chốt chiến lược của vòng. Mọi phòng khác bắt đầu từ quyết định ấy.</p>
+      <div class="ai"><i></i><span>Minh Long · <span data-en="Visionary leader">Nhà lãnh đạo tầm nhìn</span></span></div>
+    </div>
+    <div class="san">
+      <img class="nv" src="assets/character/solid/ceo-tex-v2.webp" alt="CEO Minh Long cầm la bàn" data-en-alt="CEO Minh Long holding a compass" width="263" height="720" loading="lazy">
+      <div class="the"><b data-en="Round 3 strategy">Chiến lược vòng 3</b><div class="la-ban" aria-hidden="true"></div>
+        <div class="chon"><span data-en="Price">Giá</span><span class="chot" data-en="Marketing ✓">Marketing ✓</span><span data-en="Production">Sản xuất</span></div></div>
+    </div>
+  </section>
+
+  <section class="canh" id="cfo" style="--m:#FDA127;--nen:#FFE6B8" aria-labelledby="h-cfo">
+    <div class="chu">
+      <span class="so">02 · CFO</span>
+      <h2 id="h-cfo" data-en-html="Money in, <em>money out.</em>">Đồng nào vào, <em>đồng nào ra.</em></h2>
+      <p data-en="The CFO watches cash, not just profit. A team can win market share and still run out of cash; the quick ratio says it first.">CFO canh tiền mặt chứ không chỉ canh lợi nhuận. Một đội có thể giành thị phần mà vẫn cạn tiền, và quick ratio báo trước điều ấy.</p>
+      <div class="ai"><i></i><span>Thu Hà · <span data-en="Finance strategist">Chiến lược gia tài chính</span></span></div>
+    </div>
+    <div class="san">
+      <img class="nv" src="assets/character/solid/cfo-tex-v2.webp" alt="CFO Thu Hà ôm túi tiền" data-en-alt="CFO Thu Hà holding a money bag" width="233" height="720" loading="lazy">
+      <div class="the"><b data-en="Quick ratio">Quick ratio</b><span class="lon" data-dem="1.24" data-le="2">0</span><small data-en="Cash flow by round">Dòng tiền qua từng vòng</small>
+        <div class="cot" aria-hidden="true"><i style="--h:40%"></i><i style="--h:62%"></i><i class="am" style="--h:28%"></i><i style="--h:55%"></i><i style="--h:78%"></i><i style="--h:90%"></i></div></div>
+    </div>
+  </section>
+
+  <section class="canh" id="cmo" style="--m:#E8762D;--nen:#FDE1CE" aria-labelledby="h-cmo">
+    <div class="chu">
+      <span class="so">03 · CMO</span>
+      <h2 id="h-cmo" data-en-html="The right price, <em>said out loud.</em>">Đúng giá, <em>nói cho thị trường nghe.</em></h2>
+      <p data-en="The CMO sets price and the marketing budget, then fights three rival CEOs for share: Alpha Dynamics, Mekong Ventures and Star Clay Co.">CMO đặt giá và ngân sách marketing, rồi giành thị phần với ba CEO đối thủ: Alpha Dynamics, Mekong Ventures và Star Clay Co.</p>
+      <div class="ai"><i></i><span>Mạnh Chi · <span data-en="Marketing wizard">Phù thủy marketing</span></span></div>
+    </div>
+    <div class="san">
+      <img class="nv" src="assets/character/solid/cmo-tex-v2.webp" alt="CMO Mạnh Chi cầm loa" data-en-alt="CMO Mạnh Chi with a megaphone" width="336" height="720" loading="lazy">
+      <div class="the"><b data-en="Market share">Thị phần</b><div class="tron" aria-hidden="true"></div>
+        <div class="chu-giai"><span style="--c:#E8762D" data-en="Your team">Đội bạn</span><span style="--c:#7FD3DC">Alpha</span><span style="--c:#B69CE0">Mekong</span><span style="--c:#A9DCC4">Star Clay</span></div></div>
+    </div>
+  </section>
+
+  <section class="canh" id="coo" style="--m:#5BAA86;--nen:#DDF1E4" aria-labelledby="h-coo">
+    <div class="chu">
+      <span class="so">04 · COO</span>
+      <h2 id="h-coo" data-en-html="The line runs, <em>orders ship on time.</em>">Dây chuyền chạy, <em>hàng ra đúng hẹn.</em></h2>
+      <p data-en="The COO decides output, workers and training in the clay workshop. OEE and the defect rate show whether the line keeps up with what the CMO sold.">COO quyết sản lượng, nhân công và đào tạo ở xưởng đất sét. OEE và tỉ lệ phế phẩm cho biết dây chuyền có theo kịp số CMO đã bán không.</p>
+      <div class="ai"><i></i><span>Bảo Ngọc · <span data-en="Operations expert">Chuyên gia vận hành</span></span></div>
+    </div>
+    <div class="san">
+      <img class="nv" src="assets/character/solid/coo-tex-v2.webp" alt="COO Bảo Ngọc cầm máy tính bảng" data-en-alt="COO Bảo Ngọc with a tablet" width="245" height="720" loading="lazy">
+      <div class="the"><b data-en="Clay workshop">Xưởng đất sét</b>
+        <div class="bang" aria-hidden="true"><i style="--c:#E8762D;--d:0s"></i><i style="--c:#FDA127;--d:-1.2s"></i><i style="--c:#C2581B;--d:-2.4s"></i><i style="--c:#F4B6C2;--d:-3.6s"></i></div>
+        <div class="so-doi"><span>OEE <span data-dem="85" data-le="0">0</span>%</span><span data-en-html="Defects 2.0%">Phế phẩm 2,0%</span></div></div>
+    </div>
+  </section>
+
+  <section class="canh" id="sec" style="--m:#E58FA2;--nen:#F4E1E6" aria-labelledby="h-sec">
+    <div class="chu">
+      <span class="so">05 · <span data-en="Secretary">Thư ký</span></span>
+      <h2 id="h-sec" data-en-html="Who's on what, <em>at a glance.</em>">Ai đang làm gì, <em>nhìn là biết.</em></h2>
+      <p data-en="The secretary keeps the minutes, chases deadlines and writes the lessons of each round into the Team Journal, so the whole team plays from the same page.">Thư ký ghi biên bản, nhắc thời hạn và chép bài học mỗi vòng vào Nhật ký đội, để cả đội cùng nắm chung thông tin.</p>
+      <div class="ai"><i></i><span>Gia Hân · <span data-en="Legal secretary">Thư ký pháp chế</span></span></div>
+    </div>
+    <div class="san">
+      <img class="nv" src="assets/character/solid/sec-tex-v2.webp" alt="Thư ký Gia Hân cầm bảng kẹp hồ sơ" data-en-alt="Secretary Gia Hân with a clipboard" width="257" height="720" loading="lazy">
+      <div class="the"><b data-en="Team Journal · round 3">Nhật ký đội · vòng 3</b>
+        <ul class="viec">
+          <li><i style="--c:#006687">✓</i><span data-en="CEO locked the strategy">CEO đã chốt chiến lược</span></li>
+          <li><i style="--c:#FDA127">✓</i><span data-en="CFO checked cash">CFO đã soát tiền mặt</span></li>
+          <li><i style="--c:#E8762D">✓</i><span data-en="CMO set the price">CMO đã đặt giá</span></li>
+          <li><i style="--c:#5BAA86">…</i><span data-en="COO: output pending">COO: chờ chốt sản lượng</span></li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section class="canh" id="lumina" style="--m:#7FD3DC;--nen:#E8F6F7" aria-labelledby="h-lumina">
+    <div class="chu">
+      <span class="so">06 · <span data-en="Learning advisor">Cố vấn học tập</span></span>
+      <h2 id="h-lumina" data-en-html="You ask, Lumina points. <em>The team decides.</em>">Bạn hỏi, Lumina gợi mở. <em>Đội tự chọn.</em></h2>
+      <p data-en="Lumina reads the team's numbers and flags risks or openings for each role. She never picks the answer: deciding first and understanding why is how the game teaches.">Lumina đọc số liệu của đội, cảnh báo rủi ro hay chỉ ra cơ hội cho từng vai. Lumina không bao giờ chọn giúp: quyết định trước, hiểu vì sao sau, đó là cách trò chơi dạy.</p>
+      <div class="ai"><i></i><span>Lumina · <span data-en="Learning advisor">Cố vấn học tập</span></span></div>
+    </div>
+    <div class="san">
+      <img class="nv" src="assets/character/solid/lumina-tex-v2.webp" alt="Lumina mặc áo dài cầm hoa sen" data-en-alt="Lumina in an áo dài holding a lotus" width="218" height="720" loading="lazy" style="--x:10%">
+      <div class="the"><div class="hoi">
+        <p class="doi" data-en="Should we raise the price?">Có nên tăng giá không?</p>
+        <p class="lu" data-en="Your quick ratio is 0.84, below 1.00.">Quick ratio của đội đang 0,84, dưới 1,00.</p>
+        <p class="lu" data-en="Which cost this round left cash short? Decide that first.">Khoản chi nào vòng này làm tiền mặt hụt? Đội trả lời câu ấy trước đã.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="canh" id="thaytu" style="--m:#FFD58A;--nen:#FFF3DA" aria-labelledby="h-tu">
+    <div class="chu">
+      <span class="so">07 · <span data-en="Academic advisor">Cố vấn học thuật</span></span>
+      <h2 id="h-tu" data-en-html="The idea <em>behind the numbers.</em>">Ý tưởng <em>đứng sau con số.</em></h2>
+      <p data-en="Tu Phan is the team's academic advisor. In Brand Passport the team may ask him once per game, so they save the question for the moment that matters. Like Lumina, he points to the idea behind the numbers and leaves the decision to the team.">Thầy Tu Phan là cố vấn học thuật của đội. Trong Hộ Chiếu Thương Hiệu, mỗi ván đội chỉ được hỏi thầy một lần, nên phải để dành câu hỏi cho lúc thật cần. Cũng như Lumina, thầy chỉ ra ý tưởng đứng sau con số và để đội tự quyết.</p>
+      <div class="ai"><i></i><span data-en="Assoc. Prof. Phan Anh Tú · Academic advisor">PGS.TS. Phan Anh Tú · Cố vấn học thuật</span></div>
+    </div>
+    <div class="san">
+      <img class="nv" src="assets/character/solid/tu-phan-tex-v4.webp" alt="PGS.TS. Phan Anh Tú" data-en-alt="Assoc. Prof. Phan Anh Tú" width="333" height="720" loading="lazy" style="--x:6%">
+      <div class="the nx"><b data-en="Ask Tu Phan · 1 question left">Hỏi thầy Tu Phan · còn 1 lượt</b>
+        <p data-en="Top market share, yet a loss.">Thị phần cao nhất mà vẫn lỗ.</p>
+        <p data-en="Did the extra revenue cover what it cost to win it? Look at your cost per unit before you answer.">Phần doanh thu giành thêm có bù được chi phí bỏ ra để giành nó không? Xem chi phí trên mỗi sản phẩm trước khi trả lời.</p></div>
+    </div>
+  </section>
+
+  <section class="ket" aria-labelledby="h-doi">
+    <span class="dn-eyebrow" data-en="The team">Cả đội</span>
+    <h2 id="h-doi" data-en="Meet the team.">Gặp cả đội.</h2>
+    <p data-en="Pick one of the five roles when you sign in. Lumina and Tu Phan advise every team.">Chọn một trong năm vai khi đăng nhập. Hai cố vấn Lumina và thầy Tu Phan đồng hành với mọi đội.</p>
+    <div class="doi-hinh">
+      <figure><a href="#ceo"><img src="assets/character/solid/ceo-tex-v2.webp" alt="CEO Minh Long" data-en-alt="CEO Minh Long" width="263" height="720" loading="lazy"></a><figcaption>CEO<span>Minh Long</span></figcaption></figure>
+      <figure><a href="#cfo"><img src="assets/character/solid/cfo-tex-v2.webp" alt="CFO Thu Hà" data-en-alt="CFO Thu Hà" width="233" height="720" loading="lazy"></a><figcaption>CFO<span>Thu Hà</span></figcaption></figure>
+      <figure><a href="#cmo"><img src="assets/character/solid/cmo-tex-v2.webp" alt="CMO Mạnh Chi" data-en-alt="CMO Mạnh Chi" width="336" height="720" loading="lazy"></a><figcaption>CMO<span>Mạnh Chi</span></figcaption></figure>
+      <figure><a href="#coo"><img src="assets/character/solid/coo-tex-v2.webp" alt="COO Bảo Ngọc" data-en-alt="COO Bảo Ngọc" width="245" height="720" loading="lazy"></a><figcaption>COO<span>Bảo Ngọc</span></figcaption></figure>
+      <figure><a href="#sec"><img src="assets/character/solid/sec-tex-v2.webp" alt="Thư ký Gia Hân" data-en-alt="Secretary Gia Hân" width="257" height="720" loading="lazy"></a><figcaption><span data-en="Secretary" style="display:inline;color:inherit;font-weight:800">Thư ký</span><span>Gia Hân</span></figcaption></figure>
+      <figure><a href="#lumina"><img src="assets/character/solid/lumina-tex-v2.webp" alt="Cố vấn Lumina" data-en-alt="Advisor Lumina" width="218" height="720" loading="lazy"></a><figcaption>Lumina<span data-en="Learning advisor">Cố vấn học tập</span></figcaption></figure>
+      <figure><a href="#thaytu"><img src="assets/character/solid/tu-phan-tex-v4.webp" alt="Cố vấn học thuật Phan Anh Tú" data-en-alt="Academic advisor Phan Anh Tú" width="333" height="720" loading="lazy"></a><figcaption><span data-en="Tu Phan" style="display:inline;color:inherit;font-weight:800">Thầy Tu Phan</span><span data-en="Academic advisor">Cố vấn học thuật</span></figcaption></figure>
+    </div>
+    <div class="dn-sa" id="sa-cuoi" style="margin-top:40px">
+      <canvas aria-label="Sa bàn văn phòng 3D, toàn cảnh" data-en-aria="3D office model, full view"></canvas>
+      <p class="goi" data-en="The whole office · drag to turn">Toàn cảnh văn phòng · kéo để xoay</p>
+      <p class="du" data-en="This browser can't show the 3D office.">Trình duyệt này chưa hiện được văn phòng 3D.</p>
+    </div>
+    <div class="acts">
+      <a class="clay-btn clay-btn-pill clay-btn-orange" href="game.html" data-en="Play Bật Nghiệp →">Vào chơi Bật Nghiệp →</a>
+      <a class="clay-btn clay-btn-pill" href="giang-vien.html" data-en="For instructors">Dành cho giảng viên</a>
+    </div>
+  </section>
+</main>
+
+<script src="js/vendor/three.min.js" defer></script>
+<script src="js/van-phong-doi-3d.js" defer></script>
+<script src="js/van-phong-trang.js"></script>
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>

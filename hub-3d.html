@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền. -->
+<html lang="vi" data-default-lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://bizonland.com/hub-3d.html">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="BizOn Wharf 3D – BizOn">Bến BizOn 3D – BizOn</title>
+<meta name="description" data-en-content="BizOn Wharf: a clay riverside in the Mekong Delta where you walk a 3D character to the market boat, the head office, the ship and the durian orchard to enter each BizOn game." content="Bến BizOn: một bến sông miền Tây bằng đất sét, nơi bạn điều khiển nhân vật 3D đi tới ghe chợ nổi, trụ sở, con tàu và vườn sầu riêng để vào từng game của BizOn.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền.">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script>try{if(localStorage.getItem('bizon-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<script src="js/backend-config.js"></script>
+<script src="js/error-log.js"></script>
+<link rel="stylesheet" href="css/bizon-fonts.css">
+<style>
+  html { background:#f4faff; }
+  body { font-family:'Manrope', 'Manrope Fallback',sans-serif; background:transparent; color:#033337; }
+  .clay-card { background:#fff; border-radius:24px; box-shadow:0 10px 30px -5px rgba(0,102,135,.08), inset 0 -4px 0 rgba(0,0,0,.05); }
+
+  /* màn chọn vai */
+  #bb-pick .opt { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:12px; }
+  @media (max-width:560px) { #bb-pick .opt { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  #bb-pick button { display:flex; flex-direction:column; align-items:center; min-height:44px; background:#f4faff; border:2px solid #dbe9f0; border-radius:20px; padding:10px 6px 8px; cursor:pointer; transition:transform .15s ease, border-color .15s ease; }
+  #bb-pick button:hover, #bb-pick button:focus-visible, #bb-pick button.da-chon { border-color:#fda127; }
+  #bb-pick button:hover { transform:translateY(-3px); }
+  #bb-pick button:focus-visible { outline:3px solid #fda127; outline-offset:2px; }
+  #bb-pick img { width:100%; height:128px; object-fit:contain; object-position:bottom; }
+  #bb-pick .vai { display:block; font-size:13px; font-weight:800; margin-top:6px; color:#006687; }
+  #bb-pick .ten { display:block; font-size:11.5px; font-weight:700; color:#2c4a50; }
+  #bb-fallback { margin-top:12px; padding:12px 14px; border-radius:16px; background:#0e2a33; color:#fff; font-weight:700; font-size:13px; }
+  #bb-fallback[hidden] { display:none; }
+  #bb-links ul { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; margin-top:10px; }
+  #bb-links a { display:flex; align-items:center; min-height:44px; padding:8px 14px; border-radius:14px; background:#f4faff; color:#005a78; font-weight:800; font-size:13.5px; }
+  #bb-links a:hover { background:#e0f4fb; }
+
+  /* cảnh 3D: chỉ hiện khi đã chọn vai, chiếm toàn màn hình */
+  #bb-stage { display:none; }
+  html.bb-play, html.bb-play body { overflow:hidden; }
+  #bb-stage:focus { outline:none; }
+  html.bb-play #bb-stage { display:block; position:fixed; inset:0; z-index:9000; width:100%; height:100%; background:#f7e3bf; overflow:hidden; touch-action:none; }
+  html.bb-play #bz-dock-btn, html.bb-play #bz-dock, html.bb-play #bz-lang-hint { display:none !important; }
+  #bb-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  #bb-labels, #bb-tag { position:absolute; left:0; top:0; pointer-events:none; }
+  #bb-labels { z-index:1; }
+  .bb-lb, #bb-tag { position:absolute; left:0; top:0; white-space:nowrap; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; will-change:transform; }
+  .bb-lb { background:rgba(255,255,255,.92); color:#033337; box-shadow:0 3px 8px -3px rgba(0,40,50,.45); }
+  #bb-tag { z-index:2; background:#006687; color:#fff; }
+  #bb-stage .dc-ui { z-index:4; }
+  #bb-exit { position:absolute; z-index:5; left:max(12px,env(safe-area-inset-left,0px)); top:calc(12px + env(safe-area-inset-top,0px)); min-height:46px; padding:10px 16px; border:0; border-radius:999px; background:#fff; color:#033337; font-weight:800; font-size:14px; cursor:pointer; box-shadow:0 8px 20px -8px rgba(0,40,50,.5), inset 0 -3px 0 rgba(0,0,0,.08); }
+  #bb-exit:focus-visible, #bb-goc:focus-visible, #bb-am:focus-visible { outline:3px solid #fda127; outline-offset:2px; }
+  /* Hai nút cho tay phải ở góc phải dưới (specs/003, câu chuyện 2): chạy/đi và góc nhìn */
+  #bb-nut-phai { position:absolute; z-index:5; right:max(16px,env(safe-area-inset-right,0px)); bottom:calc(18px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; gap:10px; }
+  #bb-chay, #bb-goc, #bb-am, #bb-toan { width:52px; height:52px; padding:0; border:0; border-radius:50%; background:#fff; color:#033337; font-size:22px; line-height:52px; text-align:center; cursor:pointer; box-shadow:0 6px 16px -6px rgba(0,40,50,.55); }
+  #bb-chay:focus-visible { outline:3px solid #fda127; outline-offset:2px; }
+  #bb-chay[aria-pressed="true"] { background:#fda127; color:#033337; }
+  #bb-goc[aria-pressed="true"] { background:#006687; color:#fff; }
+  #bb-am { position:absolute; z-index:5; right:calc(max(16px,env(safe-area-inset-right,0px)) + 62px); bottom:calc(18px + env(safe-area-inset-bottom,0px)); }   /* cùng hàng với 🎥, bên trái: cột nút phải giữ hai nút như cũ */
+  /* Toàn cảnh (26/11/2026): cùng hàng, bên trái 🔊; đang bật thì tô xanh, ẩn thẻ địa điểm, cần điều khiển, nút «Đi tới» */
+  #bb-toan { position:absolute; z-index:5; right:calc(max(16px,env(safe-area-inset-right,0px)) + 124px); bottom:calc(18px + env(safe-area-inset-bottom,0px)); }
+  #bb-toan[aria-pressed="true"] { background:#006687; color:#fff; }
+  #bb-toan:focus-visible { outline:3px solid #fda127; outline-offset:2px; }
+  #bb-stage.bb-toan-canh .dc-card, #bb-stage.bb-toan-canh .dc-joy, #bb-stage.bb-toan-canh .dc-goto-btn, #bb-stage.bb-toan-canh #bb-mh-chip, #bb-stage.bb-toan-canh #bb-nv { display:none !important; }
+  /* danh sách «Đi tới…» đang mở thì các nút tròn góc phải dưới nhường chỗ, không che dòng cuối của danh sách */
+  #bb-stage:has(.dc-goto-btn[aria-expanded="true"]) :is(#bb-am, #bb-toan, #bb-nut-phai, #bb-mh-chip) { visibility:hidden; }
+  @media (max-width:600px) { #bb-stage.bb-toan-canh .bb-lb, #bb-stage.bb-toan-canh #bb-tag { font-size:9.5px; padding:2px 6px; } }   /* toàn cảnh trên điện thoại: nhãn nhỏ lại cho đỡ chồng */
+  #bb-am[aria-pressed="false"] { background:#e9eef0; color:#5b6b70; }
+  #bb-hint, #bb-note { position:absolute; z-index:3; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 24px); margin:0; padding:7px 14px; border-radius:999px; font-size:12px; font-weight:700; text-align:center; pointer-events:none; }
+  #bb-hint { top:calc(70px + env(safe-area-inset-top,0px)); background:rgba(3,51,55,.78); color:#fff; }
+  #bb-note { top:calc(108px + env(safe-area-inset-top,0px)); background:#fff3da; color:#4a3210; box-shadow:0 4px 12px -5px rgba(0,40,50,.5); }
+  #bb-hint[hidden], #bb-note[hidden] { display:none; }
+  /* Cột trái trên (specs/003, câu chuyện 1): bảng nhiệm vụ ngay dưới nút «Thoát» (chỗ cũ của nút góc nhìn), dưới nó là dòng báo trạng thái tải */
+  #bb-cot { position:absolute; z-index:3; left:max(12px,env(safe-area-inset-left,0px)); top:calc(66px + env(safe-area-inset-top,0px)); width:min(300px, calc(100% - 24px)); display:flex; flex-direction:column; align-items:flex-start; gap:8px; pointer-events:none; }
+  #bb-cot #bb-note { position:static; transform:none; max-width:100%; }
+  /* màn ngang thấp: thẻ «Vào» (rộng tối đa 430 px, giữa màn) nằm ngang tầm bảng, nên bảng chỉ chiếm khoảng trống bên trái thẻ */
+  @media (max-height:420px) and (min-width:560px) { #bb-cot { width:max(120px, calc((100% - 430px) / 2 - 20px)); } }
+  #bb-nv { pointer-events:auto; width:100%; box-sizing:border-box; background:rgba(255,255,255,.95); color:#033337; border-radius:18px; padding:4px 4px 8px 12px; box-shadow:0 6px 16px -8px rgba(0,40,50,.55); font-size:12.5px; line-height:1.4; }
+  #bb-nv:empty { display:none; }
+  #bb-nv .nv-dau { display:flex; align-items:center; justify-content:space-between; gap:4px; }
+  #bb-nv .nv-ten { margin:0; font-weight:800; font-size:13px; }
+  #bb-nv-tien { display:inline-block; margin-left:4px; padding:1px 8px; border-radius:999px; background:#e3f1f4; color:#006687; font-size:12px; }
+  #bb-nv-gon { flex:none; width:44px; height:44px; border:0; border-radius:50%; background:transparent; color:#006687; font-size:16px; font-weight:800; cursor:pointer; }
+  #bb-nv-than { padding-right:8px; }
+  #bb-nv-than[hidden], #bb-nv-ds[hidden], #bb-nv-chuc[hidden], #bb-nv button[hidden], #bb-nv-tiep-theo[hidden] { display:none; }
+  #bb-nv-tiep-theo { margin:0 0 4px; font-weight:700; color:#7a4a0e; }
+  #bb-nv-ds { list-style:none; margin:0; padding:0; }
+  #bb-nv-ds li { padding:1px 0; }
+  #bb-nv-ds li.xong { color:#3b6b55; }
+  #bb-nv-chuc { margin:0 0 4px; font-weight:700; }
+  #bb-nv .nv-nut { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  #bb-nv .nv-nut button { min-height:44px; padding:9px 14px; border:0; border-radius:999px; background:#006687; color:#fff; font:inherit; font-weight:800; cursor:pointer; }
+  #bb-nv-tiep { background:#fda127 !important; color:#033337 !important; }
+  #bb-nv button:focus-visible { outline:3px solid #fda127; outline-offset:2px; }
+  #bb-nv .nv-an { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0; }
+  html[data-theme="dark"] #bb-nv { background:rgba(14,42,51,.95); color:#d6ecf0; }
+  html[data-theme="dark"] #bb-nv-tien { background:#123c48; color:#9fe0ee; }
+  html[data-theme="dark"] #bb-nv-tiep-theo { color:#ffd08a; }
+  html[data-theme="dark"] #bb-nv-gon { color:#9fe0ee; }
+  html[data-theme="dark"] #bb-nv-ds li.xong { color:#9fd8b8; }
+
+  #bb-dlg { position:absolute; inset:0; z-index:6; display:none; align-items:flex-end; justify-content:center; background:rgba(2,20,24,.35); padding:18px; }
+  #bb-dlg.on { display:flex; }
+  #bb-dlg-box { width:100%; max-width:520px; background:#fff; border-radius:22px; padding:18px 20px; box-shadow:0 20px 50px -15px rgba(0,0,0,.5); position:relative; }
+  #bb-dlg-close { position:absolute; top:4px; right:6px; width:44px; height:44px; border:0; background:transparent; font-weight:800; font-size:16px; color:#2c4a50; cursor:pointer; }
+  #bb-dlg-avatar { width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:top; float:left; margin-right:10px; background:#e8f2f8; }
+  #bb-dlg-name { margin:0 44px 0 0; font-weight:800; font-size:14px; color:#006687; }
+  #bb-dlg-text { margin:4px 0 0; font-size:14px; line-height:1.5; min-height:44px; }
+  #bb-dlg .row { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; margin-top:12px; clear:both; }
+  #bb-dlg .row a, #bb-dlg .row button { display:inline-flex; align-items:center; min-height:44px; padding:10px 16px; border:0; border-radius:16px; font:inherit; font-weight:800; font-size:13px; cursor:pointer; }
+  #bb-dlg-next { background:#006687; color:#fff; }
+  #bb-dlg-cta { background:#fda127; color:#033337; }
+  #bb-dlg .row #bb-dlg-cta[hidden] { display:none; }   /* phải thắng «#bb-dlg .row a» ở trên, nếu không nút 🧭 rỗng vẫn hiện */
+  /* câu hỏi nhanh (specs/003, câu chuyện 3): 3 lựa chọn xếp dọc, lựa chọn sai mờ đi, lựa chọn đúng tô xanh */
+  #bb-dlg-chon { display:flex; flex-direction:column; gap:8px; margin-top:10px; clear:both; }
+  #bb-dlg-chon[hidden], #bb-dlg-phan[hidden] { display:none; }
+  #bb-dlg-chon .cq { min-height:44px; padding:9px 14px; border:2px solid #cfe3e8; border-radius:14px; background:#fff; color:#033337; font:inherit; font-size:13.5px; font-weight:700; text-align:left; cursor:pointer; }
+  #bb-dlg-chon .cq.sai { opacity:.55; text-decoration:line-through; cursor:default; }
+  #bb-dlg-chon .cq.dung { border-color:#2f8a5f; background:#e3f4ea; color:#0b5b3f; }
+  #bb-dlg-phan { margin:8px 0 0; font-size:13px; font-weight:700; color:#7a4a0e; }
+  html[data-theme="dark"] #bb-dlg-chon .cq { background:#0e2a33; color:#d6ecf0; border-color:#2a5563; }
+  html[data-theme="dark"] #bb-dlg-chon .cq.dung { background:#143f2e; color:#9fd8b8; border-color:#2f8a5f; }
+  html[data-theme="dark"] #bb-dlg-phan { color:#ffd08a; }
+  #bb-dlg .row a:focus-visible, #bb-dlg button:focus-visible { outline:3px solid #fda127; outline-offset:2px; }
+  #bb-fade { position:absolute; inset:0; z-index:7; background:#033337; opacity:0; pointer-events:none; transition:opacity .42s ease; }
+  #bb-fade.on { opacity:1; }
+  /* Máy hát (26/11/2026): bảng chọn bài, viên «đang phát» bấm để dừng ở góc trái dưới, trên cần điều khiển */
+  #bb-mh { position:absolute; inset:0; z-index:6; display:flex; align-items:flex-end; justify-content:center; background:rgba(2,20,24,.35); padding:18px; }
+  #bb-mh[hidden] { display:none; }
+  #bb-mh-box { width:100%; max-width:520px; max-height:calc(100% - 8px); overflow-y:auto; overscroll-behavior:contain; background:#fff; color:#033337; border-radius:22px; padding:16px 18px; box-shadow:0 20px 50px -15px rgba(0,0,0,.5); position:relative; }
+  #bb-mh-dong { position:absolute; top:4px; right:6px; width:44px; height:44px; border:0; background:transparent; font-weight:800; font-size:16px; color:#2c4a50; cursor:pointer; }
+  #bb-mh-ten { margin:0 44px 0 0; font-weight:800; font-size:17px; color:#006687; }
+  #bb-mh-dang { margin:6px 0 0; font-size:13px; font-weight:700; color:#4a3210; }
+  #bb-mh .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  #bb-mh .row button { min-height:44px; padding:8px 14px; border:0; border-radius:14px; font:inherit; font-weight:800; font-size:13px; cursor:pointer; background:#e3f0f4; color:#033337; }
+  #bb-mh .row #bb-mh-dung { background:#006687; color:#fff; }
+  #bb-mh .row button:disabled { opacity:.45; cursor:default; }
+  .bb-mh-nhom h3 { margin:14px 0 6px; font-size:14px; font-weight:800; color:#006687; }
+  .bb-mh-nhom ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+  .bb-mh-nhom li button { width:100%; min-height:44px; padding:7px 12px; border:2px solid #cfe3e8; border-radius:14px; background:#fff; color:#033337; font:inherit; text-align:left; cursor:pointer; }
+  .bb-mh-nhom li button[aria-pressed="true"] { border-color:#fda127; background:#fff3da; }
+  .bb-mh-t { display:block; font-weight:800; font-size:13.5px; }
+  .bb-mh-m { display:block; font-size:12px; color:#2c4a50; }
+  .bb-mh-ghi { margin:8px 0 0; font-size:11.5px; line-height:1.45; color:#4d5f63; }
+  #bb-mh-dong:focus-visible, #bb-mh button:focus-visible, #bb-mh-chip:focus-visible { outline:3px solid #fda127; outline-offset:2px; }
+  #bb-mh-chip { position:absolute; z-index:5; left:max(18px,env(safe-area-inset-left,0px)); bottom:calc(146px + env(safe-area-inset-bottom,0px)); max-width:min(300px,calc(100% - 36px)); min-height:44px; padding:8px 14px; border:0; border-radius:999px; background:#fff3da; color:#4a3210; font:inherit; font-size:12.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; box-shadow:0 4px 12px -5px rgba(0,40,50,.5); }
+  #bb-mh-chip[hidden] { display:none; }
+  #bb-stage:has(.dc-card.on) #bb-mh-chip, #bb-stage:has(#bb-mh:not([hidden])) #bb-mh-chip { display:none; }   /* thẻ địa điểm hay bảng máy hát đang hiện thì nhường chỗ */
+  @media (hover:hover) and (pointer:fine) and (min-width:900px) { #bb-mh-chip { bottom:calc(18px + env(safe-area-inset-bottom,0px)); } }
+  html[data-theme="dark"] #bb-mh-box { background:#0e2a33; color:#d6ecf0; }
+  html[data-theme="dark"] #bb-mh-ten, html[data-theme="dark"] .bb-mh-nhom h3 { color:#9fe0ee; } html[data-theme="dark"] #bb-mh-dong { color:#b5d3d9; }
+  html[data-theme="dark"] #bb-mh-dang { color:#ffd08a; } html[data-theme="dark"] .bb-mh-m, html[data-theme="dark"] .bb-mh-ghi { color:#b5d3d9; }
+  html[data-theme="dark"] .bb-mh-nhom li button { background:#0e2a33; color:#d6ecf0; border-color:#2a5563; }
+  html[data-theme="dark"] .bb-mh-nhom li button[aria-pressed="true"] { background:#3a2a10; border-color:#fda127; }
+  html[data-theme="dark"] #bb-mh .row button { background:#143a45; color:#d6ecf0; } html[data-theme="dark"] #bb-mh .row #bb-mh-dung { background:#006687; color:#fff; }
+  @media (prefers-reduced-motion: reduce) { #bb-fade, #bb-pick button { transition:none; } }
+
+  html[data-theme="dark"] { background:#081a20; color-scheme:dark; }
+  html[data-theme="dark"] body { color:#d6ecf0; }
+  html[data-theme="dark"] .clay-card { background:#0e2a33; box-shadow:0 10px 30px -5px rgba(0,0,0,.45), inset 0 -4px 0 rgba(0,0,0,.3); }
+  html[data-theme="dark"] #bb-pick button, html[data-theme="dark"] #bb-links a { background:#143a45; border-color:#1f4d5a; color:#9fe0ee; }
+  html[data-theme="dark"] #bb-pick .vai { color:#9fe0ee; } html[data-theme="dark"] #bb-pick .ten { color:#b5d3d9; }
+  html[data-theme="dark"] #bb-dlg-box { background:#0e2a33; color:#d6ecf0; }
+  html[data-theme="dark"] #bb-dlg-name { color:#9fe0ee; } html[data-theme="dark"] #bb-dlg-close { color:#b5d3d9; }
+</style>
+<link rel="stylesheet" href="css/tw.css">
+<link rel="stylesheet" href="css/bizon-clay-chrome.css">
+<link rel="stylesheet" href="css/clay-tool-skin.css">
+<link rel="stylesheet" href="css/clay-legacy.css">
+<script src="js/capture-guard.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three.module.min.js"
+} }
+</script>
+</head>
+<body>
+
+<main class="max-w-3xl mx-auto px-5 py-10">
+  <div class="mb-5">
+    <p class="text-[11px] font-extrabold uppercase tracking-wide text-clay-gold" data-en="🧪 Experimental · v1">🧪 Bản thử nghiệm · v1</p>
+    <h1 class="font-display font-extrabold text-2xl sm:text-3xl mt-1" data-en="🛶 BizOn Wharf">🛶 Bến BizOn</h1>
+    <p class="text-sm text-deep-teal/70 mt-2" data-en="A clay riverside in the Mekong Delta that leads into every BizOn game. Pick a role, walk with the joystick (or WASD / arrow keys), and go up to the market boat, the head office, the ship or the durian orchard, then press “Enter”. Lumina and Tu Phan wait on the wharf if you want to ask the way.">Một bến sông miền Tây bằng đất sét dẫn vào các game của BizOn. Chọn một vai, đi bằng cần điều khiển (hoặc WASD / phím mũi tên), tới ghe chợ nổi, trụ sở, con tàu hay vườn sầu riêng rồi bấm «Vào». Lumina và thầy Tu Phan đứng ở sân bến nếu bạn muốn hỏi đường.</p>
+  </div>
+
+  <section id="bb-pick" class="clay-card p-4" aria-labelledby="bb-pick-h">
+    <h2 id="bb-pick-h" class="font-display font-extrabold text-lg" data-en="Choose your role">Chọn vai của bạn</h2>
+    <div class="opt">
+      <button type="button" data-vai="ceo">
+        <img src="assets/character/solid/ceo-tex-v2.webp" alt="" width="263" height="720">
+        <span class="vai">CEO</span>
+        <span class="ten">Minh Long</span>
+      </button>
+      <button type="button" data-vai="cfo">
+        <img src="assets/character/solid/cfo-tex-v2.webp" alt="" width="233" height="720">
+        <span class="vai">CFO</span>
+        <span class="ten">Thu Hà</span>
+      </button>
+      <button type="button" data-vai="cmo">
+        <img src="assets/character/solid/cmo-tex-v2.webp" alt="" width="336" height="720">
+        <span class="vai">CMO</span>
+        <span class="ten">Mạnh Chi</span>
+      </button>
+      <button type="button" data-vai="coo">
+        <img src="assets/character/solid/coo-tex-v2.webp" alt="" width="245" height="720">
+        <span class="vai">COO</span>
+        <span class="ten">Bảo Ngọc</span>
+      </button>
+      <button type="button" data-vai="sec">
+        <img src="assets/character/solid/sec-tex-v2.webp" alt="" width="257" height="720">
+        <span class="vai" data-en="Secretary">Thư ký</span>
+        <span class="ten">Gia Hân</span>
+      </button>
+    </div>
+    <p id="bb-fallback" hidden role="alert" data-en="⚠️ This browser cannot show 3D (no WebGL). Use the list below to go straight to a game.">⚠️ Trình duyệt này chưa xem được 3D (không có WebGL). Mời bạn dùng danh sách bên dưới để vào thẳng game.</p>
+  </section>
+
+  <nav id="bb-links" class="clay-card p-4 mt-4" aria-labelledby="bb-links-h">
+    <h2 id="bb-links-h" class="font-display font-extrabold text-base" data-en="Go straight to a game">Đi thẳng tới game</h2>
+    <ul>
+      <li><a href="ben-phu-sa-3d.html">🛶 Bến Phù Sa 3D</a> <span data-gia="mien-phi" data-en="· Free">· Miễn phí</span></li>
+      <li><a href="BizOn Game 3D.html">🏢 Bật Nghiệp 3D</a> <span data-gia="ma-lop" data-en="· Class code">· Cần mã lớp</span></li>
+      <li><a href="Ho Chieu Thuong Hieu 3D.html" data-en="🚢 Brand Passport 3D">🚢 Hộ Chiếu Thương Hiệu 3D</a> <span data-gia="ma-lop" data-en="· Class code">· Cần mã lớp</span></li>
+      <li><a href="lab/ho-chieu-sau-rieng-3d.html" data-en="🌳 Durian Passport 3D">🌳 Hộ Chiếu Sầu Riêng 3D</a> <span data-gia="ma-lop" data-en="· Class code">· Cần mã lớp</span></li>
+      <li><a href="games.html">🏮 BizOn Arcade</a> <span data-gia="mien-phi" data-en="· Free">· Miễn phí</span></li>
+      <li><a href="hanh-trinh.html" data-en="🧭 The 3-tier journey">🧭 Hành trình 3 bậc</a> <span data-gia="ma-lop" data-en="· Class code">· Cần mã lớp</span></li>
+    </ul>
+  </nav>
+
+  <section id="bb-stage" tabindex="-1" aria-label="Bến BizOn 3D" data-en-aria="BizOn Wharf 3D">
+    <canvas id="bb-canvas"></canvas>
+    <div id="bb-labels" aria-hidden="true"></div>
+    <div id="bb-tag" aria-hidden="true"></div>
+    <button type="button" id="bb-exit" data-en="✕ Exit">✕ Thoát</button>
+    <div id="bb-nut-phai">
+      <button type="button" id="bb-chay" aria-pressed="false" aria-label="Luôn chạy" data-en-aria="Always run" title="Luôn chạy" data-en-title="Always run"><span aria-hidden="true">🚶</span></button>
+      <button type="button" id="bb-goc" aria-pressed="false" aria-label="Nhìn từ trên" data-en-aria="Top view" title="Nhìn từ trên" data-en-title="Top view"><span aria-hidden="true">🎥</span></button>
+    </div>
+    <button type="button" id="bb-am" aria-pressed="true" aria-label="Tiếng bến sông" data-en-aria="River sounds" title="Tiếng bến sông: bước chân, gió, chim hót" data-en-title="River sounds: footsteps, wind, birdsong"><span aria-hidden="true">🔊</span></button>
+    <button type="button" id="bb-mh-chip" hidden>🎵</button>
+    <button type="button" id="bb-toan" aria-pressed="false" aria-label="Toàn cảnh" data-en-aria="Overview" title="Toàn cảnh: nhìn cả bến từ trên cao" data-en-title="Overview: see the whole wharf from above"><span aria-hidden="true">🗺️</span></button>
+    <p id="bb-hint" data-en="Drag to walk · go close, press “Enter”">Kéo cần để đi · tới gần rồi bấm «Vào»</p>
+    <div id="bb-cot">
+      <section id="bb-nv" aria-label="Nhiệm vụ" data-en-aria="Quest"></section>
+      <p id="bb-note" role="status" aria-live="polite" hidden></p>
+    </div>
+    <div id="bb-dlg" role="dialog" aria-modal="true" aria-labelledby="bb-dlg-name">
+      <div id="bb-dlg-box">
+        <button type="button" id="bb-dlg-close" aria-label="Đóng" data-en-aria="Close">✕</button>
+        <img id="bb-dlg-avatar" src="assets/character/lumina-ao-dai-wave.webp" alt="" width="44" height="44">
+        <p id="bb-dlg-name"></p>
+        <p id="bb-dlg-text"></p>
+        <div id="bb-dlg-chon" role="group" aria-labelledby="bb-dlg-text" hidden></div>
+        <p id="bb-dlg-phan" aria-live="polite" hidden></p>
+        <div class="row">
+          <a id="bb-dlg-cta" href="hanh-trinh.html" hidden>🧭</a>
+          <button type="button" id="bb-dlg-next">Tiếp tục ▸</button>
+        </div>
+      </div>
+    </div>
+    <div id="bb-mh" role="dialog" aria-modal="true" aria-labelledby="bb-mh-ten" hidden>
+      <div id="bb-mh-box">
+        <button type="button" id="bb-mh-dong" aria-label="Đóng">✕</button>
+        <h2 id="bb-mh-ten">🎵 Máy hát</h2>
+        <p id="bb-mh-dang" aria-live="polite"></p>
+        <div class="row"><button type="button" id="bb-mh-ke">⏭ Bài kế</button><button type="button" id="bb-mh-dung">⏹ Dừng nhạc</button></div>
+        <div id="bb-mh-ds"></div>
+      </div>
+    </div>
+    <div id="bb-fade"></div>
+  </section>
+
+  <p class="text-[11px] text-deep-teal/60 mt-4" data-en-html="The characters are rigged 3D models built from BizOn’s own clay art; the wharf is drawn in code with &lt;a href=&quot;https://threejs.org&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;font-bold text-primary&quot;&gt;three.js&lt;/a&gt; (MIT licence) and runs in the browser with nothing to install. Nothing is sent to a server.">Nhân vật là mô hình 3D có xương dựng từ chính tranh đất sét của BizOn; bến sông vẽ bằng mã với <a href="https://threejs.org" target="_blank" rel="noopener" class="font-bold text-primary">three.js</a> (giấy phép MIT), chạy thẳng trong trình duyệt, không cần cài đặt. Trang không gửi gì lên máy chủ.</p>
+</main>
+
+<script src="js/clay-light.js"></script>
+<script src="js/di-chuyen-3d.js"></script>
+<script type="module" src="js/ben-bizon.js"></script>
+<script src="js/site-dock.js" defer></script>
+<script src="js/bizon-clay-bridge.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+
+<script src="js/bizon-clay-i18n.js"></script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>

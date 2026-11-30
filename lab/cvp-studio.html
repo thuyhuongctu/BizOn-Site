@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- SEO/PWA: canonical, Open Graph, cài thành ứng dụng -->
+<link rel="canonical" href="https://bizonland.com/lab/cvp-studio.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/lab/cvp-studio.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/lab/cvp-studio.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/lab/cvp-studio.html">
+<meta property="og:url" content="https://bizonland.com/lab/cvp-studio.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CVP Lab">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="../js/bizon-lang.js"></script>
+<link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVP Lab</title>
+<meta name="description" content="CVP Lab – workshop Chi phí – Sản lượng – Lợi nhuận: đồ thị CVP, điểm hòa vốn, lợi nhuận mục tiêu, biên an toàn và 6 thử thách đua nhóm.">
+<!-- Phông tự host (không Google Fonts CDN) để chạy offline & hợp CSP như phần còn lại của BizOn.
+     Mockup dùng Baloo 2 / Nunito → thay bằng Plus Jakarta Sans (đủ tiếng Việt) giống CMR Lab; IBM Plex Mono cho công thức. -->
+<style>
+@font-face{font-family:'Plus Jakarta Sans';font-weight:400 800;font-display:swap;src:url(../assets/fonts/PlusJakartaSans-var-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:400 800;font-display:swap;src:url(../assets/fonts/PlusJakartaSans-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'JetBrains Mono';font-weight:400 500;font-display:swap;src:url(../assets/fonts/IBMPlexMono-400-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'JetBrains Mono';font-weight:400 500;font-display:swap;src:url(../assets/fonts/IBMPlexMono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--ink:#1F2A44;--page:#F4F1EA;--card:#FBF9F4;--field:#ECE7DC;--track:#E9E4D8;--chartbg:#F1EEE6;--muted:#5F6675;--muted2:#4F5768;--muted3:#48505F;--off:#B9B5AC;--burg:#8C2F39;--burg-d:#6B1F28;--gold:#C9A24A;--gold-d:#6E5520;--blue:#3E5C8A;--blue-d:#2A4268;--slate:#5B6C9A;--plum:#7E5E77;--copper:#A8703A;--sage:#8FAF98;--green:#3F6E52;--peri:#A9B4CF;--mist:#E4E8F1;--sand:#F3EAD3;--clay:0 26px 40px -22px rgba(31,42,68,.4),inset 0 -8px 16px rgba(0,0,0,.05),inset 0 8px 16px rgba(255,255,255,.9);--clay-s:0 22px 30px -18px rgba(31,42,68,.4),inset 0 6px 12px rgba(255,255,255,.9);--well:inset 0 4px 10px rgba(31,42,68,.18),inset 0 -2px 6px rgba(255,255,255,.9)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+a{color:var(--burg);text-decoration:none;font-weight:700}
+a:hover{color:var(--burg-d);text-decoration:underline}
+[hidden]{display:none!important}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1440px;margin:0 auto;padding:28px 48px 30px}
+.m-only{display:none}
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--card);border-radius:999px;padding:12px 14px;box-shadow:0 14px 24px -12px rgba(31,42,68,.3),inset 0 -5px 10px rgba(0,0,0,.06),inset 0 5px 10px rgba(255,255,255,.9)}
+.nav-l,.nav-r,.brand{display:flex;align-items:center}
+.nav-l{gap:22px;min-width:0}
+.brand{gap:12px}
+.nav-r{gap:14px}
+.logo{width:46px;height:46px;border-radius:16px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:23px;box-shadow:0 8px 14px -6px rgba(30,45,80,.6),inset 0 -5px 8px rgba(10,20,50,.3),inset 0 5px 8px rgba(210,220,240,.7)}
+.wink{display:none;width:42px;height:42px;object-fit:contain;mix-blend-mode:multiply}
+.ttl{font-weight:800;font-size:21px;line-height:1.05;white-space:nowrap}
+.sub{font-size:12px;color:var(--muted);font-weight:700}
+.back{font-size:14px;color:var(--muted)}
+.seg{display:flex;gap:4px;background:var(--track);border-radius:999px;padding:4px;box-shadow:inset 0 3px 8px rgba(31,42,68,.18)}
+.seg button{padding:6px 14px;border-radius:999px;font-weight:800;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 4px 8px -3px rgba(31,42,68,.4)}
+.lang1{display:none;min-width:44px;min-height:36px;border-radius:999px;background:var(--track);font-weight:800;font-size:12px;box-shadow:inset 0 3px 6px rgba(31,42,68,.18)}
+.xp-pill{display:flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);border-radius:999px;padding:6px 18px 6px 6px;font-weight:800;font-size:17px;white-space:nowrap;box-shadow:0 10px 16px -8px rgba(110,85,30,.6),inset 0 -5px 8px rgba(110,85,30,.25),inset 0 5px 8px rgba(250,240,215,.8)}
+.tbadge{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;box-shadow:inset 0 -4px 6px rgba(0,0,0,.18),inset 0 4px 6px rgba(255,255,255,.5)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 240px 440px;gap:36px;align-items:center;padding:64px 0 48px}
+.hero-txt{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0}
+.eyebrow{background:var(--card);border-radius:999px;padding:6px 16px;font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--blue);box-shadow:0 8px 14px -8px rgba(31,42,68,.3),inset 0 3px 6px rgba(255,255,255,.9)}
+h1{font-size:72px;line-height:.98;letter-spacing:-.025em;font-weight:800;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--blue);text-shadow:0 6px 0 var(--blue-d),0 14px 22px rgba(30,45,80,.35)}
+.intro{font-size:19px;line-height:1.5;color:var(--muted2);max-width:620px;margin:0;font-weight:600;text-wrap:pretty}
+.hero-dragon{width:280px;height:280px;justify-self:center;object-fit:contain;mix-blend-mode:multiply}
+.team-card{border-radius:36px;padding:28px;display:flex;flex-direction:column;gap:20px;box-shadow:0 26px 40px -18px rgba(31,42,68,.55),inset 0 -10px 18px rgba(0,0,0,.18),inset 0 10px 18px rgba(255,255,255,.45);transition:background .3s}
+.tc-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.tc-name{font-weight:800;font-size:14px;letter-spacing:.1em;opacity:.9}
+.tc-level{font-weight:800;font-size:32px;line-height:1.05;letter-spacing:-.01em}
+.lvl-coin{flex:none;width:78px;height:78px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 10px 16px -6px rgba(0,0,0,.3),inset 0 -6px 10px rgba(110,85,30,.3),inset 0 6px 10px rgba(250,240,215,.9)}
+.lvl-coin small{font-size:11px;font-weight:800}
+.lvl-coin b{font-size:32px;font-weight:800}
+.xp-row{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:8px}
+.xp-bar{height:22px;border-radius:999px;background:rgba(0,0,0,.18);padding:3px;box-shadow:inset 0 4px 8px rgba(0,0,0,.25)}
+.xp-bar i{display:block;height:100%;border-radius:999px;background:var(--gold);transition:width .6s;box-shadow:inset 0 -3px 5px rgba(110,85,30,.35),inset 0 3px 5px rgba(250,240,215,.9)}
+.bd-t{font-weight:700;font-size:14px;margin-bottom:10px}
+.badges{display:flex;gap:12px}
+.bdg{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;transition:all .3s}
+.bdg.on{background:var(--gold);color:var(--ink);box-shadow:0 8px 12px -5px rgba(0,0,0,.35),inset 0 -5px 8px rgba(110,85,30,.35),inset 0 5px 8px rgba(250,240,215,.9)}
+.bdg.off{background:rgba(0,0,0,.14);color:rgba(255,255,255,.75);box-shadow:inset 0 4px 8px rgba(0,0,0,.2)}
+/* section heads */
+.sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.sh h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.01em}
+.sh p{margin:0;font-size:15px;color:var(--muted);font-weight:600}
+.picker{padding-bottom:48px}
+.teams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.team-tile{height:104px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;outline-offset:5px;transition:transform .2s;box-shadow:0 16px 22px -12px rgba(31,42,68,.5),inset 0 -8px 12px rgba(0,0,0,.16),inset 0 8px 12px rgba(255,255,255,.5)}
+.team-tile:hover{transform:translateY(-6px)}
+.team-tile.on{transform:translateY(-6px);outline:4px solid var(--ink)}
+.team-tile b{font-weight:800;font-size:32px;line-height:1}
+.team-tile b i{font-style:normal}
+.team-tile span{font-weight:800;font-size:12px;opacity:.9}
+/* cards */
+.main{display:grid;grid-template-columns:420px minmax(0,1fr);gap:28px;align-items:start;padding-bottom:48px}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.col-r{gap:28px}
+.card{background:var(--card);border-radius:36px;padding:30px;box-shadow:var(--clay);min-width:0}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ch h2,.ch h3{margin:0;font-weight:800;font-size:24px;letter-spacing:-.01em}
+.ch h3{font-size:21px}
+.pill{flex:none;font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px;color:#fff;white-space:nowrap}
+.biz{display:flex;flex-direction:column;gap:16px}
+.fields{display:flex;flex-direction:column;gap:16px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:800}
+.fld label .u{color:var(--muted);font-weight:700;white-space:nowrap}
+.fld .short{display:none}
+.inp{width:100%;font-weight:800;font-size:21px;color:var(--ink);padding:11px 18px;border:none;border-radius:20px;background:var(--field);box-shadow:var(--well);outline:none;font-variant-numeric:tabular-nums}
+.inp.txt{font-weight:700;font-size:17px;padding:14px 18px}
+.inp:focus{box-shadow:var(--well),0 0 0 3px rgba(62,92,138,.4)}
+.inp[aria-invalid="true"]{box-shadow:var(--well),0 0 0 3px rgba(140,47,57,.55)}
+.err{font-size:13px;font-weight:700;color:var(--burg)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:22px;background:var(--field);box-shadow:inset 0 4px 10px rgba(31,42,68,.12)}
+.sw .sw-t{display:flex;flex-direction:column;gap:2px}
+.sw .sw-t b{font-size:14px;font-weight:800}
+.sw .sw-t small{font-size:13px;color:var(--muted);font-weight:600}
+.sw .tT{display:none}
+.track{flex:none;width:64px;height:36px;border-radius:999px;background:var(--off);padding:4px;display:flex;justify-content:flex-start;box-shadow:inset 0 4px 8px rgba(0,0,0,.2);transition:background .2s}
+.track i{width:28px;height:28px;border-radius:50%;background:var(--card);box-shadow:0 3px 6px rgba(0,0,0,.25)}
+.on>.track,.track.on{background:var(--green);justify-content:flex-end}
+.btn{margin-top:6px;width:100%;background:var(--burg);color:#fff;border-radius:24px;padding:18px;display:flex;justify-content:center;align-items:center;gap:12px;font-weight:800;font-size:19px;box-shadow:0 14px 22px -10px rgba(110,30,40,.7),inset 0 -7px 10px rgba(60,10,20,.3),inset 0 7px 10px rgba(240,205,205,.7);transition:transform .1s}
+.btn:active:not(:disabled){transform:scale(.97) translateY(3px)}
+.btn:disabled{opacity:.55}
+.btn.done:disabled{opacity:1}
+.btn .tag{background:var(--gold);color:var(--ink);border-radius:999px;padding:0 12px;font-size:15px}
+.traps{background:var(--sand);border-radius:32px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 30px -20px rgba(110,85,30,.5),inset 0 6px 12px rgba(255,255,255,.7)}
+.traps h3{margin:0;font-size:21px;font-weight:800}
+.trap{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.trap b{width:34px;height:34px;border-radius:12px;background:var(--copper);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;box-shadow:inset 0 -3px 5px rgba(0,0,0,.18),inset 0 3px 5px rgba(255,255,255,.4)}
+.trap p{margin:0;font-size:15px;line-height:1.5;font-weight:600;color:var(--muted3);text-wrap:pretty}
+/* chart */
+.chartcard{display:flex;flex-direction:column;gap:16px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--muted3)}
+.legend span{display:flex;align-items:center;gap:6px}
+.lg{width:18px;height:4px;border-radius:2px}
+.lg.dash{height:0;border-top:3px dashed var(--copper)}
+.lg.dot{height:0;border-top:3px dotted var(--green)}
+.lg.bep{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--ink)}
+.chartbox{background:var(--chartbg);border-radius:26px;padding:12px;box-shadow:inset 0 5px 12px rgba(31,42,68,.14)}
+.chartbox svg{display:block;width:100%;height:auto}
+.chart-empty{height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;font-weight:700;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.metrics.m-only{display:none}
+.metric{border-radius:26px;padding:18px 18px;display:flex;flex-direction:column;min-width:0}
+.metric small{font-weight:800;font-size:13px}
+.metric b{font-weight:800;font-size:27px;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.metric b.sm{font-size:22px}
+.metric span{font-weight:700;font-size:13px}
+.m-cm{background:var(--sage);box-shadow:0 16px 22px -14px rgba(50,80,60,.6),inset 0 -6px 10px rgba(20,50,30,.18),inset 0 6px 10px rgba(255,255,255,.6)}
+.m-cmr{background:var(--burg);color:#fff;box-shadow:0 16px 22px -14px rgba(110,30,40,.7),inset 0 -6px 10px rgba(60,10,20,.3),inset 0 6px 10px rgba(240,205,205,.6)}
+.m-q{background:var(--peri);box-shadow:0 16px 22px -14px rgba(50,60,110,.6),inset 0 -6px 10px rgba(30,40,90,.2),inset 0 6px 10px rgba(255,255,255,.6)}
+.m-tr{background:var(--gold);box-shadow:0 16px 22px -14px rgba(110,85,30,.6),inset 0 -6px 10px rgba(110,85,30,.25),inset 0 6px 10px rgba(250,240,215,.8)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.duo .card{border-radius:32px;padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--clay-s)}
+.big{font-weight:800;font-size:42px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big small{font-size:17px;color:var(--muted);letter-spacing:0}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:14px;font-weight:700;color:var(--muted3)}
+.kv b{font-weight:800;color:var(--ink);text-align:right}
+.fchip{font-size:13px;font-weight:700;color:var(--muted);background:var(--field);border-radius:14px;padding:8px 12px}
+#tgtBody,#mosBody{display:flex;flex-direction:column;gap:10px}
+#mosBody{gap:12px}
+#relCtl{display:flex;flex-direction:column;gap:12px}
+.empty-t{font-size:15px;font-weight:600;color:var(--muted);margin:0}
+.mosbar{height:26px;border-radius:999px;background:var(--track);padding:4px;box-shadow:inset 0 4px 8px rgba(31,42,68,.2)}
+.mosbar i{display:block;height:100%;border-radius:999px;transition:width .6s;box-shadow:inset 0 -3px 5px rgba(0,0,0,.2),inset 0 3px 5px rgba(255,255,255,.4)}
+.moslab{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted)}
+/* explain */
+.explain{background:var(--mist);border-radius:36px;padding:30px 36px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;align-items:center;margin-bottom:56px;box-shadow:0 22px 30px -18px rgba(31,42,68,.4),inset 0 -8px 14px rgba(0,0,0,.05),inset 0 8px 14px rgba(255,255,255,.7)}
+.explain img{width:180px;height:180px;object-fit:contain;mix-blend-mode:multiply}
+.explain .sh{margin-bottom:14px}
+.explain .sh h2{font-size:32px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.st{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.st b{width:30px;height:30px;border-radius:10px;background:var(--slate);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.st p{margin:0;font-size:16px;line-height:1.5;font-weight:600;color:#38404F;text-wrap:pretty}
+/* challenges */
+.row-c{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;padding-bottom:56px;align-items:start}
+.chal-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.chal-h h2{margin:0;font-size:40px;font-weight:800;letter-spacing:-.02em}
+.chal-h h2 .cnt{color:var(--muted);font-size:26px}
+.chals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.chal{background:var(--card);border-radius:30px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--clay-s);transition:opacity .3s}
+.chal-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.chal .q{margin:0;font-weight:800;font-size:16px;line-height:1.4;text-wrap:pretty}
+.ctag{flex:none;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto}
+.opt{border-radius:18px;padding:12px 6px;text-align:center;font-weight:800;font-size:15px;line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;box-shadow:0 10px 16px -10px rgba(31,42,68,.5),inset 0 -5px 8px rgba(0,0,0,.1),inset 0 5px 8px rgba(255,255,255,.7);transition:transform .15s}
+.opt:hover:not(:disabled){transform:translateY(-3px)}
+.opt:disabled{cursor:default}
+.board{background:var(--ink);color:var(--card);border-radius:36px;padding:28px;display:flex;flex-direction:column;gap:12px;margin-top:80px;box-shadow:0 26px 40px -20px rgba(31,42,68,.7),inset 0 -8px 16px rgba(0,0,0,.3),inset 0 8px 16px rgba(255,255,255,.12)}
+.board h2{margin:0;font-size:26px;font-weight:800}
+.board .short{display:none}
+.brow{display:grid;grid-template-columns:40px minmax(0,1fr) 72px;gap:12px;align-items:center;padding:8px 10px;border-radius:20px}
+.brow.me{background:rgba(255,255,255,.12)}
+.rank{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px}
+.bname{font-size:14px;font-weight:800}
+.bbar{height:10px;background:rgba(255,255,255,.1);border-radius:999px;margin-top:6px}
+.bbar i{display:block;height:100%;border-radius:999px;transition:width .6s}
+.bxp{font-weight:800;font-size:15px;text-align:right;white-space:nowrap}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;padding:22px 0 0;font-size:14px;color:var(--muted);font-weight:700}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{white-space:nowrap}
+.tabbar{display:none}
+/* modal & toast */
+.scrim{position:fixed;inset:0;background:rgba(31,42,68,.5);display:grid;place-items:center;z-index:50;padding:20px;overflow:auto}
+.modal{width:440px;max-width:100%;margin-top:110px;background:var(--card);border-radius:44px;padding:40px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;box-shadow:0 40px 60px -20px rgba(0,0,0,.5),inset 0 10px 18px #fff}
+.modal .dimg{width:220px;height:200px;margin-top:-110px}
+.modal .dimg img{width:220px;height:220px;object-fit:contain;mix-blend-mode:multiply}
+.modal .lvlc{width:120px;height:120px;border-radius:50%;background:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 18px 26px -10px rgba(110,85,30,.7),inset 0 -10px 14px rgba(110,85,30,.35),inset 0 10px 14px rgba(250,240,215,.9)}
+.modal .lvlc small{font-weight:800;font-size:14px}
+.modal .lvlc b{font-weight:800;font-size:54px}
+.modal h2{margin:0;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.02em}
+.modal p{margin:0;font-size:16px;font-weight:700;color:var(--muted2)}
+.modal .gain{font-weight:800;font-size:26px;color:var(--burg)}
+.modal .btn{width:auto;padding:14px 44px;margin-top:0}
+.toast{position:fixed;right:48px;top:110px;z-index:60;background:var(--sage);border-radius:24px;padding:14px 22px;display:flex;gap:12px;align-items:center;font-weight:800;font-size:17px;box-shadow:0 18px 26px -12px rgba(50,80,60,.7),inset 0 6px 10px rgba(255,255,255,.6)}
+.toast span{background:var(--gold);padding:0 10px;border-radius:999px}
+/* teacher */
+.teacher{background:var(--ink);color:var(--card);min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:40px;padding:56px 64px}
+.t-left{display:flex;flex-direction:column;gap:32px;min-width:0}
+.t-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.t-id{display:flex;align-items:center;gap:28px}
+.t-boat{width:170px;height:170px;border-radius:50%;background:var(--card);overflow:hidden;flex:none;box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
+.t-boat img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.t-kick{font-weight:800;font-size:22px;letter-spacing:.1em;color:var(--gold)}
+.t-title{font-size:80px;line-height:.95;font-weight:800;letter-spacing:-.025em;margin:6px 0 0}
+.tstats{display:flex;gap:20px}
+.tstat{background:rgba(255,255,255,.08);border-radius:28px;padding:18px 26px}
+.tstat small{display:block;font-weight:800;font-size:20px;color:#C3C8D4}
+.tstat b{display:block;font-weight:800;font-size:50px;line-height:1.05}
+.tcols{flex:1;min-height:420px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px;align-items:end;background:rgba(255,255,255,.05);border-radius:40px;padding:36px 44px 28px;box-shadow:inset 0 10px 24px rgba(0,0,0,.3)}
+.tc{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:14px;min-width:0}
+.tc .v{font-weight:800;font-size:38px}
+.tc .bw{flex:1;min-height:0;width:100%;position:relative}
+.tc .bw i{position:absolute;left:0;right:0;bottom:0;border-radius:34px 34px 20px 20px;transition:height .6s;box-shadow:0 20px 30px -14px rgba(0,0,0,.6),inset 0 -12px 18px rgba(0,0,0,.2),inset 0 12px 18px rgba(255,255,255,.45)}
+.tc .tn{display:flex;align-items:center;gap:10px;font-weight:800;font-size:34px}
+.tc .tn span{width:20px;height:20px;border-radius:50%}
+.t-right{display:flex;flex-direction:column;gap:22px}
+.tcard{background:var(--card);color:var(--ink);border-radius:40px;padding:28px;display:flex;flex-direction:column;gap:12px;box-shadow:0 26px 40px -20px rgba(0,0,0,.6),inset 0 8px 16px #fff}
+.tcard h2{margin:0 0 4px;font-weight:800;font-size:32px}
+.rel{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;padding:10px 12px 10px 20px;border-radius:24px;background:var(--field);box-shadow:inset 0 4px 10px rgba(31,42,68,.15);font-weight:800;font-size:22px}
+.rel .track{width:80px;height:44px;padding:5px}
+.rel .track i{width:34px;height:34px}
+.rel.on .track{background:var(--sage)}
+.award{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.award button{height:88px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.05;box-shadow:0 12px 18px -10px rgba(31,42,68,.6),inset 0 -6px 10px rgba(0,0,0,.16),inset 0 6px 10px rgba(255,255,255,.5);transition:transform .1s}
+.award button:active{transform:scale(.94)}
+.award b{font-size:28px}
+.award span{font-size:20px}
+.reset{width:100%;text-align:center;padding:18px;border-radius:30px;background:rgba(255,255,255,.08);color:var(--card);font-weight:800;font-size:24px}
+.t-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.t-foot a{color:#C3C8D4;font-size:15px}
+.teacher .seg{background:rgba(255,255,255,.1)}
+.teacher .seg button{color:#C3C8D4}
+.teacher .seg button.on{color:var(--ink)}
+/* responsive */
+@media (max-width: 1240px){
+  .hero{grid-template-columns:minmax(0,1fr) 200px}
+  .hero-dragon{width:200px;height:200px}
+  .team-card{grid-column:1/-1}
+  .main{grid-template-columns:minmax(0,1fr)}
+  .row-c{grid-template-columns:minmax(0,1fr)}
+  .board{margin-top:0}
+  .teacher{grid-template-columns:minmax(0,1fr);padding:40px 32px}
+  .tcols{min-height:380px}
+}
+@media (max-width: 900px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo,.chals,.story{grid-template-columns:minmax(0,1fr)}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-dragon{display:none}
+  h1{font-size:52px}
+}
+@media (max-width: 720px){
+  .wrap{padding:16px 16px 116px}
+  .wrap>*{min-width:0}
+  .nav{background:none;box-shadow:none;padding:2px 0 6px;border-radius:0}
+  .logo,.sub,.back,.nav .seg{display:none}
+  .wink{display:block}
+  .brand{gap:6px}
+  .ttl{font-size:20px}
+  .nav-r{gap:8px}
+  .lang1{display:block}
+  .xp-pill{font-size:15px;gap:8px;padding:4px 12px 4px 4px;box-shadow:inset 0 -4px 6px rgba(110,85,30,.25),inset 0 4px 6px rgba(250,240,215,.8)}
+  .tbadge{width:28px;height:28px;font-size:13px}
+  [data-tab]{display:none!important}
+  .hero[data-tab].on{display:block!important;padding:8px 0 16px}
+  .chartcard[data-tab].on,.biz[data-tab].on,.chal-wrap[data-tab].on,.board[data-tab].on{display:flex!important}
+  .picker[data-tab].on,.duo[data-tab].on,.explain[data-tab].on,.metrics[data-tab].on{display:grid!important}
+  .m-only.metrics[data-tab].on{display:grid!important}
+  .eyebrow,.intro,.team-card,.d-only{display:none!important}
+  h1{font-size:34px;line-height:1;letter-spacing:-.02em}
+  h1 em{text-shadow:none}
+  .picker{padding-bottom:16px}
+  .picker .sh{display:none}
+  .teams{gap:8px}
+  .team-tile{height:52px;border-radius:18px;outline-offset:3px;box-shadow:0 10px 14px -8px rgba(31,42,68,.5),inset 0 -5px 8px rgba(0,0,0,.15),inset 0 5px 8px rgba(255,255,255,.5)}
+  .team-tile.on,.team-tile:hover{transform:none}
+  .team-tile b{font-size:18px}
+  .team-tile b i,.team-tile span{display:none}
+  .main{gap:16px;padding-bottom:16px}
+  .col,.col-r{gap:16px}
+  .card{border-radius:30px;padding:20px}
+  .biz{gap:12px}
+  .biz .ch h2{font-size:20px}
+  .biz .ch .pill{font-size:11px;padding:4px 10px}
+  .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .fld{gap:4px}
+  #fName{display:none}
+  #fR,#swTax,#fTax{grid-column:1/-1}
+  #fR{order:5}#swTax{order:6}#fTax{order:7}
+  #vErr{grid-column:1/-1}
+  .fld label{font-size:12px}
+  .fld label .long,.fld label .u{display:none}
+  .fld label .short{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .inp{font-size:18px;padding:10px 12px;border-radius:16px;box-shadow:inset 0 3px 8px rgba(31,42,68,.18)}
+  .sw{background:none;box-shadow:none;padding:0;min-height:44px;gap:10px}
+  .sw .sw-t b{font-size:13px}
+  .sw .sw-t small{display:none}
+  .sw .tT{display:inline}
+  .sw .track{width:56px;height:32px}
+  .sw .track i{width:24px;height:24px}
+  .btn{border-radius:20px;padding:14px;font-size:17px;margin-top:0}
+  .btn .tag{background:none;color:inherit;padding:0;font-size:17px}
+  .btn .tag::before{content:'· '}
+  .m-only{display:grid}
+  .metrics{gap:10px}
+  .metric{border-radius:22px;padding:12px 14px}
+  .metric small{font-size:11px}
+  .metric b,.metric b.sm{font-size:20px}
+  .metric span{display:none}
+  .chartcard{background:none;box-shadow:none;padding:0;gap:12px}
+  .chartcard .ch h2{font-size:28px}
+  .chartcard .ch .pill{display:none}
+  .chartbox{background:var(--card);border-radius:24px;padding:10px;box-shadow:inset 0 4px 10px rgba(31,42,68,.12)}
+  .chart-empty{height:160px}
+  .legend{font-size:12px;gap:12px}
+  .duo{gap:14px}
+  .duo .card{border-radius:26px;padding:18px;gap:8px;box-shadow:0 14px 20px -14px rgba(31,42,68,.4),inset 0 6px 10px rgba(255,255,255,.9)}
+  .duo .ch h3{font-size:18px}
+  .duo .ch .pill{font-size:11px;padding:4px 10px}
+  #tgtBody{gap:6px}#mosBody{gap:8px}
+  .big{font-size:30px}
+  .big small{font-size:14px}
+  .kv{font-size:13px}
+  .fchip{font-size:12px;background:none;padding:0}
+  .mosbar{height:18px;padding:3px}
+  .explain{border-radius:26px;padding:18px;gap:10px;margin:16px 0}
+  .explain img,.explain .sh p{display:none}
+  .explain .sh{margin-bottom:8px}
+  .explain .sh h2{font-size:18px}
+  .story{gap:10px}
+  .st{display:block}
+  .st b{display:inline;background:none;color:inherit;font-size:14px;width:auto;height:auto}
+  .st b::after{content:'. '}
+  .st p{display:inline;font-size:14px}
+  .row-c{gap:16px;padding-bottom:16px}
+  .chal-wrap{flex-direction:column}
+  .chal-h{margin-bottom:14px}
+  .chal-h h2{font-size:28px}
+  .chal-h h2 .cnt{font-size:19px}
+  .chal-h .pill{display:none}
+  .chals{gap:14px}
+  .chal{border-radius:26px;padding:18px;gap:12px;box-shadow:0 14px 20px -14px rgba(31,42,68,.4),inset 0 6px 10px rgba(255,255,255,.9)}
+  .chal .q{font-size:15px}
+  .chal-top{display:contents}
+  .ctag{order:3;background:none!important;color:var(--tagc)!important;padding:0;font-size:12px;white-space:normal}
+  .opts{gap:8px}
+  .opt{min-height:44px;border-radius:16px;padding:4px;font-size:14px;line-height:1.15;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 12px -8px rgba(31,42,68,.5),inset 0 -4px 6px rgba(0,0,0,.1),inset 0 4px 6px rgba(255,255,255,.7)}
+  .board{background:none;color:var(--ink);box-shadow:none;padding:0;border-radius:0;gap:10px}
+  .board h2{font-size:28px}
+  .board h2 .long{display:none}
+  .board h2 .short{display:inline}
+  .brow{grid-template-columns:38px minmax(0,1fr) 64px;gap:10px;padding:10px;background:var(--card);box-shadow:inset 0 4px 8px rgba(255,255,255,.8)}
+  .brow.me{background:var(--mist)}
+  .bbar{display:none}
+  footer{font-size:13px;padding-top:8px}
+  .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;position:fixed;left:14px;right:14px;bottom:18px;z-index:40;background:var(--ink);border-radius:30px;padding:6px;box-shadow:0 16px 24px -10px rgba(31,42,68,.7)}
+  .tabbar button{min-height:48px;border-radius:24px;font-weight:800;font-size:12px;color:#C3C8D4}
+  .tabbar button.on{background:var(--blue);color:#fff;box-shadow:inset 0 -4px 6px rgba(10,20,50,.3),inset 0 4px 6px rgba(210,220,240,.6)}
+  .toast{right:16px;top:72px}
+  .modal{padding:32px 24px 26px;margin-top:100px}
+  .modal h2{font-size:36px}
+  .teacher{padding:24px 16px;gap:24px}
+  .t-boat{width:96px;height:96px}
+  .t-id{gap:16px}
+  .t-kick{font-size:14px}
+  .t-title{font-size:44px}
+  .tstats{width:100%}
+  .tstat{flex:1;padding:14px 16px}
+  .tstat small{font-size:13px}
+  .tstat b{font-size:32px}
+  .tcols{min-height:280px;gap:8px;padding:16px 10px;border-radius:28px}
+  .tc .v{font-size:16px}
+  .tc .tn{font-size:16px;gap:4px}
+  .tc .tn span{width:10px;height:10px}
+  .tc .bw i{border-radius:16px 16px 10px 10px}
+  .tcard{border-radius:28px;padding:20px}
+  .tcard h2{font-size:24px}
+  .rel{font-size:16px;padding:8px 10px 8px 14px}
+  .rel .track{width:64px;height:36px;padding:4px}
+  .rel .track i{width:28px;height:28px}
+  .award{gap:8px}
+  .award button{height:64px;border-radius:20px}
+  .award b{font-size:18px}
+  .award span{font-size:15px}
+  .reset{font-size:19px}
+}
+</style>
+<link rel="stylesheet" href="../css/bizon-clay-chrome.css">
+<link rel="stylesheet" href="../css/clay-legacy.css">
+<style>header.nav .seg,header.nav .lang1{display:none}</style>
+<script src="../js/capture-guard.js"></script>
+</head>
+<body>
+<div class="wrap" id="student">
+  <header class="nav">
+    <div class="nav-l">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">B</div>
+        <img class="wink" src="../assets/cvp-lab/dragon-wink.jpg" alt="" width="42" height="42">
+        <div>
+          <div class="ttl">CVP Lab</div>
+          <div class="sub" id="navSub">Workshop CVP &amp; Hòa vốn</div>
+        </div>
+      </div>
+      <a class="back" id="clsLink" href="../lop-hoc.html">← Kịch bản lớp học</a>
+    </div>
+    <div class="nav-r">
+      <div class="seg" role="group" aria-label="Ngôn ngữ / Language">
+        <button type="button" data-act="lang" data-v="vi">VI</button>
+        <button type="button" data-act="lang" data-v="en">EN</button>
+      </div>
+      <button type="button" class="lang1" id="lang1" data-act="langT">EN</button>
+      <div class="xp-pill"><span class="tbadge" id="navBadge">01</span><span id="navXp">70 XP</span></div>
+    </div>
+  </header>
+
+  <section class="hero" data-tab="0">
+    <div class="hero-txt">
+      <span class="eyebrow" id="eyebrow">WORKSHOP CVP · BUỔI ĐÓNG CHƯƠNG 1</span>
+      <h1><span id="hero1">Đọc được</span> <em id="hero2">điểm hòa vốn</em> <span id="hero3">trước khi đặt cược.</span></h1>
+      <p class="intro" id="intro">Nhập số liệu doanh nghiệp của nhóm → xem ngay đồ thị CVP, điểm hòa vốn (BEP), sản lượng để đạt lợi nhuận mục tiêu, và biên an toàn (MoS). Thử nhiều mô hình, mở khóa huy hiệu, đua giữa 5 nhóm.</p>
+    </div>
+    <img class="hero-dragon" id="heroDragon" src="../assets/cvp-lab/dragon-magnifier.jpg" alt="" width="280" height="280">
+    <div class="team-card" id="teamCard">
+      <div class="tc-top">
+        <div>
+          <div class="tc-name" id="tcName">NHÓM T01</div>
+          <div class="tc-level" id="tcLevel">Người học việc</div>
+        </div>
+        <div class="lvl-coin"><small>LVL</small><b id="lvlNo">1</b></div>
+      </div>
+      <div>
+        <div class="xp-row"><span id="xpLbl">Điểm kinh nghiệm</span><span id="xpTxt">70 / 100 XP</span></div>
+        <div class="xp-bar"><i id="xpFill"></i></div>
+      </div>
+      <div>
+        <div class="bd-t" id="bdT">Huy hiệu đạt được</div>
+        <div class="badges" id="badges"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="picker" data-tab="0">
+    <div class="sh"><h2 id="pickTitle">Chọn nhóm của bạn</h2><p id="pickSub">T01 – T05 · mỗi nhóm có XP và huy hiệu riêng.</p></div>
+    <div class="teams" id="teams"></div>
+  </section>
+
+  <div class="main">
+    <div class="col">
+      <section class="card biz" data-tab="0">
+        <div class="ch"><h2 id="bizTitle">Số liệu doanh nghiệp</h2><span class="pill" style="background:var(--slate)" id="step1">BƯỚC 1</span></div>
+        <div class="fields">
+          <div class="fld" id="fName"><label for="inName"><span id="lName">Tên DN / Sản phẩm</span></label><input class="inp txt" id="inName" type="text" autocomplete="off"></div>
+          <div class="fld"><label for="inP"><span class="long" id="lP">Giá bán P</span><span class="short" id="sP">Giá bán P</span><span class="u" id="uP">đ/SP</span></label><input class="inp" id="inP" type="text" inputmode="numeric" autocomplete="off"></div>
+          <div class="fld"><label for="inV"><span class="long" id="lV">Biến phí v</span><span class="short" id="sV">Biến phí v</span><span class="u" id="uV">đ/SP</span></label><input class="inp" id="inV" type="text" inputmode="numeric" autocomplete="off" aria-describedby="vErr"></div>
+          <div class="fld"><label for="inFC"><span class="long" id="lFC">Định phí FC</span><span class="short" id="sFC">Định phí FC</span><span class="u" id="uFC">đ/tháng</span></label><input class="inp" id="inFC" type="text" inputmode="numeric" autocomplete="off"></div>
+          <div class="fld"><label for="inTgt"><span class="long" id="lTgt">LN mục tiêu (tuỳ chọn)</span><span class="short" id="sTgt">LN mục tiêu</span><span class="u" id="uTgt">đ/tháng</span></label><input class="inp" id="inTgt" type="text" inputmode="numeric" autocomplete="off"></div>
+          <div class="err" id="vErr" role="alert" hidden></div>
+          <button type="button" class="sw" id="swTax" role="switch" aria-checked="false" data-act="tax">
+            <span class="sw-t"><b><span id="atL">LN trên là SAU thuế</span><span class="tT" id="atT"> · t 20%</span></b><small id="atH">Bật để quy đổi π ÷ (1 − t)</small></span>
+            <span class="track" aria-hidden="true"><i></i></span>
+          </button>
+          <div class="fld" id="fTax" hidden><label for="inTax"><span class="long" id="lTax">Thuế suất t</span><span class="short" id="sTax">Thuế suất t (%)</span><span class="u">%</span></label><input class="inp" id="inTax" type="text" inputmode="numeric" autocomplete="off"></div>
+          <div class="fld" id="fR"><label for="inR"><span class="long" id="lR">Doanh thu thực/kỳ vọng (cho MoS)</span><span class="short" id="sR">Doanh thu thực R (đ/tháng)</span><span class="u" id="uR">đ/tháng</span></label><input class="inp" id="inR" type="text" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <button class="btn" type="button" id="calc" data-act="calc"><span id="calcL">Tính toán &amp; Nhận XP</span><span class="tag" id="calcTag">+50 XP</span></button>
+      </section>
+      <div class="metrics m-only" id="metricsM" data-tab="0"></div>
+      <section class="traps d-only" id="traps">
+        <h3 id="trapsT">Ba cái bẫy</h3>
+        <div id="trapList"></div>
+      </section>
+    </div>
+
+    <div class="col col-r">
+      <section class="card chartcard" data-tab="1">
+        <div class="ch"><h2 id="chartT">Đồ thị CVP</h2><span class="pill" style="background:var(--blue)" id="step2">BƯỚC 2</span></div>
+        <div class="legend" id="legend"></div>
+        <div class="chartbox" id="chartBox"></div>
+        <div class="metrics d-only" id="metricsD"></div>
+      </section>
+      <div class="duo" data-tab="1">
+        <section class="card">
+          <div class="ch"><h3 id="tgtT">Lợi nhuận mục tiêu</h3><span class="pill" style="background:var(--plum)" id="step3">BƯỚC 3</span></div>
+          <div id="tgtBody"></div>
+        </section>
+        <section class="card">
+          <div class="ch"><h3 id="mosT">Biên an toàn (MoS)</h3><span class="pill" id="mosZone">—</span></div>
+          <div id="mosBody"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section class="explain" data-tab="1">
+    <img src="../assets/cvp-lab/dragon-scroll.jpg" alt="" width="180" height="180">
+    <div>
+      <div class="sh"><h2 id="explainT">Diễn giải bằng lời</h2><p id="explainSub">Hiểu, không chỉ tính</p></div>
+      <div class="story" id="story"></div>
+    </div>
+  </section>
+
+  <div class="row-c">
+    <section class="chal-wrap" data-tab="2">
+      <div class="chal-h"><h2><span id="chalT">Thử thách</span> <span class="cnt" id="solved">0/6</span></h2><span class="pill" style="background:var(--plum)" id="step4">BƯỚC 4</span></div>
+      <div class="chals" id="chals"></div>
+    </section>
+    <section class="board" data-tab="3">
+      <h2><span class="long" id="boardT">Bảng xếp hạng lớp</span><span class="short" id="boardS">Xếp hạng</span></h2>
+      <div id="boardRows"></div>
+    </section>
+  </div>
+
+  <footer>
+    <span>CVP Lab · ©2026 | PhD Candidate Do Thuy Huong</span>
+    <nav aria-label="Liên kết">
+      <a href="cmr-lab.html" id="cmrLink">← CMR Lab</a>
+      <a href="bo-do-tien-quyet.html" id="mapLink">Bản đồ tiên quyết</a>
+      <a href="../universe.html" id="uniLink">Vũ trụ →</a>
+    </nav>
+  </footer>
+
+  <nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
+</div>
+
+<section class="teacher" id="teacher" hidden>
+  <div class="t-left">
+    <div class="t-head">
+      <div class="t-id">
+        <div class="t-boat"><img src="../assets/cvp-lab/dragon-boat.jpg" alt="" width="170" height="170"></div>
+        <div>
+          <div class="t-kick" id="tClass">CVP LAB · MÀN HÌNH LỚP</div>
+          <h2 class="t-title" id="tRace">Đua nhóm</h2>
+        </div>
+      </div>
+      <div class="tstats">
+        <div class="tstat"><small id="tTotalL">Tổng XP</small><b id="tTotal">475</b></div>
+        <div class="tstat"><small id="tLiveL">Thử thách đang mở</small><b id="tLive">3 / 6</b></div>
+      </div>
+    </div>
+    <div class="tcols" id="tcols"></div>
+  </div>
+  <div class="t-right">
+    <div class="tcard">
+      <h2 id="tRel">Mở thử thách</h2>
+      <div id="relCtl"></div>
+    </div>
+    <div class="tcard">
+      <h2 id="tAward">Thưởng XP</h2>
+      <div class="award" id="awardCtl"></div>
+    </div>
+    <button class="reset" type="button" id="tReset" data-act="reset">Đặt lại lớp</button>
+    <div class="t-foot">
+      <a href="#" data-act="student" id="tBack">← Quay lại màn hình sinh viên</a>
+      <div class="seg" role="group" aria-label="Ngôn ngữ / Language">
+        <button type="button" data-act="lang" data-v="vi">VI</button>
+        <button type="button" data-act="lang" data-v="en">EN</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scrim" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="dimg"><img src="../assets/cvp-lab/dragon-jump.jpg" alt="" width="220" height="220"></div>
+    <div class="lvlc"><small>LVL</small><b id="mLvl">1</b></div>
+    <h2 id="mTitle">Lên cấp!</h2>
+    <p id="mText">Bạn đã mở khóa cấp mới</p>
+    <div class="gain">+50 XP</div>
+    <button class="btn" type="button" data-act="close" id="mCont">Tiếp tục</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const T = {
+  en: { sub: 'Workshop CVP & Break-even', cls: '← Class script', kicker: 'CVP WORKSHOP · CHAPTER 1 WRAP-UP', hero1: 'Read the', hero2: 'break-even point', hero3: 'before you place the bet.', intro: 'Enter your team\'s business numbers and instantly see the CVP chart, break-even point (BEP), units for a target profit, and margin of safety (MoS). Try different models, unlock badges, race 5 teams.', xpp: 'Experience points', badges: 'Badges earned', pick: 'Pick your team', teamSub: 'T01 – T05 · each team has its own XP and badges.', biz: 'Business numbers', step: 'STEP', name: 'Business / Product name', fP: 'Selling price P', fV: 'Variable cost v', fFC: 'Fixed cost FC', fT: 'Target profit (optional)', sP: 'Price P', sV: 'Var. cost v', sFC: 'Fixed cost FC', sT: 'Target π', uUnit: '₫/unit', uMonth: '₫/month', uUnits: 'units / month', afterTax: 'Target is AFTER tax', afterTaxHint: 'Turn on to convert π ÷ (1 − t)', tax: 'Tax rate t', taxS: 'Tax rate t (%)', rev: 'Actual / expected revenue (for MoS)', revS: 'Actual revenue R (₫/month)', calc: 'Calculate & earn XP', trapsT: 'Three traps', traps: ['CM = Revenue − Variable cost. It is NOT profit (profit also subtracts fixed cost).', 'Q* is in UNITS, TR* is in MONEY – read the question carefully.', 'Divide by CMR as a decimal (0.657), not as 65.7.'], chart: 'CVP chart', lTR: 'Revenue (TR)', lTC: 'Total cost (TC)', lFC: 'Fixed cost (FC)', lBEP: 'Break-even', lAct: 'Actual sales', axisQ: 'Q (units)', chartEmpty: 'Enter Price P and Variable cost v to draw the chart.', unitCM: 'Unit CM', bepQ: 'BEP – units', bepTR: 'BEP – revenue', tgt: 'Target profit', tgtEmpty: 'Enter a target profit on the left to see the units needed.', preTax: 'Pre-tax profit needed', tgtRev: 'Revenue needed', mos: 'Margin of safety', mosEmpty: 'Enter "Actual / expected revenue" on the left to measure MoS.', mosRisk: 'RISKY (<10%)', mosSafe: 'SAFE (>25%)', zSafe: 'Safe', zMid: 'Watch', zRisk: 'Risky', zLoss: 'Below BEP', explain: 'Explain it in words', explainSub: 'Understand, not just calculate', explainEmpty: 'Once calculated, the explanation appears here – use it to explain orally to the panel.', chal: 'Challenges', board: 'Class leaderboard', boardS: 'Leaderboard', uni: 'Universe →', map: 'Prerequisite map', lvlUp: 'Level up!', unlocked: "You've unlocked a new level", cont: 'Continue', done: 'Completed!', classView: 'CVP LAB · CLASS VIEW', race: 'Team race', total: 'Total XP', live: 'Challenges live', release: 'Release challenges', award: 'Award bonus XP', reset: 'Reset class', lock: 'LOCKED', wait: 'Waiting for teacher', notq: 'Not quite', team: 'Team', tabs: ['Numbers', 'Chart', 'Challenges', 'Ranking'], levels: ['Apprentice', 'Analyst', 'Strategist', 'Master'], vErr: 'Variable cost v must be lower than price P (and P > 0).', backStudent: '← Back to student view', chartAria: 'CVP chart: revenue, total cost and fixed cost lines with the break-even point', bnames: ['Break-even calculated', 'Target profit calculated', 'Margin of safety measured', 'All 6 challenges solved'], dragonHero: 'BizOn dragon with a magnifier', dragonUp: 'BizOn dragon celebrating',
+    q: ['Price rises 10%. New BEP in units/month?', 'Variable cost rises by 3,000₫/unit. New CMR?', 'Pre-tax target profit 10,000,000₫/month. Units needed?', 'AFTER-tax target 10,000,000₫, tax rate 20%. Units needed?', 'What is the break-even revenue TR*?', 'Actual revenue is 40,000,000₫/month. What is MoS %?'],
+    rel: ['C1 · Price +10%', 'C2 · v +3,000₫', 'C3 · Target profit', 'C4 · After-tax target', 'C5 · BEP revenue', 'C6 · Margin of safety'] },
+  vi: { sub: 'Workshop CVP & Hòa vốn', cls: '← Kịch bản lớp học', kicker: 'WORKSHOP CVP · BUỔI ĐÓNG CHƯƠNG 1', hero1: 'Đọc được', hero2: 'điểm hòa vốn', hero3: 'trước khi đặt cược.', intro: 'Nhập số liệu doanh nghiệp của nhóm → xem ngay đồ thị CVP, điểm hòa vốn (BEP), sản lượng để đạt lợi nhuận mục tiêu, và biên an toàn (MoS). Thử nhiều mô hình, mở khóa huy hiệu, đua giữa 5 nhóm.', xpp: 'Điểm kinh nghiệm', badges: 'Huy hiệu đạt được', pick: 'Chọn nhóm của bạn', teamSub: 'T01 – T05 · mỗi nhóm có XP và huy hiệu riêng.', biz: 'Số liệu doanh nghiệp', step: 'BƯỚC', name: 'Tên DN / Sản phẩm', fP: 'Giá bán P', fV: 'Biến phí v', fFC: 'Định phí FC', fT: 'LN mục tiêu (tuỳ chọn)', sP: 'Giá bán P', sV: 'Biến phí v', sFC: 'Định phí FC', sT: 'LN mục tiêu', uUnit: 'đ/SP', uMonth: 'đ/tháng', uUnits: 'SP / tháng', afterTax: 'LN trên là SAU thuế', afterTaxHint: 'Bật để quy đổi π ÷ (1 − t)', tax: 'Thuế suất t', taxS: 'Thuế suất t (%)', rev: 'Doanh thu thực/kỳ vọng (cho MoS)', revS: 'Doanh thu thực R (đ/tháng)', calc: 'Tính toán & Nhận XP', trapsT: 'Ba cái bẫy', traps: ['CM = DT − Biến phí, KHÁC lợi nhuận (đã trừ cả định phí).', 'Q* tính bằng SỐ ĐƠN VỊ, TR* tính bằng TIỀN – đọc kỹ đề.', 'Chia cho CMR dạng thập phân (0,657) – không phải 65,7.'], chart: 'Đồ thị CVP', lTR: 'Doanh thu (TR)', lTC: 'Tổng chi phí (TC)', lFC: 'Định phí (FC)', lBEP: 'Điểm hòa vốn', lAct: 'Doanh số thực', axisQ: 'Q (SP)', chartEmpty: 'Nhập Giá bán P và Biến phí v để dựng đồ thị.', unitCM: 'CM đơn vị', bepQ: 'BEP – sản lượng', bepTR: 'BEP – doanh thu', tgt: 'Lợi nhuận mục tiêu', tgtEmpty: 'Nhập LN mục tiêu ở cột trái để tính sản lượng cần đạt.', preTax: 'LN trước thuế cần đạt', tgtRev: 'Doanh thu cần đạt', mos: 'Biên an toàn (MoS)', mosEmpty: 'Nhập "Doanh thu thực/kỳ vọng" ở cột trái để đo MoS.', mosRisk: 'RỦI RO (<10%)', mosSafe: 'AN TOÀN (>25%)', zSafe: 'An toàn', zMid: 'Cần theo dõi', zRisk: 'Rủi ro', zLoss: 'Dưới hòa vốn', explain: 'Diễn giải bằng lời', explainSub: 'Hiểu, không chỉ tính', explainEmpty: 'Tính toán xong, phần diễn giải sẽ xuất hiện ở đây – dùng để giải thích miệng cho Hội đồng.', chal: 'Thử thách', board: 'Bảng xếp hạng lớp', boardS: 'Xếp hạng', uni: 'Vũ trụ →', map: 'Bản đồ tiên quyết', lvlUp: 'Lên cấp!', unlocked: 'Bạn đã mở khóa cấp mới', cont: 'Tiếp tục', done: 'Hoàn thành!', classView: 'CVP LAB · MÀN HÌNH LỚP', race: 'Đua nhóm', total: 'Tổng XP', live: 'Thử thách đang mở', release: 'Mở thử thách', award: 'Thưởng XP', reset: 'Đặt lại lớp', lock: 'KHÓA', wait: 'Chờ giảng viên mở', notq: 'Chưa đúng', team: 'Nhóm', tabs: ['Số liệu', 'Đồ thị', 'Thử thách', 'Xếp hạng'], levels: ['Người học việc', 'Nhà phân tích', 'Nhà chiến lược', 'Bậc thầy'], vErr: 'Biến phí v phải nhỏ hơn giá bán P (và P > 0).', backStudent: '← Quay lại màn hình sinh viên', chartAria: 'Đồ thị CVP: đường doanh thu, tổng chi phí, định phí và điểm hòa vốn', bnames: ['Đã tính điểm hòa vốn', 'Đã tính lợi nhuận mục tiêu', 'Đã đo biên an toàn', 'Giải đủ 6 thử thách'], dragonHero: 'Rồng BizOn cầm kính lúp', dragonUp: 'Rồng BizOn ăn mừng',
+    q: ['Giá bán tăng 10%. BEP mới là bao nhiêu SP/tháng?', 'Biến phí tăng thêm 3.000đ/SP. CMR mới là bao nhiêu?', 'LN mục tiêu trước thuế 10.000.000đ/tháng. Cần bán bao nhiêu SP?', 'LN mục tiêu SAU thuế 10.000.000đ, thuế suất 20%. Cần bán bao nhiêu SP?', 'Doanh thu hòa vốn TR* là bao nhiêu?', 'Doanh thu thực 40.000.000đ/tháng. MoS % là bao nhiêu?'],
+    rel: ['TT1 · Giá +10%', 'TT2 · v +3.000đ', 'TT3 · LN mục tiêu', 'TT4 · LN sau thuế', 'TT5 · DT hòa vốn', 'TT6 · Biên an toàn'] },
+};
+
+const COLORS = ['#8C2F39', '#A8703A', '#C9A24A', '#3E5C8A', '#7E5E77'];
+const DARK = [false, false, true, false, false];
+const START_XP = [70, 150, 40, 120, 95];
+const REL0 = [true, true, true, false, false, false];
+const ORD = [[1, 0, 2], [2, 1, 0], [0, 2, 1], [2, 0, 1], [1, 2, 0], [0, 1, 2]];
+const STORE = 'cvplab-v1';
+const INPUTS = { inName: 'name', inP: 'P', inV: 'v', inFC: 'FC', inTgt: 'tgt', inTax: 'tax', inR: 'R' };
+
+const DEFAULT_STATE = { team: 0, lang: 'vi', name: 'Bizon Coffee', P: '35000', v: '12000', FC: '18000000', tgt: '10000000', afterTax: false, tax: '20', R: '40000000', xp: START_XP.slice(), claimed: false, answers: {}, released: REL0.slice(), edited: false, tab: 0, modal: false, toast: false };
+let S = clone(DEFAULT_STATE);
+let toastTimer = null;
+let view = 'student';
+const mq = window.matchMedia('(max-width: 720px)');
+
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+// Ngôn ngữ chung toàn site (bizon-lang) thắng lựa chọn riêng đã lưu của lab
+function siteLang() { try { const g = localStorage.getItem('bizon-lang'); if (g === 'vi' || g === 'en') S.lang = g; } catch (e) {} }
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (!d || typeof d !== 'object') { siteLang(); return; }
+    const n = Object.assign(clone(DEFAULT_STATE), d, { modal: S.modal, toast: S.toast, tab: S.tab });
+    if (!Array.isArray(n.xp) || n.xp.length !== 5 || n.xp.some(x => typeof x !== 'number' || !isFinite(x))) n.xp = START_XP.slice();
+    if (!Array.isArray(n.released) || n.released.length !== 6) n.released = REL0.slice();
+    n.released = n.released.map(Boolean);
+    if (!(n.team >= 0 && n.team <= 4)) n.team = 0;
+    n.team = Math.floor(n.team);
+    if (n.lang !== 'vi' && n.lang !== 'en') n.lang = 'vi';
+    if (!n.answers || typeof n.answers !== 'object') n.answers = {};
+    ['name', 'P', 'v', 'FC', 'tgt', 'tax', 'R'].forEach(k => { n[k] = String(n[k] == null ? '' : n[k]); });
+    n.afterTax = !!n.afterTax; n.claimed = !!n.claimed;
+    S = n;
+  } catch (e) {}
+  siteLang();
+}
+function save() {
+  try {
+    localStorage.setItem(STORE, JSON.stringify({ team: S.team, lang: S.lang, name: S.name, P: S.P, v: S.v, FC: S.FC, tgt: S.tgt, afterTax: S.afterTax, tax: S.tax, R: S.R, xp: S.xp, claimed: S.claimed, answers: S.answers, released: S.released, edited: S.edited }));
+  } catch (e) {}
+}
+function num(s) { return Number(String(s).replace(/[^\d]/g, '')) || 0; }
+function fmt(n) { return Math.round(n).toLocaleString(S.lang === 'vi' ? 'vi-VN' : 'en-US'); }
+function pct(n) { const s = n.toFixed(1); return S.lang === 'vi' ? s.replace('.', ',') : s; }
+function no(i) { return String(i + 1).padStart(2, '0'); }
+function fg(i) { return DARK[i] ? '#1F2A44' : '#fff'; }
+function $(id) { return document.getElementById(id); }
+function txt(id, s) { const el = $(id); if (el.textContent !== String(s)) el.textContent = s; }
+function lvName(x) { return T[S.lang].levels[Math.min(3, Math.floor(x / 100))]; }
+function addXp(i, n) { S.xp = S.xp.slice(); S.xp[i] += n; }
+
+function calc() {
+  const P = num(S.P), v = num(S.v), FC = num(S.FC), pi = num(S.tgt), R = num(S.R);
+  const tax = Math.min(99, num(S.tax)) / 100;
+  const ok = P > 0 && v < P;
+  const CM = ok ? P - v : 0, CMR = ok ? CM / P : 0, BEP = ok ? Math.ceil(FC / CM) : 0, TRs = ok ? FC / CMR : 0;
+  const pre = S.afterTax ? pi / (1 - tax) : pi, Qt = ok ? Math.ceil((FC + pre) / CM) : 0;
+  const hasTgt = ok && pi > 0, hasMos = ok && R > 0;
+  const MoS = R - TRs, MoSp = hasMos ? MoS / R * 100 : 0;
+  return { P, v, FC, pi, R, tax, ok, CM, CMR, BEP, TRs, pre, Qt, hasTgt, hasMos, MoS, MoSp };
+}
+
+function chartSVG(c, m) {
+  const t = T[S.lang], cur = S.lang === 'vi' ? 'đ' : '₫';
+  const L = 56, Rr = 628, B = 284, Tp = 16;
+  const Qa = c.hasMos ? c.R / c.P : 0;
+  const Qmax = Math.max(c.BEP * 2, c.Qt * 1.15, Qa * 1.15, 1);
+  const Ymax = Math.max(c.P * Qmax, c.FC + c.v * Qmax) * 1.06 || 1;
+  const X = q => +(L + q / Qmax * (Rr - L)).toFixed(1), Y = mny => +(B - mny / Ymax * (B - Tp)).toFixed(1);
+  const xB = X(c.BEP), yB = Y(c.P * c.BEP), yFC = Y(c.FC), yTC1 = Y(c.FC + c.v * Qmax), yTR1 = Y(c.P * Qmax), xA = X(Qa);
+  const F = "font-family=\"'Plus Jakarta Sans',sans-serif\" font-weight=\"800\"";
+  const sw = m ? [3, 5, 7] : [2, 3, 4];
+  let s = `<svg viewBox="0 0 640 320" role="img" aria-label="${t.chartAria}">`;
+  s += `<line x1="56" y1="284" x2="628" y2="284" stroke="#9AA0AC" stroke-width="${sw[0]}"/><line x1="56" y1="12" x2="56" y2="284" stroke="#9AA0AC" stroke-width="${sw[0]}"/>`;
+  s += `<polygon points="${L},${B} ${L},${yFC} ${xB},${yB}" fill="#8C2F39" fill-opacity=".14"/>`;
+  s += `<polygon points="${xB},${yB} ${Rr},${yTR1} ${Rr},${yTC1}" fill="#3F6E52" fill-opacity=".16"/>`;
+  s += `<line x1="56" y1="${yFC}" x2="628" y2="${yFC}" stroke="#A8703A" stroke-width="${sw[1]}" stroke-dasharray="${m ? '12 8' : '8 6'}"/>`;
+  s += `<line x1="${L}" y1="${yFC}" x2="${Rr}" y2="${yTC1}" stroke="#8C2F39" stroke-width="${sw[2]}" stroke-linecap="round"/>`;
+  s += `<line x1="${L}" y1="284" x2="${Rr}" y2="${yTR1}" stroke="#3E5C8A" stroke-width="${sw[2]}" stroke-linecap="round"/>`;
+  if (m) {
+    s += `<circle cx="${xB}" cy="${yB}" r="16" fill="#C9A24A" stroke="#1F2A44" stroke-width="4"/>`;
+    s += `<text x="${xB}" y="312" text-anchor="middle" ${F} font-size="26" fill="#1F2A44">Q* ${fmt(c.BEP)}</text>`;
+  } else {
+    s += `<line x1="${xA}" y1="284" x2="${xA}" y2="16" stroke="#3F6E52" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" opacity="${c.hasMos ? 1 : 0}"/>`;
+    s += `<line x1="${xB}" y1="284" x2="${xB}" y2="${yB}" stroke="#1F2A44" stroke-width="2" stroke-dasharray="4 4"/>`;
+    s += `<circle cx="${xB}" cy="${yB}" r="10" fill="#C9A24A" stroke="#1F2A44" stroke-width="3"/>`;
+    s += `<text x="${xB}" y="304" text-anchor="middle" ${F} font-size="15" fill="#1F2A44">Q* ${fmt(c.BEP)}</text>`;
+    s += `<text x="${Math.min(xB + 16, 470)}" y="${yB - 16}" ${F} font-size="15" fill="#1F2A44">TR* ${fmt(c.TRs)}</text>`;
+    s += `<text x="62" y="${yFC - 8}" ${F} font-size="12" fill="#A8703A">FC</text>`;
+    s += `<text x="620" y="304" text-anchor="end" ${F} font-size="12" fill="#5F6675">${t.axisQ}</text>`;
+    s += `<text x="62" y="24" ${F} font-size="12" fill="#5F6675">${cur}</text>`;
+  }
+  return s + '</svg>';
+}
+
+function challengeOpts(c) {
+  const f = fmt, pc = pct, cur = S.lang === 'vi' ? 'đ' : '₫';
+  const { P, v, FC, CM, CMR, BEP } = c;
+  const trs = FC / (CMR || 1), R6 = 40000000;
+  // Đáp án đúng luôn ở chỉ số 0; đáp án số SP làm tròn LÊN như Q* và Qt.
+  return [
+    [f(Math.ceil(FC / (P * 1.1 - v))), f(BEP * 0.9), f(FC / (CM * 1.1))],
+    [pc((CM - 3000) / P * 100) + '%', pc(CMR * 100 - 3) + '%', pc((CM - 3000) / (P + 3000) * 100) + '%'],
+    [f(Math.ceil((FC + 1e7) / CM)), f(1e7 / CM), f((FC + 1e7) / P)],
+    [f(Math.ceil((FC + 1e7 / 0.8) / CM)), f((FC + 1e7 * 0.8) / CM), f((FC + 1e7 * 1.2) / CM)],
+    [f(trs) + cur, f(FC / (CMR * 100)) + cur, f(BEP * CM) === f(trs) ? f(FC / CM) + cur : f(BEP * CM) + cur],
+    [pc((R6 - trs) / R6 * 100) + '%', pc((R6 - trs) / trs * 100) + '%', pc(trs / R6 * 100) + '%'],
+  ];
+}
+
+function setVal(id, val) {
+  const el = $(id);
+  if (document.activeElement !== el && el.value !== String(val)) el.value = val;
+}
+
+function metricsHTML(c, t) {
+  const f = fmt, cur = S.lang === 'vi' ? 'đ' : '₫';
+  const tile = (cls, lab, val, sub) => `<div class="metric ${cls}"><small>${lab}</small><b class="${String(val).length > 9 ? 'sm' : ''}">${val}</b><span>${sub}</span></div>`;
+  const m = mq.matches;
+  return tile('m-cm', t.unitCM, c.ok ? f(c.CM) : '—', 'P − v') +
+    tile('m-cmr', 'CMR', c.ok ? pct(c.CMR * 100) + '%' : '—', 'CM / P') +
+    tile('m-q', m ? 'Q*' : t.bepQ, c.ok ? f(c.BEP) : '—', 'Q* = FC / CM') +
+    tile('m-tr', m ? 'TR*' : t.bepTR, c.ok ? f(c.TRs) : '—', 'TR* = FC / CMR');
+}
+
+function render() {
+  const t = T[S.lang], vi = S.lang === 'vi';
+  document.documentElement.lang = vi ? 'vi' : 'en';
+  document.querySelectorAll('[data-act="lang"]').forEach(b => { b.classList.toggle('on', b.dataset.v === S.lang); b.setAttribute('aria-pressed', String(b.dataset.v === S.lang)); });
+  if (view === 'teacher') renderTeacher(t); else renderStudent(t, vi);
+  save();
+}
+
+function renderStudent(t, vi) {
+  const c = calc(), f = fmt, pc = pct, cur = vi ? 'đ' : '₫', m = mq.matches;
+  const xp = S.xp[S.team], lvl = Math.floor(xp / 100), max = Math.max(...S.xp, 1);
+
+  txt('navSub', t.sub); txt('clsLink', t.cls); txt('lang1', vi ? 'EN' : 'VI');
+  $('lang1').setAttribute('aria-label', vi ? 'Switch to English' : 'Chuyển sang tiếng Việt');
+  const nb = $('navBadge'); nb.textContent = no(S.team); nb.style.background = COLORS[S.team]; nb.style.color = fg(S.team);
+  txt('navXp', xp + ' XP');
+
+  txt('eyebrow', t.kicker); txt('hero1', t.hero1); txt('hero2', t.hero2); txt('hero3', t.hero3); txt('intro', t.intro);
+  $('heroDragon').alt = t.dragonHero;
+  const tc = $('teamCard'); tc.style.background = COLORS[S.team]; tc.style.color = fg(S.team);
+  txt('tcName', t.team.toUpperCase() + ' T' + no(S.team)); txt('tcLevel', lvName(xp)); txt('lvlNo', lvl + 1);
+  txt('xpLbl', t.xpp); txt('xpTxt', (xp % 100) + ' / 100 XP'); $('xpFill').style.width = (xp % 100) + '%';
+  txt('bdT', t.badges);
+  const solved = Object.values(S.answers).filter(a => a === 0).length;
+  const earned = [S.claimed && c.ok, S.claimed && c.hasTgt, S.claimed && c.hasMos, solved === 6];
+  $('badges').innerHTML = ['Q*', 'π', 'MoS', '6C'].map((b, i) => `<div class="bdg ${earned[i] ? 'on' : 'off'}" role="img" title="${t.bnames[i]}" aria-label="${b}: ${t.bnames[i]}${earned[i] ? ' ✓' : ''}">${b}</div>`).join('');
+
+  txt('pickTitle', t.pick); txt('pickSub', t.teamSub);
+  $('teams').innerHTML = S.xp.map((x, i) => `<button type="button" class="team-tile${i === S.team ? ' on' : ''}" data-act="team" data-i="${i}" aria-pressed="${i === S.team}" aria-label="${t.team} T${no(i)} · ${x} XP" style="background:${COLORS[i]};color:${fg(i)}"><b><i>T</i>${no(i)}</b><span>${x} XP</span></button>`).join('');
+
+  // biz numbers
+  txt('bizTitle', t.biz); txt('step1', t.step + ' 1');
+  txt('lName', t.name);
+  [['P', t.fP, t.sP, t.uUnit], ['V', t.fV, t.sV, t.uUnit], ['FC', t.fFC, t.sFC, t.uMonth], ['Tgt', t.fT, t.sT, t.uMonth]].forEach(r => { txt('l' + r[0], r[1]); txt('s' + r[0], r[2]); txt('u' + r[0], r[3]); });
+  txt('lTax', t.tax); txt('sTax', t.taxS);
+  txt('lR', t.rev); txt('sR', t.revS); txt('uR', t.uMonth);
+  Object.keys(INPUTS).forEach(id => setVal(id, S[INPUTS[id]]));
+  const bad = !c.ok;
+  $('inP').setAttribute('aria-invalid', String(bad && num(S.P) <= 0));
+  $('inV').setAttribute('aria-invalid', String(bad && num(S.P) > 0));
+  $('vErr').hidden = !bad; txt('vErr', t.vErr);
+  txt('atL', t.afterTax); txt('atT', ' · t ' + S.tax + '%'); txt('atH', t.afterTaxHint);
+  const sw = $('swTax'); sw.classList.toggle('on', S.afterTax); sw.setAttribute('aria-checked', String(S.afterTax));
+  $('fTax').hidden = !S.afterTax;
+  txt('calcL', t.calc); txt('calcTag', S.claimed ? '✓' : '+50 XP');
+  $('calc').disabled = S.claimed || !c.ok; $('calc').classList.toggle('done', S.claimed);
+  txt('trapsT', t.trapsT);
+  $('trapList').innerHTML = t.traps.map((x, i) => `<div class="trap"><b>${i + 1}</b><p>${x}</p></div>`).join('');
+
+  // chart
+  txt('chartT', t.chart); txt('step2', t.step + ' 2');
+  $('legend').innerHTML = m
+    ? `<span style="color:#3E5C8A">● TR</span><span style="color:#8C2F39">● TC</span><span style="color:#A8703A">● FC</span><span>● BEP</span>`
+    : `<span><i class="lg" style="background:#3E5C8A"></i>${t.lTR}</span><span><i class="lg" style="background:#8C2F39"></i>${t.lTC}</span><span><i class="lg dash"></i>${t.lFC}</span><span><i class="lg bep"></i>${t.lBEP}</span><span><i class="lg dot"></i>${t.lAct}</span>`;
+  $('chartBox').innerHTML = c.ok ? chartSVG(c, m) : `<div class="chart-empty">${t.chartEmpty}</div>`;
+  const mh = metricsHTML(c, t);
+  $('metricsD').innerHTML = mh; $('metricsM').innerHTML = mh;
+
+  // target
+  txt('tgtT', t.tgt); txt('step3', t.step + ' 3');
+  const formula = S.afterTax ? `Q = (FC + π ÷ (1 − ${pc(c.tax * 100)}%)) / CM` : 'Q = (FC + π) / CM';
+  $('tgtBody').innerHTML = c.hasTgt
+    ? `<div class="big" style="color:var(--plum)">${f(c.Qt)} <small>${t.uUnits}</small></div>
+       <div class="kv"><span>${t.preTax}</span><b>${f(c.pre)}${cur}</b><span>${t.tgtRev}</span><b>${f(c.Qt * c.P)}${cur}</b></div>
+       <div class="fchip">${formula}</div>`
+    : `<p class="empty-t">${t.tgtEmpty}</p>`;
+
+  // MoS
+  txt('mosT', m ? 'MoS' : t.mos);
+  const mz = !c.hasMos ? ['—', '#9AA0AC'] : c.MoSp < 0 ? [t.zLoss, '#8C2F39'] : c.MoSp < 10 ? [t.zRisk, '#8C2F39'] : c.MoSp <= 25 ? [t.zMid, '#A8703A'] : [t.zSafe, '#3F6E52'];
+  const mzEl = $('mosZone'); mzEl.textContent = mz[0]; mzEl.style.background = mz[1];
+  const bar = c.hasMos ? Math.max(2, Math.min(100, c.MoSp * 2)) : 0;
+  $('mosBody').innerHTML = c.hasMos
+    ? `<div class="big" style="color:${mz[1]}">${pc(c.MoSp)}% <small>· ${f(c.MoS)}${cur}</small></div>
+       <div class="mosbar" role="meter" aria-valuemin="0" aria-valuemax="50" aria-valuenow="${Math.max(0, Math.min(50, c.MoSp)).toFixed(1)}" aria-label="MoS %"><i style="width:${bar}%;background:${mz[1]}"></i></div>
+       <div class="moslab"><span>${t.mosRisk}</span><span>${t.mosSafe}</span></div>
+       <div class="fchip d-only">MoS = R − TR* · MoS% = MoS / R</div>`
+    : `<p class="empty-t">${t.mosEmpty}</p>`;
+
+  // explain
+  txt('explainT', t.explain); txt('explainSub', t.explainSub);
+  const { CM, CMR, BEP, TRs, pi, Qt, P, hasTgt, hasMos, MoS, MoSp } = c;
+  const story = !c.ok ? [t.explainEmpty] : (vi ? [
+    `Mỗi SP bán ra còn lại ${f(CM)}đ sau biến phí; ${pc(CMR * 100)}% mỗi đồng doanh thu dùng để trả định phí.`,
+    `Hòa vốn tại ${f(BEP)} SP/tháng (doanh thu ${f(TRs)}đ) – khoảng ${f(BEP / 30)} SP mỗi ngày.`,
+    hasTgt ? `Muốn lãi ${f(pi)}đ${S.afterTax ? ' sau thuế' : ''}, cần bán ${f(Qt)} SP (doanh thu ${f(Qt * P)}đ).` : t.tgtEmpty,
+    hasMos ? (MoS >= 0 ? `Doanh thu có thể giảm ${pc(MoSp)}% (${f(MoS)}đ) trước khi bắt đầu lỗ.` : `Doanh thu hiện thấp hơn hòa vốn ${f(-MoS)}đ – đang lỗ.`) : t.mosEmpty,
+  ] : [
+    `Each unit sold leaves ${f(CM)}₫ after variable cost; ${pc(CMR * 100)}% of every 1₫ of revenue goes to cover fixed cost.`,
+    `You break even at ${f(BEP)} units/month (${f(TRs)}₫ revenue) – about ${f(BEP / 30)} units per day.`,
+    hasTgt ? `To earn ${f(pi)}₫${S.afterTax ? ' after tax' : ''}, sell ${f(Qt)} units (${f(Qt * P)}₫ revenue).` : t.tgtEmpty,
+    hasMos ? (MoS >= 0 ? `Revenue can fall ${pc(MoSp)}% (${f(MoS)}₫) before you start losing money.` : `Revenue is ${f(-MoS)}₫ below break-even – currently a loss.`) : t.mosEmpty,
+  ]);
+  $('story').innerHTML = story.map((x, i) => `<div class="st"><b>${i + 1}</b><p>${x}</p></div>`).join('');
+
+  // challenges
+  txt('chalT', t.chal); txt('solved', solved + '/6'); txt('step4', t.step + ' 4');
+  const opts = challengeOpts(c);
+  $('chals').innerHTML = opts.map((o, ci) => {
+    const a = S.answers[ci], done = a !== undefined, rel = S.released[ci], live = c.ok && rel, right = a === 0;
+    const tag = !rel ? t.wait : !c.ok ? t.lock : done ? (right ? '+10 XP ✓' : t.notq) : '+10 XP';
+    const tagBg = done ? (right ? '#3F6E52' : '#8C2F39') : !live ? '#B9B5AC' : '#C9A24A';
+    const tagFg = done ? '#fff' : '#1F2A44';
+    const btns = ORD[ci].map(oi => {
+      const bg = done && oi === 0 ? '#8FAF98' : a === oi ? '#8C2F39' : '#ECE7DC';
+      const col = a === oi && oi !== 0 ? '#fff' : '#1F2A44';
+      return `<button type="button" class="opt" style="background:${bg};color:${col}" ${!live || done ? 'disabled' : ''} data-act="answer" data-ci="${ci}" data-oi="${oi}">${live ? o[oi] : '—'}</button>`;
+    }).join('');
+    return `<div class="chal" style="opacity:${rel ? 1 : .55};--tagc:${tagBg}"><div class="chal-top"><p class="q">${t.q[ci]}</p><span class="ctag" style="background:${tagBg};color:${tagFg}">${tag}</span></div><div class="opts" role="group" aria-label="${t.q[ci]}">${btns}</div></div>`;
+  }).join('');
+
+  // leaderboard
+  txt('boardT', t.board); txt('boardS', t.boardS);
+  $('boardRows').innerHTML = S.xp.map((x, i) => ({ i, x })).sort((a, b) => b.x - a.x).map((r, k) => `
+    <div class="brow${r.i === S.team ? ' me' : ''}">
+      <div class="rank" style="background:${COLORS[r.i]};color:${fg(r.i)}">${k + 1}</div>
+      <div><div class="bname">${t.team} T${no(r.i)} · ${lvName(r.x)}</div><div class="bbar"><i style="width:${r.x / max * 100}%;background:${COLORS[r.i]}"></i></div></div>
+      <div class="bxp">${r.x} XP</div>
+    </div>`).join('');
+
+  txt('uniLink', t.uni); txt('mapLink', t.map);
+
+  $('tabbar').innerHTML = t.tabs.map((l, i) => `<button type="button" class="${S.tab === i ? 'on' : ''}" data-act="tab" data-i="${i}" aria-pressed="${S.tab === i}">${l}</button>`).join('');
+  document.querySelectorAll('#student [data-tab]').forEach(el => el.classList.toggle('on', Number(el.dataset.tab) === S.tab));
+
+  // overlays
+  $('modal').hidden = !S.modal;
+  txt('mLvl', lvl + 1); txt('mTitle', t.lvlUp); txt('mText', t.unlocked + ' · ' + lvName(xp)); txt('mCont', t.cont);
+  $('modal').querySelector('img').alt = t.dragonUp;
+  const to = $('toast'); to.hidden = !S.toast;
+  if (S.toast) to.innerHTML = `${t.done}<span>+10 XP</span>`;
+}
+
+function renderTeacher(t) {
+  const max = Math.max(...S.xp, 1);
+  txt('tClass', t.classView); txt('tRace', t.race);
+  txt('tTotalL', t.total); txt('tTotal', S.xp.reduce((a, b) => a + b, 0));
+  txt('tLiveL', t.live); txt('tLive', S.released.filter(Boolean).length + ' / 6');
+  $('tcols').innerHTML = S.xp.map((x, i) => `
+    <div class="tc">
+      <div class="v">${x}</div>
+      <div class="bw"><i style="height:${Math.max(6, x / max * 100)}%;background:${COLORS[i]}"></i></div>
+      <div class="tn"><span style="background:${COLORS[i]}"></span>T${no(i)}</div>
+    </div>`).join('');
+  txt('tRel', t.release);
+  $('relCtl').innerHTML = t.rel.map((l, i) => `<button type="button" class="rel${S.released[i] ? ' on' : ''}" role="switch" aria-checked="${S.released[i]}" data-act="rel" data-i="${i}"><span>${l}</span><span class="track" aria-hidden="true"><i></i></span></button>`).join('');
+  txt('tAward', t.award);
+  $('awardCtl').innerHTML = S.xp.map((x, i) => `<button type="button" data-act="award" data-i="${i}" aria-label="${t.award} T${no(i)} +10 XP" style="background:${COLORS[i]};color:${fg(i)}"><b>T${no(i)}</b><span>+10</span></button>`).join('');
+  txt('tReset', t.reset); txt('tBack', t.backStudent);
+  $('modal').hidden = true; $('toast').hidden = true;
+}
+
+function applyView() {
+  view = location.hash === '#teacher' ? 'teacher' : 'student';
+  $('student').hidden = view === 'teacher';
+  $('teacher').hidden = view !== 'teacher';
+  render();
+}
+
+function showToast() {
+  S.toast = true;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { S.toast = false; render(); }, 1800);
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  if (el.tagName === 'A') e.preventDefault();
+  const act = el.dataset.act;
+  if (act === 'lang') { S.lang = el.dataset.v; try { localStorage.setItem('bizon-lang', S.lang); } catch (e) {} }
+  else if (act === 'langT') { S.lang = S.lang === 'vi' ? 'en' : 'vi'; }
+  else if (act === 'team') { const i = Number(el.dataset.i); S.team = i; S.claimed = false; S.answers = {}; }
+  else if (act === 'tab') { S.tab = Number(el.dataset.i); window.scrollTo(0, 0); }
+  else if (act === 'tax') { S.afterTax = !S.afterTax; S.edited = true; }
+  else if (act === 'calc') {
+    S.edited = true;
+    if (!S.claimed && calc().ok) { addXp(S.team, 50); S.claimed = true; S.modal = true; }
+  }
+  else if (act === 'answer') {
+    const ci = Number(el.dataset.ci), oi = Number(el.dataset.oi);
+    if (!calc().ok || !S.released[ci] || S.answers[ci] !== undefined) return;
+    S.answers = Object.assign({}, S.answers, { [ci]: oi });
+    if (oi === 0) { addXp(S.team, 10); showToast(); }
+  }
+  else if (act === 'close') { S.modal = false; }
+  else if (act === 'rel') { const i = Number(el.dataset.i); S.released = S.released.slice(); S.released[i] = !S.released[i]; }
+  else if (act === 'award') { addXp(Number(el.dataset.i), 10); }
+  else if (act === 'reset') { S.xp = START_XP.slice(); S.claimed = false; S.answers = {}; S.released = REL0.slice(); }
+  else if (act === 'student') { history.replaceState(null, '', location.pathname + location.search); applyView(); return; }
+  else return;
+  render();
+  if (act === 'close') $('calc').focus();
+  if (act === 'calc' && S.modal) $('mCont').focus();
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.modal) { S.modal = false; render(); } });
+
+Object.keys(INPUTS).forEach(id => {
+  $(id).addEventListener('input', e => { S[INPUTS[id]] = e.target.value; S.edited = true; render(); });
+});
+// Màn hình lớp (#teacher) mở ở cửa sổ khác trên cùng máy → đồng bộ qua localStorage.
+window.addEventListener('storage', e => { if (e.key === STORE) { load(); render(); } });
+window.addEventListener('hashchange', applyView);
+if (mq.addEventListener) mq.addEventListener('change', render); else if (mq.addListener) mq.addListener(render);
+
+load();
+applyView();
+</script>
+<script>window.BIZON_LANG_RELOAD = true;</script>
+<script src="../js/bizon-clay-i18n.js" defer></script>
+<script src="../js/bizon-clay-bridge.js" defer></script>
+<script src="../js/bizon-clay-nav.js" defer></script>
+<script src="../js/bizon-clay-footer.js" defer></script>
+<script src="../js/thong-ke.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://bizonland.com/lab/pitch-goi-von.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/lab/pitch-goi-von.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/lab/pitch-goi-von.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/lab/pitch-goi-von.html">
+<meta property="og:url" content="https://bizonland.com/lab/pitch-goi-von.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Phòng luyện pitch gọi vốn · BizOn">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="../js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phòng luyện pitch gọi vốn · BizOn</title>
+<link rel="icon" href="../assets/brand/bizon-favicon.svg" type="image/svg+xml">
+<meta name="description" content="Phòng luyện pitch gọi vốn «Hội đồng đầu tư» của BizOn: đồng hồ 7 phút chia theo 5 vai, Hội đồng đặt câu hỏi soạn sẵn theo khung PASTOR. Theo kịch bản «Đại hội Cổ đông & Pitch xin vốn». Không dùng AI, không ghi âm, chạy ngoại tuyến.">
+<!-- Đặc tả: specs/010-phong-pitch-goi-von (PR 1: đồng hồ theo vai và Hội đồng hỏi).
+     Luật và bộ câu hỏi: pitch-goi-von-data.js; tính giờ, rút câu hỏi: pitch-goi-von-core.js (hàm thuần, có test). -->
+<style>
+@font-face{font-family:'Plus Jakarta Sans';font-weight:400 800;font-display:swap;src:url(../assets/fonts/PlusJakartaSans-var-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:400 800;font-display:swap;src:url(../assets/fonts/PlusJakartaSans-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--ink:#1F2A44;--page:#F4F1EA;--card:#FBF9F4;--field:#ECE7DC;--track:#E9E4D8;--muted:#4F5768;--burg:#8C2F39;--gold:#C9A24A;--blue:#3E5C8A;--green:#3F6E52;--warn:#9A5B12;--clay:0 22px 34px -20px rgba(31,42,68,.4),inset 0 -6px 12px rgba(0,0,0,.05),inset 0 6px 12px rgba(255,255,255,.9)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+a{color:var(--burg);font-weight:700}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 40px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+header.top h1{font-size:22px;margin:0;line-height:1.2}
+header.top .sub{font-size:13px;color:var(--muted);font-weight:700;margin:2px 0 0}
+.tools{display:flex;gap:8px;align-items:center}
+.btn{min-height:44px;min-width:44px;border:0;border-radius:14px;padding:10px 16px;font-weight:800;background:var(--track);box-shadow:0 6px 12px -8px rgba(31,42,68,.5)}
+.btn.chinh{background:var(--burg);color:#fff}
+.btn.phu{background:var(--blue);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.the{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--clay);margin-bottom:16px}
+.lumina{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start}
+.lumina img{width:72px;height:72px;object-fit:contain}
+.lumina h2{margin:0 0 4px;font-size:17px}
+.lumina .nhan{font-size:12px;color:var(--muted);font-weight:700}
+.lumina ul{margin:8px 0 0;padding-left:20px;line-height:1.55}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.form label{display:block;font-weight:800;font-size:14px;margin-bottom:4px}
+.form input,.form select{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--field);padding:8px 12px}
+.goi-y{font-size:12px;color:var(--muted);margin-top:4px}
+.dong-ho{text-align:center}
+.vai-hien{font-size:15px;font-weight:800;color:var(--muted);margin:0}
+.vai-ten{font-size:30px;font-weight:800;margin:4px 0}
+.doan-mo-ta{font-size:15px;margin:0 0 6px}
+.so-lon{font-size:64px;font-weight:800;line-height:1;margin:6px 0}
+.tong{font-size:16px;font-weight:700;color:var(--muted)}
+.dai{display:flex;gap:4px;margin:14px 0 6px}
+.dai .o{flex:var(--g) 1 0;min-width:0;background:var(--track);border-radius:8px;padding:6px 4px;font-size:12px;font-weight:800;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;position:relative}
+.dai .o .day{position:absolute;inset:0 auto 0 0;background:rgba(62,92,138,.25);width:0}
+.dai .o span{position:relative}
+.dai .o i,.dai .o em{font-style:normal}
+.dai .o i{display:none}
+.dai .o.xong{background:#DDE5D8}
+.dai .o.dang{outline:2px solid var(--blue)}
+.bao{min-height:28px;font-weight:800;margin:6px 0}
+.bao.canh{color:var(--warn)}
+.bao.do{color:var(--burg)}
+.the.canh{box-shadow:0 0 0 3px var(--gold),var(--clay)}
+.the.qua{box-shadow:0 0 0 3px var(--burg),var(--clay)}
+.hang-nut{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+#phong-3d{display:block;width:100%;height:280px;border-radius:16px;margin-bottom:12px;background:#EFE6D6}
+.chon-3d{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:14px}
+.chon-3d input{width:24px;height:24px}
+.hoi-dong{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tv{background:var(--track);border-radius:16px;padding:8px;text-align:center;opacity:.6}
+.tv.hoi{opacity:1;background:#fff;box-shadow:0 0 0 3px var(--gold)}
+.tv img{width:100%;max-width:96px;aspect-ratio:1;object-fit:contain;display:block;margin:0 auto}
+.tv b{display:block;font-size:13px}
+.tv small{display:block;font-size:11px;color:var(--muted)}
+.cau{font-size:20px;line-height:1.45;font-weight:700;margin:8px 0}
+.chip{display:inline-block;background:var(--field);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;margin:0 6px 4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--field);vertical-align:top}
+.chan{font-size:12px;color:var(--muted);line-height:1.5;margin-top:18px}
+@media (max-width:520px){#phong-3d{height:220px}.so-lon{font-size:52px}.vai-ten{font-size:24px}.cau{font-size:18px}.dai .o{font-size:10px}.dai .o.hep i{display:inline}.dai .o.hep em{display:none}.lumina{grid-template-columns:52px 1fr}.lumina img{width:52px;height:52px}}
+.lua-chon{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.lua-chon label{display:block;font-weight:800;font-size:14px;margin-bottom:4px}
+.lua-chon select,.lua-chon input{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--field);padding:8px 12px}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
+.kq-kiem p{margin:6px 0;line-height:1.5}
+.kq-kiem .lech{color:var(--warn)}
+.diem-lon{font-size:28px;font-weight:800;margin:6px 0}
+.loi-hd{min-height:24px;margin:0 0 10px}
+.loi-hd p{margin:4px 0;background:#fff;border-radius:14px;padding:8px 12px;font-weight:700;line-height:1.45;box-shadow:0 0 0 2px var(--field)}
+.so-truoc{margin:10px 0;background:var(--field);border-radius:14px;padding:8px 12px}
+.so-truoc summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+.tv .dt{display:block;font-size:22px;line-height:1;min-height:22px}
+.tv.dt-gat img{animation:pu-gat .8s ease-in-out 2}
+.tv.dt-cau-may img{animation:pu-lac .4s ease-in-out 3;filter:sepia(.4) saturate(1.6) hue-rotate(-20deg)}
+.tv.dt-nghieng img{animation:pu-nghieng 1.6s ease-in-out 1}
+.tv.dt-ghi-chep img{animation:pu-ghi 1.6s ease-in-out 1}
+@keyframes pu-gat{50%{transform:translateY(8px)}}
+@keyframes pu-lac{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes pu-nghieng{50%{transform:scale(1.1) translateY(4px)}}
+@keyframes pu-ghi{50%{transform:rotate(6deg) translateY(6px)}}
+.lop-dau{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.lop-ma{font-size:44px;font-weight:800;letter-spacing:.12em;margin:2px 0;font-variant-numeric:tabular-nums}
+#lop-qr img{display:block;width:196px;height:196px;border-radius:12px;background:#fff;image-rendering:pixelated}
+#lop-link{word-break:break-all}
+.lop-ds{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.lop-ds li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--field);border-radius:14px;padding:8px 12px}
+.lop-ds li b{flex:1 1 120px}
+.lop-ds li.goi-y{background:none;padding:0}
+#the-lop-bang.dang-mo{box-shadow:0 0 0 3px var(--green),var(--clay)}
+.lop-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;text-align:center;margin:10px 0}
+.lop-so div{background:var(--field);border-radius:14px;padding:10px 6px}
+.lop-so small{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+.lop-so b{display:block;font-size:30px;line-height:1.15}
+.lop-thanh{height:14px;border-radius:8px;background:var(--track);overflow:hidden}
+.lop-thanh div{height:100%;width:0;background:var(--green);transition:width .4s}
+@media (max-width:520px){.lop-dau{grid-template-columns:1fr}.lop-ma{font-size:34px}#lop-qr img{width:168px;height:168px}.lop-so b{font-size:24px}}
+@media print{header.top .tools,.hang-nut,.chan,#man-chuan-bi,#man-pitch,#man-hoi-dap,#man-tu-cham{display:none!important}body{background:#fff}.the{box-shadow:none;border:1px solid #ccc}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <h1 data-k="tieuDe">Phòng luyện pitch gọi vốn</h1>
+      <p class="sub" data-k="phuDe">Hội đồng đầu tư · theo kịch bản «Đại hội Cổ đông & Pitch xin vốn»</p>
+    </div>
+    <div class="tools">
+      <button type="button" class="btn" id="nut-am" aria-pressed="true" data-k="amBat">🔔 Âm thanh</button>
+      <button type="button" class="btn" id="nut-lang" aria-label="Đổi ngôn ngữ / Switch language">EN</button>
+    </div>
+  </header>
+
+  <!-- Màn 1: chuẩn bị -->
+  <section id="man-chuan-bi" aria-labelledby="h-chuan-bi">
+    <div class="the lumina">
+      <img src="../assets/character/advisors/lumina-vest-cut.webp" alt="" width="72" height="72">
+      <div>
+        <h2 id="h-chuan-bi" data-k="luatTieuDe">Luật của phòng pitch</h2>
+        <div class="nhan" data-k="luminaNhan">Lumina dẫn chương trình và giữ giờ · cố vấn chạy theo luật</div>
+        <ul id="luat"></ul>
+      </div>
+    </div>
+    <div class="the">
+      <div class="form">
+        <div><label for="ten-doi" data-k="tenDoi">Tên đội</label><input type="text" id="ten-doi" maxlength="40" autocomplete="off"></div>
+        <div><label for="nganh" data-k="nganh">Ngành hàng</label><select id="nganh"></select></div>
+        <div><label for="ma-luot" data-k="maLuot">Mã lượt</label><input type="text" id="ma-luot" maxlength="12" autocomplete="off" spellcheck="false"><div class="goi-y" data-k="maGoiY">Cùng mã thì cùng bộ câu hỏi. Giảng viên đặt chung một mã để các đội gặp câu hỏi công bằng.</div></div>
+        <div><label for="so-cau" data-k="soCau">Số câu Hội đồng hỏi</label><select id="so-cau"><option>3</option><option>4</option><option>5</option></select></div>
+      </div>
+      <details class="so-truoc" id="so-truoc"><summary data-k="soTruocTieuDe">Ba con số (không bắt buộc): nhập trước để Hội đồng soi khi hỏi đáp</summary><div id="noi-so-truoc"></div></details>
+      <label class="chon-3d"><input type="checkbox" id="chk-3d"> <span data-k="chon3d">Phòng Hội đồng 3D (máy yếu nên tắt)</span></label>
+      <div class="hang-nut"><button type="button" class="btn chinh" id="nut-bat-dau" data-k="batDau">Bắt đầu pitch 7 phút</button><button type="button" class="btn" id="nut-che-do-lop" data-kl="cheDoLop">👥 Chế độ lớp</button></div>
+    </div>
+  </section>
+
+  <!-- Màn 2: pitch -->
+  <section id="man-pitch" hidden aria-labelledby="vai-ten">
+    <div class="the dong-ho" id="the-dong-ho">
+      <p class="vai-hien" data-k="dangNoi">Đang trình bày</p>
+      <p class="vai-ten" id="vai-ten">CEO</p>
+      <p class="doan-mo-ta" id="doan-mo-ta"></p>
+      <div class="so-lon num" id="so-doan" aria-hidden="true">0:30</div>
+      <div class="tong"><span data-k="conLaiTong">Còn lại của 7 phút:</span> <span class="num" id="so-tong">7:00</span></div>
+      <div class="dai" id="dai"></div>
+      <div class="bao" id="bao" role="status" aria-live="assertive"></div>
+      <div class="hang-nut">
+        <button type="button" class="btn phu" id="nut-chuyen" data-k="chuyenVai">Xong, chuyển vai</button>
+        <button type="button" class="btn" id="nut-dung" data-k="tamDung">Tạm dừng (tập)</button>
+        <button type="button" class="btn chinh" id="nut-ket-thuc" data-k="ketThucPitch">Kết thúc pitch</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Màn 3: Hội đồng hỏi -->
+  <section id="man-hoi-dap" hidden aria-labelledby="h-hoi-dap">
+    <div class="the">
+      <h2 id="h-hoi-dap" style="margin:0 0 10px;font-size:18px"><span data-k="hoiDapTieuDe">Hội đồng đặt câu hỏi</span> <span class="num" id="thu-tu-cau"></span></h2>
+      <canvas id="phong-3d" hidden role="img" aria-label=""></canvas>
+      <p class="goi-y" id="note-3d" role="status" aria-live="polite"></p>
+      <div class="hoi-dong" id="hoi-dong"></div>
+      <div class="loi-hd" id="loi-hoi-dong" role="status" aria-live="polite"></div>
+      <div id="the-cau">
+        <div id="chip-cau"></div>
+        <p class="cau" id="cau" aria-live="polite"></p>
+        <div class="tong"><span data-k="gioTraLoi">Giờ trả lời:</span> <span class="num" id="so-cau-gio">1:00</span></div>
+        <div class="bao" id="bao-cau" role="status" aria-live="polite"></div>
+      </div>
+      <div class="hang-nut"><button type="button" class="btn" id="nut-tu-tin" data-k="tuTin">💪 Tự tin</button><button type="button" class="btn" id="nut-chua-chac" data-k="chuaChac">🤔 Chưa chắc</button><button type="button" class="btn" id="nut-giong" aria-pressed="false" hidden>🔇 Đọc câu hỏi</button></div>
+      <div class="hang-nut"><button type="button" class="btn phu" id="nut-cau-tiep" data-k="cauTiep">Câu tiếp theo</button></div>
+      <p class="goi-y" data-k="ghiChuPhanUng">Hội đồng phản ứng theo thời gian, nút đội tự bấm và kết quả kiểm ba con số; không nghe, không chấm nội dung câu trả lời.</p>
+    </div>
+  </section>
+
+  <!-- Màn 4: tự chấm và kiểm ba con số -->
+  <section id="man-tu-cham" hidden aria-labelledby="h-tu-cham">
+    <div class="the">
+      <h2 id="h-tu-cham" style="margin:0 0 4px;font-size:18px" data-k="tuChamTieuDe">Đội tự chấm</h2>
+      <p class="goi-y" data-k="tuChamGoiY">Chấm nóng khi cảm xúc còn tươi: 4 tiêu chí, mỗi tiêu chí tối đa 2,5 điểm. Điểm phạt quá giờ trừ tự động.</p>
+      <div class="lua-chon" id="o-diem"></div>
+      <div id="cho-khoi-so"></div>
+      <div id="khoi-so">
+      <fieldset>
+        <legend data-k="baConTieuDe">Ba con số mỗi thành viên phải thuộc</legend>
+        <div class="lua-chon">
+          <div><label for="so-vonXin" data-k="soVonXin">Vốn xin (triệu đồng)</label><input type="number" id="so-vonXin" inputmode="decimal" min="0" step="any"></div>
+          <div><label for="so-bep" data-k="soBep">Điểm hòa vốn (sản phẩm/tháng)</label><input type="number" id="so-bep" inputmode="decimal" min="0" step="any"></div>
+          <div><label for="so-lnMucTieu" data-k="soLn">Lợi nhuận mục tiêu (triệu đồng/tháng)</label><input type="number" id="so-lnMucTieu" inputmode="decimal" min="0" step="any"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-k="soPhuTieuDe">Số liệu để kiểm (lấy từ file Excel hòa vốn của CFO)</legend>
+        <div class="lua-chon">
+          <div><label for="so-gia" data-k="soGia">Giá bán (nghìn đồng/sản phẩm)</label><input type="number" id="so-gia" inputmode="decimal" min="0" step="any"></div>
+          <div><label for="so-bienPhi" data-k="soBienPhi">Biến phí (nghìn đồng/sản phẩm)</label><input type="number" id="so-bienPhi" inputmode="decimal" min="0" step="any"></div>
+          <div><label for="so-dinhPhi" data-k="soDinhPhi">Định phí (triệu đồng/tháng)</label><input type="number" id="so-dinhPhi" inputmode="decimal" min="0" step="any"></div>
+          <div><label for="so-sanLuong" data-k="soSanLuong">Sản lượng dự kiến (sản phẩm/tháng)</label><input type="number" id="so-sanLuong" inputmode="decimal" min="0" step="any"></div>
+          <div><label for="so-dauTu" data-k="soDauTu">Đầu tư ban đầu (triệu đồng)</label><input type="number" id="so-dauTu" inputmode="decimal" min="0" step="any"></div>
+          <div><label for="so-thangHoaVon" data-k="soThang">Số tháng đến khi hòa vốn</label><input type="number" id="so-thangHoaVon" inputmode="decimal" min="0" step="any"></div>
+        </div>
+      </fieldset>
+      </div>
+      <div class="hang-nut"><button type="button" class="btn phu" id="nut-kiem" data-k="kiemBaCon">Kiểm ba con số</button></div>
+      <div class="kq-kiem" id="ket-qua-kiem" role="status" aria-live="polite"></div>
+      <div class="hang-nut"><button type="button" class="btn chinh" id="nut-tong-ket" data-k="xemTongKet">Xem bảng tổng kết</button></div>
+    </div>
+  </section>
+
+  <!-- Màn 5: kết thúc lượt -->
+  <section id="man-ket-thuc" hidden aria-labelledby="h-ket-thuc">
+    <div class="the">
+      <h2 id="h-ket-thuc" style="margin:0 0 8px;font-size:18px" data-k="ketThucTieuDe">Kết thúc lượt</h2>
+      <p id="tom-tat"></p>
+      <div class="diem-lon num" id="diem-tong"></div>
+      <table id="bang-diem"><caption class="goi-y" style="text-align:left" data-k="bangDiemCap">Điểm tự chấm</caption><thead><tr><th scope="col" data-k="cotTieuChi">Tiêu chí</th><th scope="col" data-k="cotDiem">Điểm</th></tr></thead><tbody></tbody></table>
+      <p id="so-sanh" class="goi-y"></p>
+      <div class="kq-kiem" id="tk-kiem"></div>
+      <table id="bang-thoi-gian"><caption class="goi-y" style="text-align:left" data-k="bangVaiCap">Thời gian từng đoạn</caption><thead><tr><th scope="col" data-k="cotVai">Vai</th><th scope="col" data-k="cotDinhMuc">Định mức</th><th scope="col" data-k="cotThucTe">Thực tế</th></tr></thead><tbody></tbody></table>
+      <h3 style="font-size:15px;margin:16px 0 6px" data-k="cauDaGap">Câu hỏi đội đã gặp</h3>
+      <ol id="ds-cau"></ol>
+      <div class="lumina gop-y" id="the-lumina-gop-y" hidden>
+        <img src="../assets/character/advisors/lumina-vest-cut.webp" alt="" width="72" height="72">
+        <div>
+          <h3 style="margin:0 0 4px;font-size:16px" data-k="luminaGopYTieuDe">Lumina góp ý</h3>
+          <div class="nhan" data-k="luminaGopYNhan">Theo luật: thời gian, ba con số, câu trả lời quá giờ. Lumina không chấm nội dung câu trả lời.</div>
+          <ul id="gop-y"></ul>
+          <p id="ket-chung" hidden></p>
+          <div id="khoi-luyen">
+            <h4 style="margin:10px 0 4px;font-size:15px" data-k="luyenTieuDe">Ba câu nên luyện lại</h4>
+            <ol id="cau-luyen"></ol>
+            <button type="button" class="btn phu" id="nut-luyen-lai" data-k="luyenLai">Luyện lại ba câu này</button>
+          </div>
+        </div>
+      </div>
+      <div class="hang-nut">
+        <button type="button" class="btn chinh" id="nut-lai" data-k="tapLai">Tập lại</button>
+        <button type="button" class="btn phu" id="nut-in" data-k="inBang">In bảng</button>
+        <button type="button" class="btn" id="nut-csv" data-k="xuatCsv">Xuất CSV</button>
+        <button type="button" class="btn" id="nut-xoa-luu" data-k="xoaLuu">Xóa kết quả đã lưu</button>
+      </div>
+      <p class="goi-y" data-k="luuGoiY">Kết quả chỉ lưu trong trình duyệt của máy này. Muốn nộp cho giảng viên thì in bảng hoặc xuất CSV.</p>
+    </div>
+  </section>
+
+  <section id="man-lop" hidden aria-labelledby="h-lop">
+    <div class="the lop-dau">
+      <div>
+        <h2 id="h-lop" style="margin:0 0 6px;font-size:18px" data-kl="lopTieuDe">Hội đồng nhà đầu tư cả lớp</h2>
+        <div class="goi-y" data-kl="maPhong">Mã phòng</div>
+        <div class="lop-ma" id="lop-ma"></div>
+        <p style="margin:6px 0"><a id="lop-link" href="pitch-quy.html"></a></p>
+        <p class="goi-y" data-kl="lopGoiY">Mỗi đội là một quỹ 1 tỷ đồng.</p>
+        <p class="goi-y" id="lop-vai" role="status" aria-live="polite"></p>
+        <p class="goi-y" id="lop-ket-noi"></p>
+      </div>
+      <div id="lop-qr"></div>
+    </div>
+    <div class="the">
+      <h2 style="margin:0;font-size:17px" data-kl="quyTieuDe">Các quỹ trong phòng</h2>
+      <ul class="lop-ds" id="lop-ds-quy"></ul>
+    </div>
+    <div class="the" id="the-lop-bang">
+      <h2 style="margin:0;font-size:17px" data-kl="rotTieuDe">Rót vốn</h2>
+      <div id="lop-dieu-khien">
+        <div class="lua-chon">
+          <div><label for="lop-doi" data-kl="doiPitch">Đội đang pitch</label><select id="lop-doi"></select></div>
+          <div><label for="lop-muc-tieu" data-kl="mucTieu">Vốn đội xin (triệu đồng)</label><input type="number" id="lop-muc-tieu" inputmode="numeric" min="0" step="50"></div>
+        </div>
+        <div class="hang-nut"><button type="button" class="btn chinh" id="nut-mo-rot" data-kl="moRot">Mở rót vốn 60 giây</button><button type="button" class="btn" id="nut-dong-rot" data-kl="dongRot">Đóng sớm</button></div>
+      </div>
+      <p class="goi-y" id="lop-chua-mo" data-kl="chuaMo">Chưa mở cửa sổ rót vốn.</p>
+      <div id="lop-bang" hidden>
+        <p style="margin:12px 0 0;font-size:22px;font-weight:800"><span id="lop-ten-doi"></span> · <span id="lop-trang-thai" class="goi-y" style="font-size:15px"></span></p>
+        <div class="lop-so">
+          <div><small data-kl="goiDuoc">Gọi được</small><b class="num" id="lop-tong"></b></div>
+          <div><small data-kl="soQuy">Số quỹ đã rót</small><b class="num" id="lop-so-quy"></b></div>
+          <div><small data-kl="conLai">Còn lại</small><b class="num" id="lop-dem" aria-hidden="true"></b></div>
+        </div>
+        <div class="lop-thanh" id="lop-tien-do"><div id="lop-tien-do-day"></div></div>
+        <p class="goi-y num" id="lop-phan-tram"></p>
+      </div>
+    </div>
+    <div class="the" id="the-lop-cham">
+      <h2 style="margin:0 0 6px;font-size:17px" data-kl="chamTieuDe">Chấm điểm nghiên cứu (chấm mù)</h2>
+      <p class="goi-y" data-kl="chamGoiY">Song song với điểm lớp 4 × 2,5.</p>
+      <p style="font-weight:800;margin:8px 0" id="lop-cham-tien" role="status" aria-live="polite"></p>
+      <table id="lop-cham-bang" hidden><thead><tr><th scope="col" data-kl="cotTieuChi">Tiêu chí</th><th scope="col" data-kl="cotCaLop">Cả lớp</th><th scope="col" data-kl="cotGv">Giảng viên</th><th scope="col" data-kl="cotBan">Bạn học</th></tr></thead><tbody></tbody></table>
+      <div class="hang-nut"><button type="button" class="btn" id="nut-mo-diem" data-kl="moDiem" hidden>Mở điểm sớm</button><button type="button" class="btn phu" id="nut-cham-csv" data-kl="xuatCham">Xuất CSV chấm điểm</button></div>
+    </div>
+    <div class="the">
+      <h2 style="margin:0 0 8px;font-size:17px" data-kl="xhTieuDe">Bảng xếp hạng gọi vốn</h2>
+      <table id="lop-xep-hang"><thead><tr><th scope="col" data-kl="cotHang">Hạng</th><th scope="col" data-kl="cotDoi">Đội</th><th scope="col" data-kl="cotTong">Gọi được</th><th scope="col" data-kl="cotSoQuy">Số quỹ</th></tr></thead><tbody></tbody></table>
+      <p class="goi-y" id="lop-xh-trong" data-kl="chuaCoXh">Chưa có đội nào gọi vốn.</p>
+      <p class="goi-y" id="lop-bo"></p>
+      <div class="hang-nut"><button type="button" class="btn phu" id="nut-lop-csv" data-kl="xuatCsv">Xuất CSV của buổi</button><button type="button" class="btn" id="nut-roi-lop" data-kl="roiLop">Rời chế độ lớp</button></div>
+    </div>
+  </section>
+
+  <p class="chan" id="chan-mot-may" data-k="chan">Câu hỏi của Hội đồng soạn sẵn theo khung PASTOR, rút theo mã lượt. Trang không dùng AI, không ghi âm, không ghi hình và không gửi dữ liệu đi đâu. Lumina và Hội đồng là cố vấn chạy theo luật: chỉ giữ giờ và đặt câu hỏi, không chấm nội dung câu trả lời.</p>
+  <p class="chan" id="chan-lop" hidden data-kl="chanLop"></p>
+  <p class="chan"><a href="../lop-hoc.html" data-k="veLopHoc">← Về trang Lớp học</a></p>
+</main>
+
+<script src="pitch-goi-von-data.js"></script>
+<script src="pitch-goi-von-core.js"></script>
+<script src="pitch-goi-von-3d.js"></script>
+<script>
+(function () {
+  'use strict';
+  const D = window.PitchData, C = window.PitchCore, L = D.LUAT;
+  const $ = id => document.getElementById(id);
+  const T = {
+    vi: {
+      tieuDe: 'Phòng luyện pitch gọi vốn', phuDe: 'Hội đồng đầu tư · theo kịch bản «Đại hội Cổ đông & Pitch xin vốn»', amBat: '🔔 Âm thanh', amTat: '🔕 Tắt tiếng',
+      luatTieuDe: 'Luật của phòng pitch', luminaNhan: 'Lumina dẫn chương trình và giữ giờ · cố vấn chạy theo luật',
+      luat: ['Pitch 7 phút, chia cho 5 vai theo thứ tự: CEO 30 giây, CMO 90, CFO 90, COO 60, Thư ký 60, CEO chốt 90.', 'Nội dung theo khung PASTOR: Problem, Answer, Story, Traction, Offer, Response.', 'Mỗi đoạn tự chuyển khi hết giờ. Vai nói xong sớm thì bấm «Xong, chuyển vai»; phần dư dồn cho lời chốt của CEO.', 'Còn 10 giây có tiếng báo. Quá 7 phút là quá giờ. Quá 30 giây so với 7 phút: trừ 5 điểm, chuông reo và phần trình bày dừng.', 'Sau pitch, Hội đồng hỏi 3–5 câu. Mỗi câu có 1 phút để trả lời.'],
+      chon3d: 'Phòng Hội đồng 3D (máy yếu nên tắt)', dangNap3d: 'Đang dựng phòng Hội đồng 3D…', phang3d: 'Máy này chưa hiển thị được 3D, trang dùng bản phẳng.', aria3d: ten => 'Phòng Hội đồng 3D: ' + ten + ' đang hỏi.',
+      tenDoi: 'Tên đội', nganh: 'Ngành hàng', maLuot: 'Mã lượt', maGoiY: 'Cùng mã thì cùng bộ câu hỏi. Giảng viên đặt chung một mã để các đội gặp câu hỏi công bằng.', soCau: 'Số câu Hội đồng hỏi', batDau: 'Bắt đầu pitch 7 phút',
+      dangNoi: 'Đang trình bày', conLaiTong: 'Còn lại của 7 phút:', chuyenVai: 'Xong, chuyển vai', tamDung: 'Tạm dừng (tập)', tiepTuc: 'Tiếp tục', ketThucPitch: 'Kết thúc pitch',
+      denLuot: v => 'Đến lượt ' + v + '.', con10: 'Còn 10 giây.', quaGio: 'Quá 7 phút: đang quá giờ.', phat: 'Quá 30 giây: trừ 5 điểm. Phần trình bày dừng.', daTamDung: 'Đang tạm dừng.',
+      hoiDapTieuDe: 'Hội đồng đặt câu hỏi', gioTraLoi: 'Giờ trả lời:', cauTiep: 'Câu tiếp theo', cauCuoi: 'Xong phần hỏi đáp', hetGioCau: 'Hết 1 phút cho câu này.', cauSo: (i, n) => '(câu ' + i + '/' + n + ')', hoi: 'hỏi',
+      tuChamTieuDe: 'Đội tự chấm', tuChamGoiY: 'Chấm nóng khi cảm xúc còn tươi: 4 tiêu chí, mỗi tiêu chí tối đa 2,5 điểm. Điểm phạt quá giờ trừ tự động.',
+      baConTieuDe: 'Ba con số mỗi thành viên phải thuộc', soVonXin: 'Vốn xin (triệu đồng)', soBep: 'Điểm hòa vốn (sản phẩm/tháng)', soLn: 'Lợi nhuận mục tiêu (triệu đồng/tháng)',
+      soPhuTieuDe: 'Số liệu để kiểm (lấy từ file Excel hòa vốn của CFO)', soGia: 'Giá bán (nghìn đồng/sản phẩm)', soBienPhi: 'Biến phí (nghìn đồng/sản phẩm)', soDinhPhi: 'Định phí (triệu đồng/tháng)',
+      soSanLuong: 'Sản lượng dự kiến (sản phẩm/tháng)', soDauTu: 'Đầu tư ban đầu (triệu đồng)', soThang: 'Số tháng đến khi hòa vốn', kiemBaCon: 'Kiểm ba con số', xemTongKet: 'Xem bảng tổng kết',
+      kqThieu: 'Chưa đủ số để kiểm. Nhập thêm giá bán, biến phí, định phí, sản lượng, đầu tư ban đầu và số tháng đến khi hòa vốn.',
+      kqBep: (x, s) => 'Điểm hòa vốn: định phí × 1000 ÷ (giá − biến phí) = ' + s.dinhPhi + ' × 1000 ÷ (' + s.gia + ' − ' + s.bienPhi + ') = ' + x.tinh + ' sản phẩm/tháng; đội khai ' + x.khai + (x.ok ? '.' : ', lệch ' + String(Math.round(x.lech * 100)).replace('-', '−') + ' %.'),
+      kqBepAm: (x, s) => 'Điểm hòa vốn: giá bán (' + s.gia + ') không lớn hơn biến phí (' + s.bienPhi + '), nên mỗi sản phẩm bán ra không bù được định phí.',
+      kqLn: (x, s) => 'Lợi nhuận ở sản lượng dự kiến: (sản lượng − điểm hòa vốn) × (giá − biến phí) ÷ 1000 = (' + s.sanLuong + ' − ' + bepCua(s) + ') × ' + (s.gia - s.bienPhi) + ' ÷ 1000 = ' + x.tinh + ' triệu đồng/tháng; mục tiêu đội khai ' + x.khai + (x.ok ? '.' : ': mục tiêu lớn hơn mức sản lượng dự kiến cho phép.'),
+      kqVon: (x, s) => 'Vốn cần đến khi hòa vốn: đầu tư ban đầu + số tháng × định phí ÷ 2 = ' + s.dauTu + ' + ' + s.thangHoaVon + ' × ' + s.dinhPhi + ' ÷ 2 = ' + x.tinh + ' triệu đồng (giả định doanh số tăng đều đến điểm hòa vốn); đội xin ' + x.khai + (x.ok ? '.' : ': vốn xin chưa đủ trang trải đến điểm hòa vốn.'),
+      kqGhiChu: 'Trang chỉ báo chỗ chưa khớp và cách tính, không sửa số giúp đội.',
+      bangDiemCap: 'Điểm tự chấm', cotTieuChi: 'Tiêu chí', cotDiem: 'Điểm', diemTong: (d) => 'Tổng: ' + d.tong100 + '/100 = ' + String(d.tong10).replace('.', ',') + '/10' + (d.phat100 ? ' (đã trừ ' + d.phat100 + ' điểm quá giờ)' : ''),
+      soSanh: (a, b) => 'So với lượt trước của đội (' + a.thoiDiem.slice(0, 16).replace('T', ' ') + '): điểm ' + a.tong100 + ' → ' + b.tong100 + '/100; thời gian pitch ' + a.mm + ' → ' + b.mm + '; chỗ chưa khớp ' + a.soLech + ' → ' + b.soLech + '.',
+      chuaCoLuotTruoc: 'Đây là lượt đầu tiên của đội trên máy này.', inBang: 'In bảng', xuatCsv: 'Xuất CSV', xoaLuu: 'Xóa kết quả đã lưu', xacNhanXoa: 'Xóa mọi kết quả pitch đã lưu trên máy này?',
+      luuGoiY: 'Kết quả chỉ lưu trong trình duyệt của máy này. Muốn nộp cho giảng viên thì in bảng hoặc xuất CSV.',
+      ketThucTieuDe: 'Kết thúc lượt', bangVaiCap: 'Thời gian từng đoạn', cotVai: 'Vai', cotDinhMuc: 'Định mức', cotThucTe: 'Thực tế', cauDaGap: 'Câu hỏi đội đã gặp', tapLai: 'Tập lại',
+      tomTat: (doi, tong, phat, ma) => doi + ': pitch ' + tong + (phat ? ', quá 30 giây nên bị trừ 5 điểm' : ', không bị trừ điểm') + '. Mã lượt ' + ma + '.', doiMacDinh: 'Đội chưa đặt tên', giay: 'giây',
+      luminaGopYTieuDe: 'Lumina góp ý', luminaGopYNhan: 'Theo luật: thời gian, ba con số, câu trả lời quá giờ. Lumina không chấm nội dung câu trả lời.', luyenTieuDe: 'Ba câu nên luyện lại', luyenLai: 'Luyện lại ba câu này',
+      tuTin: '💪 Tự tin', chuaChac: '🤔 Chưa chắc', giongBat: '🔈 Đọc câu hỏi: bật', giongTat: '🔇 Đọc câu hỏi: tắt', ghiChuPhanUng: D.GHI_CHU_PHAN_UNG.vi,
+      soTruocTieuDe: 'Ba con số (không bắt buộc): nhập trước để Hội đồng soi khi hỏi đáp',
+      chan: 'Câu hỏi của Hội đồng soạn sẵn theo khung PASTOR, rút theo mã lượt. Trang không dùng AI, không ghi âm, không ghi hình và không gửi dữ liệu đi đâu. Lumina và Hội đồng là cố vấn chạy theo luật: chỉ giữ giờ và đặt câu hỏi, không chấm nội dung câu trả lời.', veLopHoc: '← Về trang Lớp học',
+    },
+    en: {
+      tieuDe: 'Funding pitch practice room', phuDe: 'Investment board · based on the «Shareholders\' Congress & Funding Pitch» playbook', amBat: '🔔 Sound on', amTat: '🔕 Muted',
+      luatTieuDe: 'Rules of the pitch room', luminaNhan: 'Lumina hosts and keeps time · a rule-based advisor',
+      luat: ['A 7-minute pitch shared by 5 roles in this order: CEO 30 s, CMO 90, CFO 90, COO 60, Secretary 60, CEO close 90.', 'Content follows PASTOR: Problem, Answer, Story, Traction, Offer, Response.', 'Each segment moves on when its time runs out. If a role finishes early, press «Done, next role»; the time left goes to the CEO\'s close.', 'A sound plays at 10 seconds left. Past 7 minutes you are over time. 30 seconds over 7 minutes: minus 5 points, the bell rings and the pitch stops.', 'After the pitch, the board asks 3–5 questions. Each answer gets 1 minute.'],
+      chon3d: '3D board room (turn off on slow devices)', dangNap3d: 'Building the 3D board room…', phang3d: 'This device cannot show 3D, so the page uses the flat view.', aria3d: ten => '3D board room: ' + ten + ' is asking.',
+      tenDoi: 'Team name', nganh: 'Product sector', maLuot: 'Round code', maGoiY: 'Same code, same questions. The instructor sets one code so every team gets a fair set.', soCau: 'Questions from the board', batDau: 'Start the 7-minute pitch',
+      dangNoi: 'Now presenting', conLaiTong: 'Left of the 7 minutes:', chuyenVai: 'Done, next role', tamDung: 'Pause (practice)', tiepTuc: 'Resume', ketThucPitch: 'End pitch',
+      denLuot: v => v + ', your turn.', con10: '10 seconds left.', quaGio: 'Past 7 minutes: over time.', phat: '30 seconds over: minus 5 points. The pitch stops.', daTamDung: 'Paused.',
+      hoiDapTieuDe: 'The board asks', gioTraLoi: 'Answer time:', cauTiep: 'Next question', cauCuoi: 'Finish Q&A', hetGioCau: 'One minute is up for this question.', cauSo: (i, n) => '(question ' + i + '/' + n + ')', hoi: 'asks',
+      tuChamTieuDe: 'Team self-assessment', tuChamGoiY: 'Score it hot, while it is fresh: 4 criteria, up to 2.5 points each. The overtime penalty is deducted automatically.',
+      baConTieuDe: 'The three numbers every member must know', soVonXin: 'Funding ask (million VND)', soBep: 'Break-even (units/month)', soLn: 'Target profit (million VND/month)',
+      soPhuTieuDe: 'Figures for the check (from the CFO\'s break-even spreadsheet)', soGia: 'Price (thousand VND/unit)', soBienPhi: 'Variable cost (thousand VND/unit)', soDinhPhi: 'Fixed cost (million VND/month)',
+      soSanLuong: 'Expected volume (units/month)', soDauTu: 'Initial investment (million VND)', soThang: 'Months to break-even', kiemBaCon: 'Check the three numbers', xemTongKet: 'See the summary',
+      kqThieu: 'Not enough figures to check. Add price, variable cost, fixed cost, volume, initial investment and months to break-even.',
+      kqBep: (x, s) => 'Break-even: fixed cost × 1000 ÷ (price − variable cost) = ' + s.dinhPhi + ' × 1000 ÷ (' + s.gia + ' − ' + s.bienPhi + ') = ' + x.tinh + ' units/month; the team stated ' + x.khai + (x.ok ? '.' : ', a gap of ' + String(Math.round(x.lech * 100)).replace('-', '−') + ' %.'),
+      kqBepAm: (x, s) => 'Break-even: the price (' + s.gia + ') is not above the variable cost (' + s.bienPhi + '), so no unit sold covers any fixed cost.',
+      kqLn: (x, s) => 'Profit at expected volume: (volume − break-even) × (price − variable cost) ÷ 1000 = (' + s.sanLuong + ' − ' + bepCua(s) + ') × ' + (s.gia - s.bienPhi) + ' ÷ 1000 = ' + x.tinh + ' million VND/month; the stated target is ' + x.khai + (x.ok ? '.' : ': the target is higher than the expected volume allows.'),
+      kqVon: (x, s) => 'Funding needed until break-even: initial investment + months × fixed cost ÷ 2 = ' + s.dauTu + ' + ' + s.thangHoaVon + ' × ' + s.dinhPhi + ' ÷ 2 = ' + x.tinh + ' million VND (assuming sales grow evenly up to break-even); the ask is ' + x.khai + (x.ok ? '.' : ': the ask does not cover the months until break-even.'),
+      kqGhiChu: 'The page only shows what does not match and how it was calculated; it does not fix the numbers for the team.',
+      bangDiemCap: 'Self-assessment', cotTieuChi: 'Criterion', cotDiem: 'Points', diemTong: (d) => 'Total: ' + d.tong100 + '/100 = ' + d.tong10 + '/10' + (d.phat100 ? ' (' + d.phat100 + ' points deducted for overtime)' : ''),
+      soSanh: (a, b) => 'Compared with the team\'s previous round (' + a.thoiDiem.slice(0, 16).replace('T', ' ') + '): score ' + a.tong100 + ' → ' + b.tong100 + '/100; pitch time ' + a.mm + ' → ' + b.mm + '; mismatches ' + a.soLech + ' → ' + b.soLech + '.',
+      chuaCoLuotTruoc: 'This is the team\'s first round on this device.', inBang: 'Print', xuatCsv: 'Export CSV', xoaLuu: 'Delete saved results', xacNhanXoa: 'Delete all pitch results saved on this device?',
+      luuGoiY: 'Results are stored only in this browser. To hand them in, print the summary or export a CSV.',
+      ketThucTieuDe: 'Round finished', bangVaiCap: 'Time per segment', cotVai: 'Role', cotDinhMuc: 'Allowed', cotThucTe: 'Used', cauDaGap: 'Questions the team faced', tapLai: 'Practise again',
+      tomTat: (doi, tong, phat, ma) => doi + ': pitch took ' + tong + (phat ? ', more than 30 seconds over, so minus 5 points' : ', no penalty') + '. Round code ' + ma + '.', doiMacDinh: 'Unnamed team', giay: 's',
+      luminaGopYTieuDe: 'Feedback from Lumina', luminaGopYNhan: 'Rule-based: time, the three numbers, answers that ran over. Lumina does not grade what you said.', luyenTieuDe: 'Three questions to practise again', luyenLai: 'Practise these three',
+      tuTin: '💪 Confident', chuaChac: '🤔 Not sure', giongBat: '🔈 Read questions aloud: on', giongTat: '🔇 Read questions aloud: off', ghiChuPhanUng: D.GHI_CHU_PHAN_UNG.en,
+      soTruocTieuDe: 'The three numbers (optional): enter them now so the board can check them in Q&A',
+      chan: 'Board questions are pre-written on the PASTOR frame and drawn by round code. This page uses no AI, records no audio or video, and sends no data anywhere. Lumina and the board are rule-based advisors: they keep time and ask questions; they do not grade the answers.', veLopHoc: '← Back to Classroom',
+    },
+  };
+  // Điểm hòa vốn tính theo công thức (cùng cách với PitchCore.kiemBaCon), dùng để ghi số cụ thể trong lời báo lợi nhuận.
+  const bepCua = s => Math.round(s.dinhPhi * 1000 / (s.gia - s.bienPhi));
+  let lang = 'vi';
+  try { lang = localStorage.getItem('bizon-lang') === 'en' ? 'en' : 'vi'; } catch (e) {}
+  const t = k => T[lang][k];
+  const ten = o => o[lang];
+
+  // Âm báo bằng WebAudio, không cần tệp âm thanh.
+  let amBat = true, ac = null;
+  function bip(tanSo, dai, lan) {
+    if (!amBat) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      for (let i = 0; i < (lan || 1); i++) {
+        const o = ac.createOscillator(), g = ac.createGain(), bd = ac.currentTime + i * (dai + 0.12);
+        o.frequency.value = tanSo; o.connect(g); g.connect(ac.destination);
+        g.gain.setValueAtTime(0.0001, bd); g.gain.exponentialRampToValueAtTime(0.25, bd + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, bd + dai);
+        o.start(bd); o.stop(bd + dai + 0.02);
+      }
+    } catch (e) {}
+  }
+
+  // Đồng hồ: giờ thật + phần tua (chỉ test dùng __pitchTest.tua).
+  let tua = 0;
+  const dh = C.taoDongHo(() => performance.now() + tua);
+  const S = { phase: 'chuan-bi', som: [], doanTruoc: -1, daBao10: {}, daBaoQua: false, ket: null, cau: [], iCau: 0, dhCau: null, daBaoCau: false, da10Cau: false, ma: '', doi: '', pu: [], traLoi: [], luyen: false, gop: null, luyenDs: [], daDoc: [], giongBoQua: 0 };
+
+  function hien(id) { ['man-chuan-bi', 'man-pitch', 'man-hoi-dap', 'man-tu-cham', 'man-ket-thuc'].forEach(m => { $(m).hidden = m !== id; }); }
+  function tenVai(v) { const x = D.VAI[v]; return x.icon + ' ' + x[lang]; }
+
+  function apNgonNgu() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-k]').forEach(el => { const v = T[lang][el.dataset.k]; if (typeof v === 'string') el.textContent = v; });
+    $('nut-lang').textContent = lang === 'vi' ? 'EN' : 'VI';
+    $('nut-am').textContent = amBat ? t('amBat') : t('amTat');
+    $('luat').innerHTML = ''; t('luat').forEach(s => { const li = document.createElement('li'); li.textContent = s; $('luat').appendChild(li); });
+    const chon = $('nganh').value; $('nganh').innerHTML = '';
+    D.NGANH.forEach(n => { const o = document.createElement('option'); o.value = n.id; o.textContent = ten(n); $('nganh').appendChild(o); });
+    if (chon) $('nganh').value = chon;
+    veDai(); if (S.phase === 'pitch') veDongHo(); if (S.phase === 'hoi-dap') veCau(); if (S.phase === 'tu-cham') { veODiem(); if (S.daKiem) veKiem($('ket-qua-kiem')); } if (S.phase === 'ket-thuc') veKetThuc();
+    $('nut-dung').textContent = dh.dangChay() || S.phase !== 'pitch' ? t('tamDung') : t('tiepTuc');
+    veNutGiong(); vePU();
+  }
+
+  function veDai() {
+    const dai = $('dai'); dai.innerHTML = '';
+    D.DOAN.forEach((d, i) => {
+      const o = document.createElement('div'); o.className = 'o' + (d.giay <= 30 ? ' hep' : ''); o.style.setProperty('--g', d.giay); o.id = 'o-' + i;
+      o.innerHTML = '<div class="day"></div><span><i></i><em></em></span>'; o.querySelector('i').textContent = D.VAI[d.vai].icon + ' '; o.querySelector('em').textContent = D.VAI[d.vai][lang].replace(/ \(SEC\)$/, '');
+      o.title = D.VAI[d.vai][lang] + ' · ' + d.giay + ' ' + t('giay'); dai.appendChild(o);
+    });
+  }
+
+  function batDau() {
+    S.doi = $('ten-doi').value.trim(); S.ma = ($('ma-luot').value.trim() || C.maNgauNhien()).toUpperCase(); $('ma-luot').value = S.ma;
+    S.cau = C.rutCauHoi(D.CAU_HOI, D.HOI_DONG, S.ma, $('so-cau').value, L);
+    S.som = []; S.doanTruoc = -1; S.daBao10 = {}; S.daBaoQua = false; S.ket = null; S.phase = 'pitch'; S.traLoi = []; S.luyen = false;
+    dh.datLai(); dh.batDau(); hien('man-pitch'); bip(660, 0.15); veDongHo(); $('nut-chuyen').focus();
+  }
+
+  function veDongHo() {
+    if (S.phase !== 'pitch') return;
+    const g = dh.giay(), s = C.trangThai(g, S.som, D.DOAN, L), d = D.DOAN[s.doan];
+    $('vai-ten').textContent = tenVai(s.vai); $('doan-mo-ta').textContent = ten(d);
+    $('so-doan').textContent = C.mmss(s.conLaiDoan); $('so-tong').textContent = C.mmss(s.conLaiTong);
+    D.DOAN.forEach((x, i) => {
+      const o = $('o-' + i); if (!o) return;
+      o.classList.toggle('xong', i < s.doan); o.classList.toggle('dang', i === s.doan);
+      o.querySelector('.day').style.width = i < s.doan ? '100%' : i === s.doan ? Math.min(100, 100 * s.trongDoan / Math.max(1, s.trongDoan + Math.max(0, s.conLaiDoan))) + '%' : '0';
+    });
+    const the = $('the-dong-ho'); the.classList.toggle('canh', s.baoTruoc); the.classList.toggle('qua', s.quaGio);
+    if (s.doan !== S.doanTruoc) {
+      if (S.doanTruoc >= 0) { baoBang(t('denLuot')(D.VAI[s.vai][lang]), ''); bip(520, 0.18, 2); }
+      S.doanTruoc = s.doan; $('nut-chuyen').disabled = s.doan === D.DOAN.length - 1;
+    }
+    if (s.baoTruoc && !S.daBao10[s.doan]) { S.daBao10[s.doan] = true; baoBang(t('con10'), 'canh'); bip(880, 0.1); }
+    if (s.quaGio && !S.daBaoQua) { S.daBaoQua = true; baoBang(t('quaGio'), 'do'); bip(440, 0.3); }
+    if (s.phat) ketThucPitch(true);
+  }
+
+  function baoBang(chu, kieu) { const b = $('bao'); b.textContent = chu; b.className = 'bao' + (kieu ? ' ' + kieu : ''); }
+
+  function chuyenVai() { const g = dh.giay(); if (C.trangThai(g, S.som, D.DOAN, L).doan < D.DOAN.length - 1) { S.som.push(g); veDongHo(); } }
+
+  function ketThucPitch(biPhat) {
+    if (S.phase !== 'pitch') return;
+    const g = biPhat ? L.hanPhatGiay : dh.giay();
+    dh.tamDung();
+    S.ket = { giay: g, phat: g >= L.hanPhatGiay, tungDoan: C.thoiGianTungDoan(g, S.som, D.DOAN, L) };
+    if (S.ket.phat) { baoBang(t('phat'), 'do'); bip(330, 0.9, 3); }
+    // Kiểm ba con số (nếu đội đã nhập trước): lệch thì câu đầu tiên đổi thành câu vặn của Minh Khang (tài chính); số câu giữ nguyên (đặc tả 012, PR 3).
+    const van = C.cauVan(C.kiemBaCon(docSo()), D.CAU_VAN); if (van && S.cau.length && !S.cau.some(c => c.van)) S.cau[0] = van;
+    S.phase = 'hoi-dap'; S.iCau = 0;
+    setTimeout(() => { hien('man-hoi-dap'); moPhong3d(); batDauCau(); }, S.ket.phat ? 1800 : 0);
+  }
+
+  // Phòng Hội đồng 3D (PR 3): chỉ nạp three.js khi vào phần hỏi đáp; hỏng hay không có WebGL thì dùng bản phẳng.
+  const P3 = window.PitchPhong3D;
+  let p3 = null, p3Hong = false;
+  function phang(ghiChu) { $('phong-3d').hidden = true; $('hoi-dong').hidden = false; $('note-3d').textContent = ghiChu ? t('phang3d') : ''; }
+  function moPhong3d() {
+    if (!$('chk-3d').checked || p3Hong) { phang(p3Hong); return; }
+    if (p3) { $('phong-3d').hidden = false; $('hoi-dong').hidden = true; return; }
+    if (!P3 || !P3.hoTro()) { p3Hong = true; phang(true); return; }
+    $('note-3d').textContent = t('dangNap3d');
+    P3.napThree('../js/vendor/three.min.js').then(() => {
+      if (S.phase !== 'hoi-dap' || p3) return;
+      $('phong-3d').hidden = false; $('hoi-dong').hidden = true;
+      p3 = P3.mount($('phong-3d'), { hoiDong: D.HOI_DONG, lumina: '../assets/character/advisors/lumina-vest-cut.webp', lang });
+      $('note-3d').textContent = ''; veCau();
+    }).catch(() => { p3Hong = true; p3 = null; phang(true); });
+  }
+
+  function batDauCau(truoc) {
+    S.dhCau = C.taoDongHo(() => performance.now() + tua); S.dhCau.batDau(); S.daBaoCau = false; S.da10Cau = false; veCau();
+    const c = S.cau[S.iCau];
+    phat(c.van ? 'lech-so' : 'bat-dau-cau', truoc);
+    docCau(ten(c)); $('nut-cau-tiep').focus();
+  }
+
+  /* ---------- Hội đồng phản ứng theo luật (đặc tả 012, PR 3) ---------- */
+  function phat(tinHieu, truoc) {
+    const c = S.cau[S.iCau]; if (!c) return;
+    S.pu = (truoc || []).concat(C.phanUng(tinHieu, c.hoi, D.PHAN_UNG));
+    vePU();
+    if (p3) { try { p3.phanUng(S.pu); } catch (e) {} }
+  }
+  function tenAi(id) { if (id === 'lumina') return 'Lumina'; const h = D.HOI_DONG.find(x => x.id === id); return h ? ten(h) : id; }
+  function vePU() {
+    const box = $('loi-hoi-dong'); if (!box) return; box.innerHTML = '';
+    S.pu.forEach(x => { const p = document.createElement('p'), dt = D.DONG_TAC[x.dongTac]; p.textContent = dt.icon + ' ' + tenAi(x.ai) + ' ' + dt[lang] + (x[lang] ? ': «' + x[lang] + '»' : '.'); box.appendChild(p); });
+    apPhang();
+  }
+  // Bản phẳng: thẻ thành viên mang lớp động tác (CSS chạy hoạt ảnh; giảm chuyển động thì chỉ còn biểu tượng).
+  function apPhang() {
+    document.querySelectorAll('#hoi-dong .tv').forEach(el => {
+      el.className = el.className.replace(/\s*dt-[a-z-]+/g, '');
+      const x = S.pu.slice().reverse().find(y => y.ai === el.dataset.id), dt = el.querySelector('.dt');
+      if (x) { void el.offsetWidth; el.classList.add('dt-' + x.dongTac); }
+      if (dt) dt.textContent = x ? D.DONG_TAC[x.dongTac].icon : '';
+    });
+  }
+
+  // Giọng đọc của trình duyệt (Web Speech API): mặc định bật trên màn rộng khi có giọng đúng ngôn ngữ; máy không có giọng thì im lặng.
+  const coGiong = (() => { try { return !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function'; } catch (e) { return false; } })();
+  let giongBat = false, giongDaChon = null;
+  try { giongDaChon = localStorage.getItem('bizon-pitch-giong'); } catch (e) {}
+  function chonGiong() { if (!coGiong) return null; try { return (speechSynthesis.getVoices() || []).find(v => String(v.lang || '').toLowerCase().startsWith(lang)) || null; } catch (e) { return null; } }
+  function macDinhGiong() { if (giongDaChon) giongBat = giongDaChon === '1'; else giongBat = innerWidth >= 900 && !!chonGiong(); veNutGiong(); }
+  function veNutGiong() { const b = $('nut-giong'); if (!b) return; b.hidden = !coGiong; b.setAttribute('aria-pressed', String(giongBat)); b.textContent = giongBat ? t('giongBat') : t('giongTat'); }
+  function docCau(chu) {
+    if (!coGiong || !giongBat) return;
+    const v = chonGiong(); if (!v) { S.giongBoQua++; return; }
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(chu); u.voice = v; u.lang = v.lang; u.rate = 1; speechSynthesis.speak(u); S.daDoc.push(chu); } catch (e) {}
+  }
+  function imGiong() { if (coGiong) try { speechSynthesis.cancel(); } catch (e) {} }
+  if (coGiong) { macDinhGiong(); try { speechSynthesis.addEventListener('voiceschanged', () => { if (!giongDaChon) macDinhGiong(); }); } catch (e) {} }
+
+  // Khối ba con số: nằm ở màn chuẩn bị (mở thêm) để Hội đồng soi khi hỏi đáp; sang màn tự chấm thì chuyển về đó, giữ nguyên số đã nhập.
+  function duaKhoiSo(veTuCham) { const k = $('khoi-so'); if (veTuCham) $('cho-khoi-so').after(k); else $('noi-so-truoc').appendChild(k); }
+
+  function veCau() {
+    const c = S.cau[S.iCau]; if (!c) return;
+    const hd = $('hoi-dong'); hd.innerHTML = '';
+    D.HOI_DONG.forEach(h => {
+      const d = document.createElement('div'); d.className = 'tv' + (h.id === c.hoi ? ' hoi' : ''); d.dataset.id = h.id;
+      d.innerHTML = '<img alt="" width="96" height="96" loading="lazy"><b></b><small></small><span class="dt" aria-hidden="true"></span>';
+      d.querySelector('img').src = h.anh; d.querySelector('b').textContent = ten(h); d.querySelector('small').textContent = ten(h.vaiTro); hd.appendChild(d);
+    });
+    const ng = D.HOI_DONG.find(h => h.id === c.hoi);
+    if (p3) { try { p3.hoi(c.hoi); p3.ngonNgu(lang); $('phong-3d').setAttribute('aria-label', t('aria3d')(ten(ng))); } catch (e) { p3Hong = true; p3 = null; phang(true); } }
+    $('chip-cau').innerHTML = '';
+    [ten(ng) + ' ' + t('hoi'), c.p + ' · ' + ten(D.PASTOR[c.p]), tenVai(c.vai)].forEach(s => { const sp = document.createElement('span'); sp.className = 'chip'; sp.textContent = s; $('chip-cau').appendChild(sp); });
+    $('cau').textContent = ten(c);
+    $('thu-tu-cau').textContent = t('cauSo')(S.iCau + 1, S.cau.length);
+    $('nut-cau-tiep').textContent = S.iCau === S.cau.length - 1 ? t('cauCuoi') : t('cauTiep');
+    apPhang(); veGioCau();
+  }
+
+  function veGioCau() {
+    if (S.phase !== 'hoi-dap' || !S.dhCau) return;
+    const con = L.giayMoiCau - S.dhCau.giay();
+    $('so-cau-gio').textContent = C.mmss(con);
+    if (con <= 10 && con > 0 && !S.da10Cau) { S.da10Cau = true; phat('con-10'); }
+    if (con <= 0 && !S.daBaoCau) { S.daBaoCau = true; $('bao-cau').textContent = t('hetGioCau'); bip(440, 0.25); phat('qua-gio'); }
+    if (con > 0) $('bao-cau').textContent = '';
+  }
+
+  function cauTiep() {
+    const cu = S.cau[S.iCau], som = S.dhCau && L.giayMoiCau - S.dhCau.giay() >= D.GIAY_TRA_LOI_SOM ? C.phanUng('tra-loi-som', cu && cu.hoi, D.PHAN_UNG) : [];
+    if (cu && S.dhCau) S.traLoi.push({ id: cu.id, p: cu.p, vai: cu.vai, giay: Math.round(S.dhCau.giay()) });
+    S.iCau++;
+    if (S.iCau >= S.cau.length && S.luyen) { imGiong(); S.pu = []; S.luyen = false; S.cau = S.cauLuot; S.phase = 'ket-thuc'; hien('man-ket-thuc'); veKetThuc(); $('nut-lai').focus(); return; }
+    if (S.iCau >= S.cau.length) { imGiong(); S.pu = []; S.phase = 'tu-cham'; S.daKiem = false; $('ket-qua-kiem').innerHTML = ''; duaKhoiSo(true); veODiem(); hien('man-tu-cham'); $('diem-0').focus(); }
+    else batDauCau(som);
+  }
+
+  // Tự chấm và kiểm ba con số
+  const KHOA = 'bizon-pitch-v1', SO = ['vonXin', 'bep', 'lnMucTieu', 'gia', 'bienPhi', 'dinhPhi', 'sanLuong', 'dauTu', 'thangHoaVon'];
+  function veODiem() {
+    const o = $('o-diem'), cu = [0, 1, 2, 3].map(i => $('diem-' + i) ? $('diem-' + i).value : '2');
+    o.innerHTML = '';
+    D.TIEU_CHI.forEach((tc, i) => {
+      const d = document.createElement('div'), lb = document.createElement('label'), se = document.createElement('select');
+      lb.htmlFor = se.id = 'diem-' + i; lb.textContent = ten(tc) + ' (0–2,5)'.replace(',', lang === 'en' ? '.' : ',');
+      for (let v = 0; v <= 2.5; v += 0.5) { const op = document.createElement('option'); op.value = String(v); op.textContent = lang === 'vi' ? String(v).replace('.', ',') : String(v); se.appendChild(op); }
+      se.value = cu[i]; d.appendChild(lb); d.appendChild(se); o.appendChild(d);
+    });
+  }
+  function docSo() { const s = {}; SO.forEach(k => { const v = $('so-' + k).value.trim(); s[k] = v === '' ? null : Number(v); }); return s; }
+  function veKiem(dich) {
+    const s = docSo(), kq = C.kiemBaCon(s); dich.innerHTML = '';
+    const them = (chu, lech) => { const p = document.createElement('p'); p.textContent = (lech ? '⚠ ' : '✓ ') + chu; if (lech) p.className = 'lech'; dich.appendChild(p); };
+    if (!kq.length) { const p = document.createElement('p'); p.textContent = t('kqThieu'); dich.appendChild(p); return kq; }
+    kq.forEach(x => { if (x.ma === 'bep') them(x.tinh === null ? t('kqBepAm')(x, s) : t('kqBep')(x, s), !x.ok); if (x.ma === 'ln') them(t('kqLn')(x, s), !x.ok); if (x.ma === 'von') them(t('kqVon')(x, s), !x.ok); });
+    const g = document.createElement('p'); g.className = 'goi-y'; g.textContent = t('kqGhiChu'); dich.appendChild(g);
+    return kq;
+  }
+  function docLuu() { try { const a = JSON.parse(localStorage.getItem(KHOA) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function ghiLuu(a) { try { localStorage.setItem(KHOA, JSON.stringify(a.slice(-50))); } catch (e) {} }
+  function tongKet() {
+    const diem = C.tinhDiem([0, 1, 2, 3].map(i => $('diem-' + i).value), S.ket.phat, L), so = docSo(), kq = C.kiemBaCon(so);
+    S.luot = { thoiDiem: new Date().toISOString(), doi: S.doi || t('doiMacDinh'), nganh: $('nganh').value, ma: S.ma, giay: S.ket.giay, phat: S.ket.phat, tungDoan: S.ket.tungDoan,
+      cau: S.cau.map(c => c.id), diem: diem.diem, tong100: diem.tong100, tong10: diem.tong10, phat100: diem.phat100, so, soLech: kq.filter(x => !x.ok).length, phienBan: D.PHIEN_BAN,
+      traLoi: S.traLoi.slice(), lumina: nhanhLumina() };
+    // Lumina góp ý theo luật (đặc tả 012, PR 4): tính một lần lúc tổng kết.
+    S.gop = C.gopY({ kq, traLoi: S.traLoi, giayPitch: S.ket.giay }, D);
+    S.luyenDs = C.luyenLai(D.CAU_HOI, S.gop.nhom, S.cau.map(c => c.id), S.ma);
+    const a = docLuu(); S.luotTruoc = a.filter(l => (l.doi || '').toLowerCase() === S.luot.doi.toLowerCase()).pop() || null;
+    a.push(S.luot); ghiLuu(a);
+    S.phase = 'ket-thuc'; hien('man-ket-thuc'); veKetThuc(); $('nut-lai').focus();
+  }
+
+  function veKetThuc() {
+    if (!S.ket) return;
+    $('tom-tat').textContent = t('tomTat')(S.doi || t('doiMacDinh'), C.mmss(S.ket.giay), S.ket.phat, S.ma);
+    const tb = $('bang-thoi-gian').querySelector('tbody'); tb.innerHTML = '';
+    D.DOAN.forEach((d, i) => {
+      const tr = document.createElement('tr'); const dung = S.ket.tungDoan[i];
+      [tenVai(d.vai), d.giay + ' ' + t('giay'), Math.round(dung) + ' ' + t('giay')].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    if (S.luot) {
+      $('diem-tong').textContent = t('diemTong')(S.luot);
+      const bd = $('bang-diem').querySelector('tbody'); bd.innerHTML = '';
+      D.TIEU_CHI.forEach((tc, i) => { const tr = document.createElement('tr'); [ten(tc), (lang === 'vi' ? String(S.luot.diem[i]).replace('.', ',') : String(S.luot.diem[i])) + ' / 2,5'.replace(',', lang === 'vi' ? ',' : '.')].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); bd.appendChild(tr); });
+      const a = S.luotTruoc;
+      $('so-sanh').textContent = a ? t('soSanh')({ ...a, mm: C.mmss(a.giay) }, { ...S.luot, mm: C.mmss(S.luot.giay) }) : t('chuaCoLuotTruoc');
+      veKiemTomTat();
+    }
+    const ol = $('ds-cau'); ol.innerHTML = '';
+    S.cau.forEach(c => { const li = document.createElement('li'); li.textContent = '[' + c.p + ' · ' + D.VAI[c.vai][lang] + '] ' + ten(c); ol.appendChild(li); });
+    veLumina();
+  }
+
+  /* ---------- Lumina góp ý sau pitch (đặc tả 012, PR 4) ----------
+   * Nhánh nghiên cứu: cờ lớp explain_hidden (đọc qua ?lop= bằng js/explain-mode.js; ?explain=hidden để xem trước) thì chỉ nói lời kết chung. */
+  function nhanhLumina() { return window.BizOnExplain && window.BizOnExplain.hidden ? 'an' : 'hien'; }
+  function veLumina() {
+    const box = $('the-lumina-gop-y'); if (!box) return;
+    box.hidden = !(S.luot && S.gop); if (box.hidden) return;
+    const an = S.luot.lumina === 'an'; box.dataset.nhanh = S.luot.lumina;
+    const ul = $('gop-y'); ul.innerHTML = ''; ul.hidden = an; $('khoi-luyen').hidden = an;
+    $('ket-chung').hidden = !an; $('ket-chung').textContent = an ? D.KET_CHUNG[lang] : '';
+    if (an) return;
+    S.gop.y.forEach(x => { const li = document.createElement('li'); li.dataset.ma = x.ma; li.textContent = x[lang]; ul.appendChild(li); });
+    const ol = $('cau-luyen'); ol.innerHTML = '';
+    S.luyenDs.forEach(c => { const li = document.createElement('li'); li.textContent = '[' + c.p + ' · ' + D.VAI[c.vai][lang] + '] ' + ten(c); ol.appendChild(li); });
+    $('nut-luyen-lai').disabled = !S.luyenDs.length;
+  }
+  function luyenLai() {
+    if (!S.luyenDs.length) return;
+    S.cauLuot = S.cau; S.cau = S.luyenDs.slice(); S.luyen = true; S.iCau = 0; S.phase = 'hoi-dap';
+    hien('man-hoi-dap'); moPhong3d(); batDauCau();
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    const lop = (location.search.match(/[?&]lop=([A-Za-z0-9_-]{2,30})/) || [])[1];
+    if (lop && window.BizOnExplain) window.BizOnExplain.init({ classCode: lop });
+  });
+
+  function veKiemTomTat() {
+    const tk = $('tk-kiem'); tk.innerHTML = '';
+    const goc = document.createElement('div'); const kq = veKiem(goc);
+    if (kq.length) [...goc.querySelectorAll('p:not(.goi-y)')].forEach(p => tk.appendChild(p));
+  }
+  function xuatCsv() {
+    const doi = (S.luot && S.luot.doi || '').toLowerCase(), ds = docLuu().filter(l => (l.doi || '').toLowerCase() === doi);
+    const blob = new Blob([C.taoCsv(ds.length ? ds : [S.luot])], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'pitch-' + (doi.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'doi') + '-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  $('nut-kiem').addEventListener('click', () => { S.daKiem = true; veKiem($('ket-qua-kiem')); });
+  $('nut-tong-ket').addEventListener('click', tongKet);
+  $('nut-in').addEventListener('click', () => window.print());
+  $('nut-csv').addEventListener('click', xuatCsv);
+  $('nut-xoa-luu').addEventListener('click', () => { if (confirm(t('xacNhanXoa'))) { try { localStorage.removeItem(KHOA); } catch (e) {} S.luotTruoc = null; if (S.luot) $('so-sanh').textContent = t('chuaCoLuotTruoc'); } });
+  $('nut-bat-dau').addEventListener('click', batDau);
+  $('nut-chuyen').addEventListener('click', chuyenVai);
+  $('nut-ket-thuc').addEventListener('click', () => ketThucPitch(false));
+  $('nut-dung').addEventListener('click', () => {
+    if (S.phase !== 'pitch') return;
+    if (dh.dangChay()) { dh.tamDung(); baoBang(t('daTamDung'), ''); $('nut-dung').textContent = t('tiepTuc'); }
+    else { dh.batDau(); baoBang('', ''); $('nut-dung').textContent = t('tamDung'); }
+  });
+  $('nut-cau-tiep').addEventListener('click', cauTiep);
+  $('nut-tu-tin').addEventListener('click', () => phat('tu-tin'));
+  $('nut-luyen-lai').addEventListener('click', luyenLai);
+  $('nut-chua-chac').addEventListener('click', () => phat('chua-chac'));
+  $('nut-giong').addEventListener('click', () => { giongBat = !giongBat; giongDaChon = giongBat ? '1' : '0'; try { localStorage.setItem('bizon-pitch-giong', giongDaChon); } catch (e) {} veNutGiong(); if (giongBat && S.phase === 'hoi-dap' && S.cau[S.iCau]) docCau(ten(S.cau[S.iCau])); else imGiong(); });
+  $('nut-lai').addEventListener('click', () => { S.phase = 'chuan-bi'; duaKhoiSo(false); hien('man-chuan-bi'); $('nut-bat-dau').focus(); });
+  $('nut-lang').addEventListener('click', () => { lang = lang === 'vi' ? 'en' : 'vi'; try { localStorage.setItem('bizon-lang', lang); } catch (e) {} apNgonNgu(); });
+  $('nut-am').addEventListener('click', () => { amBat = !amBat; $('nut-am').setAttribute('aria-pressed', String(amBat)); $('nut-am').textContent = amBat ? t('amBat') : t('amTat'); });
+
+  // Mặc định: bật 3D nếu máy có WebGL và không phải máy yếu; người dùng đổi thì nhớ lựa chọn; ?3d=0 hay ?3d=1 ghi đè.
+  let chon3d = null; try { chon3d = localStorage.getItem('bizon-pitch-3d'); } catch (e) {}
+  const q3d = (location.search.match(/[?&]3d=([01])/) || [])[1];
+  $('chk-3d').checked = q3d ? q3d === '1' : chon3d ? chon3d === '1' : !!(P3 && P3.hoTro() && !P3.mayYeu());
+  $('chk-3d').addEventListener('change', () => { try { localStorage.setItem('bizon-pitch-3d', $('chk-3d').checked ? '1' : '0'); } catch (e) {} });
+  const maUrl = (location.search.match(/[?&]ma=([A-Za-z0-9-]{1,12})/) || [])[1];
+  if (maUrl) $('ma-luot').value = maUrl.toUpperCase();
+  duaKhoiSo(false);
+  apNgonNgu();
+  setInterval(() => { veDongHo(); veGioCau(); }, 200);
+  document.addEventListener('visibilitychange', () => { veDongHo(); veGioCau(); });
+
+  // Móc cho test: tua đồng hồ (giây) và đọc trạng thái. Không ảnh hưởng người dùng.
+  window.__pitchTest = { tua(g) { tua += g * 1000; veDongHo(); veGioCau(); }, p3: () => (p3 ? p3.trangThai() : { tat: true, hong: p3Hong }), trangThai: () => ({ phase: S.phase, giay: dh.giay(), som: S.som.slice(), ket: S.ket, cau: S.cau.map(c => c.id), iCau: S.iCau, ma: S.ma }),
+    gopY: () => (S.gop ? { y: S.gop.y.map(x => x.ma), nhom: S.gop.nhom, luyen: S.luyenDs.map(c => c.id), nhanh: S.luot && S.luot.lumina } : null),
+    phanUng: () => S.pu.map(x => ({ tinHieu: x.tinHieu, ai: x.ai, dongTac: x.dongTac })), giong: () => ({ hoTro: coGiong, bat: giongBat, daDoc: S.daDoc.slice(), boQua: S.giongBoQua }) };
+})();
+</script>
+<!-- Chế độ lớp (đặc tả 012): sổ góp vốn và màn chiếu (PR 1), rubric nghiên cứu và chấm mù (PR 2). -->
+<script src="../js/backend-config.js"></script>
+<script src="../js/explain-mode.js"></script>
+<script src="../js/vendor/qrcode.js"></script>
+<script src="pitch-goi-von-lop.js"></script>
+<script src="pitch-goi-von-rubric.js"></script>
+<script src="pitch-goi-von-lop-ui.js"></script>
+<script src="../js/thong-ke.js" defer></script>
+</body>
+</html>

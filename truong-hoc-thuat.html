@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- SEO/PWA: canonical, Open Graph, cài thành ứng dụng -->
+<link rel="canonical" href="https://bizonland.com/truong-hoc-thuat.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/truong-hoc-thuat.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/truong-hoc-thuat.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/truong-hoc-thuat.html">
+<meta property="og:url" content="https://bizonland.com/truong-hoc-thuat.html">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="Academic Foundation &amp; Model Cards · BizOn">Nền tảng học thuật & Model Cards · BizOn</title>
+<meta name="description" data-en-content="BizOn academic foundation: model cards (equations, assumptions, limits), reproducibility contract, Bloom matrix, rubrics, the VietLens data layer and research ethics." content="Nền tảng học thuật BizOn: model cards (phương trình, giả định, giới hạn), hợp đồng tái lập, ma trận Bloom, rubric, lớp dữ liệu VietLens, đạo đức nghiên cứu.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<link rel="stylesheet" href="css/academic-foundation.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nền tảng học thuật & Model Cards · BizOn">
+<meta property="og:description" content="Phương trình, giả định, giới hạn, hợp đồng tái lập, ma trận Bloom, rubric, VietLens, đạo đức nghiên cứu.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="js/capture-guard.js"></script>
+</head>
+<body class="clay">
+<!--
+  Trang Học thuật – bản thiết kế lại 10-2026 theo gói design_handoff_academic_foundation: mục lục dính + chỉ báo tiến độ,
+  model card dạng xếp/mở với ba góc nhìn, bảng tham số lọc/tìm được kèm nhãn «có nguồn / minh hoạ» và mã nguồn bấm được,
+  hai sơ đồ lý thuyết tương tác, mô phỏng mã băm tái lập, rubric chọn mức, nút chép trích dẫn, bản in.
+  Nội dung giữ nguyên bản cũ (VI trong HTML, EN qua data-en của js/bizon-clay-i18n.js). Bảng tham số vẫn là các dòng
+  <tr data-param data-value> sinh từ lab/ho-chieu-sau-rieng-data.js – test/durian-params-page.test.js giữ bảng bằng mã.
+  Tương tác ở js/academic-foundation.js, kiểu dáng ở css/academic-foundation.css (trên nền css/bizon-clay.css).
+-->
+
+<main class="clay-main af af-main">
+  <div class="af-layout">
+    <aside class="af-toc" aria-label="Mục lục trang" data-en-aria="Page contents">
+      <div class="af-toc-eb" data-en="On this page">Trên trang này</div>
+      <nav class="af-toc-list" aria-label="Các mục" data-en-aria="Sections">
+        <a href="#model-cards"><span class="n">01</span><span data-en="Model cards">Model cards</span></a>
+        <a href="#tham-so-sau-rieng"><span class="n">02</span><span data-en="Parameters">Tham số</span></a>
+        <a href="#ly-thuyet-kdqt"><span class="n">03</span><span data-en="Theoretical frameworks">Khung lý thuyết</span></a>
+        <a href="#tai-lap"><span class="n">04</span><span data-en="Reproducibility">Tái lập</span></a>
+        <a href="#chuan-dau-ra"><span class="n">05</span><span data-en="Learning outcomes">Chuẩn đầu ra</span></a>
+        <a href="#vietlens"><span class="n">06</span><span data-en="VietLens data">Dữ liệu VietLens</span></a>
+        <a href="#dao-duc"><span class="n">07</span><span data-en="Research ethics">Đạo đức nghiên cứu</span></a>
+        <a href="#doi-sanh"><span class="n">08</span><span data-en="Platform comparison">Đối sánh nền tảng</span></a>
+        <a href="#gioi-han"><span class="n">09</span><span data-en="Evidence limits">Giới hạn bằng chứng</span></a>
+        <a href="#tai-lieu"><span class="n">10</span><span data-en="References">Tài liệu tham khảo</span></a>
+      </nav>
+      <div class="af-prog"><span id="af-prog-label">01 / 10</span><span class="bar"><i id="af-prog-bar"></i></span></div>
+      <button type="button" class="af-printbtn" data-act="print" data-en="Print / PDF">In / PDF</button>
+      <div class="af-readfirst"><div class="eb" data-en="Read first">Đọc trước</div><a href="#gioi-han" data-en="Limits of current evidence →">Giới hạn của bằng chứng hiện có →</a></div>
+    </aside>
+
+    <div class="af-content">
+      <nav class="af-chips" aria-label="Mục lục ngắn" data-en-aria="Quick contents"><a href="#model-cards" data-en="Models">Model cards</a><a href="#tham-so-sau-rieng" data-en="Params">Tham số</a><a href="#ly-thuyet-kdqt" data-en="Theory">Lý thuyết</a><a href="#tai-lap" data-en="Repro">Tái lập</a><a href="#chuan-dau-ra" data-en="Outcomes">Đầu ra</a><a href="#vietlens" data-en="Data">Dữ liệu</a><a href="#dao-duc" data-en="Ethics">Đạo đức</a><a href="#doi-sanh" data-en="Compare">Đối sánh</a><a href="#gioi-han" data-en="Limits">Giới hạn</a><a href="#tai-lieu" data-en="Refs">Tài liệu</a></nav>
+
+      <section class="clay-hero af-hero">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="grid">
+          <div class="htext">
+            <span class="clay-eyebrow" data-en="Academic foundation">Nền tảng học thuật</span>
+            <h1 data-en="Results and their limitations, published together">Công bố kết quả cùng các giới hạn</h1>
+            <p class="lead" style="max-width:36em" data-en="This page is intended for critical review. It sets out the model equations, assumptions, reproducibility contract and learning outcomes, and specifies what the model cannot do together with the limitations of the current evidence.">Trang này phục vụ việc thẩm định học thuật. Nội dung trình bày phương trình, giả định, hợp đồng tái lập và chuẩn đầu ra của mô hình, đồng thời xác định rõ những gì mô hình không thực hiện được cùng các giới hạn của bằng chứng hiện có.</p>
+            <div class="af-hero-btns">
+              <a class="clay-btn clay-btn-pill af-btn" href="#model-cards" data-en="Read the model cards">Đọc model card</a>
+              <a class="af-btn2" href="#gioi-han" data-en="Jump to evidence limits">Tới phần giới hạn bằng chứng</a>
+            </div>
+          </div>
+          <div class="art" style="width:min(20vw,180px);aspect-ratio:359/780"><img src="assets/character/lumina-ao-dai-alert-cut.webp" alt="" loading="lazy"></div>
+        </div>
+        <div class="wave" aria-hidden="true"></div>
+      </section>
+
+      <section id="model-cards" class="af-sec">
+        <div class="af-eb">01 · Model Card</div>
+        <h2 class="af-h2" data-en="Variables, equations, assumptions – and limits">Biến số, phương trình, giả định – và giới hạn</h2>
+        <p class="af-lead" data-en="The last column – what the model does NOT do – is the most important one.">Cột cuối cùng – mô hình KHÔNG làm được gì – là cột quan trọng nhất.</p>
+        <div class="af-models">
+          <details class="af-model" id="m1" open>
+            <summary>
+              <span class="num">01</span>
+              <span class="ttl"><b data-en="Price-demand">Cầu theo giá</b><span class="peek c" data-en="Does not model macro shocks outside the scenario, nor real-time media reactions.">Không mô phỏng cú sốc vĩ mô ngoài kịch bản, không phản ứng truyền thông thời gian thực.</span><span class="peek o" data-en="Compare mechanism, assumption and limit">So sánh cơ chế, giả định và giới hạn</span></span>
+              <span class="tg" aria-hidden="true"></span>
+            </summary>
+            <div class="body">
+              <div class="af-tabs" role="tablist" aria-label="Góc nhìn model card" data-en-aria="Model card views"><button type="button" role="tab" id="m1-t-limit" aria-controls="m1-p-limit" aria-selected="true" data-tab="limit" data-en="Does NOT do">KHÔNG làm được</button><button type="button" role="tab" id="m1-t-mech" aria-controls="m1-p-mech" aria-selected="false" tabindex="-1" data-tab="mech" data-en="Mechanism">Cơ chế</button><button type="button" role="tab" id="m1-t-assume" aria-controls="m1-p-assume" aria-selected="false" tabindex="-1" data-tab="assume" data-en="Assumption">Giả định</button></div>
+              <div class="af-panel limit" role="tabpanel" id="m1-p-limit" aria-labelledby="m1-t-limit" data-panel="limit"><div class="k" data-en="What the model does NOT do">Mô hình KHÔNG làm được</div><p data-en="Does not model macro shocks outside the scenario, nor real-time media reactions.">Không mô phỏng cú sốc vĩ mô ngoài kịch bản, không phản ứng truyền thông thời gian thực.</p></div>
+              <div class="af-panel mech" role="tabpanel" id="m1-p-mech" aria-labelledby="m1-t-mech" data-panel="mech" hidden><div class="k" data-en="Equation / mechanism">Phương trình / cơ chế</div><p data-en="Demand falls as price rises, by a published elasticity per segment.">Cầu giảm khi giá tăng, theo độ co giãn công bố cho mỗi phân khúc.</p></div>
+              <div class="af-panel assume" role="tabpanel" id="m1-p-assume" aria-labelledby="m1-t-assume" data-panel="assume" hidden><div class="k" data-en="Assumption">Giả định</div><p data-en="Elasticity is fixed within a game.">Độ co giãn cố định trong một ván.</p></div>
+            </div>
+          </details>
+          <details class="af-model" id="m2">
+            <summary>
+              <span class="num">02</span>
+              <span class="ttl"><b data-en="Market share">Chia thị phần</b><span class="peek c" data-en="Does not model long-term brand loyalty or word of mouth.">Không mô hình lòng trung thành thương hiệu dài hạn hay truyền miệng.</span><span class="peek o" data-en="Compare mechanism, assumption and limit">So sánh cơ chế, giả định và giới hạn</span></span>
+              <span class="tg" aria-hidden="true"></span>
+            </summary>
+            <div class="body">
+              <div class="af-tabs" role="tablist" aria-label="Góc nhìn model card" data-en-aria="Model card views"><button type="button" role="tab" id="m2-t-limit" aria-controls="m2-p-limit" aria-selected="true" data-tab="limit" data-en="Does NOT do">KHÔNG làm được</button><button type="button" role="tab" id="m2-t-mech" aria-controls="m2-p-mech" aria-selected="false" tabindex="-1" data-tab="mech" data-en="Mechanism">Cơ chế</button><button type="button" role="tab" id="m2-t-assume" aria-controls="m2-p-assume" aria-selected="false" tabindex="-1" data-tab="assume" data-en="Assumption">Giả định</button></div>
+              <div class="af-panel limit" role="tabpanel" id="m2-p-limit" aria-labelledby="m2-t-limit" data-panel="limit"><div class="k" data-en="What the model does NOT do">Mô hình KHÔNG làm được</div><p data-en="Does not model long-term brand loyalty or word of mouth.">Không mô hình lòng trung thành thương hiệu dài hạn hay truyền miệng.</p></div>
+              <div class="af-panel mech" role="tabpanel" id="m2-p-mech" aria-labelledby="m2-t-mech" data-panel="mech" hidden><div class="k" data-en="Equation / mechanism">Phương trình / cơ chế</div><p data-en="When n sellers share one location, each keeps 1/(1+k(n−1)) of customers; in Bến Phù Sa k = 0.4. Example: with two sellers in one spot, each keeps about 71 % of customers.">Khi n bên cùng bán ở một khu, mỗi bên giữ 1/(1+k(n−1)) lượng khách; ở Bến Phù Sa k = 0,4. Ví dụ: hai bên chung một khu thì mỗi bên giữ khoảng 71 % lượng khách.</p></div>
+              <div class="af-panel assume" role="tabpanel" id="m2-p-assume" aria-labelledby="m2-t-assume" data-panel="assume" hidden><div class="k" data-en="Assumption">Giả định</div><p data-en="Customers split by relative attractiveness.">Khách được chia theo sức hấp dẫn tương đối.</p></div>
+            </div>
+          </details>
+          <details class="af-model" id="m3">
+            <summary>
+              <span class="num">03</span>
+              <span class="ttl"><b data-en="Cash flow">Dòng tiền</b><span class="peek c" data-en="Does not model inflation, free-floating FX or a full capital market.">Không mô phỏng lạm phát, tỷ giá biến động tự do hay thị trường vốn đầy đủ.</span><span class="peek o" data-en="Compare mechanism, assumption and limit">So sánh cơ chế, giả định và giới hạn</span></span>
+              <span class="tg" aria-hidden="true"></span>
+            </summary>
+            <div class="body">
+              <div class="af-tabs" role="tablist" aria-label="Góc nhìn model card" data-en-aria="Model card views"><button type="button" role="tab" id="m3-t-limit" aria-controls="m3-p-limit" aria-selected="true" data-tab="limit" data-en="Does NOT do">KHÔNG làm được</button><button type="button" role="tab" id="m3-t-mech" aria-controls="m3-p-mech" aria-selected="false" tabindex="-1" data-tab="mech" data-en="Mechanism">Cơ chế</button><button type="button" role="tab" id="m3-t-assume" aria-controls="m3-p-assume" aria-selected="false" tabindex="-1" data-tab="assume" data-en="Assumption">Giả định</button></div>
+              <div class="af-panel limit" role="tabpanel" id="m3-p-limit" aria-labelledby="m3-t-limit" data-panel="limit"><div class="k" data-en="What the model does NOT do">Mô hình KHÔNG làm được</div><p data-en="Does not model inflation, free-floating FX or a full capital market.">Không mô phỏng lạm phát, tỷ giá biến động tự do hay thị trường vốn đầy đủ.</p></div>
+              <div class="af-panel mech" role="tabpanel" id="m3-p-mech" aria-labelledby="m3-t-mech" data-panel="mech" hidden><div class="k" data-en="Equation / mechanism">Phương trình / cơ chế</div><p data-en="Revenue − variable cost − fixed cost − scheduled payments.">Doanh thu − chi phí biến đổi − chi phí cố định − khoản trả kỳ hạn.</p></div>
+              <div class="af-panel assume" role="tabpanel" id="m3-p-assume" aria-labelledby="m3-t-assume" data-panel="assume" hidden><div class="k" data-en="Assumption">Giả định</div><p data-en="Payment terms follow published parameters.">Kỳ hạn thanh toán theo tham số công bố.</p></div>
+            </div>
+          </details>
+          <details class="af-model" id="m4">
+            <summary>
+              <span class="num">04</span>
+              <span class="ttl"><b data-en="Virtual rivals">Đối thủ ảo</b><span class="peek c" data-en="Does not learn from the player, nor adapt beyond published rules.">Không học từ người chơi, không thích nghi ngoài luật đã công bố.</span><span class="peek o" data-en="Compare mechanism, assumption and limit">So sánh cơ chế, giả định và giới hạn</span></span>
+              <span class="tg" aria-hidden="true"></span>
+            </summary>
+            <div class="body">
+              <div class="af-tabs" role="tablist" aria-label="Góc nhìn model card" data-en-aria="Model card views"><button type="button" role="tab" id="m4-t-limit" aria-controls="m4-p-limit" aria-selected="true" data-tab="limit" data-en="Does NOT do">KHÔNG làm được</button><button type="button" role="tab" id="m4-t-mech" aria-controls="m4-p-mech" aria-selected="false" tabindex="-1" data-tab="mech" data-en="Mechanism">Cơ chế</button><button type="button" role="tab" id="m4-t-assume" aria-controls="m4-p-assume" aria-selected="false" tabindex="-1" data-tab="assume" data-en="Assumption">Giả định</button></div>
+              <div class="af-panel limit" role="tabpanel" id="m4-p-limit" aria-labelledby="m4-t-limit" data-panel="limit"><div class="k" data-en="What the model does NOT do">Mô hình KHÔNG làm được</div><p data-en="Does not learn from the player, nor adapt beyond published rules.">Không học từ người chơi, không thích nghi ngoài luật đã công bố.</p></div>
+              <div class="af-panel mech" role="tabpanel" id="m4-p-mech" aria-labelledby="m4-t-mech" data-panel="mech" hidden><div class="k" data-en="Equation / mechanism">Phương trình / cơ chế</div><p data-en="Act by published deterministic rules; no language model in the scored loop.">Hành xử theo luật tất định công bố, không dùng mô hình ngôn ngữ trong vòng chấm điểm.</p></div>
+              <div class="af-panel assume" role="tabpanel" id="m4-p-assume" aria-labelledby="m4-t-assume" data-panel="assume" hidden><div class="k" data-en="Assumption">Giả định</div><p data-en="Rival strategy is fixed by profile.">Chiến lược đối thủ cố định theo hồ sơ.</p></div>
+            </div>
+          </details>
+          <details class="af-model" id="m5">
+            <summary>
+              <span class="num">05</span>
+              <span class="ttl"><b data-en="Journey carry-over (3 levels)">Hành trang hành trình 3 bậc</b><span class="peek c" data-en="Changes only the starting point of the next level: starting cash moves by at most 15 % (up or down). Never changes event odds, unlocks nothing, never counts toward rubric scores.">Chỉ đổi điểm xuất phát của bậc sau: vốn khởi điểm lệch tối đa 15 % (lên hoặc xuống). Không đổi xác suất biến cố, không mở khóa gì, không tính vào điểm rubric.</span><span class="peek o" data-en="Compare mechanism, assumption and limit">So sánh cơ chế, giả định và giới hạn</span></span>
+              <span class="tg" aria-hidden="true"></span>
+            </summary>
+            <div class="body">
+              <div class="af-tabs" role="tablist" aria-label="Góc nhìn model card" data-en-aria="Model card views"><button type="button" role="tab" id="m5-t-limit" aria-controls="m5-p-limit" aria-selected="true" data-tab="limit" data-en="Does NOT do">KHÔNG làm được</button><button type="button" role="tab" id="m5-t-mech" aria-controls="m5-p-mech" aria-selected="false" tabindex="-1" data-tab="mech" data-en="Mechanism">Cơ chế</button><button type="button" role="tab" id="m5-t-assume" aria-controls="m5-p-assume" aria-selected="false" tabindex="-1" data-tab="assume" data-en="Assumption">Giả định</button></div>
+              <div class="af-panel limit" role="tabpanel" id="m5-p-limit" aria-labelledby="m5-t-limit" data-panel="limit"><div class="k" data-en="What the model does NOT do">Mô hình KHÔNG làm được</div><p data-en="Does not change event probabilities. Does not unlock entry modes or sales channels. Does not touch the discussion rubric. In a graded class it is OFF by default and applies only if the instructor turns it on. Parameters are illustrative until pilot data arrive. A balance sweep over 24 games: carry-over shifts the final score by at most 1.8/100 points.">Không đổi xác suất biến cố. Không mở thêm phương thức thâm nhập hay kênh bán. Không chạm vào điểm rubric thảo luận. Trong lớp có chấm điểm, hành trang mặc định TẮT và chỉ áp dụng khi giảng viên bật. Các tham số còn là minh hoạ cho tới khi có dữ liệu thử nghiệm (pilot). Quét cân bằng trên 24 ván: hành trang làm điểm cuối lệch tối đa 1,8/100 điểm.</p></div>
+              <div class="af-panel mech" role="tabpanel" id="m5-p-mech" aria-labelledby="m5-t-mech" data-panel="mech" hidden><div class="k" data-en="Equation / mechanism">Phương trình / cơ chế</div><p style="margin:0 0 4px" data-en="From level 1 (Bến Phù Sa) to level 2 (Bật Nghiệp):">Từ Bậc 1 (Bến Phù Sa) sang Bậc 2 (Bật Nghiệp):</p><ul style="margin:0 0 12px;padding-left:20px"><li data-en="Starting cash gains 0.4 M₫ per efficiency point at Bến Phù Sa, plus 10 M₫ for rank 1. The total bonus is capped at 50 M₫, i.e. 10 % of the 500 M₫ base.">Vốn khởi điểm cộng thêm 0,4 triệu ₫ cho mỗi điểm hiệu quả ở Bến Phù Sa, thêm 10 triệu nếu xếp hạng 1. Tổng phần cộng tối đa 50 triệu, tức 10 % của vốn gốc 500 triệu.</li><li data-en="Rank 1 or 2: starting brand ×1.05 (5 % stronger).">Xếp hạng 1 hoặc 2: thương hiệu khởi điểm nhân 1,05 (mạnh hơn 5 %).</li><li data-en="Knowing 3 or more dish–place pairs: the round-1 market brief is ready from the start (information only, not money).">Đã biết từ 3 cặp món – địa điểm trở lên: có sẵn bản tin thị trường vòng 1 (chỉ là thông tin, không phải tiền).</li></ul><p style="margin:0 0 4px" data-en="From level 2 (Bật Nghiệp) to level 3 (Durian Passport or Brand Passport):">Từ Bậc 2 (Bật Nghiệp) sang Bậc 3 (Hộ Chiếu Sầu Riêng hoặc Hộ Chiếu Thương Hiệu):</p><ul style="margin:0 0 12px;padding-left:20px"><li data-en="Cash: the final Bật Nghiệp balance is compared with the 500 M₫ start. Level-3 cash rises or falls by the same percentage, but by no more than 15 % either way.">Vốn: so số dư cuối Bật Nghiệp với 500 triệu ban đầu. Lãi bao nhiêu phần trăm thì vốn Bậc 3 tăng bấy nhiêu, lỗ thì giảm tương ứng, nhưng không quá 15 % mỗi chiều.</li><li data-en="Reputation: +0 to 5 points, from the final brand index.">Uy tín: cộng 0 đến 5 điểm, theo chỉ số thương hiệu cuối Bật Nghiệp.</li><li data-en="Resilience: +3 if the quick ratio (liquid assets over short-term debt) is 1.2 or more; −3 if a loan is still open.">Sức chống chịu: +3 nếu tỷ số thanh toán nhanh (quick ratio: tài sản dễ đổi ra tiền so với nợ ngắn hạn) đạt từ 1,2; −3 nếu còn nợ vay.</li><li data-en="Event response (Durian) or capability (Brand): +0 to 5 points from cumulative R&amp;D spending.">Ứng phó biến cố (Sầu Riêng) hoặc năng lực (Thương Hiệu): cộng 0 đến 5 điểm theo tổng chi R&amp;D đã tích lũy.</li><li data-en="Profitable in at least 4 of 6 rounds: Durian gets a small linked-farm contract; Brand gets +5 network position in the two nearest markets.">Có lãi ít nhất 4 trong 6 vòng: Sầu Riêng được một hợp đồng vùng trồng liên kết nhỏ; Thương Hiệu được +5 vị thế mạng lưới ở hai thị trường gần nhất.</li><li data-en="Debt left at the end of Bật Nghiệp: in Durian, the credit limit drops by VND 1 bn.">Còn nợ khi kết thúc Bật Nghiệp: ở Sầu Riêng, hạn mức tín dụng giảm 1 tỷ ₫.</li></ul><p style="margin:0" data-en-html="All of this is computed by one deterministic function (the same inputs always give the same result): journeyCarry in &lt;code&gt;js/core/journey.js&lt;/code&gt;. The game explains every line to the player.">Mọi con số trên do một hàm tất định tính ra (cùng dữ liệu vào luôn cho cùng kết quả): hàm journeyCarry trong <code>js/core/journey.js</code>. Game giải thích từng dòng ngay cho người chơi.</p></div>
+              <div class="af-panel assume" role="tabpanel" id="m5-p-assume" aria-labelledby="m5-t-assume" data-panel="assume" hidden><div class="k" data-en="Assumption">Giả định</div><p data-en="Carry-over only gives the next level a different starting point; it does not change the rules. What a team earned at the floating market or the clay factory becomes a limited head start, so the next level still rewards the decisions made there. Research indices (effectuation, causation, internationalisation pattern) are recorded but never scored.">Hành trang chỉ cho bậc sau một điểm xuất phát khác, không đổi luật chơi. Thành quả ở chợ nổi hay xưởng đất sét được đổi thành một lợi thế khởi đầu có giới hạn, để bậc sau vẫn thưởng cho quyết định tại chính bậc đó. Các chỉ số nghiên cứu (effectuation, causation, kiểu quốc tế hoá) được ghi lại nhưng không bao giờ tính vào điểm.</p></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="tham-so-sau-rieng" class="af-sec">
+        <div class="af-eb" data-en="02 · Parameters · Durian Passport">02 · Tham số · Hộ Chiếu Sầu Riêng</div>
+        <h2 class="af-h2" data-en="Every number the engine uses, and where it comes from">Mọi con số engine dùng, và lấy từ đâu</h2>
+        <p class="af-lead" data-en-html="Every value is read straight from the game's data file, and an automated test keeps this table equal to the code. «Illustrative» means a number chosen by the design team with no measured source: it sets the scale and keeps the game balanced; it is not a real-world estimate. The capitalised codes in the last column (such as CAILAY or PROTO) stand for source documents: tap a code to see the document, or open the list below the table.">Mọi giá trị được đọc thẳng từ tệp dữ liệu của game, và một bài kiểm thử tự động bảo đảm bảng luôn khớp với mã. Nhãn «Minh hoạ» nghĩa là con số do nhóm thiết kế chọn, không có nguồn đo: nó định thang và giữ cân bằng cho game, không phải ước lượng thực tế. Các mã chữ in hoa ở cột cuối (như CAILAY, PROTO) là mã của tài liệu nguồn: bấm vào mã để xem tài liệu, hoặc mở danh mục dưới bảng.</p>
+        <div class="af-tools">
+          <label class="af-searchwrap"><span class="sr" data-en="Search parameters">Tìm tham số</span><input type="search" id="af-search" class="af-search" autocomplete="off" placeholder="Tìm tham số, ý nghĩa hoặc nguồn…" data-en-ph="Search parameter, meaning or source…"></label>
+          <div class="af-filters" role="group" aria-label="Lọc theo loại nguồn" data-en-aria="Filter by source kind">
+            <button type="button" data-kind="all" aria-pressed="true"><span data-en="All">Tất cả</span><i>27</i></button>
+            <button type="button" data-kind="sourced" aria-pressed="false"><span data-en="Sourced">Có nguồn</span><i>0</i></button>
+            <button type="button" data-kind="mixed" aria-pressed="false"><span data-en="Mixed">Hỗn hợp</span><i>0</i></button>
+            <button type="button" data-kind="illustrative" aria-pressed="false"><span data-en="Illustrative">Minh hoạ</span><i>0</i></button>
+          </div>
+        </div>
+        <div class="af-ratio" aria-hidden="true"><i class="sourced" data-kind="sourced"></i><i class="mixed" data-kind="mixed"></i><i class="illustrative" data-kind="illustrative"></i></div>
+        <div class="af-legend"><span data-kind="sourced" style="--sw:#2F8F6B"><span data-en="Sourced">Có nguồn</span> <i>0</i></span><span data-kind="mixed" style="--sw:#FDA127"><span data-en="Mixed">Hỗn hợp</span> <i>0</i></span><span data-kind="illustrative" style="--sw:#D8C3A0"><span data-en="Illustrative">Minh hoạ</span> <i>0</i></span></div>
+        <div class="af-count" aria-live="polite"><span id="af-count-n">27 / 27</span> <span data-en="parameters">tham số</span></div>
+        <div class="af-tablewrap"><div class="af-scroll">
+          <table class="af-ptable" id="af-ptable">
+            <thead><tr><th scope="col" data-en="Parameter">Tham số</th><th scope="col" data-en="Value">Giá trị</th><th scope="col" data-en="Meaning">Ý nghĩa</th><th scope="col" data-en="Anchor / source">Neo / nguồn</th></tr></thead>
+            <tbody>
+        <tr data-param="cash0" data-value="12"><th scope="row">cash0</th><td class="v"><span data-en="VND 12 bn">12 tỷ đồng</span></td><td class="m"><span data-en="Starting cash, adjusted by firm">Tiền mặt ban đầu, cộng trừ theo doanh nghiệp</span></td><td class="s"><span data-en="illustrative (design)">minh hoạ (thiết kế)</span></td></tr>
+        <tr data-param="creditLimit" data-value="8"><th scope="row">creditLimit</th><td class="v"><span data-en="VND 8 bn">8 tỷ đồng</span></td><td class="m"><span data-en="Bank credit limit; 8 %/season within it, 15 %/season above it plus −3 reputation">Hạn mức vay ngân hàng; trong hạn mức lãi 8 %/vụ, phần vượt 15 %/vụ và −3 uy tín</span></td><td class="s"><span data-en="illustrative (design)">minh hoạ (thiết kế)</span></td></tr>
+        <tr data-param="depotMain" data-value="50"><th scope="row">depotMain</th><td class="v"><span data-en="VND 50k/kg">50 nghìn đ/kg</span></td><td class="m"><span data-en="Main-season depot price">Giá vựa chính vụ</span></td><td class="s"><span data-en="illustrative (design)">minh hoạ (thiết kế)</span></td></tr>
+        <tr data-param="offMult" data-value="2.5"><th scope="row">offMult</th><td class="v"><span data-en="×2.5">×2,5</span></td><td class="m"><span data-en="Off-season depot price vs main season">Giá vựa nghịch vụ so với chính vụ</span></td><td class="s"><span data-en="BC0224: “2–3 times”">BC0224: «gấp 2–3 lần»</span></td></tr>
+        <tr data-param="farmCost" data-value="20"><th scope="row">farmCost</th><td class="v"><span data-en="VND 20k/kg">20 nghìn đ/kg</span></td><td class="m"><span data-en="Cooperative’s own growing cost">Giá thành tự trồng của hợp tác xã</span></td><td class="s"><span data-en="illustrative, 2024 price level">minh hoạ, quy đổi mặt bằng giá 2024</span></td></tr>
+        <tr data-param="offFarmMult" data-value="1.8"><th scope="row">offFarmMult</th><td class="v"><span data-en="×1.8">×1,8</span></td><td class="m"><span data-en="Growing cost when inducing off-season flowering">Giá thành khi xử lý ra hoa nghịch vụ</span></td><td class="s"><span data-en="balanced Oct 2026 (was ×1.3: the cooperative hit the profit ceiling too easily)">cân bằng 10/2026 (trước ×1,3: hợp tác xã chạm trần điểm lợi nhuận quá dễ)</span></td></tr>
+        <tr data-param="linkedPremium" data-value="0.05"><th scope="row">linkedPremium</th><td class="v"><span data-en="+5 %">+5 %</span></td><td class="m"><span data-en="Linked coded areas cost more than traders">Mua từ vùng liên kết có mã đắt hơn mua thương lái</span></td><td class="s"><span data-en="illustrative (design)">minh hoạ (thiết kế)</span></td></tr>
+        <tr data-param="baseLoss" data-value="0.18"><th scope="row">baseLoss</th><td class="v"><span data-en="18 %">18 %</span></td><td class="m"><span data-en="Base loss: 15 % moisture + 3 % harvest">Hao hụt cơ bản: mất nước 15 % + thu hoạch 3 %</span></td><td class="s"><span data-en="CAILAY: 15–40 %">CAILAY: 15–40 %</span></td></tr>
+        <tr data-param="traceLossCut" data-value="0.03"><th scope="row">traceLossCut</th><td class="v"><span data-en="−3 pp">−3 điểm %</span></td><td class="m"><span data-en="Traceability and cold chain cut losses">Truy xuất nguồn gốc và chuỗi lạnh giảm hao hụt</span></td><td class="s"><span data-en="illustrative (design)">minh hoạ (thiết kế)</span></td></tr>
+        <tr data-param="offYieldCut" data-value="0.15"><th scope="row">offYieldCut</th><td class="v"><span data-en="−15 %">−15 %</span></td><td class="m"><span data-en="Off-season volume below main season">Sản lượng nghịch vụ thấp hơn chính vụ</span></td><td class="s"><span data-en="CAILAY: 10–20 %">CAILAY: 10–20 %</span></td></tr>
+        <tr data-param="treeHealthCost" data-value="12"><th scope="row">treeHealthCost</th><td class="v"><span data-en="12 pts/season">12 điểm/vụ</span></td><td class="m"><span data-en="Orchard health lost per induced off-season">Sức khỏe vườn mất đi mỗi vụ xử lý nghịch vụ</span></td><td class="s"><span data-en="CAILAY: “tree lifespan cut 20–30 %”">CAILAY: «giảm tuổi thọ cây 20–30 %»</span></td></tr>
+        <tr data-param="rejectedDiscount" data-value="0.5"><th scope="row">rejectedDiscount</th><td class="v"><span data-en="50 % of price">50 % giá</span></td><td class="m"><span data-en="Blocked or rejected lots resold domestically">Hàng bị chặn hoặc rớt kiểm bán lại nội địa</span></td><td class="s"><span data-en="qualitative anchor “50–80 % off”, illustrative">neo định tính «giảm 50–80 %», minh hoạ</span></td></tr>
+        <tr data-param="fraudMult" data-value="2.2857142857142856"><th scope="row">fraudMult</th><td class="v"><span data-en="×2.29">×2,29</span></td><td class="m"><span data-en="Price when relabelled as Thai vs depot price">Giá bán khi «dán nhãn Thái» so với giá vựa</span></td><td class="s"><span data-en="GMSARN: 160 vs 70 baht/kg">GMSARN: 160 so với 70 baht/kg</span></td></tr>
+        <tr data-param="sampling" data-value="[0.02, 0.01]"><th scope="row">sampling</th><td class="v"><span data-en="2 % → 1 %">2 % → 1 %</span></td><td class="m"><span data-en="Quarantine sampling rate: first 2 years, then lower">Tỷ lệ lấy mẫu kiểm dịch: 2 năm đầu rồi giảm</span></td><td class="s"><span data-en="PROTO, Art. 7">PROTO, Điều 7</span></td></tr>
+        <tr data-param="cadmiumRiskMult" data-value="2.5"><th scope="row">cadmiumRiskMult</th><td class="v"><span data-en="×2.5">×2,5</span></td><td class="m"><span data-en="Cadmium-alert season (season 4): block risk for official lots is multiplied">Vụ cảnh báo cadimi (vụ 4): rủi ro lô chính ngạch bị chặn nhân lên</span></td><td class="s"><span data-en="KQTC: 30 lots from 18 firms; multiple illustrative">KQTC: 30 lô của 18 doanh nghiệp; mức nhân minh hoạ</span></td></tr>
+        <tr data-param="thaiDryPriceMult" data-value="0.92"><th scope="row">thaiDryPriceMult</th><td class="v"><span data-en="×0.92">×0,92</span></td><td class="m"><span data-en="Thai dry-matter season (season 5): official price without testing or traceability">Vụ Thái Lan nâng chuẩn độ khô (vụ 5): giá chính ngạch khi chưa có kiểm nghiệm hay truy xuất</span></td><td class="s"><span data-en="BC1223: 32 % → 35 %; cut illustrative">BC1223: 32 % → 35 %; mức giảm minh hoạ</span></td></tr>
+        <tr data-param="frozenProtoMult" data-value="1.15"><th scope="row">frozenProtoMult</th><td class="v"><span data-en="×1.15">×1,15</span></td><td class="m"><span data-en="Frozen-protocol season (season 6): frozen price with both codes">Vụ ký nghị định thư đông lạnh (vụ 6): giá đông lạnh khi đủ mã vùng trồng và mã đóng gói</span></td><td class="s"><span data-en="FROZENPROTO; premium illustrative">FROZENPROTO; mức tăng minh hoạ</span></td></tr>
+        <tr data-param="cleanSamplingMult" data-value="0.6"><th scope="row">cleanSamplingMult</th><td class="v"><span data-en="×0.6">×0,6</span></td><td class="m"><span data-en="After 2 clean official seasons: quarantine pest risk">Sau 2 vụ chính ngạch không vi phạm: rủi ro sinh vật gây hại khi kiểm dịch</span></td><td class="s"><span data-en="PROTO: sampling 2 % → 1 %; factor illustrative">PROTO: lấy mẫu 2 % → 1 %; hệ số minh hoạ</span></td></tr>
+        <tr data-param="priorityCost" data-value="{&quot;area&quot;: 1.2, &quot;pack&quot;: 1.5, &quot;test&quot;: 0.6, &quot;trace&quot;: 0.8, &quot;freezer&quot;: 3, &quot;finance&quot;: 0}"><th scope="row">priorityCost</th><td class="v"><span data-en="1.2 · 1.5 · 0.6 · 0.8 · 3.0 · 0 bn">1,2 · 1,5 · 0,6 · 0,8 · 3,0 · 0 tỷ</span></td><td class="m"><span data-en="Cost of one investment priority: area code, packing code, testing, traceability, freezer, finances">Chi phí một ưu tiên đầu tư: mã vùng trồng, mã đóng gói, kiểm nghiệm, truy xuất, cấp đông, củng cố tài chính</span></td><td class="s"><span data-en="mechanisms per PROTO, KQTC, GS1, MYSOP; amounts illustrative">cơ chế theo PROTO, KQTC, GS1, MYSOP; số tiền minh hoạ</span></td></tr>
+        <tr data-param="channels.priceMult" data-value="{&quot;CN&quot;: 1.8, &quot;BORDER&quot;: 1.5, &quot;FROZEN&quot;: 2.6, &quot;TW&quot;: 2.1, &quot;JP&quot;: 2.4, &quot;DOM&quot;: 1.16}"><th scope="row">channels.priceMult</th><td class="v"><span data-en="×1.8 · 1.5 · 2.6 · 2.1 · 2.4 · 1.16">×1,8 · 1,5 · 2,6 · 2,1 · 2,4 · 1,16</span></td><td class="m"><span data-en="Channel price multiple vs depot price: official, border, frozen, Taiwan, Japan, domestic">Hệ số giá từng kênh so với giá vựa: chính ngạch, tiểu ngạch, đông lạnh, Đài Loan, Nhật Bản, nội địa</span></td><td class="s"><span data-en="CAILAY, JETRO, TW, BC1223, PDIEN; exact ratios illustrative. Border price raised from 1.35 to 1.5 times the depot price (Oct 2026): at the old level the default channel mix lost money in season 1.">CAILAY, JETRO, TW, BC1223, PDIEN; tỷ lệ cụ thể là minh hoạ. Tiểu ngạch nâng từ 1,35 lên 1,5 lần giá vựa (10/2026), vì ở mức cũ, cách chia kênh mặc định đã lỗ ngay vụ 1.</span></td></tr>
+        <tr data-param="channels.cap" data-value="{&quot;BORDER&quot;: 260, &quot;FROZEN&quot;: 220, &quot;TW&quot;: 50, &quot;JP&quot;: 30}"><th scope="row">channels.cap</th><td class="v"><span data-en="260 · 220 · 50 · 30 t">260 · 220 · 50 · 30 tấn</span></td><td class="m"><span data-en="Per-season volume caps for border, frozen, Taiwan, Japan (official and domestic uncapped)">Trần sản lượng mỗi vụ của tiểu ngạch, đông lạnh, Đài Loan, Nhật Bản (chính ngạch và nội địa không trần)</span></td><td class="s"><span data-en="illustrative (design)">minh hoạ (thiết kế)</span></td></tr>
+        <tr data-param="channels.TW.tariff" data-value="0.17"><th scope="row">channels.TW.tariff</th><td class="v"><span data-en="17 %">17 %</span></td><td class="m"><span data-en="Taiwan import tariff">Thuế nhập khẩu Đài Loan</span></td><td class="s"><span data-en="TW">TW</span></td></tr>
+        <tr data-param="seasons.borderCut" data-value="[0, 0.15, 0.3, 0.45, 0.55, 0.6]"><th scope="row">seasons.borderCut</th><td class="v"><span data-en="0 → 15 → 30 → 45 → 55 → 60 %">0 → 15 → 30 → 45 → 55 → 60 %</span></td><td class="m"><span data-en="Border-trade share cut, seasons 1 to 6">Phần kênh tiểu ngạch bị cắt từ vụ 1 đến vụ 6</span></td><td class="s"><span data-en="TW: tightening since 2018; KQTC">TW: siết từ 2018; KQTC</span></td></tr>
+        <tr data-param="seasons.demand" data-value="[0.9, 1, 0.75, 1.05, 0.95, 1.1]"><th scope="row">seasons.demand</th><td class="v"><span data-en="0.9 · 1.0 · 0.75 · 1.05 · 0.95 · 1.1">0,9 · 1,0 · 0,75 · 1,05 · 0,95 · 1,1</span></td><td class="m"><span data-en="Season demand factor (season 3 overlaps Thailand, season 5 Thai drought)">Hệ số cầu từng vụ (vụ 3 trùng vụ Thái Lan, vụ 5 Thái Lan hạn hán)</span></td><td class="s"><span data-en="CAILAY (overlap), KQTC (2024 share); levels illustrative">CAILAY (trùng vụ), KQTC (thị phần 2024); mức minh hoạ</span></td></tr>
+        <tr data-param="scoreWeights" data-value="{&quot;profit&quot;: 30, &quot;reputation&quot;: 20, &quot;capability&quot;: 20, &quot;adaptation&quot;: 15, &quot;sustainability&quot;: 15}"><th scope="row">scoreWeights</th><td class="v"><span data-en="30 · 20 · 20 · 15 · 15 %">30 · 20 · 20 · 15 · 15 %</span></td><td class="m"><span data-en="Total-score weights: profit, reputation, capability, shock response, sustainability">Trọng số điểm tổng: lợi nhuận, uy tín, năng lực, ứng phó biến cố, bền vững</span></td><td class="s"><span data-en="illustrative (design)">minh hoạ (thiết kế)</span></td></tr>
+        <tr data-param="capability" data-value="{&quot;base&quot;: 10, &quot;area&quot;: 20, &quot;pack&quot;: 20, &quot;testPerLevel&quot;: 10, &quot;trace&quot;: 15, &quot;freezer&quot;: 15}"><th scope="row">capability</th><td class="v"><span data-en="10 + 20 + 20 + 10/level + 15 + 15">10 + 20 + 20 + 10/cấp + 15 + 15</span></td><td class="m"><span data-en="Capability points: base, area code, packing code, per testing level, traceability, freezer">Điểm năng lực: nền, mã vùng trồng, mã đóng gói, mỗi cấp kiểm nghiệm, truy xuất, cấp đông</span></td><td class="s"><span data-en="illustrative (design)">minh hoạ (thiết kế)</span></td></tr>
+        <tr data-param="roles.benchMargin" data-value="{&quot;htx&quot;: 80, &quot;packer&quot;: 4, &quot;exporter&quot;: 4, &quot;frozen&quot;: 6}"><th scope="row">roles.benchMargin</th><td class="v"><span data-en="VND 80 · 4 · 4 · 6k/kg">80 · 4 · 4 · 6 nghìn đ/kg</span></td><td class="m"><span data-en="Benchmark margin (profit per kg) for the cooperative, packing house, exporter and freezing company. The 100-point profit mark is reached when total profit equals the role's standard volume times 6 seasons times this margin.">Biên lãi chuẩn (lãi mỗi kg) của hợp tác xã, cơ sở đóng gói, công ty xuất khẩu và doanh nghiệp cấp đông. Mốc 100 điểm lợi nhuận là khi tổng lãi cả ván bằng sản lượng chuẩn của vai nhân 6 vụ, nhân biên lãi chuẩn.</span></td><td class="s"><span data-en="illustrative; cooperative level rebalanced Oct 2026 (was 60: every play style scored 90–99 on profit)">minh hoạ; mức của hợp tác xã chỉnh lại 10/2026 (trước là 60: lối chơi nào cũng đạt 90–99 điểm lợi nhuận)</span></td></tr>
+
+            </tbody>
+          </table>
+          <div class="af-empty" id="af-empty" hidden><span data-en="No parameter matches.">Không có tham số phù hợp.</span> <button type="button" data-act="clear" data-en="Clear filters">Xoá bộ lọc</button></div>
+        </div></div>
+        <div class="af-srcpanel" id="af-srcpanel" role="status" hidden><span class="code"></span><div class="txt"><span class="t"></span><div class="uses"><span data-en="Used by: ">Dùng bởi: </span><span class="u"></span></div></div><button type="button" class="x" data-act="closesrc" aria-label="Đóng" data-en-aria="Close">×</button></div>
+        <button type="button" class="af-pillbtn" data-act="togglesrc" aria-expanded="false" aria-controls="af-srclist"><span class="s0" data-en="Show the 12 source codes">Hiện 12 mã nguồn</span><span class="s1" hidden data-en="Hide the 12 source codes">Ẩn 12 mã nguồn</span></button>
+        <ul class="af-sources" id="af-srclist" hidden>
+      <li><b>PROTO</b> · <span data-en="Protocol on phytosanitary requirements for fresh durian exported from Viet Nam to China (MARD–GACC, 2022), Art. 2–9 and Annex.">Nghị định thư về yêu cầu kiểm dịch thực vật đối với quả sầu riêng tươi xuất khẩu từ Việt Nam sang Trung Quốc (MARD–GACC, 2022), Điều 2–9 và Phụ lục.</span></li>
+      <li><b>KQTC</b> · <span data-en="CESTI (2024). Search results for «Xuất khẩu trái sầu riêng» [durian exports] (Apr 2024), incl. agro.gov.vn news of 8 Apr 2024.">CESTI (2024). Kết quả tra cứu «Xuất khẩu trái sầu riêng» (04/2024), gồm tin agro.gov.vn ngày 8/4/2024.</span></li>
+      <li><b>CAILAY</b> · <span data-en="Master&#x27;s thesis (2014). Giải pháp hoàn thiện chuỗi cung ứng sầu riêng tại huyện Cai Lậy, Tiền Giang [Improving the durian supply chain in Cai Lậy].">Luận văn thạc sĩ (2014). Giải pháp hoàn thiện chuỗi cung ứng sầu riêng tại huyện Cai Lậy, Tiền Giang.</span></li>
+      <li><b>PDIEN</b> · <span data-en="Journal article (2017). Chiến lược và giải pháp nâng cấp chuỗi cung ứng sầu riêng huyện Phong Điền, Cần Thơ [Upgrading the Phong Điền durian supply chain].">Bài báo (2017). Chiến lược và giải pháp nâng cấp chuỗi cung ứng sầu riêng huyện Phong Điền, Cần Thơ.</span></li>
+      <li><b>BC0224</b> · <span data-en="Ministry of Industry and Trade (2024). Báo cáo thị trường rau quả tháng 02/2024 [Fruit and vegetable market report, Feb 2024].">Bộ Công Thương (2024). Báo cáo thị trường rau quả tháng 02/2024.</span></li>
+      <li><b>BC1223</b> · <span data-en="Ministry of Industry and Trade (2023). Báo cáo thị trường rau quả tháng 12/2023 [Fruit and vegetable market report, Dec 2023].">Bộ Công Thương (2023). Báo cáo thị trường rau quả tháng 12/2023.</span></li>
+      <li><b>JETRO</b> · <span data-en="IDE-JETRO (2018). Chapter 5 – Thai export of durian to China.">IDE-JETRO (2018). Chapter 5 – Thai export of durian to China.</span></li>
+      <li><b>TW</b> · <span data-en="Journal article (2020). Đẩy mạnh xuất khẩu sầu riêng của Việt Nam sang thị trường Đài Loan [Boosting Vietnamese durian exports to Taiwan].">Bài báo (2020). Đẩy mạnh xuất khẩu sầu riêng của Việt Nam sang thị trường Đài Loan.</span></li>
+      <li><b>GMSARN</b> · <span data-en="GMSARN (2023). The competitiveness of Thai durian export to China&#x27;s market.">GMSARN (2023). The competitiveness of Thai durian export to China&#x27;s market.</span></li>
+      <li><b>MYSOP</b> · <span data-en="MARDI (2023). The SOP for exporting frozen whole durian fruit.">MARDI (2023). The SOP for exporting frozen whole durian fruit.</span></li>
+      <li><b>FROZENPROTO</b> · <span data-en="VTV/VGP (19 Aug 2024). Frozen durian officially licensed for China (MARD–GACC protocol signed).">VTV/VGP (19/8/2024). Chính thức cấp phép sầu riêng đông lạnh sang Trung Quốc (Bộ NN&amp;PTNT – GACC ký nghị định thư).</span></li>
+      <li><b>GS1</b> · <span data-en="APEC (2017). Application of global data standards for supply chain connectivity (Malaysian durian traceability pilot).">APEC (2017). Application of global data standards for supply chain connectivity (thí điểm truy xuất sầu riêng Malaysia).</span></li>
+        </ul>
+        <p class="af-note" data-en="The four milestone multipliers (cadmium, dry matter, frozen protocol, sampling after two clean seasons) moved from the engine code into the data file in Oct 2026 and sit in the table. Two further rules live in the engine code rather than the data file: interest of 8 % per season within the credit limit and 15 % above it, and a 50 % seeded chance that relabelling as Thai is exposed. Events are drawn without replacement by the class-code seed, so every team in a class meets the same sequence.">Bốn hệ số theo mốc (cadimi, độ khô, nghị định thư đông lạnh, lấy mẫu sau 2 vụ sạch) đã chuyển từ mã engine sang tệp dữ liệu từ 10/2026 và có trong bảng. Hai luật nữa nằm trong mã engine chứ không trong tệp dữ liệu: lãi vay 8 %/vụ trong hạn mức và 15 % phần vượt, và xác suất 50 % (theo hạt giống) bị phát hiện khi «dán nhãn Thái». Biến cố rút không hoàn lại theo hạt giống của mã lớp, nên mọi đội trong một lớp gặp cùng một dãy.</p>
+      </section>
+
+      <section id="ly-thuyet-kdqt" class="af-sec">
+        <div class="af-eb" data-en="03 · Theoretical frameworks">03 · Khung lý thuyết</div>
+        <h2 class="af-h2" data-en="Which theories run inside the engine">Lý thuyết nào đang chạy trong engine</h2>
+        <p class="af-lead" data-en="BizOn rests on two layers. The entrepreneurship layer (causation/effectuation, experiential learning, self-efficacy) shapes how every game is taught. The international-business layer is written into the Brand Passport, Durian Passport and lab engines as variables the learner changes and formulas that respond.">BizOn dựa trên hai lớp lý thuyết. Lớp khởi nghiệp (causation/effectuation, học qua trải nghiệm, niềm tin tự hiệu quả) định hình cách dạy mọi game. Lớp kinh doanh quốc tế được viết thẳng vào engine của Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng và các phòng lab: thành biến số người học thao tác và công thức phản hồi lại.</p>
+
+        <figure class="af-fig">
+          <figcaption data-en="Figure 1 · Three tiers, three theory layers – and what runs across all of them">Hình 1 · Ba bậc, ba lớp lý thuyết – và những gì xuyên suốt</figcaption>
+          <div class="hint" data-en="Select a tier to see its theory layer.">Chọn một bậc để xem lớp lý thuyết.</div>
+          <div class="af-tiers">
+            <button type="button" class="af-tier" data-tier="t1" aria-pressed="false"><span class="lvl"><span data-en="Level 1 of 3">Bậc 1 / 3</span> ↗</span><span class="eb" data-en="TIER 1 · VENTURE START-UP">BẬC 1 · KHỞI SỰ</span><span class="nm" data-en="Bến Phù Sa">Bến Phù Sa</span></button>
+            <button type="button" class="af-tier" data-tier="t2" aria-pressed="false"><span class="lvl"><span data-en="Level 2 of 3">Bậc 2 / 3</span> ↗</span><span class="eb" data-en="TIER 2 · RUNNING A FIRM">BẬC 2 · VẬN HÀNH DOANH NGHIỆP</span><span class="nm" data-en="Bật Nghiệp">Bật Nghiệp</span></button>
+            <button type="button" class="af-tier" data-tier="t3" aria-pressed="true"><span class="lvl"><span data-en="Level 3 of 3">Bậc 3 / 3</span> ↗</span><span class="eb" data-en="TIER 3 · INTERNATIONALISATION">BẬC 3 · QUỐC TẾ HÓA</span><span class="nm" data-en="Passports · Labs">Hộ Chiếu · Phòng lab</span></button>
+          </div>
+          <div class="af-tray">
+            <div data-tier-panel="t1" hidden><div class="eb" data-en="TIER 1 · VENTURE START-UP">BẬC 1 · KHỞI SỰ</div><div class="af-chipset"><span data-en="Effectuation · affordable loss">Effectuation · tổn thất chấp nhận được</span><span data-en="Explore–exploit: test small, then scale">Thăm dò – khai thác: thử nhỏ rồi nhân rộng</span><span data-en="Informal sector (GSO data)">Khu vực phi chính thức (số liệu TCTK)</span></div></div>
+            <div data-tier-panel="t2" hidden><div class="eb" data-en="TIER 2 · RUNNING A FIRM">BẬC 2 · VẬN HÀNH DOANH NGHIỆP</div><div class="af-chipset"><span data-en="Price elasticity of demand">Độ co giãn của cầu theo giá</span><span data-en="Marketing mix · competitive response">Marketing mix · phản ứng cạnh tranh</span><span data-en="Cash flow and payment terms">Dòng tiền và kỳ hạn thanh toán</span></div></div>
+            <div data-tier-panel="t3"><div class="eb" data-en="TIER 3 · INTERNATIONALISATION">BẬC 3 · QUỐC TẾ HÓA</div><div class="af-chipset"><span data-en="Uppsala: knowledge → commitment">Uppsala: tri thức → cam kết</span><span data-en="Liability of foreignness (LOF) · entry modes (TCE, OLI)">Bất lợi người nước ngoài (LOF) · phương thức thâm nhập (TCE, OLI)</span><span data-en="Institutions: SPS, rules of origin, voids">Thể chế: kiểm dịch, xuất xứ, khoảng trống</span></div></div>
+          </div>
+          <div class="af-bands">
+            <div class="af-band a" data-en="Across all tiers: Kolb (1984) experiential cycle · Bandura (1977) self-efficacy · McMullen &amp; Shepherd (2006) action under uncertainty">Xuyên suốt: vòng trải nghiệm Kolb (1984) · tự hiệu quả Bandura (1977) · hành động dưới bất định McMullen &amp; Shepherd (2006)</div>
+            <div class="af-band b" data-en="Evidence rule: decision traces → debrief → rubric; impact claims follow contribution analysis (Mayne, 2012)">Nguyên tắc bằng chứng: dấu vết quyết định → debrief → rubric; tuyên bố tác động theo contribution analysis (Mayne, 2012)</div>
+          </div>
+        </figure>
+
+        <figure class="af-fig">
+          <figcaption data-en="Figure 2 · The Uppsala loop as it runs in Brand Passport (network position and the institutional-voids event were added to the engine in October 2026)">Hình 2 · Vòng Uppsala như đang chạy trong Hộ Chiếu Thương Hiệu (vị thế mạng lưới và sự kiện khoảng trống thể chế đã vào engine từ 10/2026)</figcaption>
+          <div class="hint" data-en="Step through the loop: knowledge → commitment → operations → network → back to commitment.">Đi qua từng bước: tri thức → cam kết → hoạt động → mạng lưới → quay lại cam kết.</div>
+          <div class="af-loopwrap">
+            <div class="af-loop">
+              <div class="af-arrow v top"><b aria-hidden="true">→</b><span data-en="knowledge first">tri thức trước</span></div>
+              <div class="af-arrow right"><b aria-hidden="true">↓</b><span data-en="operate">vận hành</span></div>
+              <div class="af-arrow v bottom"><b aria-hidden="true">←</b><span data-en="build network">xây mạng lưới</span></div>
+              <div class="af-arrow left"><b aria-hidden="true">↑</b><span data-en="selling teaches (+6)">bán hàng là học (+6)</span></div>
+              <div class="af-loopc" aria-hidden="true">UPPSALA<br>LOOP</div>
+              <button type="button" class="af-node" data-node="n1" aria-pressed="true"><span class="step">1</span><span><span class="eb" data-en="MARKET KNOWLEDGE">TRI THỨC THỊ TRƯỜNG</span><span class="code" data-en="S.know[m] 0–100">S.know[m] 0–100</span></span></button>
+              <button type="button" class="af-node" data-node="n2" aria-pressed="false"><span class="step">2</span><span><span class="eb" data-en="COMMITMENT">CAM KẾT</span><span class="code" data-en="entry mode and capital">phương thức và vốn</span></span></button>
+              <button type="button" class="af-node" data-node="n3" aria-pressed="false"><span class="step">3</span><span><span class="eb" data-en="OPERATIONS">HOẠT ĐỘNG</span><span class="code" data-en="quarterly revenue">doanh thu quý</span></span></button>
+              <button type="button" class="af-node" data-node="n4" aria-pressed="false"><span class="step">4</span><span><span class="eb" data-en="NETWORK POSITION">VỊ THẾ MẠNG LƯỚI</span><span class="code" data-en="outsidership (Uppsala 2009)">outsidership (Uppsala 2009)</span></span></button>
+            </div>
+            <div class="af-nodepanel">
+              <div data-node-panel="n1"><div class="hd"><span data-en="MARKET KNOWLEDGE">TRI THỨC THỊ TRƯỜNG</span> · <code data-en="S.know[m] 0–100">S.know[m] 0–100</code></div><div class="items"><div data-en="Learner: buys up to 2 of 6 intel sources per quarter">Người học: mua tối đa 2 trong 6 nguồn tin mỗi quý</div><div data-en="Engine: each quarter of selling adds 6 knowledge points">Engine: mỗi quý bán hàng cộng 6 điểm tri thức</div><div data-en="Forecast error ±55%; ±32% once knowledge reaches 25, ±15% at 50">Sai số dự báo ±55%; còn ±32% khi tri thức đạt 25, ±15% khi đạt 50</div><div data-en="Cultural distance (Kogut–Singh) slows learning">Khoảng cách văn hoá (Kogut–Singh) làm học chậm</div></div><div class="next">→ <span data-en="knowledge first">tri thức trước</span></div></div>
+              <div data-node-panel="n2" hidden><div class="hd"><span data-en="COMMITMENT">CAM KẾT</span> · <code data-en="entry mode and capital">phương thức và vốn</code></div><div class="items"><div data-en="Digital platform 0.5 bn · direct export 1.2 bn">Nền tảng số 0,5 tỷ · xuất khẩu trực tiếp 1,2 tỷ</div><div data-en="Local partner 0.8 bn (borrowed network)">Đối tác địa phương 0,8 tỷ (mượn mạng lưới)</div><div data-en="AIBIS scores each mode: TCE, OLI, Uppsala, institutions">AIBIS chấm từng phương thức: TCE, OLI, Uppsala, thể chế</div><div data-en="Mr Tú hints when knowledge is under 40 (advisory only)">Thầy Tu Phan nhắc khi tri thức dưới 40 (chỉ gợi ý)</div></div><div class="next">→ <span data-en="commit">cam kết</span></div></div>
+              <div data-node-panel="n3" hidden><div class="hd"><span data-en="OPERATIONS">HOẠT ĐỘNG</span> · <code data-en="quarterly revenue">doanh thu quý</code></div><div class="items"><div data-en="Revenue = market fit × scale × trend × reputation × capability, divided by competition">Doanh thu = độ hợp thị trường × quy mô × xu hướng × uy tín × năng lực, chia cho mức cạnh tranh</div><div data-en="Liability of foreignness (LOF): revenue down by up to 12% in the first 2 quarters">Bất lợi người nước ngoài (LOF): doanh thu giảm tới 12% trong 2 quý đầu</div><div data-en="No FTA: revenue keeps 92% · Bắc Phong without certification: keeps 45%">Không có FTA: doanh thu còn 92% · Bắc Phong mà thiếu chứng nhận: còn 45%</div><div data-en="Rival present: revenue split by relative strength">Có đối thủ: chia doanh thu theo sức mạnh tương đối</div></div><div class="next">→ <span data-en="selling teaches (+6)">bán hàng là học (+6)</span></div></div>
+              <div data-node-panel="n4" hidden><div class="hd"><span data-en="NETWORK POSITION">VỊ THẾ MẠNG LƯỚI</span> · <code data-en="outsidership (Uppsala 2009)">outsidership (Uppsala 2009)</code></div><div class="items"><div data-en="Learner: joins a trade body, works with partners">Người học: vào hiệp hội ngành, làm việc với đối tác</div><div data-en="Engine: while still an outsider, revenue reaches only 90–100%, rising with network position">Engine: khi còn là người ngoài cuộc, doanh thu chỉ đạt 90–100%, tăng dần theo vị thế mạng lưới</div><div data-en="Institutional voids event (Khanna &amp; Palepu, 1997):">Sự kiện khoảng trống thể chế (Khanna &amp; Palepu, 1997):</div><div data-en="no independent certifier – build, borrow or wait">không có kiểm định độc lập – tự xây, mượn hay chờ</div></div><div class="next">→ <span data-en="insiders commit with less risk">người trong cuộc cam kết ít rủi ro hơn</span></div></div>
+              <div class="foot" data-en="Shortcut 4 → 2: insiders commit with less risk.">Đường tắt 4 → 2: người trong cuộc cam kết ít rủi ro hơn.</div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="af-theories">
+          <article class="af-theory">
+            <h3 data-en="Uppsala process model">Mô hình tiến trình Uppsala</h3>
+            <div class="af-cite"><span>Johanson &amp; Vahlne (1977, 2009)</span><button type="button" class="af-copy" data-act="copy" data-copy="Johanson &amp; Vahlne (1977, 2009)"><span class="c0" data-en="Copy cite">Chép trích dẫn</span><span class="c1" data-en="Copied">Đã chép</span></button></div>
+            <div class="af-flow">
+              <div class="af-step a"><div class="hd"><span class="n">1</span><span class="k" data-en="Learner changes">Người học thay đổi</span></div><span data-en="Buys market intel, chooses how much capital to commit and in which order of markets.">Mua tin thị trường, chọn mức vốn cam kết và thứ tự thị trường.</span></div>
+              <div class="ar" aria-hidden="true"></div>
+              <div class="af-step b"><div class="hd"><span class="n">2</span><span class="k" data-en="Engine responds">Engine phản hồi</span></div><span data-en="Knowledge narrows forecast error; each quarter of selling adds knowledge; a hint fires when committing capital while knowledge is below 40/100.">Tri thức thu hẹp sai số dự báo; mỗi quý bán hàng cộng tri thức; có lời nhắc khi cam kết vốn lúc tri thức còn dưới 40/100.</span></div>
+              <div class="ar o" aria-hidden="true"></div>
+              <div class="af-step l"><div class="hd"><span class="n">!</span><span class="k" data-en="Limit">Giới hạn</span></div><span data-en="Knowledge moves revenue in a market only within ×0.90 to ×1.05; network position takes off at most 10%. The hint does not block the decision.">Tri thức chỉ làm doanh thu ở một thị trường xê dịch trong khoảng ×0,90 đến ×1,05; vị thế mạng lưới trừ tối đa 10%. Lời nhắc không chặn quyết định.</span></div>
+            </div>
+          </article>
+          <article class="af-theory">
+            <h3 data-en="Liability of foreignness and cultural distance">Bất lợi người nước ngoài và khoảng cách văn hoá</h3>
+            <div class="af-cite"><span>Zaheer (1995) · Kogut &amp; Singh (1988)</span><button type="button" class="af-copy" data-act="copy" data-copy="Zaheer (1995) · Kogut &amp; Singh (1988)"><span class="c0" data-en="Copy cite">Chép trích dẫn</span><span class="c1" data-en="Copied">Đã chép</span></button></div>
+            <div class="af-flow">
+              <div class="af-step a"><div class="hd"><span class="n">1</span><span class="k" data-en="Learner changes">Người học thay đổi</span></div><span data-en="Picks a home market and a target market; decides whether to wait, certify or partner.">Chọn thị trường quê nhà và thị trường đích; quyết định chờ, lấy chứng nhận hay tìm đối tác.</span></div>
+              <div class="ar" aria-hidden="true"></div>
+              <div class="af-step b"><div class="hd"><span class="n">2</span><span class="k" data-en="Engine responds">Engine phản hồi</span></div><span data-en="Culturally distant markets cut revenue by up to 12% in the first two quarters and slow learning; no FTA costs 8%.">Thị trường xa văn hoá giảm doanh thu tới 12% hai quý đầu và học chậm hơn; không có FTA mất 8%.</span></div>
+              <div class="ar o" aria-hidden="true"></div>
+              <div class="af-step l"><div class="hd"><span class="n">!</span><span class="k" data-en="Limit">Giới hạn</span></div><span data-en="Distance is a Kogut–Singh style index on illustrative profiles of seven fictional markets, not measured data.">Khoảng cách là chỉ số kiểu Kogut–Singh trên hồ sơ minh hoạ của bảy thị trường giả tưởng, không phải số đo thật.</span></div>
+            </div>
+          </article>
+          <article class="af-theory">
+            <h3 data-en="Entry modes: transaction costs and OLI">Phương thức thâm nhập: chi phí giao dịch và OLI</h3>
+            <div class="af-cite"><span>Anderson &amp; Gatignon (1986) · Dunning (1988)</span><button type="button" class="af-copy" data-act="copy" data-copy="Anderson &amp; Gatignon (1986) · Dunning (1988)"><span class="c0" data-en="Copy cite">Chép trích dẫn</span><span class="c1" data-en="Copied">Đã chép</span></button></div>
+            <div class="af-flow">
+              <div class="af-step a"><div class="hd"><span class="n">1</span><span class="k" data-en="Learner changes">Người học thay đổi</span></div><span data-en="Chooses digital platform, direct export or local partner (six modes in the 3D edition and Passport Mini).">Chọn nền tảng số, xuất khẩu trực tiếp hay đối tác địa phương (sáu phương thức ở bản 3D và Hộ Chiếu Mini).</span></div>
+              <div class="ar" aria-hidden="true"></div>
+              <div class="af-step b"><div class="hd"><span class="n">2</span><span class="k" data-en="Engine responds">Engine phản hồi</span></div><span data-en="Each mode trades capital, margin, scale and control; a partner can break commitments; AIBIS labels each mode with its theory.">Mỗi phương thức đánh đổi vốn, biên lời, quy mô và kiểm soát; đối tác có thể vi phạm cam kết; AIBIS gắn nhãn lý thuyết cho từng phương thức.</span></div>
+              <div class="ar o" aria-hidden="true"></div>
+              <div class="af-step l"><div class="hd"><span class="n">!</span><span class="k" data-en="Limit">Giới hạn</span></div><span data-en="AIBIS theory tags are advisory and do not enter the score formula.">Nhãn lý thuyết của AIBIS chỉ để tham khảo, chưa đi vào công thức chấm điểm.</span></div>
+            </div>
+          </article>
+          <article class="af-theory">
+            <h3 data-en="Institutions and institutional voids">Thể chế và khoảng trống thể chế</h3>
+            <div class="af-cite"><span>Peng, Wang &amp; Jiang (2008) · Khanna &amp; Palepu (1997)</span><button type="button" class="af-copy" data-act="copy" data-copy="Peng, Wang &amp; Jiang (2008) · Khanna &amp; Palepu (1997)"><span class="c0" data-en="Copy cite">Chép trích dẫn</span><span class="c1" data-en="Copied">Đã chép</span></button></div>
+            <div class="af-flow">
+              <div class="af-step a"><div class="hd"><span class="n">1</span><span class="k" data-en="Learner changes">Người học thay đổi</span></div><span data-en="Registers growing-area codes, chooses official or border trade (Durian Passport); meets rules of origin (FDI Factory); certifies for Bắc Phong.">Đăng ký mã số vùng trồng, chọn chính ngạch hay tiểu ngạch (Sầu Riêng); đáp ứng quy tắc xuất xứ (Nhà máy FDI); lấy chứng nhận Bắc Phong.</span></div>
+              <div class="ar" aria-hidden="true"></div>
+              <div class="af-step b"><div class="hd"><span class="n">2</span><span class="k" data-en="Engine responds">Engine phản hồi</span></div><span data-en="Phytosanitary risk and code suspension; tariff preference only above 40% local content; uncertified goods sell at 45%.">Rủi ro kiểm dịch và treo mã; ưu đãi thuế chỉ khi nội địa hoá trên 40%; hàng thiếu chứng nhận chỉ bán được 45%.</span></div>
+              <div class="ar o" aria-hidden="true"></div>
+              <div class="af-step l"><div class="hd"><span class="n">!</span><span class="k" data-en="Limit">Giới hạn</span></div><span data-en="The institutional-voids event in Brand Passport (missing certifiers, weak contract enforcement; see Figure 2) is drawn without replacement, so it is normally met once per game; its coefficients are design assumptions, not calibrated to data.">Sự kiện khoảng trống thể chế trong Hộ Chiếu (thiếu kiểm định độc lập, hợp đồng khó cưỡng chế; xem Hình 2) được rút không hoàn lại nên thường chỉ gặp một lần mỗi ván; các hệ số là giả định thiết kế, chưa hiệu chỉnh theo số liệu.</span></div>
+            </div>
+          </article>
+        </div>
+        <p class="af-note"><span data-en="Full row-by-row map with source files:">Bảng đầy đủ từng dòng kèm tên tệp mã nguồn:</span> <a href="dinh-huong.html#dh-map-h" style="font-weight:800" data-en="Theory map by game →">Bản đồ lý thuyết theo từng game →</a></p>
+      </section>
+
+      <section id="tai-lap" class="af-sec af-dark">
+        <div class="af-eb" data-en="04 · Reproducibility">04 · Tái lập</div>
+        <h2 class="af-h2" data-en="Reproducibility contract">Hợp đồng tái lập</h2>
+        <p class="af-lead" data-en="A play-through is fully determined by three things. Given all three, anyone can reconstruct the exact outcome.">Một lượt chơi được xác định hoàn toàn bởi ba thứ. Có đủ ba, ai cũng dựng lại được đúng kết quả.</p>
+        <div class="af-rcards">
+          <div class="af-rcard c1"><span class="n">01</span><b data-en="Scenario pack">Gói kịch bản</b><p data-en="Market parameters, events, rival profiles – published and versioned.">Tham số thị trường, biến cố, hồ sơ đối thủ – công bố và gắn phiên bản.</p></div>
+          <div class="af-rcard c2"><span class="n">02</span><b data-en="Locked snapshot">Bản chụp trạng thái đã khóa</b><p data-en="State frozen at each round – grading uses this snapshot, not live state.">Trạng thái được chốt ở mỗi vòng – chấm điểm dựa trên bản chụp này, không dựa trên trạng thái đang chạy.</p></div>
+          <div class="af-rcard c3"><span class="n">03</span><b data-en="Decision sequence">Chuỗi quyết định</b><p data-en="The exact order of a team's choices, recorded in the class log.">Đúng thứ tự các lựa chọn của đội, ghi vào nhật ký lớp.</p></div>
+        </div>
+        <div class="af-hash">
+          <div class="eb" data-en="TRY IT · change any input and the hash changes">THỬ · đổi một đầu vào bất kỳ thì mã băm đổi theo</div>
+          <div class="row"><span class="i">01</span><button type="button" data-rp="pack:0" aria-pressed="true">durian-v2026.10</button><button type="button" data-rp="pack:1" aria-pressed="false">durian-v2026.09</button></div>
+          <div class="row"><span class="i">02</span><button type="button" data-rp="round:0" aria-pressed="false">R1</button><button type="button" data-rp="round:1" aria-pressed="false">R2</button><button type="button" data-rp="round:2" aria-pressed="false">R3</button><button type="button" data-rp="round:3" aria-pressed="false">R4</button><button type="button" data-rp="round:4" aria-pressed="false">R5</button><button type="button" data-rp="round:5" aria-pressed="true">R6</button></div>
+          <div class="row"><span class="i">03</span><button type="button" data-rp="seq:0" aria-pressed="true" data-en="A · official first">A · chính ngạch trước</button><button type="button" data-rp="seq:1" aria-pressed="false" data-en="B · border first">B · tiểu ngạch trước</button></div>
+          <div class="out">
+            <div class="you"><span class="k" data-en="YOUR HASH">MÃ BĂM CỦA BẠN</span><code id="af-hash-you"></code></div>
+            <div><span class="k" data-en="CLASS LOG HASH">MÃ BĂM TRONG NHẬT KÝ LỚP</span><code id="af-hash-ref"></code></div>
+          </div>
+          <div class="af-match ok" id="af-match" aria-live="polite"><span class="m1" data-en="Match · exact reproduction">Trùng · tái lập nguyên vẹn</span><span class="m0" data-en="No match · a different play-through">Không trùng · một lượt chơi khác</span></div>
+          <div class="fn" data-en="Illustration only: the hash function here is a demo, not the engine's.">Chỉ để minh hoạ: hàm băm ở đây là bản demo, không phải của engine.</div>
+        </div>
+      </section>
+
+      <section id="chuan-dau-ra" class="af-sec">
+        <div class="af-eb" data-en="05 · Learning outcomes">05 · Chuẩn đầu ra</div>
+        <h2 class="af-h2" style="margin-bottom:22px" data-en="Bloom matrix">Ma trận Bloom</h2>
+        <div class="af-bloom">
+          <div class="hd"><div class="l1" data-en="UNDERSTAND">HIỂU</div><div class="l2" data-en="APPLY">ÁP DỤNG</div><div class="l3" data-en="ANALYZE">PHÂN TÍCH</div><div class="l4" data-en="EVALUATE">ĐÁNH GIÁ</div></div>
+          <div class="bd"><div><b data-en="Read market signals">Đọc tín hiệu thị trường</b><p data-en="Explain why revenue changed after a decision.">Giải thích vì sao doanh thu đổi sau một quyết định.</p></div><div><b data-en="Estimate demand">Ước lượng cầu</b><p data-en="Use several rounds of data to predict a good product–location pair.">Dùng dữ liệu vài vòng để dự đoán cặp món–địa điểm tốt.</p></div><div><b data-en="Manage cash flow">Quản trị dòng tiền</b><p data-en="Identify which round thinned the cash and why.">Chỉ ra vòng nào làm mỏng két và vì sao.</p></div><div><b data-en="Weigh strategic trade-offs">Cân đánh đổi chiến lược</b><p data-en="Defend a decision against an alternative, grounded in data.">Bảo vệ một quyết định trước phương án thay thế, dựa trên số liệu.</p></div></div>
+        </div>
+        <h3 class="af-h3" id="rubric" data-en="Four-level rubric for grading reasoning">Rubric bốn mức chấm lập luận</h3>
+        <div class="af-rubric">
+          <button type="button" class="af-rub" data-lvl="0" aria-pressed="false"><span class="lvl" data-en="Level 1">Mức 1</span><span class="nm" data-en="Not yet">Chưa đạt</span><span class="ds" data-en="Recounts what was done, without explaining.">Kể lại đã làm gì, chưa giải thích.</span></button>
+          <button type="button" class="af-rub" data-lvl="1" aria-pressed="false"><span class="lvl" data-en="Level 2">Mức 2</span><span class="nm" data-en="Pass">Đạt</span><span class="ds" data-en="States a qualitative relation (price up → demand down).">Nêu quan hệ định tính (giá tăng → cầu giảm).</span></button>
+          <button type="button" class="af-rub" data-lvl="2" aria-pressed="false"><span class="lvl" data-en="Level 3">Mức 3</span><span class="nm" data-en="Good">Khá</span><span class="ds" data-en="Cites data from at least two rounds to explain a decision.">Dẫn số liệu ít nhất hai vòng để giải thích một quyết định.</span></button>
+          <button type="button" class="af-rub" data-lvl="3" aria-pressed="true"><span class="lvl" data-en="Level 4">Mức 4</span><span class="nm" data-en="Excellent">Xuất sắc</span><span class="ds" data-en="Identifies the weak round and derives a reasonable threshold from the data.">Chỉ ra vòng kém hiệu quả và tính ngưỡng hợp lý từ dữ liệu.</span></button>
+        </div>
+        <div class="af-sample">
+          <div class="hd"><span data-en="Sample answer">Câu trả lời mẫu</span><span aria-hidden="true">·</span><span id="af-sample-lvl"></span><span class="tag" data-en="Illustrative, not student data">Minh hoạ, không phải dữ liệu sinh viên</span></div>
+          <blockquote id="af-sample"><p data-sample="0" hidden data-en="We lowered the price in round 3, then raised it again in round 4.">Vòng 3 chúng em giảm giá, rồi vòng 4 lại tăng giá.</p><p data-sample="1" hidden data-en="We lowered the price because demand falls when the price goes up.">Chúng em giảm giá vì giá tăng thì cầu giảm.</p><p data-sample="2" hidden data-en="In round 2 we sold 120 units at 30k; in round 3, 150 units at 25k. We kept 25k for round 4.">Vòng 2 bán 120 suất ở giá 30 nghìn; vòng 3 bán 150 suất ở giá 25 nghìn. Vì vậy vòng 4 giữ giá 25 nghìn.</p><p data-sample="3" data-en="Round 3 was the weak round: at 22k the margin fell below 4k a unit. Across rounds 2–4 every price under 24k lost money, so 24k is our floor.">Vòng 3 là vòng kém: ở giá 22 nghìn, biên lãi xuống dưới 4 nghìn mỗi suất. Qua vòng 2–4, mọi mức giá dưới 24 nghìn đều lỗ, nên 24 nghìn là giá sàn.</p></blockquote>
+        </div>
+      </section>
+
+      <section id="vietlens" class="af-sec">
+        <div class="af-eb" data-en="06 · Data layer">06 · Lớp dữ liệu</div>
+        <h2 class="af-h2" style="margin-bottom:20px" data-en="VietLens – data with provenance">VietLens – số có xuất xứ</h2>
+        <div class="af-vl">
+          <div class="row"><b data-en="Informal sector share">Tỷ lệ khu vực phi chính thức</b><span class="src" data-en="GSO Vietnam">Tổng cục Thống kê</span><span class="yr">2023</span></div>
+          <div class="row"><b data-en="Compliance cost of registration">Chi phí tuân thủ đăng ký hộ kinh doanh</b><span class="src" data-en="Project survey (small sample)">Khảo sát dự án (mẫu nhỏ)</span><span class="yr">2025</span></div>
+          <div class="row"><b data-en="Household spending by region">Cơ cấu chi tiêu hộ theo vùng</b><span class="src" data-en="Living Standards Survey">Điều tra mức sống dân cư</span><span class="yr">2022</span></div>
+        </div>
+        <div class="af-principle" data-en="Principle: no provenance, no place on the board. Every indicator must carry a source and a date, or it is left out.">Nguyên tắc: không có xuất xứ thì không lên bảng. Mỗi chỉ tiêu phải đi kèm nguồn và mốc thời gian, nếu không sẽ bị loại.</div>
+      </section>
+
+      <section id="dao-duc" class="af-sec">
+        <div class="af-eb" data-en="07 · Research ethics">07 · Đạo đức nghiên cứu</div>
+        <h2 class="af-h2" style="margin-bottom:22px" data-en="Three ethical commitments">Ba cam kết đạo đức</h2>
+        <div class="af-ethics">
+          <div class="af-ethic c1"><span class="n">I</span><b data-en="Two-purpose consent, separated">Đồng thuận hai mục đích, tách riêng</b><p data-en="Scientific research and product improvement are two separate consent boxes. Declining one still lets you use the product.">Nghiên cứu khoa học và cải tiến sản phẩm là hai ô đồng thuận riêng. Từ chối một mục vẫn dùng được sản phẩm.</p></div>
+          <div class="af-ethic c4"><span class="n">II</span><b data-en="No personal data collected">Không thu thông tin định danh</b><p data-en="Off by default. Team IDs are hashed; learning data leaves the device only when the user submits it.">Mặc định tắt. Mã đội được băm; dữ liệu học tập chỉ rời máy khi người dùng chủ động nộp.</p></div>
+          <div class="af-ethic c2"><span class="n">III</span><b data-en="Technical limit of withdrawal">Giới hạn kỹ thuật của quyền rút lui</b><p data-en="Once data has been aggregated into cluster parameters, individual contributions can no longer be isolated. This limitation is disclosed in advance.">Khi dữ liệu đã được tổng hợp vào tham số cụm, phần đóng góp của từng cá nhân không còn tách riêng được. Giới hạn này được công bố từ trước.</p></div>
+        </div>
+      </section>
+
+      <section id="doi-sanh" class="af-sec">
+        <div class="af-eb" data-en="08 · Positioning">08 · Đối sánh</div>
+        <h2 class="af-h2" data-en="How BizOn differs from established business simulations">BizOn khác gì các mô phỏng kinh doanh đã có</h2>
+        <p class="af-lead" data-en="Long-standing commercial simulations (Capsim, Cesim, Marketplace Simulations) and dedicated international-business simulations (such as Sim Institute’s Market Entry) are more mature than BizOn in operations, instructor tooling and the volume of evidence. BizOn does not compete on scale. It differs on three points that can be checked on this page: a deterministic engine with published formulas, international-business theory written as feedback rules, and an emerging-market setting in the Mekong Delta.">Các nền tảng mô phỏng thương mại lâu năm (Capsim, Cesim, Marketplace Simulations) và các mô phỏng kinh doanh quốc tế chuyên biệt (như Market Entry của Sim Institute) chín muồi hơn BizOn về vận hành, công cụ giảng viên và khối lượng bằng chứng. BizOn không cạnh tranh về quy mô. Nó khác ở ba điểm kiểm tra được ngay trên trang này: engine tất định với công thức công khai, lý thuyết kinh doanh quốc tế được viết thành quy tắc phản hồi, và bối cảnh thị trường mới nổi ở Đồng bằng sông Cửu Long.</p>
+        <section class="af-cmpwrap" tabindex="0" aria-label="Bảng so sánh (cuộn ngang)" data-en-aria="Comparison table (scrolls sideways)">
+          <table class="af-cmp" aria-describedby="af-cmp-note">
+            <thead><tr><th scope="col" data-en="Dimension">Chiều</th><th scope="col" data-en="Large commercial simulations (Capsim, Cesim, Marketplace)">Mô phỏng thương mại lớn (Capsim, Cesim, Marketplace)</th><th scope="col" data-en="Dedicated IB simulation (Sim Institute Market Entry)">Mô phỏng kinh doanh quốc tế chuyên biệt (Sim Institute Market Entry)</th><th scope="col">BizOn</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-en="Engine">Engine</th><td data-en="Proprietary; learners see results, not formulas; strong multi-team competition">Độc quyền; người học thấy kết quả, không thấy công thức; cạnh tranh nhiều đội mạnh</td><td data-en="Proprietary; one short session of about 1–1.5 hours">Độc quyền; một phiên ngắn khoảng 1–1,5 giờ</td><td data-en="Deterministic (the same inputs always give the same result); model cards, parameters and sources published (sections 01, 02, 04)">Tất định (cùng đầu vào luôn cho cùng kết quả); model card, tham số và nguồn công khai (mục 01, 02, 04)</td></tr>
+              <tr><th scope="row" data-en="International-business theory">Lý thuyết kinh doanh quốc tế</th><td data-en="General strategy frameworks (Balanced Scorecard, perceptual maps); geographic expansion with exchange rates, tariffs and plant location">Khung chiến lược chung (Balanced Scorecard, bản đồ định vị); mở rộng địa lý với tỷ giá, thuế quan và vị trí nhà máy</td><td data-en="Market selection and entry modes (wholly owned, joint venture, franchising); country risk">Chọn thị trường và phương thức thâm nhập (sở hữu toàn bộ, liên doanh, nhượng quyền); rủi ro quốc gia</td><td data-en="Uppsala and the liability of outsidership, cultural distance, entry modes, institutional voids and effectuation written as feedback rules (section 03)">Uppsala và thế người ngoài cuộc, khoảng cách văn hóa, phương thức thâm nhập, khoảng trống thể chế và effectuation viết thành quy tắc phản hồi (mục 03)</td></tr>
+              <tr><th scope="row" data-en="Context">Bối cảnh</th><td data-en="Generic products; Western or global markets">Sản phẩm chung; thị trường phương Tây hoặc toàn cầu</td><td data-en="A generic restaurant chain across twelve countries">Chuỗi nhà hàng chung trên mười hai quốc gia</td><td data-en="Mekong Delta: floating market, growing-area codes, official versus border trade, durian cold chain">Đồng bằng sông Cửu Long: chợ nổi, mã số vùng trồng, chính ngạch và tiểu ngạch, chuỗi lạnh sầu riêng</td></tr>
+              <tr><th scope="row" data-en="Learning path">Lộ trình học</th><td data-en="Cross-functional decisions in one firm, round by round">Quyết định liên chức năng trong một doanh nghiệp, theo từng vòng</td><td data-en="One internationalisation decision cycle">Một chu trình quyết định quốc tế hóa</td><td data-en="Three tiers: start-up at the floating market, domestic operations, internationalisation; a linked journey is in design">Ba bậc: khởi sự ở chợ nổi, vận hành nội địa, quốc tế hóa; hành trình liên thông đang được thiết kế</td></tr>
+              <tr><th scope="row" data-en="Instructor tools and evidence">Công cụ giảng viên và bằng chứng</th><td data-en="Mature dashboards, LMS integration, assessment suites aligned with accreditation; data accumulated over many years">Bảng điều khiển hoàn thiện, tích hợp LMS, bộ đánh giá gắn kiểm định; dữ liệu tích lũy nhiều năm</td><td data-en="Debrief guides and teaching notes">Hướng dẫn debrief và ghi chú giảng dạy</td><td data-en="Decision trace, outcome rubrics, instructor dashboard; evidence still retrospective and small (section 09)">Dấu vết quyết định, rubric chuẩn đầu ra, bảng giảng viên; bằng chứng còn hồi cứu và cỡ mẫu nhỏ (mục 09)</td></tr>
+              <tr><th scope="row" data-en="Access">Tiếp cận</th><td data-en="Licensed per learner or per institution">Cấp phép theo người học hoặc theo cơ sở</td><td data-en="Licensed per learner">Cấp phép theo người học</td><td data-en="Arcade and Bến Phù Sa free; the two pillars: one trial semester, then a licence">Arcade và Bến Phù Sa miễn phí; hai trụ cột: dùng thử một học kỳ, sau đó cấp phép</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <p class="af-cmpnote" id="af-cmp-note" data-en="A qualitative comparison made in October 2026. What we say about other products comes only from what their own makers publish. We quote no user numbers or prices. On a phone, swipe the table sideways.">Bảng so sánh định tính, lập tháng 10/2026. Những gì nói về sản phẩm khác chỉ lấy từ tài liệu do chính nhà sản xuất công bố. Bảng không nêu số người dùng hay giá bán. Trên điện thoại, vuốt ngang để xem hết bảng.</p>
+        <div class="af-limgrid">
+          <div class="af-lim"><span class="n">+</span><div><span data-en="Where BizOn is stronger: every number on screen comes from a rule we have published, so learners can check why it came out that way. Studies of transparent simulations find that this helps learners understand how a business system works (Capelo, Pereira &amp; Dias, 2021).">BizOn mạnh hơn ở chỗ: con số nào trên màn hình cũng tính từ một quy tắc đã công bố, nên người học kiểm lại được vì sao ra kết quả đó. Các nghiên cứu về mô phỏng minh bạch cho thấy điều này giúp người học hiểu rõ hơn cách một hệ thống kinh doanh vận hành (Capelo, Pereira &amp; Dias, 2021).</span></div></div>
+          <div class="af-lim"><span class="n">−</span><div><span data-en="Where BizOn is still weaker: fewer users, no link yet to learning management systems (LMS), a smaller set of assessment tools, and less evidence of learning so far. The research design we are preparing aims to build that evidence.">BizOn còn yếu hơn ở chỗ: ít người dùng hơn, chưa kết nối với hệ thống quản lý học tập (LMS), bộ công cụ đánh giá còn mỏng và bằng chứng về hiệu quả học tập còn ít. Thiết kế nghiên cứu đang chuẩn bị nhằm bổ sung phần bằng chứng này.</span><a href="thiet-ke-nghien-cuu.html" data-en="See: Research design →">Xem: Thiết kế nghiên cứu →</a></div></div>
+        </div>
+        <p class="af-note" data-en-html="Our full working notes, including the figures each maker publishes about itself, are kept in the code repository rather than on this page: &lt;a href=&quot;https://github.com/thuyhuongctu/BizOn-nghien-cuu/blob/main/docs/doi-sanh-nen-tang-mo-phong.md&quot;&gt;notes comparing simulation platforms&lt;/a&gt;.">Ghi chép đầy đủ, gồm cả các con số mỗi nhà sản xuất tự công bố, được lưu trong kho mã nguồn thay vì đăng trên trang này: <a href="https://github.com/thuyhuongctu/BizOn-nghien-cuu/blob/main/docs/doi-sanh-nen-tang-mo-phong.md">ghi chép so sánh các nền tảng mô phỏng</a>.</p>
+      </section>
+
+      <section id="gioi-han" class="af-sec af-limits">
+        <div class="af-eb" data-en="09 · Disclosure">09 · Công bố minh bạch</div>
+        <h2 class="af-h2" data-en="Limits of current evidence">Giới hạn của bằng chứng hiện có</h2>
+        <p class="af-lead" data-en="This section is deliberately placed before the reference list rather than at the end of the page.">Mục này được đặt trước danh mục tài liệu tham khảo, thay vì ở cuối trang, để người đọc tiếp cận ngay.</p>
+        <div class="af-limgrid">
+          <div class="af-lim"><span class="n">1</span><div><span data-en="Current evidence of learning gains is retrospective – observed after teaching, not a controlled trial.">Bằng chứng hiệu quả học tập hiện có mang tính hồi cứu – quan sát sau khi dạy, không phải thử nghiệm có kiểm soát.</span><a href="#chuan-dau-ra" data-en="See: Learning outcomes →">Xem: Chuẩn đầu ra →</a></div></div>
+          <div class="af-lim"><span class="n">2</span><div><span data-en="Sample sizes are still small; there is no control group for comparison yet.">Cỡ mẫu còn nhỏ; chưa có nhóm đối chứng để so sánh.</span><a href="#vietlens" data-en="See: VietLens data →">Xem: Dữ liệu VietLens →</a></div></div>
+          <div class="af-lim"><span class="n">3</span><div><span data-en="The completion criterion – an outside instructor runs a full session unaided – is still being verified.">Tiêu chí hoàn thành «giảng viên ngoài nhóm chạy trọn buổi không cần hỏi ai» vẫn đang được kiểm chứng.</span><a href="#tai-lap" data-en="See: Reproducibility contract →">Xem: Hợp đồng tái lập →</a></div></div>
+          <div class="af-lim"><span class="n">4</span><div><span data-en="A rigorous experimental design (controlled, pre/post) is in preparation.">Một thiết kế thực nghiệm chặt chẽ (có đối chứng, tiền/hậu kiểm) đang được chuẩn bị.</span><a href="#ly-thuyet-kdqt" data-en="See: Evidence rule, Figure 1 →">Xem: Nguyên tắc bằng chứng, Hình 1 →</a></div></div>
+        </div>
+      </section>
+
+      <section id="tai-lieu" class="af-sec">
+        <div class="af-refhd">
+          <div>
+            <div class="af-eb" data-en="10 · References">10 · Tài liệu tham khảo</div>
+            <h2 class="af-h2" data-en="Academic sources">Nguồn học thuật</h2>
+          </div>
+          <button type="button" class="af-copyall af-copy" data-act="copyall"><span class="c0" data-en="Copy all 18">Chép cả 18</span><span class="c1" data-en="Copied 18 references">Đã chép 18 tài liệu</span></button>
+        </div>
+        <ol class="af-refs">
+          <li><span class="t">Nguyễn Trần Quỳnh Châu &amp; Nguyễn Thị Bé Ba (2025). Overview of Floating Markets in the Mekong Delta and Cai Rang Floating Market. <i>ICoISSEE-5</i>, Trường Đại học Cần Thơ.</span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Bloom, B. S. (1956). <i>Taxonomy of Educational Objectives: The Classification of Educational Goals</i>. Longmans, Green.</span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Trịnh Hoài Đức. <i>Gia Định thành thông chí</i> – <span data-en='cited for the river "bát–cạy" rule (regional cultural context).'>dẫn cho luật "bát–cạy" trên sông (bối cảnh văn hóa vùng).</span></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Sarasvathy, S. D. (2001). Causation and effectuation: Toward a theoretical shift from economic inevitability to entrepreneurial contingency. <i>Academy of Management Review, 26</i>(2), 243–263. <a href="https://doi.org/10.5465/amr.2001.4378020" target="_blank" rel="noopener">doi:10.5465/amr.2001.4378020</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">McMullen, J. S., &amp; Shepherd, D. A. (2006). Entrepreneurial action and the role of uncertainty in the theory of the entrepreneur. <i>Academy of Management Review, 31</i>(1), 132–152. <a href="https://doi.org/10.5465/amr.2006.19379628" target="_blank" rel="noopener">doi:10.5465/amr.2006.19379628</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Kolb, D. A. (1984). <i>Experiential learning: Experience as the source of learning and development</i>. Prentice Hall.</span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. <i>Psychological Review, 84</i>(2), 191–215. <a href="https://doi.org/10.1037/0033-295X.84.2.191" target="_blank" rel="noopener">doi:10.1037/0033-295X.84.2.191</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. <i>American Psychologist, 54</i>(7), 493–503. <a href="https://doi.org/10.1037/0003-066X.54.7.493" target="_blank" rel="noopener">doi:10.1037/0003-066X.54.7.493</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Mayne, J. (2012). Contribution analysis: Coming of age? <i>Evaluation, 18</i>(3), 270–280. <a href="https://doi.org/10.1177/1356389012451663" target="_blank" rel="noopener">doi:10.1177/1356389012451663</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Johanson, J., &amp; Vahlne, J.-E. (1977). The internationalization process of the firm: A model of knowledge development and increasing foreign market commitments. <i>Journal of International Business Studies, 8</i>(1), 23–32. <a href="https://doi.org/10.1057/palgrave.jibs.8490676" target="_blank" rel="noopener">doi:10.1057/palgrave.jibs.8490676</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Johanson, J., &amp; Vahlne, J.-E. (2009). The Uppsala internationalization process model revisited: From liability of foreignness to liability of outsidership. <i>Journal of International Business Studies, 40</i>(9), 1411–1431. <a href="https://doi.org/10.1057/jibs.2009.24" target="_blank" rel="noopener">doi:10.1057/jibs.2009.24</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Zaheer, S. (1995). Overcoming the liability of foreignness. <i>Academy of Management Journal, 38</i>(2), 341–363. <a href="https://doi.org/10.2307/256683" target="_blank" rel="noopener">doi:10.2307/256683</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Kogut, B., &amp; Singh, H. (1988). The effect of national culture on the choice of entry mode. <i>Journal of International Business Studies, 19</i>(3), 411–432. <a href="https://doi.org/10.1057/palgrave.jibs.8490394" target="_blank" rel="noopener">doi:10.1057/palgrave.jibs.8490394</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Anderson, E., &amp; Gatignon, H. (1986). Modes of foreign entry: A transaction cost analysis and propositions. <i>Journal of International Business Studies, 17</i>(3), 1–26. <a href="https://doi.org/10.1057/palgrave.jibs.8490432" target="_blank" rel="noopener">doi:10.1057/palgrave.jibs.8490432</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Dunning, J. H. (1988). The eclectic paradigm of international production: A restatement and some possible extensions. <i>Journal of International Business Studies, 19</i>(1), 1–31. <a href="https://doi.org/10.1057/palgrave.jibs.8490372" target="_blank" rel="noopener">doi:10.1057/palgrave.jibs.8490372</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Peng, M. W., Wang, D. Y. L., &amp; Jiang, Y. (2008). An institution-based view of international business strategy: A focus on emerging economies. <i>Journal of International Business Studies, 39</i>(5), 920–936. <a href="https://doi.org/10.1057/palgrave.jibs.8400377" target="_blank" rel="noopener">doi:10.1057/palgrave.jibs.8400377</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Khanna, T., &amp; Palepu, K. (1997). Why focused strategies may be wrong for emerging markets. <i>Harvard Business Review, 75</i>(4), 41–51.</span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+          <li><span class="t">Capelo, C., Pereira, R., &amp; Dias, J. F. (2021). Teaching the dynamics of the growth of a business venture through transparent simulations. <i>The International Journal of Management Education, 19</i>(3), 100549. <a href="https://doi.org/10.1016/j.ijme.2021.100549" target="_blank" rel="noopener">doi:10.1016/j.ijme.2021.100549</a></span><button type="button" class="af-copy" data-act="copyref"><span class="c0" data-en="Copy">Chép</span><span class="c1" data-en="Copied">Đã chép</span></button></li>
+        </ol>
+        <p class="af-note"><span data-en="How the sources are used: items 4–9 underpin the causation/effectuation logic, the experiential-learning design and the evidence principle. Items 10–17 are the international-business frameworks of Figure 2 and the theory cards. Item 18 supports the platform comparison. See also:">Cách dùng các nguồn: tài liệu số 4–9 làm nền cho hai logic causation/effectuation, cho thiết kế học qua trải nghiệm và nguyên tắc bằng chứng. Tài liệu 10–17 là các khung kinh doanh quốc tế ở Hình 2 và các thẻ lý thuyết. Tài liệu 18 làm nền cho mục Đối sánh. Xem thêm:</span> <a href="dinh-huong.html#dh-map-h" style="font-weight:800" data-en="Regional impact orientation →">Định hướng tác động vùng →</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="js/site-vnmap.js" defer></script>
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/academic-foundation.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>

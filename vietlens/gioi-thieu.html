@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<!-- [html-validate-disable attr-case, element-name: cú pháp mẫu của bộ khung x-dc (support.js): onClick/onChange, <helmet>, {{ }}, nhiều <main> trong <sc-if>. Trình duyệt và support.js đọc đúng; đổi sẽ hỏng trang.] -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script src="../js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VietLens AI – Giới thiệu</title>
+<meta name="description" content="VietLens AI: số liệu Việt Nam và đồng bằng sông Cửu Long có xuất xứ kiểm chứng được – nguồn, mốc thời gian, phương pháp và giới hạn cho từng chỉ tiêu.">
+<script>window.__resources=Object.assign({},window.__resources,{"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"../vendor/react/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"../vendor/react/react-dom.production.min.js"});</script>
+<script src=".././support.js"></script>
+<script src="../js/capture-guard.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../css/bizon-clay-fonts.css">
+<style>
+body{margin:0;background:#FBF4E8;color:#033337;font-family:'Be Vietnam Pro','BVP Fallback',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#006687;text-decoration:none}
+a:hover{color:#033337}
+*{box-sizing:border-box}
+nav::-webkit-scrollbar{display:none}
+@keyframes bzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<script src="../js/site-vnmap.js"></script>
+</helmet>
+<div style="min-height:100vh;overflow-x:hidden">
+
+<header style="position:sticky;top:12px;z-index:50;max-width:1200px;margin:12px auto 0;padding:0 16px">
+  <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:68px;padding:8px 10px 8px 20px;border-radius:999px;background:#FFFBF4;box-shadow:0 18px 30px -16px rgba(110,70,30,.35),inset 0 -6px 0 rgba(0,0,0,.05),inset 0 4px 0 rgba(255,255,255,.9)">
+    <a href="../index.html" style="display:flex;align-items:center;gap:10px;color:#033337">
+      <span style="display:flex;align-items:center;font-family:'Be Vietnam Pro',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.045em;line-height:1">Biz<span style="position:relative;display:inline-block;width:.86em;height:.72em;border:.15em solid currentColor;border-radius:50%;margin:0 .02em 0 .04em"><span style="position:absolute;right:.06em;top:50%;width:.26em;height:.26em;margin-top:-.13em;border-radius:50%;background:#FDA127"></span></span>n</span>
+    </a>
+    <nav aria-label="Menu chính" style="justify-self:center;max-width:clamp(0px,calc((100vw - 1040px) * 999),100%);display:flex;gap:4px;padding:clamp(0px,calc((100vw - 1040px) * 999),5px);border-radius:999px;background:#F3E6CF;box-shadow:inset 0 3px 6px rgba(110,70,30,.18);overflow-x:auto;scrollbar-width:none;font-size:14px;font-weight:700;white-space:nowrap">
+      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6">
+        <a href="{{ l.href }}" style="flex:none;padding:8px 14px;border-radius:999px;color:{{ l.color }};background:{{ l.bg }};box-shadow:{{ l.sh }}" style-hover="color:#006687">{{ l.label }}</a>
+      </sc-for>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;padding:4px;border-radius:999px;background:#F3E6CF;box-shadow:inset 0 3px 5px rgba(110,70,30,.18);font-size:12px;font-weight:800">
+        <button type="button" onClick="{{ setVi }}" style="border:0;cursor:pointer;padding:7px 12px;border-radius:999px;font:inherit;background:{{ viBg }};color:{{ viFg }};box-shadow:{{ viSh }}">VI</button>
+        <button type="button" onClick="{{ setEn }}" style="border:0;cursor:pointer;padding:7px 12px;border-radius:999px;font:inherit;background:{{ enBg }};color:{{ enFg }};box-shadow:{{ enSh }}">EN</button>
+      </div>
+      <a href="https://bizonland.com/game.html" style="white-space:nowrap;padding:11px 18px;border-radius:999px;background:#E8762D;color:#fff;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:16px;font-weight:700;box-shadow:inset 0 -5px 0 rgba(0,0,0,.16),inset 0 3px 0 rgba(255,255,255,.35),0 10px 18px -8px rgba(232,118,45,.7)" style-hover="color:#fff">{{ t.navCta }}</a>
+    </div>
+  </div>
+<nav aria-label="Menu phụ" style="margin:8px auto 0;width:fit-content;max-width:100%;max-height:clamp(0px,calc((1040px - 100vw) * 999),64px);padding:clamp(0px,calc((1040px - 100vw) * 999),5px);display:flex;gap:4px;border-radius:999px;background:#F3E6CF;box-shadow:inset 0 3px 6px rgba(110,70,30,.18),0 12px 20px -14px rgba(110,70,30,.5);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;font-size:14px;font-weight:700;white-space:nowrap">
+    <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6">
+      <a href="{{ l.href }}" style="flex:none;padding:8px 14px;border-radius:999px;color:{{ l.color }};background:{{ l.bg }};box-shadow:{{ l.sh }}" style-hover="color:#006687">{{ l.label }}</a>
+    </sc-for>
+  </nav>
+</header>
+
+<main style="max-width:1080px;margin:0 auto;padding:0 24px">
+<section style="position:relative;overflow:hidden;margin:28px 0 48px;border-radius:40px;background:#FFF3DA;box-shadow:inset 0 -10px 0 rgba(140,80,20,.1),inset 0 6px 0 rgba(255,255,255,.7),0 30px 44px -30px rgba(110,70,30,.6)">
+  <div style="position:absolute;right:-8%;top:-34%;width:min(520px,60%);aspect-ratio:1;border-radius:50%;background:url(../assets/brand/trong-dong.svg) center/contain no-repeat;box-shadow:inset 0 -16px 0 rgba(200,110,20,.2);opacity:.85;pointer-events:none"></div>
+  <div style="position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:clamp(24px,4vw,44px) clamp(20px,4vw,44px) 0">
+  <div style="padding-bottom:clamp(28px,5vw,64px)">
+    <div style="display:inline-flex;padding:7px 14px;border-radius:999px;background:#FFFBF4;color:#7A4A0E;font-size:13px;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.07)">{{ t.eyebrow }}</div>
+    <h1 style="margin:18px 0 0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-weight:800;font-size:clamp(40px,5.4vw,68px);line-height:1.14;letter-spacing:-.02em;text-wrap:balance">{{ t.h1 }}</h1>
+    <p style="margin:18px 0 0;max-width:34em;font-size:17px;line-height:1.65;color:#3E5A5C;text-wrap:pretty">{{ t.lead }}</p>
+  </div>
+  <div style="width:min(24vw,210px);aspect-ratio:760/1100;position:relative;margin-bottom:26px">{{ heroArt }}</div>
+</div>
+  <div style="position:relative;z-index:3;height:44px;margin-top:-44px;background:radial-gradient(circle at 36px 0,transparent 35px,#1E7E8C 36px) 0 0/72px 36px repeat-x,linear-gradient(#1E7E8C,#1E7E8C) 0 36px/100% 100% no-repeat"></div>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:stretch;margin-bottom:56px">
+  <div style="padding:22px 24px;border-radius:28px;background:#FFE6B8;box-shadow:inset 0 -8px 0 rgba(140,80,20,.1),inset 0 5px 0 rgba(255,255,255,.6)">
+    <div style="font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7A4A0E">{{ t.mvpK }}</div>
+    <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#4A3008">{{ t.mvp }}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+      <a href="https://bizonland.com/vietlens/index.html" style="padding:12px 18px;border-radius:18px;background:#006687;color:#fff;font-size:14px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2)" style-hover="color:#fff">{{ t.demo }} ↗</a>
+      <a href="#method" style="padding:12px 18px;border-radius:18px;background:#FFFBF4;color:#033337;font-size:14px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(110,70,30,.12)" style-hover="color:#006687">{{ t.seeMethod }}</a>
+    </div>
+  </div>
+  <div style="padding:22px;text-align:center;border-radius:30px;background:#FFFBF4;box-shadow:inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 24px 34px -24px rgba(110,70,30,.55)">
+    <div style="position:relative;width:150px;height:150px;margin:0 auto;border-radius:50%;background:conic-gradient(#006687 0 72%,#F3E6CF 72%);box-shadow:0 14px 22px -14px rgba(0,102,135,.6)">
+      <div style="position:absolute;inset:14px;border-radius:50%;background:#FFFBF4;display:grid;place-content:center;box-shadow:inset 0 4px 8px rgba(110,70,30,.15)"><b style="font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:40px;font-weight:800;color:#006687;line-height:1">72</b><span style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#3E5A5C">Vietnam Pulse</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px">
+      <sc-for list="{{ pulse }}" as="p" hint-placeholder-count="3"><div style="padding:10px 6px;border-radius:16px;background:{{ p.bg }}"><div style="font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#24403F">{{ p.k }}</div><div style="font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:20px;font-weight:800">{{ p.v }}</div></div></sc-for>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:#6B7F80">{{ t.pulseNote }}</div>
+  </div>
+</section>
+
+<section style="margin-bottom:56px">
+  <div style="font-size:14px;font-weight:800;color:#C2581B">{{ t.capK }}</div>
+  <h2 style="margin:0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.14;margin-top:4px">{{ t.capH }}</h2>
+  <p style="margin:8px 0 20px;font-size:15px;line-height:1.6;color:#3E5A5C">{{ t.capL }}</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px">
+    <sc-for list="{{ caps }}" as="c" hint-placeholder-count="3">
+      <article style="padding:24px;border-radius:30px;background:#FFFBF4;box-shadow:inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 24px 34px -24px rgba(110,70,30,.55)">
+        <div style="width:52px;height:52px;border-radius:18px;background:{{ c.bg }};display:grid;place-items:center;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:20px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(0,0,0,.1),inset 0 3px 0 rgba(255,255,255,.5)">{{ c.n }}</div>
+        <h3 style="margin:14px 0 0;font-size:19px;font-weight:800">{{ c.h }}</h3>
+        <p style="margin:6px 0 0;font-size:14px;line-height:1.6;color:#3E5A5C">{{ c.b }}</p>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:12px">
+          <sc-for list="{{ c.li }}" as="l" hint-placeholder-count="3"><div style="display:flex;gap:8px;font-size:13px;color:#24403F"><span style="color:#FDA127;font-weight:800">›</span>{{ l }}</div></sc-for>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<section id="method" style="margin-bottom:56px">
+  <div style="font-size:14px;font-weight:800;color:#C2581B">{{ t.mK }}</div>
+  <h2 style="margin:0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.14;margin-top:4px">{{ t.mH }}</h2>
+  <p style="margin:8px 0 20px;font-size:15px;line-height:1.6;color:#3E5A5C">{{ t.mL }}</p>
+  <div style="padding:24px;border-radius:30px;background:#FFFBF4;box-shadow:inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 24px 34px -24px rgba(110,70,30,.55)">
+    <div style="font-size:18px;font-weight:800">{{ t.flowH }}</div>
+    <p style="margin:6px 0 16px;font-size:14px;line-height:1.6;color:#3E5A5C">{{ t.flowL }}</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px">
+      <sc-for list="{{ flow }}" as="f" hint-placeholder-count="4">
+        <div style="padding:16px;border-radius:22px;background:{{ f.bg }};box-shadow:inset 0 -6px 0 rgba(0,0,0,.07),inset 0 4px 0 rgba(255,255,255,.5)">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#24403F">{{ f.k }}</div>
+          <div style="margin-top:4px;font-size:17px;font-weight:800">{{ f.h }}</div>
+          <div style="margin-top:4px;font-size:13px;line-height:1.5;color:#24403F">{{ f.b }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+      <sc-for list="{{ t.chips }}" as="c" hint-placeholder-count="4"><span style="padding:6px 12px;border-radius:999px;background:#F3E6CF;font-size:12px;font-weight:700;color:#24403F">{{ c }}</span></sc-for>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:16px">
+    <div style="padding:24px;border-radius:28px;background:#006687;color:#fff;box-shadow:inset 0 -9px 0 rgba(0,0,0,.18),inset 0 5px 0 rgba(255,255,255,.18)">
+      <div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#BFE6EE">{{ t.bK }}</div>
+      <div style="margin-top:6px;font-size:19px;font-weight:800">{{ t.bH }}</div>
+      <p style="margin:8px 0 0;font-size:14px;line-height:1.6;color:#D6EEF2">{{ t.bL }}</p>
+    </div>
+    <sc-for list="{{ principles }}" as="p" hint-placeholder-count="3">
+      <div style="padding:24px;border-radius:30px;background:#FFFBF4;box-shadow:inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 24px 34px -24px rgba(110,70,30,.55)">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#006687">{{ p.k }}</div>
+        <div style="margin-top:6px;font-size:19px;font-weight:800">{{ p.h }}</div>
+        <p style="margin:8px 0 0;font-size:14px;line-height:1.6;color:#3E5A5C">{{ p.b }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section style="margin-bottom:56px;padding:28px;border-radius:36px;background:#F3E6CF;box-shadow:inset 0 6px 12px rgba(110,70,30,.15)">
+  <div style="font-size:14px;font-weight:800;color:#C2581B">{{ t.dK }}</div>
+  <h2 style="margin:0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.14;margin-top:4px">{{ t.dH }}</h2>
+  <p style="margin:8px 0 18px;font-size:15px;line-height:1.6;color:#3E5A5C">{{ t.dL }}</p>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <sc-for list="{{ series }}" as="s" hint-placeholder-count="6">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:4px 16px;padding:14px 16px;border-radius:18px;background:#FFFBF4;box-shadow:inset 0 -4px 0 rgba(110,70,30,.08)">
+        <div style="font-size:15px;font-weight:800">{{ s.n }}</div>
+        <div style="font-size:13px;line-height:1.5;color:#3E5A5C">{{ s.s }}</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#0F5C4E">{{ s.p }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <p style="margin:14px 0 0;padding:12px 16px;border-radius:18px;background:#FDE1CE;font-size:13px;line-height:1.55;color:#5A2608">{{ t.dNote }}</p>
+</section>
+
+<section style="margin-bottom:56px">
+  <div style="font-size:14px;font-weight:800;color:#C2581B">{{ t.tK }}</div>
+  <h2 style="margin:0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.14;margin-top:4px">{{ t.tH }}</h2>
+  <p style="margin:8px 0 20px;font-size:15px;line-height:1.6;color:#3E5A5C">{{ t.tL }}</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px">
+    <sc-for list="{{ team }}" as="m" hint-placeholder-count="2">
+      <a href="{{ m.href }}" style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:20px;color:#033337;border-radius:30px;background:#FFFBF4;box-shadow:inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 24px 34px -24px rgba(110,70,30,.55)" style-hover="color:#033337;transform:translateY(-3px)">
+        <span style="width:64px;height:64px;border-radius:20px;background:{{ m.bg }};color:#fff;display:grid;place-items:center;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:22px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2)">{{ m.mono }}</span>
+        <span><span style="display:block;font-size:17px;font-weight:800">{{ m.n }}</span><span style="display:block;margin-top:2px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#006687">{{ m.r }}</span><span style="display:block;margin-top:4px;font-size:13px;line-height:1.5;color:#3E5A5C">{{ m.b }}</span></span>
+      </a>
+    </sc-for>
+  </div>
+</section>
+
+<section style="margin-bottom:72px;padding:36px 28px;border-radius:36px;background:#006687;color:#fff;text-align:center;box-shadow:inset 0 -12px 0 rgba(0,0,0,.18),inset 0 6px 0 rgba(255,255,255,.18),0 30px 40px -26px rgba(0,60,80,.8)">
+  <h2 style="margin:0;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.14;color:#fff">{{ t.ctaH }}</h2>
+  <p style="margin:10px auto 0;max-width:36em;font-size:15px;line-height:1.6;color:#D6EEF2">{{ t.ctaL }}</p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px">
+    <a href="https://bizonland.com/vietlens/index.html" style="padding:14px 22px;border-radius:20px;background:#FDA127;color:#033337;font:800 17px 'Plus Jakarta Sans','PJS Fallback',sans-serif;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),inset 0 3px 0 rgba(255,255,255,.4)" style-hover="color:#033337">{{ t.demo }} ↗</a>
+    <a href="../universe.html" style="padding:14px 22px;border-radius:20px;background:#FFFBF4;color:#033337;font:800 17px 'Plus Jakarta Sans','PJS Fallback',sans-serif;box-shadow:inset 0 -6px 0 rgba(110,70,30,.15),inset 0 3px 0 #fff" style-hover="color:#006687">{{ t.toUni }}</a>
+  </div>
+  <p style="margin:18px auto 0;max-width:46em;font-size:12px;line-height:1.6;color:#BFE6EE">{{ t.legal }}</p>
+</section>
+</main>
+
+<footer style="background:#033337;color:#9CC9C9">
+  <div style="height:30px;background:radial-gradient(circle at 30px 0,#FBF4E8 29px,transparent 30px) 0 0/60px 30px repeat-x"></div>
+  <div style="max-width:1080px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.6">
+    <div>{{ t.copy }}</div>
+    <a href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon" style="align-self:flex-start;padding:8px 14px;border-radius:999px;background:#0B4A4F;color:#FFD58A;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)">▶ {{ t.gp }}</a>
+    <div style="display:flex;flex-wrap:wrap;gap:16px"><a href="../chinh-sach.html" style="color:#FFD58A">Privacy</a><a href="../tuyen-dung.html" style="color:#FFD58A">Jobs</a><a href="../lien-he.html" style="color:#FFD58A">Contact</a></div>
+    <div style="font-size:12px;color:#7FA9AA">{{ t.disclaimer }}</div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;vi&quot;,&quot;en&quot;],&quot;default&quot;:&quot;vi&quot;,&quot;tsType&quot;:&quot;'vi'|'en'&quot;}}">
+const NAV7=[["Vũ trụ","Universe","../universe.html"],["Trò chơi","Games","../games.html"],["Lớp học","Classroom","../lop-hoc.html"],["Học thuật","Academic","../truong-hoc-thuat.html"],["Bằng chứng","Evidence","../bang-chung.html"],["Pilot","Pilot","../giai-phap.html"],["Đội ngũ","About","../doi-ngu.html"]];
+const NAVX7=(lang,me)=>NAV7.map(([vi,en,href])=>{const on=href===me;return{label:lang==='en'?en:vi,href:on?'#':href,color:on?'#006687':'#3E5A5C',bg:on?'#FFFBF4':'transparent',sh:on?'0 4px 8px -4px rgba(110,70,30,.5),inset 0 -3px 0 rgba(110,70,30,.12)':'none'}});
+const B='https://bizonland.com/';
+const NAV=['../games.html',B+'brand-passport.html','../truong-hoc-thuat.html','../bang-chung.html','../giai-phap.html','../doi-ngu.html'];
+const NAVX=a=>a.map(l=>{const on=l.color==='#006687';return Object.assign({},l,{color:on?'#006687':'#3E5A5C',bg:on?'#FFFBF4':'transparent',sh:on?'0 4px 8px -4px rgba(110,70,30,.5),inset 0 -3px 0 rgba(110,70,30,.12)':'none'})});
+const NV={vi:['Trò chơi','Brand Passport','Học thuật','Bằng chứng','Pilot','Đội ngũ'],en:['Games','Brand Passport','Academic','Evidence','Pilot','About']};
+const DIS={vi:'Trang web chỉ phục vụ mục đích giáo dục và nghiên cứu, không đại diện cho bất kỳ tổ chức chính trị nào. Hình ảnh quốc kỳ, bản đồ chỉ mang ý nghĩa minh họa văn hóa – giáo dục.',en:'This website serves educational and research purposes only and does not represent any political organization. Flag and map images are cultural and educational illustrations only.'};
+const CLAY=['#7FD3DC','#FFD58A','#F4B6C2','#A9DCC4','#D9F0F2'];
+const T={vi:{eyebrow:'VietLens AI · Vietnam Intelligence & Foresight',h1:'Số liệu Việt Nam. Có xuất xứ kiểm chứng được.',lead:'VietLens đi theo chiều sâu và xuất xứ, nhịp quý cho bối cảnh Việt Nam và đồng bằng – không chạy đua vận tốc. Mỗi chỉ tiêu hiển thị nguồn, mốc thời gian, phương pháp và giới hạn: số có xuất xứ kiểm chứng được mới là sản phẩm. Quy tắc: không có xuất xứ thì không lên bảng.',
+mvpK:'Phạm vi MVP',mvp:'Dữ liệu hiện tại là dữ liệu mẫu/proxy để kiểm tra kiến trúc và trải nghiệm – không phải nguồn dữ liệu sống hay dự báo đã hiệu chỉnh. Không dùng làm cơ sở cho quyết định tài chính, y tế, pháp lý hay chính sách.',demo:'Mở bản demo trực tiếp',seeMethod:'Xem phương pháp',pulse:[['Ổn định','68'],['Động lực','74'],['Bất định','41']],pulseNote:'Số liệu minh hoạ · bản demo cập nhật trực tiếp',
+capK:'Ba năng lực cốt lõi',capH:'VietLens làm gì',capL:'Ba không gian làm việc, thiết kế quanh nguyên tắc minh bạch nguồn và khả năng kiểm định.',
+caps:[['Signal Room & Regional Watch','Tổng hợp tín hiệu ưu tiên và bản đồ nhiệt rủi ro Việt Nam theo vùng.',['Lọc riêng cảnh báo','Rủi ro · thời tiết · thương mại · logistics','Mỗi tín hiệu ghi nguồn & độ mới']],['Scenario Lab','Mô phỏng cú sốc: giá năng lượng, tỷ giá, chi phí logistics và nhu cầu xuất khẩu.',['Thanh trượt điều chỉnh cú sốc','Kết quả theo thời gian thực','Đối chiếu với baseline']],['Forecast Ensemble & Audit','Triển vọng 90 ngày kèm bảng kiểm định minh bạch: phiên bản mô hình, nguồn, khoảng trống dữ liệu.',['Không phải tư vấn đầu tư','Ghi rõ độ tin cậy','Provenance có thể kiểm tra']]],
+mK:'Phương pháp & nguyên tắc',mH:'Minh bạch trước, dự báo sau',mL:'Mục tiêu của MVP là kiểm tra kiến trúc, provenance và audit – chưa phải một mô hình dự báo đã hiệu chỉnh.',flowH:'Từ nguồn tới kết quả có kiểm định',flowL:'Mỗi con số đi qua một chuỗi ghi vết rõ ràng, để người xem luôn biết dữ liệu đến từ đâu và mới tới mức nào.',
+flow:[['01 · Nguồn','Thu thập','Chỉ tiêu định kỳ theo quý, có xuất xứ'],['02 · Provenance','Ghi vết','Nguồn · mốc thời gian · phương pháp · giới hạn'],['03 · Ensemble','Tổng hợp','Baseline có trọng số + momentum + scenario'],['04 · Audit','Kiểm định','Phiên bản · khoảng trống · giới hạn dùng']],chips:['Weighted baseline','Momentum','Scenario modifiers','Provenance ledger'],
+bK:'Ranh giới dữ liệu',bH:'Độc lập & cô lập',bL:'Bản preview kỹ thuật được cô lập trong thư mục vietlens/. Sản phẩm thương mại cần repository, database và API riêng – không dùng chung dữ liệu, xác thực hay hạ tầng với BizOn.',
+principles:[['Nguyên tắc 1','Hiển thị giới hạn','Kết quả nào cũng kèm nhãn độ tin cậy và phạm vi sử dụng – không có “dự báo trần trụi”.'],['Nguyên tắc 2','Kiểm định được','Phiên bản mô hình, thời điểm tạo, sức khoẻ nguồn và khoảng trống dữ liệu đều công khai.'],['Nguyên tắc 3','Không thay người quyết định','Công cụ hỗ trợ quan sát & phản tư, không phải cơ sở duy nhất cho quyết định.']],
+dK:'Tầng 1 · lớp dữ liệu chính thức (từ 10/2026)',dH:'Chuỗi số liệu công khai có xuất xứ',dL:'Dựng từ các tệp nguồn trong vietlens/data/raw/ bằng build_official.py, kiểm tra bởi test/vietlens-official.test.js.',
+series:[['FDI giải ngân, toàn quốc, theo quý','Báo cáo quý của Tổng cục Thống kê (mỗi điểm kèm URL và trích dẫn nguyên văn)','2012Q1–2026Q2'],['FDI đăng ký mới, theo quý','Như trên (đánh dấu thay đổi mốc chốt số)','2012Q1–2026Q2'],['FDI đăng ký lũy kế theo đối tác','Niên giám Thống kê 2008 và 2012','cuối 2008, cuối 2012'],['Khối lượng nhập khẩu thế giới','CPB World Trade Monitor (bản 07/2026)','2011Q1–2026Q2'],['Tỷ giá thực hiệu dụng của đồng Việt Nam','Bruegel REER (Darvas, 2021), 120 đối tác','2011Q1–2026Q2'],['Xuất khẩu sầu riêng','Báo cáo Bộ Công Thương; CESTI (04/2024)','2022 – 02/2024']],
+dNote:'Chuỗi FDI theo ngành mua từ Hải quan chưa được đưa vào cho tới khi xác nhận giấy phép tái phân phối. Các thẻ, bản đồ, tín hiệu và kịch bản khác vẫn là dữ liệu mẫu/proxy.',
+tK:'Đội ngũ',tH:'Do nhóm BizOn phát triển',tL:'VietLens là sản phẩm nghiên cứu & intelligence độc lập trong cùng danh mục, do nhóm sáng lập BizOn khởi xướng.',
+team:[['ĐH','NCS. Đỗ Thùy Hương','Founder & Project Lead · PhD Candidate','Nghiên cứu sinh Tiến sĩ Quản trị kinh doanh, Đại học Cần Thơ – quốc tế hoá & phân tích tổng hợp.'],['PT','PGS.TS. Phan Anh Tú','Co-founder & Cố vấn học thuật','Định hướng phương pháp nghiên cứu, chuẩn học thuật và tính minh bạch của mô hình.']],
+ctaH:'Xem VietLens hoạt động',ctaL:'Mở bản MVP để trải nghiệm Signal Room, Scenario Lab và Forecast Audit với dữ liệu mẫu có ghi nguồn.',toUni:'Về vũ trụ BizOn',legal:'VietLens AI MVP · Dữ liệu minh hoạ có ghi nguồn và độ trễ · Không sử dụng làm cơ sở duy nhất cho quyết định tài chính, y tế, pháp lý, khẩn cấp hoặc chính sách công.'},
+en:{eyebrow:'VietLens AI · Vietnam Intelligence & Foresight',h1:'Vietnam data, with checkable provenance.',lead:'VietLens is built on depth and provenance, on a quarterly cadence for Vietnam and the Mekong Delta – not a race for speed. Every indicator shows its source, period, method and limitation: a number with a checkable origin is the product. The rule: no provenance, no place on the board.',
+mvpK:'MVP scope',mvp:'Current data are sample/proxy observations for testing architecture and experience – not live feeds or calibrated forecasts. Not to be used as the basis for financial, medical, legal or policy decisions.',demo:'Open the live demo',seeMethod:'See the method',pulse:[['Stability','68'],['Momentum','74'],['Uncertainty','41']],pulseNote:'Illustrative figures · the demo updates live',
+capK:'Three core capabilities',capH:'What VietLens does',capL:'Three workspaces designed around source transparency and auditability.',
+caps:[['Signal Room & Regional Watch','Priority signals and a regional risk heat map for Vietnam.',['Alerts-only filter','Risk · weather · trade · logistics','Every signal shows source & freshness']],['Scenario Lab','Shock simulation: energy prices, FX, logistics costs and export demand.',['Shock sliders','Results in real time','Compared against baseline']],['Forecast Ensemble & Audit','A 90-day outlook with a transparent audit table: model version, sources, data gaps.',['Not investment advice','Confidence stated','Checkable provenance']]],
+mK:'Method & principles',mH:'Transparency first, forecasts second',mL:'The MVP tests architecture, provenance and audit – it is not yet a calibrated forecasting model.',flowH:'From source to audited result',flowL:'Every figure passes through a clear trace, so viewers always know where data came from and how fresh it is.',
+flow:[['01 · Source','Collect','Quarterly indicators with provenance'],['02 · Provenance','Trace','Source · period · method · limitation'],['03 · Ensemble','Combine','Weighted baseline + momentum + scenario'],['04 · Audit','Verify','Version · gaps · usage limits']],chips:['Weighted baseline','Momentum','Scenario modifiers','Provenance ledger'],
+bK:'Data boundary',bH:'Independent & isolated',bL:'The technical preview is isolated in the vietlens/ folder. A commercial product needs its own repository, database and API – no shared data, auth or infrastructure with BizOn.',
+principles:[['Principle 1','Show the limits','Every result carries a confidence label and scope of use – no "naked forecasts".'],['Principle 2','Auditable','Model version, creation time, source health and data gaps are all public.'],['Principle 3','Never the decision-maker','A tool for observation & reflection, not the sole basis for a decision.']],
+dK:'Tier 1 · official data layer (since 10/2026)',dH:'Public series with provenance',dL:'Built from source files in vietlens/data/raw/ by build_official.py and checked by test/vietlens-official.test.js.',
+series:[['FDI disbursed, national, quarterly','General Statistics Office quarterly reports (each point with URL and verbatim quote)','2012Q1–2026Q2'],['FDI newly registered, quarterly','Same (cut-off date changes flagged)','2012Q1–2026Q2'],['Cumulative registered FDI by partner','GSO Statistical Yearbooks 2008 and 2012','end-2008, end-2012'],['World import volume','CPB World Trade Monitor (Jul 2026 release)','2011Q1–2026Q2'],['Real effective exchange rate of the dong','Bruegel REER (Darvas, 2021), 120 partners','2011Q1–2026Q2'],['Durian exports','Ministry of Industry and Trade reports; CESTI (04/2024)','2022 – Feb 2024']],
+dNote:'The purchased Customs FDI-sector series is not included until its redistribution licence is confirmed. Other cards, map, signals and scenarios remain sample/proxy.',
+tK:'Team',tH:'Built by the BizOn team',tL:'VietLens is an independent research & intelligence product in the same portfolio, started by the BizOn founders.',
+team:[['ĐH','Đỗ Thùy Hương','Founder & Project Lead · PhD Candidate','PhD candidate in Business Administration, Can Tho University – internationalization & meta-analysis.'],['PT','Assoc. Prof. Phan Anh Tú','Co-founder & Academic Advisor','Research method, academic standards and model transparency.']],
+ctaH:'See VietLens in action',ctaL:'Open the MVP to try Signal Room, Scenario Lab and Forecast Audit with sourced sample data.',toUni:'Back to the BizOn universe',legal:'VietLens AI MVP · Illustrative data with source and lag · Not to be used as the sole basis for financial, medical, legal, emergency or public-policy decisions.'}};
+class Component extends DCLogic{
+  /* Ngôn ngữ chung toàn site: mở trang theo bizon-lang đã chọn ở trang khác, bấm VI/EN thì lưu lại */
+  state={lang:(()=>{try{return localStorage.getItem('bizon-lang')==='en'?'en':null}catch(e){return null}})()};
+  setLang(l){try{localStorage.setItem('bizon-lang',l)}catch(e){}this.setState({lang:l});}
+  renderVals(){
+    const lang=this.state.lang||this.props.lang||'vi';document.documentElement.lang=lang;document.title=lang==='en'?'VietLens AI – About':'VietLens AI – Giới thiệu';const t=Object.assign({gp:lang==='vi'?'Tải trên Google Play':'Get it on Google Play',copy:lang==='vi'?'© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú – BizOn Bật Nghiệp':'© 2026 Đỗ Thùy Hương & Assoc. Prof. Phan Anh Tú – BizOn Bật Nghiệp',navCta:lang==='vi'?'Bắt đầu':'Launch',disclaimer:DIS[lang]},T[lang]);
+    if(!this._art)this._art=React.createElement('img',{src:'../assets/character/advisors/lumina-bien-co-thi-truong-cut.webp',alt:'',style:{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'contain',objectPosition:'50% 100%',filter:'drop-shadow(0 18px 14px rgba(110,70,30,.35))',animation:'bzFloat 6s ease-in-out infinite'}});
+    const on='inset 0 -3px 0 rgba(0,0,0,.2),0 4px 8px -3px rgba(0,60,80,.5)';
+    return Object.assign({
+      t,heroArt:this._art,
+      setVi:()=>this.setLang('vi'),setEn:()=>this.setLang('en'),
+      viBg:lang==='vi'?'#006687':'transparent',viFg:lang==='vi'?'#fff':'#3E5A5C',viSh:lang==='vi'?on:'none',
+      enBg:lang==='en'?'#006687':'transparent',enFg:lang==='en'?'#fff':'#3E5A5C',enSh:lang==='en'?on:'none',
+      navLinks:NAVX7(lang,'../vietlens/gioi-thieu.html')
+    },((t)=>{const C=['#7FD3DC','#FFD58A','#F4B6C2','#A9DCC4'];
+ return{pulse:t.pulse.map(([k,v],i)=>({k,v,bg:['#D9F0F2','#DDF1E4','#FDE1CE'][i]})),
+  caps:t.caps.map(([h,b,li],i)=>({n:'0'+(i+1),h,b,li,bg:C[i]})),
+  flow:t.flow.map(([k,h,b],i)=>({k,h,b,bg:C[i]})),
+  principles:t.principles.map(([k,h,b])=>({k,h,b})),
+  series:t.series.map(([n,s,p])=>({n,s,p})),
+  team:t.team.map(([mono,n,r,b],i)=>({mono,n,r,b,bg:i?'#E8762D':'#006687',href:'../doi-ngu.html'}))};})(t,lang));
+  }
+}
+</script>
+</body>
+</html>
