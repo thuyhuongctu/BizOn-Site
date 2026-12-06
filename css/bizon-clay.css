@@ -141,9 +141,9 @@ html.cn-on body.clay::before{content:none}
 #clay-nav .cn-brand{display:flex;align-items:center;min-height:44px;gap:0;color:var(--clay-ink);font-family:var(--clay-sans);font-weight:800;font-size:24px;letter-spacing:-.045em;line-height:1}
 #clay-nav .cn-brand .cn-o{position:relative;display:inline-block;width:.86em;height:.72em;border:.15em solid currentColor;border-radius:50%;margin:0 .02em 0 .04em}
 #clay-nav .cn-brand .cn-o::after{content:"";position:absolute;right:.06em;top:50%;width:.26em;height:.26em;margin-top:-.13em;border-radius:50%;background:var(--clay-gold)}
-#clay-nav .cn-links{justify-self:center;display:flex;gap:2px;padding:5px;border-radius:var(--clay-r-pill);background:var(--clay-tray);box-shadow:var(--clay-tray-shadow);font-size:14px;font-weight:700;white-space:nowrap;max-width:100%}
+#clay-nav .cn-links{justify-self:center;display:flex;gap:0;padding:5px;border-radius:var(--clay-r-pill);background:var(--clay-tray);box-shadow:var(--clay-tray-shadow);font-size:14px;font-weight:700;white-space:nowrap;max-width:100%}
 #clay-nav a[aria-current="page"]{color:var(--clay-teal);background:var(--clay-card);box-shadow:0 4px 8px -4px rgba(110,70,30,.5),inset 0 -3px 0 rgba(110,70,30,.12)}
-#clay-nav .cn-right{display:flex;align-items:center;gap:10px}
+#clay-nav .cn-right{display:flex;align-items:center;gap:8px}
 #clay-nav .cn-lang{display:flex;padding:4px;border-radius:var(--clay-r-pill);background:var(--clay-tray);box-shadow:inset 0 3px 5px rgba(110,70,30,.18);font-size:12px;font-weight:800}
 #clay-nav .cn-lang button{border:0;cursor:pointer;min-height:40px;padding:7px 12px;border-radius:var(--clay-r-pill);font:inherit;background:transparent;color:var(--clay-sub)}
 #clay-nav .cn-lang button[aria-pressed="true"]{background:var(--clay-teal);color:var(--clay-on-teal);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),0 4px 8px -3px rgba(0,60,80,.5)}
@@ -171,8 +171,13 @@ html.cn-on body.clay::before{content:none}
 /* Hàng điều hướng thứ hai cho màn hình hẹp */
 /* Menu 5 nhóm thả xuống (đặc tả 017, 02/12/2026). Thay cho 10 mục phẳng (và hàng 2 của #1281): 5 nút nhóm vừa một hàng
    từ 821 px; mỗi nút mở một bảng trang con có một dòng mô tả. Mẫu «disclosure»: button + aria-expanded, không dùng role menu. */
+/* 06/12/2026: nút «Trang chủ» hình ngôi nhà ở đầu hộp nhóm (máy tính). Cùng cỡ chạm 44 px với nút nhóm. */
+#clay-nav .cn-home{display:inline-grid;place-items:center;flex:none;width:44px;min-height:44px;border-radius:var(--clay-r-pill);color:var(--clay-sub)}
+#clay-nav .cn-home:hover{color:var(--clay-teal)}
+#clay-nav .cn-home.is-current{color:var(--clay-teal);background:var(--clay-card);box-shadow:0 4px 8px -4px rgba(110,70,30,.5),inset 0 -3px 0 rgba(110,70,30,.12)}
+#clay-nav .cn-home:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
 #clay-nav .cn-g{position:relative}
-#clay-nav .cn-gbtn{display:inline-flex;align-items:center;gap:4px;min-height:44px;box-sizing:border-box;padding:0 12px;border:0;border-radius:var(--clay-r-pill);background:none;color:var(--clay-sub);font:inherit;cursor:pointer}
+#clay-nav .cn-gbtn{display:inline-flex;align-items:center;gap:4px;min-height:44px;box-sizing:border-box;padding:0 10px;border:0;border-radius:var(--clay-r-pill);background:none;color:var(--clay-sub);font:inherit;cursor:pointer}
 #clay-nav .cn-gbtn:hover,#clay-nav .cn-gbtn[aria-expanded="true"]{color:var(--clay-teal)}
 #clay-nav .cn-gbtn.is-current{color:var(--clay-teal);background:var(--clay-card);box-shadow:0 4px 8px -4px rgba(110,70,30,.5),inset 0 -3px 0 rgba(110,70,30,.12)}
 #clay-nav .cn-gbtn:focus-visible,#clay-nav .cn-drop a:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
@@ -194,9 +199,12 @@ html.cn-on body.clay::before{content:none}
 }
 /* Đệm nút nhóm 12 px (1 100–1 279 px: 8 px), khe mũi tên 4 px (02/12/2026): máy chỉ có phông dự phòng rộng (DejaVu Sans,
    khi phông web chưa tải) vẫn đủ chỗ cho 5 nhóm tiếng Việt – trước đây thừa 14 px ở trang chủ, 18 px ở trang Trò chơi. */
+/* 06/12/2026: thêm nút ngôi nhà «Trang chủ» (44 px) vào hộp nhóm nên thu tiếp: đệm nút nhóm 10 px (1 100–1 279 px: 7 px),
+   bỏ khe giữa các nút trong hộp, cụm nút phải cách nhau 8 px (1 100–1 279 px: 6 px). Với DejaVu Sans vẫn đủ chỗ. */
 @media (min-width:1100px) and (max-width:1279px){
-  #clay-nav .cn-gbtn{padding:0 8px}
+  #clay-nav .cn-gbtn{padding:0 7px}
   #clay-nav .cn-bar{gap:8px}
+  #clay-nav .cn-right{gap:6px}
 }
 /* Menu điện thoại một tầng (28/11/2026, rà UX trang chủ): ≤ 820 px bỏ hàng 2 (trước đây hai tầng cao ~150 px, dính suốt khi cuộn),
    thay bằng nút ☰ mở bảng danh sách trang ngay dưới thanh. ≤ 440 px nút sáng/tối chuyển vào bảng cho đủ chỗ. */

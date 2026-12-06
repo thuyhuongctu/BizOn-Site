@@ -166,7 +166,12 @@
   nav.innerHTML =
     '<div class="cn-bar">'
     + '<a class="cn-brand" href="'+u('index.html')+'" aria-label="BizOn">Biz<span class="cn-o"></span>n</a>'
-    + '<div class="cn-links">' + groupsHtml() + '</div>'
+    /* 06/12/2026: chị mở bằng laptop không thấy nút trang chủ (từ 02/12 máy tính chỉ còn logo). Thanh rất chật ở 1 100–1 366 px nên
+       nút là hình ngôi nhà 44 px, có nhãn đọc màn hình và chú thích khi rê chuột; đang ở trang chủ thì đánh dấu aria-current. */
+    + '<div class="cn-links">'
+      + '<a class="cn-home'+(here === 'index.html' ? ' is-current' : '')+'" href="'+u('index.html')+'"'+(here === 'index.html' ? ' aria-current="page"' : '')+' aria-label="'+esc(SITE.home.vi)+'" data-en-aria="'+esc(SITE.home.en)+'" title="'+esc(SITE.home.vi)+'" data-en-title="'+esc(SITE.home.en)+'">'
+        + '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9h4.2v-5.2h3.6V19H18v-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+      + groupsHtml() + '</div>'
     + '<div class="cn-right">'
       + '<div class="cn-lang" role="group" aria-label="Ngôn ngữ / Language">'
         + '<button type="button" data-lang="vi" aria-pressed="true">VI</button>'

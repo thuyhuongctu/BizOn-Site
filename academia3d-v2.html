@@ -88,6 +88,13 @@
   @media (prefers-reduced-motion:reduce){.hp-song[aria-pressed=true] .hp-intro-dot{animation:none}}
   @media print{#bz-song-bar{display:none}}
   .hp-stage{position:relative;aspect-ratio:1/1.02;min-height:420px}
+  /* 06/12/2026: nút vào tham quan Bến BizOn 3D. Máy tính: nằm trên cảnh bến mờ, phía trên mặt trống đồng. Một cột (điện thoại, máy tính bảng): nằm giữa, ngay trên mép trống đồng; sân khấu lùi xuống 22 px để nút không chạm hàng nhãn phía trên. */
+  .clay a.hp-vao-ben{position:absolute;z-index:5;right:0;top:-37%;display:flex;flex-direction:column;gap:2px;min-height:48px;padding:10px 44px 10px 18px;border-radius:22px;background:var(--clay-glass-dac,rgba(255,255,255,.94));color:var(--clay-ink);text-decoration:none;box-shadow:inset 0 -4px 0 rgba(15,46,48,.08),0 16px 26px -18px rgba(15,46,48,.55)}
+  .hp-vao-ben::after{content:"";position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--clay-teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+  .hp-vao-ben-b{font-family:var(--clay-head);font-weight:800;font-size:16px;line-height:1.25}
+  .hp-vao-ben-s{font-size:13px;line-height:1.35;color:var(--clay-sub)}
+  .clay a.hp-vao-ben:hover{color:var(--clay-teal)} .hp-vao-ben:focus-visible{outline:3px solid var(--clay-teal);outline-offset:3px}
+  @media (max-width:1007px){ .hp-stage{margin-top:22px} .clay a.hp-vao-ben{top:calc(-11% - 68px);right:50%;transform:translateX(50%);white-space:nowrap} }
   .hp-stage img{position:absolute;display:block}
   /* 06/12/2026: chị bảo đưa trống đồng lên cao hơn. Mặt trống nâng lên, to hơn một chút và dịch sang trái, để ngôi sao giữa mặt trống
      nằm giữa hai nhân vật, ngang tầm đầu (như mặt trời mọc sau lưng); trước đó tâm mặt trống ở ngang ngực thầy Tu Phan. */
@@ -423,6 +430,8 @@
         </div>
       </div>
       <div class="hp-stage">
+        <!-- 06/12/2026: chị dặn cảnh bến chìm phía sau phải có nút mở vào tham quan bến (hub-3d.html: chọn một vai rồi đi lại cùng đội) -->
+        <a class="hp-vao-ben" href="hub-3d.html"><span class="hp-vao-ben-b" data-en="Tour BizOn Wharf 3D">Tham quan Bến BizOn 3D</span><span class="hp-vao-ben-s" data-en="Pick a role and walk around with the team">Chọn một vai, đi dạo cùng đội</span></a>
         <div class="hp-sun"></div>
         <div class="hp-base"></div>
         <img src="assets/character/huong-ao-dai-sen-v2.webp" alt="" draggable="false" style="left:30%;bottom:22%;height:62%;filter:drop-shadow(0 18px 14px rgba(110,70,30,.35));animation:bzFloat 6s ease-in-out infinite">
