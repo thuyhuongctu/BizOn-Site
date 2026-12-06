@@ -1,8 +1,7 @@
 /* Trang chủ – hero 3D (đặc tả 021, PR 1, 04/12/2026).
    Một canvas nằm SAU ảnh trong .hp-stage; ảnh Lumina, thầy Tu Phan, Tèo Soi, tem và hộ chiếu giữ nguyên.
    - Mặt trời trống đồng (.hp-sun) giữ nguyên phía sau nhân vật (06/12/2026, chị chọn: «phía sau là trống đồng»; trước đó
-     chỗ này là địa cầu giao thương vẽ bằng 3D). Cảnh 3D chỉ giữ một khối cầu vô hình cùng tâm, cùng cỡ để rê chuột và
-     bấm «Go Global» vẫn bắt đúng chỗ mặt trống.
+     chỗ này là địa cầu giao thương vẽ bằng 3D). Mặt trống chỉ dịch nhẹ theo chuột; không còn nhãn hay vùng bấm «Go Global».
    - Sa bàn «sông ra biển» thay chỗ bệ tròn (.hp-base): vườn, sông có ghe chở trái, cảng có container và cẩu, tàu.
    Máy quay trực giao theo điểm ảnh của sân khấu nên vật 3D khớp đúng chỗ hình cũ.
    Trang chủ chỉ nạp tệp này khi đủ điều kiện (≥ 1 024 px, có WebGL, không giảm chuyển động, không Tiết kiệm dữ liệu,
@@ -11,12 +10,12 @@
 import * as THREE from 'three';
 
 const MAU_CONT = ['#E8762D', '#0E6A6F', '#FDA127', '#85CED1', '#D9534F'];
-/* PR 2: bốn nơi bấm được trên cảnh, mỗi nơi một nhãn liên kết thật (VI/EN) */
+/* PR 2: các nơi bấm được trên cảnh, mỗi nơi một nhãn liên kết thật (VI/EN).
+   06/12/2026: chị bảo xóa chữ «Go Global» trên mặt trống đồng, nên còn ba nơi; Go Global vẫn vào được từ menu «Trò chơi». */
 const NOI = [
   { id: 'vuon', url: 'lab/ho-chieu-sau-rieng.html', vi: 'Vườn sầu riêng', en: 'Durian orchard', aVi: 'Vườn sầu riêng: mở game Hộ Chiếu Sầu Riêng', aEn: 'Durian orchard: open the Durian Passport game' },
   { id: 'ben', url: 'ben-phu-sa.html', vi: 'Bến Phù Sa', en: 'Phù Sa Wharf', aVi: 'Bến Phù Sa: mở game Bến Phù Sa, miễn phí', aEn: 'Phù Sa Wharf: open the free Bến Phù Sa game' },
-  { id: 'cang', url: 'BizOn%20Game%203D.html', vi: 'Cảng Cái Mép', en: 'Cái Mép Port', aVi: 'Cảng Cái Mép: mở Bật Nghiệp 3D', aEn: 'Cái Mép Port: open Bật Nghiệp 3D' },
-  { id: 'cau', url: 'global.html', vi: 'Go Global', en: 'Go Global', aVi: 'Go Global: mở game 7 thị trường', aEn: 'Go Global: open the 7-market game' }
+  { id: 'cang', url: 'BizOn%20Game%203D.html', vi: 'Cảng Cái Mép', en: 'Cái Mép Port', aVi: 'Cảng Cái Mép: mở Bật Nghiệp 3D', aEn: 'Cái Mép Port: open Bật Nghiệp 3D' }
 ];
 
 export function khoiDong(stage) {
@@ -35,10 +34,9 @@ export function khoiDong(stage) {
     const toi = document.documentElement.getAttribute('data-theme') === 'dark';
     const M = {
       teal: mauBien('--clay-teal', '#0E6A6F'), cam: mauBien('--clay-orange', '#E8762D'), song: mauBien('--clay-c1', '#85CED1'),
-      cau: new THREE.Color(toi ? '#D8B46A' : '#F7DFA6'), dat: new THREE.Color(toi ? '#8E6A2C' : '#B8862F'),
       be: new THREE.Color(toi ? '#C99A5C' : '#E9C98F'), co: new THREE.Color(toi ? '#7FAF84' : '#BFE3B4')
     };
-    tt.mau = { song: '#' + M.song.getHexString(), cau: '#' + M.cau.getHexString() };
+    tt.mau = { song: '#' + M.song.getHexString() };
     const clay = (c, r = .85) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, side: THREE.DoubleSide });
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
@@ -54,9 +52,6 @@ export function khoiDong(stage) {
     let den = 0; const DEN = new THREE.MeshBasicMaterial({ color: 0xFFC46B });   // PR 3: đèn chỉ thắp ở chế độ tối
     const thapDen = (cha, x, y, z, r) => { if (!toi) return; const d = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), DEN); d.position.set(x, y, z); cha.add(d); den++; return d; };
 
-    /* ---- Chỗ mặt trống đồng: khối cầu vô hình (không ghi màu, không ghi độ sâu) chỉ để bắt tia rê chuột ---- */
-    const R = sun.w / 2, cau = new THREE.Group(); cau.position.set(sun.x, -sun.y, 0); scene.add(cau);
-    cau.add(new THREE.Mesh(new THREE.SphereGeometry(R * .985, 24, 16), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })));
 
     /* ---- Sa bàn ---- */
     const BR = base.w / 2, nghieng = -Math.acos(Math.min(.98, base.h / base.w * 1.6));
@@ -104,12 +99,10 @@ export function khoiDong(stage) {
     ban.add(lap); const ls = Array.from({ length: 50 }, (_, i) => [i / 50, ((i * 37) % 50) / 50 - .5]);
 
     const neo = (cha, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); cha.add(o); return o; };
-    const neoCau = new THREE.Object3D(); neoCau.position.set(sun.x, -(sun.y - R * 1.02), 0); scene.add(neoCau);
     const noi = {
       vuon: { g: vuon, neo: neo(vuon, -4.4 * S, -2.6 * S, 1.2 * S), z0: 0 },
       ben: { g: benG, neo: neo(benG, 0, 0, 1.3 * S), z0: benG.position.z },
-      cang: { g: cang, neo: neo(cang, .4 * S, .4 * S, 2.3 * S), z0: cang.position.z },
-      cau: { g: cau, neo: neoCau }
+      cang: { g: cang, neo: neo(cang, .4 * S, .4 * S, 2.3 * S), z0: cang.position.z }
     };
     let chon = null;
     const tia = new THREE.Raycaster(), ndc = new THREE.Vector2(), tam = new THREE.Vector3();
@@ -117,11 +110,11 @@ export function khoiDong(stage) {
       ndc.set(x / W * 2 - 1, -(y / H) * 2 + 1); tia.setFromCamera(ndc, cam);
       let gan = null, kc = Infinity;
       for (const id in noi) {   // kiểm trúng theo chỗ gốc (chưa nhô lên), để con trỏ không trượt khỏi nơi vừa nhô
-        const n = noi[id], z = n.g.position.z, sc = n.g.scale.x;
-        if (id === 'cau') n.g.scale.setScalar(1); else n.g.position.z = n.z0;
+        const n = noi[id], z = n.g.position.z;
+        n.g.position.z = n.z0;
         n.g.updateMatrixWorld(true);
         const h = tia.intersectObject(n.g, true)[0]; if (h && h.distance < kc) { kc = h.distance; gan = id; }
-        if (id === 'cau') n.g.scale.setScalar(sc); else n.g.position.z = z;
+        n.g.position.z = z;
         n.g.updateMatrixWorld(true);
       }
       return gan;
@@ -142,15 +135,14 @@ export function khoiDong(stage) {
     function ve(t, dt) {
       for (const id in noi) {
         const n = noi[id], len = chon === id ? 1 : 0;
-        if (id === 'cau') { const s = cau.scale.x + ((1 + len * .04) - cau.scale.x) * .15; cau.scale.setScalar(s); sunEl.style.scale = s.toFixed(4); }   // mặt trống lớn lên nhẹ khi được chọn
-        else n.g.position.z += ((n.z0 + len * .35 * S) - n.g.position.z) * .15;
+        n.g.position.z += ((n.z0 + len * .35 * S) - n.g.position.z) * .15;
       }
       ghe.forEach(o => { o.t = (o.t + dt * .03) % 1; const p = song.getPointAt(o.t), g = song.getTangentAt(o.t); o.b.position.set(p.x, p.y, 1.5 + Math.sin(t * 3 + o.t * 30) * .6); o.b.rotation.z = Math.atan2(g.y, g.x); });
       const u = (1 - Math.cos(t * Math.PI / 12)) / 2, uu = Math.min(.999, Math.max(.001, u)), di = Math.sin(t * Math.PI / 12) >= 0;   // 24 giây một vòng ra khơi rồi về
       const pt = duongTau.getPointAt(uu), tg = duongTau.getTangentAt(uu); tau.position.set(pt.x, pt.y, 1); tau.rotation.z = Math.atan2(tg.y, tg.x) + (di ? 0 : Math.PI);
       tay.rotation.z = Math.sin(t * .6) * .5;
       const nang = (Math.sin(t * .9) + 1) / 2; moc.position.z = -(.25 + nang * .9) * S; dayCau.scale.z = (.25 + nang * .9) * S; dayCau.position.z = (.25 + nang * .9) * S / 2;
-      cau.position.x = sun.x + lechCau; sunEl.style.translate = lechCau.toFixed(2) + 'px 0';
+      sunEl.style.translate = lechCau.toFixed(2) + 'px 0';   // mặt trống đồng dịch nhẹ theo chuột
       const a = lap.geometry.attributes.position; ls.forEach((l, i) => { l[0] = (l[0] + dt * .05) % 1; const p = song.getPointAt(l[0]); a.setXYZ(i, p.x + l[1] * S * .6, p.y + l[1] * S * .3, 2); }); a.needsUpdate = true;
       ban.rotation.z += ((px * .12) - ban.rotation.z) * .04;
       renderer.render(scene, cam);

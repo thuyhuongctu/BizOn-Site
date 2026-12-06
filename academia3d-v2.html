@@ -89,7 +89,9 @@
   @media print{#bz-song-bar{display:none}}
   .hp-stage{position:relative;aspect-ratio:1/1.02;min-height:420px}
   .hp-stage img{position:absolute;display:block}
-  .hp-sun{position:absolute;top:2%;right:6%;width:58%;aspect-ratio:1;border-radius:50%;background:url(assets/brand/trong-dong.svg) center/contain no-repeat;box-shadow:inset 0 -16px 0 rgba(200,110,20,.22),inset 0 10px 0 rgba(255,255,255,.4);animation:bzSpin 80s linear infinite;opacity:.9}
+  /* 06/12/2026: chị bảo đưa trống đồng lên cao hơn. Mặt trống nâng lên, to hơn một chút và dịch sang trái, để ngôi sao giữa mặt trống
+     nằm giữa hai nhân vật, ngang tầm đầu (như mặt trời mọc sau lưng); trước đó tâm mặt trống ở ngang ngực thầy Tu Phan. */
+  .hp-sun{position:absolute;top:-11%;right:11%;width:62%;aspect-ratio:1;border-radius:50%;background:url(assets/brand/trong-dong.svg) center/contain no-repeat;box-shadow:inset 0 -16px 0 rgba(200,110,20,.22),inset 0 10px 0 rgba(255,255,255,.4);animation:bzSpin 80s linear infinite;opacity:.9}
   .hp-base{position:absolute;left:4%;right:4%;bottom:15%;height:20%;border-radius:50%;background:#F2C98A;box-shadow:inset 0 -14px 0 rgba(140,80,20,.18),inset 0 8px 0 rgba(255,255,255,.45),0 30px 40px -20px rgba(110,70,30,.5)}
   /* Đặc tả 021: hero 3D (js/trang-chu-3d.js). Canvas nằm sau ảnh; khi đã vẽ khung đầu, bệ tròn mờ đi nhường chỗ cho sa bàn.
      06/12/2026: mặt trời trống đồng giữ nguyên phía sau nhân vật (chị chọn), không còn bị địa cầu 3D thay chỗ. */
@@ -97,7 +99,7 @@
   .hp-stage.co-3d canvas.hp-3d{opacity:1}
   .hp-stage .hp-base{transition:opacity .6s ease}
   .hp-stage.co-3d .hp-base{opacity:0}
-  /* Đặc tả 021, PR 2: nhãn liên kết trên cảnh 3D (vườn, bến, cảng, địa cầu); rê chuột hoặc Tab tới thì sáng lên */
+  /* Đặc tả 021, PR 2: nhãn liên kết trên cảnh 3D (vườn, bến, cảng); rê chuột hoặc Tab tới thì sáng lên */
   .hp-3d-nhan{position:absolute;inset:0;pointer-events:none}
   .clay .hp-3d-nhan a{position:absolute;left:0;top:0;z-index:4;pointer-events:auto;padding:6px 12px;border-radius:999px;background:var(--clay-card);color:var(--clay-ink);font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;box-shadow:0 8px 16px -10px rgba(15,46,48,.6);transition:background .2s,color .2s}
   .clay .hp-3d-nhan a.sang,.clay .hp-3d-nhan a:hover{background:var(--clay-orange);color:var(--clay-on-orange)}
