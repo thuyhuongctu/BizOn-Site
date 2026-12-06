@@ -12,6 +12,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'doi-chieu-rct-mo-phong', ngay:'2026-12-06', loai:'nghien-cuu', href:'thiet-ke-nghien-cuu.html#doi-chieu',
+      vi:{ t:'Một thử nghiệm ngẫu nhiên mới về mô phỏng kinh doanh quốc tế',
+           s:'Zhang và cộng sự (2027) so sánh mô phỏng với bài giảng cùng nội dung trên 318 sinh viên: trí tuệ văn hóa tăng nhiều hơn ở nhánh mô phỏng, còn vai trò của debriefing chưa rõ. Trang «Thiết kế nghiên cứu» thêm khung đối chiếu với thiết kế hai nhánh của BizOn.' },
+      en:{ t:'A new randomized trial of an international business simulation',
+           s:'Zhang et al. (2027) compared a simulation with lectures on the same content among 318 students: cultural intelligence rose more in the simulation arm, while the role of debriefing stayed unclear. The Research design page now has a box comparing it with BizOn\'s two-arm design.' } },
     { id:'container-bi-tra-ve', ngay:'2026-12-05', loai:'nghien-cuu', href:'container-bi-tra-ve.html',
       vi:{ t:'Vì sao container sầu riêng bị trả về?',
            s:'Bài khám phá mới: bạn đưa một container sầu riêng sang Trung Quốc qua bốn cửa (mã vùng trồng, kiểm nghiệm cadimi và vàng O, Incoterms, thư tín dụng). Mỗi cửa có một chữ «Nhưng…» dẫn nguồn chính thống, ba câu tự kiểm tra và lối sang Hộ Chiếu Sầu Riêng.' },
