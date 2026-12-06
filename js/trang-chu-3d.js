@@ -1,17 +1,15 @@
 /* Trang chủ – hero 3D (đặc tả 021, PR 1, 04/12/2026).
    Một canvas nằm SAU ảnh trong .hp-stage; ảnh Lumina, thầy Tu Phan, Tèo Soi, tem và hộ chiếu giữ nguyên.
-   - Địa cầu giao thương thay chỗ mặt trời trống đồng (.hp-sun): cùng tâm, cùng cỡ, quay chậm, tuyến từ Cần Thơ
-     tới 7 thị trường Go Global, có chấm hàng chạy dọc tuyến.
+   - Mặt trời trống đồng (.hp-sun) giữ nguyên phía sau nhân vật (06/12/2026, chị chọn: «phía sau là trống đồng»; trước đó
+     chỗ này là địa cầu giao thương vẽ bằng 3D). Cảnh 3D chỉ giữ một khối cầu vô hình cùng tâm, cùng cỡ để rê chuột và
+     bấm «Go Global» vẫn bắt đúng chỗ mặt trống.
    - Sa bàn «sông ra biển» thay chỗ bệ tròn (.hp-base): vườn, sông có ghe chở trái, cảng có container và cẩu, tàu.
    Máy quay trực giao theo điểm ảnh của sân khấu nên vật 3D khớp đúng chỗ hình cũ.
    Trang chủ chỉ nạp tệp này khi đủ điều kiện (≥ 1 024 px, có WebGL, không giảm chuyển động, không Tiết kiệm dữ liệu,
    không 2G/3G) và sau khi trang đã tải xong; xem đoạn nạp lười cuối index.html.
    Ngừng vẽ khi khuất màn hình hoặc tab ẩn. Đổi giao diện (Aqua / Đất sét, sáng / tối) hay đổi cỡ cửa sổ thì dựng lại. */
 import * as THREE from 'three';
-import DAT from './trang-chu-3d-dat.js';
 
-const CAN_THO = [10.03, 105.78];
-const THI_TRUONG = [[1.35, 103.82], [35.68, 139.69], [37.57, 126.98], [52.52, 13.4], [40.71, -74.0], [25.2, 55.27], [-1.29, 36.82]];   // 7 nước trung tâm của Go Global
 const MAU_CONT = ['#E8762D', '#0E6A6F', '#FDA127', '#85CED1', '#D9534F'];
 /* PR 2: bốn nơi bấm được trên cảnh, mỗi nơi một nhãn liên kết thật (VI/EN) */
 const NOI = [
@@ -56,23 +54,9 @@ export function khoiDong(stage) {
     let den = 0; const DEN = new THREE.MeshBasicMaterial({ color: 0xFFC46B });   // PR 3: đèn chỉ thắp ở chế độ tối
     const thapDen = (cha, x, y, z, r) => { if (!toi) return; const d = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), DEN); d.position.set(x, y, z); cha.add(d); den++; return d; };
 
-    /* ---- Địa cầu ---- */
+    /* ---- Chỗ mặt trống đồng: khối cầu vô hình (không ghi màu, không ghi độ sâu) chỉ để bắt tia rê chuột ---- */
     const R = sun.w / 2, cau = new THREE.Group(); cau.position.set(sun.x, -sun.y, 0); scene.add(cau);
-    const v3 = (lat, lon, r = R) => { const p = (90 - lat) * Math.PI / 180, l = (lon + 180) * Math.PI / 180; return new THREE.Vector3(-r * Math.sin(p) * Math.cos(l), r * Math.cos(p), r * Math.sin(p) * Math.sin(l)); };
-    cau.add(new THREE.Mesh(new THREE.SphereGeometry(R * .985, 64, 48), clay(M.cau, .9)));
-    const pts = []; for (let i = 0; i < DAT.length; i += 2) pts.push(v3(DAT[i] / 10, DAT[i + 1] / 10, R * 1.004));
-    cau.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts), new THREE.PointsMaterial({ color: M.dat, size: Math.max(2, R / 70), sizeAttenuation: false })));
-    const nha = new THREE.Mesh(new THREE.SphereGeometry(R * .035, 14, 10), clay(M.cam, .4)); nha.position.copy(v3(...CAN_THO, R * 1.01)); cau.add(nha);
-    const tuyen = THI_TRUONG.map(([la, lo], i) => {
-      const a = v3(...CAN_THO, R), b = v3(la, lo, R), m = a.clone().add(b).multiplyScalar(.5); m.setLength(R + a.distanceTo(b) * .32);
-      const cu = new THREE.QuadraticBezierCurve3(a, m, b);
-      cau.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cu.getPoints(64)), new THREE.LineBasicMaterial({ color: M.teal, transparent: true, opacity: .8 })));
-      const d = new THREE.Mesh(new THREE.SphereGeometry(R * .022, 10, 8), clay(M.teal, .4)); d.position.copy(v3(la, lo, R * 1.01)); cau.add(d);
-      if (toi) { const p = v3(la, lo, R * 1.025); thapDen(cau, p.x, p.y, p.z, R * .018); }
-      const hang = new THREE.Mesh(new THREE.SphereGeometry(R * .02, 8, 6), new THREE.MeshBasicMaterial({ color: M.cam })); cau.add(hang);
-      return { cu, hang, t: i / THI_TRUONG.length };
-    });
-    cau.rotation.set(.3, Math.PI - .2, 0);
+    cau.add(new THREE.Mesh(new THREE.SphereGeometry(R * .985, 24, 16), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })));
 
     /* ---- Sa bàn ---- */
     const BR = base.w / 2, nghieng = -Math.acos(Math.min(.98, base.h / base.w * 1.6));
@@ -158,17 +142,15 @@ export function khoiDong(stage) {
     function ve(t, dt) {
       for (const id in noi) {
         const n = noi[id], len = chon === id ? 1 : 0;
-        if (id === 'cau') { const s = cau.scale.x + ((1 + len * .04) - cau.scale.x) * .15; cau.scale.setScalar(s); }
+        if (id === 'cau') { const s = cau.scale.x + ((1 + len * .04) - cau.scale.x) * .15; cau.scale.setScalar(s); sunEl.style.scale = s.toFixed(4); }   // mặt trống lớn lên nhẹ khi được chọn
         else n.g.position.z += ((n.z0 + len * .35 * S) - n.g.position.z) * .15;
       }
-      cau.rotation.y += dt * .12;
-      tuyen.forEach(o => { o.t = (o.t + dt * .3) % 1; o.hang.position.copy(o.cu.getPointAt(o.t)); });
       ghe.forEach(o => { o.t = (o.t + dt * .03) % 1; const p = song.getPointAt(o.t), g = song.getTangentAt(o.t); o.b.position.set(p.x, p.y, 1.5 + Math.sin(t * 3 + o.t * 30) * .6); o.b.rotation.z = Math.atan2(g.y, g.x); });
       const u = (1 - Math.cos(t * Math.PI / 12)) / 2, uu = Math.min(.999, Math.max(.001, u)), di = Math.sin(t * Math.PI / 12) >= 0;   // 24 giây một vòng ra khơi rồi về
       const pt = duongTau.getPointAt(uu), tg = duongTau.getTangentAt(uu); tau.position.set(pt.x, pt.y, 1); tau.rotation.z = Math.atan2(tg.y, tg.x) + (di ? 0 : Math.PI);
       tay.rotation.z = Math.sin(t * .6) * .5;
       const nang = (Math.sin(t * .9) + 1) / 2; moc.position.z = -(.25 + nang * .9) * S; dayCau.scale.z = (.25 + nang * .9) * S; dayCau.position.z = (.25 + nang * .9) * S / 2;
-      cau.position.x = sun.x + lechCau;
+      cau.position.x = sun.x + lechCau; sunEl.style.translate = lechCau.toFixed(2) + 'px 0';
       const a = lap.geometry.attributes.position; ls.forEach((l, i) => { l[0] = (l[0] + dt * .05) % 1; const p = song.getPointAt(l[0]); a.setXYZ(i, p.x + l[1] * S * .6, p.y + l[1] * S * .3, 2); }); a.needsUpdate = true;
       ban.rotation.z += ((px * .12) - ban.rotation.z) * .04;
       renderer.render(scene, cam);

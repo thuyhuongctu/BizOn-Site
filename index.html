@@ -91,31 +91,32 @@
   .hp-stage img{position:absolute;display:block}
   .hp-sun{position:absolute;top:2%;right:6%;width:58%;aspect-ratio:1;border-radius:50%;background:url(assets/brand/trong-dong.svg) center/contain no-repeat;box-shadow:inset 0 -16px 0 rgba(200,110,20,.22),inset 0 10px 0 rgba(255,255,255,.4);animation:bzSpin 80s linear infinite;opacity:.9}
   .hp-base{position:absolute;left:4%;right:4%;bottom:15%;height:20%;border-radius:50%;background:#F2C98A;box-shadow:inset 0 -14px 0 rgba(140,80,20,.18),inset 0 8px 0 rgba(255,255,255,.45),0 30px 40px -20px rgba(110,70,30,.5)}
-  /* Đặc tả 021: hero 3D (js/trang-chu-3d.js). Canvas nằm sau ảnh; khi đã vẽ khung đầu, mặt trời trống đồng và bệ tròn mờ đi */
+  /* Đặc tả 021: hero 3D (js/trang-chu-3d.js). Canvas nằm sau ảnh; khi đã vẽ khung đầu, bệ tròn mờ đi nhường chỗ cho sa bàn.
+     06/12/2026: mặt trời trống đồng giữ nguyên phía sau nhân vật (chị chọn), không còn bị địa cầu 3D thay chỗ. */
   .hp-stage canvas.hp-3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease;pointer-events:none}
   .hp-stage.co-3d canvas.hp-3d{opacity:1}
-  .hp-stage .hp-sun,.hp-stage .hp-base{transition:opacity .6s ease}
-  .hp-stage.co-3d .hp-sun,.hp-stage.co-3d .hp-base{opacity:0}
+  .hp-stage .hp-base{transition:opacity .6s ease}
+  .hp-stage.co-3d .hp-base{opacity:0}
   /* Đặc tả 021, PR 2: nhãn liên kết trên cảnh 3D (vườn, bến, cảng, địa cầu); rê chuột hoặc Tab tới thì sáng lên */
   .hp-3d-nhan{position:absolute;inset:0;pointer-events:none}
   .clay .hp-3d-nhan a{position:absolute;left:0;top:0;z-index:4;pointer-events:auto;padding:6px 12px;border-radius:999px;background:var(--clay-card);color:var(--clay-ink);font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;box-shadow:0 8px 16px -10px rgba(15,46,48,.6);transition:background .2s,color .2s}
   .clay .hp-3d-nhan a.sang,.clay .hp-3d-nhan a:hover{background:var(--clay-orange);color:var(--clay-on-orange)}
   .clay .hp-3d-nhan a:focus-visible{outline:3px solid var(--clay-teal);outline-offset:2px}
-  /* Đặc tả 021, PR 4: dải «Bến BizOn 3D» dưới hero. Ảnh chờ luôn có; máy tính đủ điều kiện thì nhúng hub-3d.html?nen=1 (đội C-suite tự dạo) */
   /* Đặc tả 022, PR 2: «Thử 30 giây» (hướng B «Đường container») */
   .t30{max-width:1152px;margin:28px auto 0;padding:clamp(18px,3vw,28px);border-radius:34px;background:var(--clay-card);box-shadow:inset 0 -9px 0 rgba(110,70,30,.08),0 24px 40px -30px rgba(110,70,30,.55)}
   .t30-k{font:800 12px var(--clay-head);letter-spacing:.12em;text-transform:uppercase;color:var(--clay-teal)}
   .clay .t30-h{margin:6px 0 4px;font-family:var(--clay-head);font-weight:800;font-size:var(--clay-fs-h2);line-height:1.14}
   .t30-p{margin:0;font-size:15.5px;line-height:1.55;color:var(--clay-sub);max-width:44em}
-  .t30-san{display:grid;grid-template-columns:150px 1fr;margin-top:14px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#DFF3F2,#CBE9E6)}
+  .t30-san{display:grid;grid-template-columns:clamp(220px,29%,330px) 1fr;margin-top:14px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#DFF3F2,#CBE9E6)}
   html[data-theme="dark"] .t30-san{background:linear-gradient(180deg,#123638,#0D2B2D)}
-  .t30-vuon{position:relative;min-height:120px;background:url(assets/hc/scene/vuon-sau-rieng.webp) center/cover}
+  .t30-vuon{position:relative;min-height:150px;background:url(assets/hc/scene/vuon-sau-rieng.webp) center/cover}
   .t30-vuon span{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);font:800 13px var(--clay-head);color:#16302F}
   .t30-lan{display:flex;flex-direction:column;gap:6px;padding:10px 14px}
   .clay .t30-duong{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;min-height:52px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
   .t30-ray{position:relative;height:10px;border-radius:999px;background:repeating-linear-gradient(90deg,rgba(0,90,90,.35) 0 14px,transparent 14px 24px)}
-  .t30-cont{position:absolute;left:0;top:50%;width:34px;height:20px;margin-top:-10px;border-radius:4px;background:#E8762D;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);transition:left 1.4s cubic-bezier(.4,.1,.2,1)}
-  .t30-duong.chay .t30-cont{left:calc(var(--den,100%) - 34px)}
+  /* 06/12/2026: xe đầu kéo chở container lạnh (gân tôn, cửa sau, cụm máy lạnh, bánh xe) thay cho khối chữ nhật trơn */
+  .t30-cont{--xe:68px;position:absolute;left:0;top:50%;width:var(--xe);height:calc(var(--xe) * .4444);margin-top:calc(var(--xe) * -.36);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 32'%3E%3Crect x='1' y='22.5' width='66' height='2.6' rx='1' fill='%232B3A3C'/%3E%3Crect x='2' y='3' width='46' height='19.5' rx='1.6' fill='%23E8762D'/%3E%3Cpath d='M2 4.6c0-.9.7-1.6 1.6-1.6h42.8c.9 0 1.6.7 1.6 1.6V6H2z' fill='%23F39A56'/%3E%3Cpath d='M2 19.5h46v1.4c0 .9-.7 1.6-1.6 1.6H3.6c-.9 0-1.6-.7-1.6-1.6z' fill='%23B9561A'/%3E%3Cpath d='M8 6.5v12.5M12 6.5v12.5M16 6.5v12.5M20 6.5v12.5M24 6.5v12.5M28 6.5v12.5M32 6.5v12.5M36 6.5v12.5M40 6.5v12.5' stroke='%23C4611F' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M4.6 6.5v12.5' stroke='%238E3F10' stroke-width='.9'/%3E%3Crect x='2.9' y='11' width='1' height='4' rx='.5' fill='%23FFE7CF'/%3E%3Crect x='42.6' y='5' width='5.4' height='15.5' rx='1' fill='%23F4F7F7'/%3E%3Cpath d='M43.8 8h3M43.8 10.5h3M43.8 13h3' stroke='%239FB3B5' stroke-width='.9' stroke-linecap='round'/%3E%3Cpath d='M51 22.5V10.6c0-1.2 1-2.2 2.2-2.2h6.6c1 0 1.9.5 2.4 1.4l3.2 5.6c.4.6.6 1.3.6 2v5.1z' fill='%230E6A6F'/%3E%3Cpath d='M56.5 10.4h3c.5 0 1 .3 1.3.8l2.4 4.3h-6.7z' fill='%23CFEFF1'/%3E%3Crect x='65' y='19.4' width='2.4' height='2' rx='.6' fill='%23FFD58A'/%3E%3Cg fill='%231B2628'%3E%3Ccircle cx='10' cy='26' r='4.2'/%3E%3Ccircle cx='19.5' cy='26' r='4.2'/%3E%3Ccircle cx='42' cy='26' r='4.2'/%3E%3Ccircle cx='59.5' cy='26' r='4.2'/%3E%3C/g%3E%3Cg fill='%23C9D6D7'%3E%3Ccircle cx='10' cy='26' r='1.6'/%3E%3Ccircle cx='19.5' cy='26' r='1.6'/%3E%3Ccircle cx='42' cy='26' r='1.6'/%3E%3Ccircle cx='59.5' cy='26' r='1.6'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 1px rgba(15,46,48,.28));transition:left 1.4s cubic-bezier(.4,.1,.2,1)}
+  .t30-duong.chay .t30-cont{left:calc(var(--den,100%) - var(--xe))}
   .t30-chot{position:absolute;right:-4px;top:50%;width:14px;height:34px;margin-top:-17px;border-radius:4px;background:repeating-linear-gradient(0deg,#B3261E 0 6px,#fff 6px 12px);display:none}
   .t30-duong.bi-chan .t30-chot{display:block;right:calc(22% - 18px)}
   .t30-dich{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:230px;padding:8px 12px;border-radius:16px;background:var(--clay-card);box-shadow:inset 0 -4px 0 rgba(110,70,30,.1)}
@@ -132,23 +133,30 @@
   .t30-vs{margin-top:8px!important;font-size:14.5px;line-height:1.55;color:var(--clay-ink-2)}
   .clay .t30-cta{display:inline-flex;align-items:center;margin-top:12px;min-height:46px;padding:0 20px;border-radius:16px;background:var(--clay-orange);color:var(--clay-on-orange);font:800 16px var(--clay-head);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
   .t30-ng{margin-top:8px!important;font-size:13px;color:var(--clay-sub)}
-  @media (max-width:760px){ .t30{margin:20px 16px 0} .t30-san{grid-template-columns:1fr} .t30-vuon{min-height:60px} .t30-lan{gap:4px;padding:8px 10px} .t30-dich{min-width:0;padding:5px 10px} .clay .t30-duong{grid-template-columns:64px 1fr;min-height:48px} }
+  @media (max-width:760px){ .t30{margin:20px 16px 0} .t30-san{grid-template-columns:1fr} .t30-vuon{min-height:82px} .t30-lan{gap:3px;padding:8px 10px} .t30-dich{min-width:0;padding:5px 10px} .clay .t30-duong{grid-template-columns:96px 1fr;min-height:48px} .t30-cont{--xe:46px} }
   @media (prefers-reduced-motion:reduce){ .t30-cont{transition:none} }
-  .hp-ben{padding:0 20px;margin:28px 0 44px}
-  .hp-ben-khung{position:relative;max-width:1240px;margin:0 auto;border-radius:32px;overflow:hidden;aspect-ratio:1440/520;background:var(--clay-tray);box-shadow:var(--clay-night-shadow,0 26px 36px -24px rgba(15,46,48,.45))}
-  .hp-ben-anh,.hp-ben-khung iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;object-fit:cover}
-  .hp-ben-khung iframe{opacity:0;transition:opacity .8s ease;pointer-events:none}
-  .hp-ben-khung.co-3d iframe{opacity:1}
-  .hp-ben-chu{position:absolute;left:22px;bottom:22px;max-width:26em;padding:18px 20px;border-radius:24px;background:var(--clay-glass-dac,rgba(255,255,255,.95));color:var(--clay-ink);box-shadow:0 18px 28px -18px rgba(15,46,48,.55)}
-  .clay .hp-ben-chu h2{margin:0;font-size:clamp(20px,1.8vw,24px);line-height:1.25}   /* tiêu đề trong thẻ, nhỏ hơn tiêu đề mục */
-  .hp-ben-chu p{margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--clay-ink-2)}
-  .clay a.hp-ben-vao{color:var(--clay-on-orange,#1F0F05)}
-  .hp-ben-vao{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:10px 18px;border-radius:999px;background:var(--clay-orange);color:var(--clay-on-orange,#fff);font-weight:800;font-size:15px}
-  @media (max-width:640px){
-    .hp-ben-khung{aspect-ratio:auto}
-    .hp-ben-anh{position:relative;aspect-ratio:1440/520}
-    .hp-ben-chu{position:static;max-width:none;border-radius:0;box-shadow:none}
+  /* 06/12/2026: Bến BizOn 3D làm nền mờ phía sau cả trang (bản mẫu chị gửi). Ảnh chờ có sẵn; js/trang-chu-nen.js gắn phim sau khi tải xong.
+     Lớp phủ lấy màu nền trang (--clay-bg) nên đúng cả bộ Aqua, bộ Đất sét và bản tối; dày hơn ở bên chữ, dày dần khi cuộn. */
+  /* Nền body giữ nguyên. Lớp nền là phần tử cố định z-index 0; nội dung (main, chân trang) đặt position:relative nên vẽ đè lên theo thứ tự trong trang.
+     Bản đồ Việt Nam mờ (#vn-map) nâng lên cùng tầng và đứng sau lớp nền trong DOM (js/trang-chu-nen.js) để vẫn hiện như trước. */
+  body.co-nen > main,body.co-nen > #clay-footer{position:relative}
+  .t30{margin-bottom:44px}   /* dải Bến BizOn 3D bên dưới đã bỏ: khối «Thử 30 giây» tự giữ khoảng cách với mục kế tiếp */
+  @media (max-width:760px){ .t30{margin-bottom:32px} }
+  body.co-nen > #vn-map{z-index:0}
+  .hp-nen{--cuon:0;position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--clay-bg)}
+  .hp-nen-khung{position:absolute;inset:-24px;filter:blur(8px) saturate(1.04)}
+  .hp-nen-anh,.hp-nen-phim{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+  .hp-nen-phim{opacity:0;transition:opacity .9s ease}
+  .hp-nen.co-phim .hp-nen-phim{opacity:1}
+  html[data-theme="dark"] .hp-nen-khung{filter:blur(8px) brightness(.6)}
+  .hp-nen-man,.hp-nen-cuon{position:absolute;inset:0}
+  .hp-nen-man{background:var(--clay-bg);opacity:.8}
+  .hp-nen-cuon{background:var(--clay-bg);opacity:calc(var(--cuon) * .65)}
+  @supports (background:color-mix(in srgb,red 50%,transparent)){
+    .hp-nen-man{opacity:1;background:linear-gradient(90deg,color-mix(in srgb,var(--clay-bg) 82%,transparent) 0%,color-mix(in srgb,var(--clay-bg) 58%,transparent) 46%,color-mix(in srgb,var(--clay-bg) 42%,transparent) 100%)}
+    @media (max-width:900px){ .hp-nen-man{background:linear-gradient(180deg,color-mix(in srgb,var(--clay-bg) 68%,transparent),color-mix(in srgb,var(--clay-bg) 82%,transparent))} }
   }
+  body.clay.co-nen #clay-nav{background:transparent}
   .hp-river{position:relative;height:150px;margin-top:-150px;z-index:3;pointer-events:none}
   .hp-wave{position:absolute;left:0;right:0;bottom:0}
   .hp-sec{max-width:1200px;margin:0 auto;padding:40px 24px}   /* 96 → 48 px (đặc tả 017, PR 3), 48 → 40 px (PR 4: chỗ cho khối «Tin mới») */
@@ -371,7 +379,11 @@
 <script src="js/capture-guard.js"></script>
 <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
 </head>
-<body class="clay" id="top">
+<body class="clay co-nen" id="top">
+<div class="hp-nen" aria-hidden="true" data-phim="assets/video/ben-bizon-nen.mp4">
+  <div class="hp-nen-khung"><img class="hp-nen-anh" src="assets/video/ben-bizon-nen-poster.webp" alt="" width="960" height="540" decoding="async"></div>
+  <div class="hp-nen-man"></div><div class="hp-nen-cuon"></div>
+</div>
 
 <main>
   <!-- HERO -->
@@ -447,37 +459,8 @@
     <div class="t30-kq" aria-live="polite" hidden></div>
   </section>
 
-  <!-- Đặc tả 021, PR 4: dải «Bến BizOn 3D» chìm – đội C-suite tự dạo trên bến (chỉ máy tính đủ điều kiện mới nhúng cảnh thật) -->
-  <section class="hp-ben" aria-labelledby="hp-ben-h">
-    <div class="hp-ben-khung">
-      <img class="hp-ben-anh" src="assets/covers/ben-bizon-nen-v1.webp" alt="Bến BizOn 3D: năm vai đội đi dạo trên sân bến, Lumina và thầy Tu Phan đứng chờ, phía sau là cầu tàu và con tàu chở hàng" data-en-alt="BizOn Wharf 3D: the five team roles stroll around the wharf, Lumina and Tu Phan wait by the pier, with the cargo ship behind" width="1440" height="520" loading="lazy">
-      <div class="hp-ben-chu">
-        <h2 id="hp-ben-h" data-en="BizOn Wharf 3D: your team is already here">Bến BizOn 3D: đội của bạn đã có mặt</h2>
-        <p data-en="The CEO, CFO, CMO, COO and Secretary are strolling around the wharf, past the floating-market boat, the head office and the cargo ship. Pick a role and step in.">CEO, CFO, CMO, COO và Thư ký đang dạo quanh bến, qua ghe chợ nổi, trụ sở và con tàu. Chọn một vai rồi bước vào.</p>
-        <a class="hp-ben-vao" href="hub-3d.html" data-en="Enter BizOn Wharf 3D →">Vào Bến BizOn 3D →</a>
-      </div>
-    </div>
-  </section>
-  <script>
-  /* Nhúng hub-3d.html?nen=1 khi dải sắp vào tầm nhìn, chỉ ở màn ≥ 1 024 px có WebGL, không giảm chuyển động, không Tiết kiệm
-     dữ liệu, không 2G/3G. Dải khuất thì báo cảnh ngừng vẽ, hiện lại thì vẽ tiếp. */
-  (function(){
-    var k = document.querySelector('.hp-ben-khung'); if (!k || !window.matchMedia || !('IntersectionObserver' in window)) return;
-    if (!matchMedia('(min-width:1024px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var c = navigator.connection || {}; if (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '')) return;
-    try { var t = document.createElement('canvas'); if (!(t.getContext('webgl2') || t.getContext('webgl'))) return; } catch (e) { return; }
-    var f = null;
-    new IntersectionObserver(function(es){
-      var vao = es[0].isIntersecting;
-      if (vao && !f) {
-        f = document.createElement('iframe'); f.src = 'hub-3d.html?nen=1'; f.title = 'Bến BizOn 3D'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
-        f.addEventListener('load', function(){ setTimeout(function(){ k.classList.add('co-3d'); }, 600); });
-        k.insertBefore(f, k.querySelector('.hp-ben-chu'));
-      } else if (f && f.contentWindow) f.contentWindow.postMessage({ bzNen: vao ? 'tiep' : 'dung' }, location.origin);
-    }, { rootMargin: '200px' }).observe(k);
-  })();
-  </script>
-
+  <!-- 06/12/2026: dải «Bến BizOn 3D: đội của bạn đã có mặt» đã bỏ theo ý chị, vì Bến BizOn giờ là nền của cả trang (.hp-nen).
+       Lối vào hub-3d.html vẫn có ở menu «Trò chơi» và chân trang. -->
   <!-- NGHIÊN CỨU · HỢP TÁC (28/11/2026): sinh viên, giảng viên đã có lối vào ở màn đầu; mục này chỉ giữ hai nhóm chưa có -->
   <section style="background:var(--clay-teal-2);padding:8px 0 44px">
     <div style="max-width:1200px;margin:0 auto;padding:0 24px">
@@ -507,7 +490,7 @@
     <p class="hp-games-lead" data-en-html="Level 1 is the recommended starting point. Play each level on its own, or play all three as <a href=&quot;#hp-journey&quot;>one continuous journey</a> with the same team. Every game has a 3D version and a 2D version.">Nên bắt đầu từ Bậc 1. Chơi từng bậc riêng, hoặc chơi cả ba bậc thành <a href="#hp-journey">một hành trình liền mạch</a> với cùng một đội. Trò chơi nào cũng có bản 3D và bản 2D.</p>
     <ol class="hp-games">
       <li class="hp-game">
-        <div class="hp-game-media"><img src="assets/covers/ben-phu-sa-3d.webp" alt="" loading="lazy"><span class="hp-game-lv"><b>1</b><span data-en="Level 1">Bậc 1</span></span><a class="hp-game-tr" href="assets/video/ben-phu-sa-trailer-v2-720p.mp4" data-trailer="assets/video/ben-phu-sa-trailer-v2-720p.mp4" data-poster="assets/video/ben-phu-sa-trailer-poster.webp" data-title="Bến Phù Sa" data-title-en="Bến Phù Sa"><span aria-hidden="true">▶</span><span data-en="Trailer">Xem trailer</span></a></div>
+        <div class="hp-game-media"><img src="assets/covers/ben-phu-sa-3d-v2.webp" alt="" loading="lazy"><span class="hp-game-lv"><b>1</b><span data-en="Level 1">Bậc 1</span></span><a class="hp-game-tr" href="assets/video/ben-phu-sa-trailer-v2-720p.mp4" data-trailer="assets/video/ben-phu-sa-trailer-v2-720p.mp4" data-poster="assets/video/ben-phu-sa-trailer-poster.webp" data-title="Bến Phù Sa" data-title-en="Bến Phù Sa"><span aria-hidden="true">▶</span><span data-en="Trailer">Xem trailer</span></a></div>
         <div class="hp-game-body">
           <div class="hp-game-kicker" data-en="LEVEL 1 · VENTURE START-UP">BẬC 1 · KHỞI SỰ KINH DOANH</div>
           <h3>Bến Phù Sa</h3>
@@ -712,6 +695,7 @@
 <script src="js/tin-tuc-data.js" defer></script>
 <script src="js/tin-tuc.js" defer></script>
 <script src="js/thu-30-giay.js" defer></script>
+<script src="js/trang-chu-nen.js" defer></script>
 <script>
 /* Nút "làm mới trang" — chỉ trang chủ, bơm vào thanh nav đất sét chung sau khi nav.js dựng xong */
 document.addEventListener('DOMContentLoaded', function(){
