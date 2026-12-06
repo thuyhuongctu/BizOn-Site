@@ -77,6 +77,8 @@ li .bar i{display:block;height:100%;border-radius:999px}
 .help li b{font-size:16px;white-space:normal}
 .help p{margin:8px 0 0;font-size:13px;color:var(--muted)}
 .flag{display:inline-block;margin-right:6px;padding:0 8px;border-radius:999px;background:#FFE6B8;color:#7A4A0E;font-weight:800}
+/* 06/12/2026: cửa sổ thấp (laptop 1280×800, 1366×768): khối chữ gọn lại để sa bàn bên dưới còn chỗ */
+@media (max-height:900px) and (min-width:761px){.kicker{font-size:17px}.big{font-size:52px}.big small{font-size:24px}.upd{font-size:15px}}
 /* 19/11/2026: bốn tab – thu gọn đầu trang để vẫn một dòng ở 1280 px; điện thoại: tab xuống dòng gọn trong khung */
 @media (max-width:1500px){header{gap:10px 8px}.brand small{display:none}.gvt{display:none}.tabs button,.tool{padding:9px 12px}}
 @media (max-width:1100px){aside{width:340px}.strip{right:388px}.big{font-size:56px}}
@@ -197,8 +199,12 @@ function paintHelp(data) {
     + T('⏳ khi chờ quá ' + m + ' phút (2 × nhịp lớp, tối thiểu 6 phút); ⏬ khi tụt từ 2 ' + u[0] + ' sau ' + noun() + ' nhanh nhất. Chỉ giảng viên thấy mục này.',
       '⏳ after waiting more than ' + m + ' min (2 × class pace, at least 6 min); ⏬ when 2 or more ' + u[1] + 's behind the fastest team. Only the instructor sees this.');
 }
-const stage = createStage($('stage'), $('tags'));
-window.__manHinhLop = { get info() { return stage.info; } };
+// 06/12/2026: sa bàn tránh khối chữ góc trên trái (nhãn, thẻ không đè lên «N nhóm đang chơi» ở khổ laptop)
+const hud = document.querySelector('.hud');
+// Vùng phải tránh là các dòng chữ (tên lớp, số nhóm, dòng cập nhật): chữ không có nền. Hộp mã QR và «Đội cần giúp» có nền riêng nên không tính.
+const stage = createStage($('stage'), $('tags'), { avoid: () => { const r = hud.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: $('upd').getBoundingClientRect().bottom }; } });
+window.__manHinhLop = { get info() { return stage.info; }, get khung() { return stage.khung; } };
+if (window.ResizeObserver) new ResizeObserver(() => stage.refit()).observe(hud);
 // Đầu trang cao thấp tùy bề rộng (xuống dòng trên điện thoại): HUD và bảng luôn nằm ngay dưới
 const hdr = () => document.body.style.setProperty('--hdr', Math.ceil(document.querySelector('header').getBoundingClientRect().bottom) + 'px');
 hdr(); addEventListener('resize', hdr); if (window.ResizeObserver) new ResizeObserver(hdr).observe(document.querySelector('header'));

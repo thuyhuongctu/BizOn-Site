@@ -147,8 +147,8 @@ function buildHcsr(ctx, data, night) {
   const { scene, camera } = ctx;
   scene.background = new THREE.Color(night ? '#14231F' : '#F6EBD6');
   camera.position.set(0.5, 30, 31); camera.lookAt(0.5, 0, 0.9); lights(scene, night);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 50), mat(night ? '#2A3B32' : '#E9D6B0', { roughness: 1 }));
-  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), mat(night ? '#2A3B32' : '#E9D6B0', { roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);   // sâu 90 (trước 50): khi sa bàn lùi xuống ở khổ laptop, mép xa của nền không lộ ra dưới đầu trang
   const path = new THREE.CatmullRomCurve3([-13, -9.6, -6.2, -2.8, 0.6, 4, 7.4, 10.8, 13.4].map((x, i) => new THREE.Vector3(x, 0.02, Math.sin(i * 1.15) * 1.6 + 1.2)));
   const N = 240, W = 1.5, pos = [], uv = [], idx = [];
   for (let i = 0; i <= N; i++) { const u = i / N, p = path.getPointAt(u), t = path.getTangentAt(u), n = new THREE.Vector3(-t.z, 0, t.x).normalize();
@@ -254,14 +254,46 @@ async function buildBn(ctx, data, night) {
 }
 
 // ---------- khung dựng ----------
-export function createStage(canvas, overlay) {
+// opts.avoid(): hình chữ nhật (toạ độ màn hình) của khối chữ mà nhãn, thẻ của sa bàn không được đè lên; trả null khi không cần tránh.
+export function createStage(canvas, overlay, opts = {}) {
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
   R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping;
-  let ctx = null, offset = 0, gen = 0; const clock = new THREE.Clock();
+  let ctx = null, offset = 0, gen = 0, thu = 1, xuong = 0; const clock = new THREE.Clock();
+  // Khung hình: thu = hệ số thu nhỏ sa bàn (1 = nguyên cỡ), xuong = số px sa bàn lùi xuống. Bảng xếp hạng bên phải chiếm `offset` px.
+  function cam() {
+    const w = innerWidth, h = innerHeight, c = ctx.camera; c.aspect = w / h; c.zoom = thu;
+    (offset || xuong) ? c.setViewOffset(w + offset, h, offset, -xuong, w, h) : c.clearViewOffset(); c.updateProjectionMatrix();
+    c.updateMatrixWorld();   // đo nhãn ngay, trước khung hình đầu tiên: ma trận nhìn phải mới
+  }
+  function place() {
+    for (const g of ctx.tags) { const s = g.at.clone().project(ctx.camera); g.e.style.left = ((s.x + 1) / 2 * innerWidth).toFixed(1) + 'px'; g.e.style.top = ((1 - s.y) / 2 * innerHeight).toFixed(1) + 'px'; }
+  }
+  // 06/12/2026: ở khổ laptop (1280×800, 1366×768) thẻ chặng và nhãn đảo đè lên khối «6 nhóm đang chơi», thẻ ngoài cùng tràn mép trái.
+  // Nhãn, thẻ có cỡ px cố định còn sa bàn co theo chiều cao cửa sổ, nên phải đo rồi mới biết: lùi sa bàn xuống vừa đủ;
+  // hết chỗ phía dưới hoặc còn tràn mép trái thì thu nhỏ dần (mỗi bước 4 %, tối đa 28 %). Không vướng gì thì giữ nguyên khung hình cũ.
+  const KE = 8, MEP = 8, THU_MIN = 0.72;
+  function vuong() {
+    const k = opts.avoid && opts.avoid(); let can = 0, day = 0, trai = Infinity;
+    for (const g of ctx.tags) { const r = g.e.getBoundingClientRect(); if (!r.width) continue;
+      day = Math.max(day, r.bottom); trai = Math.min(trai, r.left);
+      if (k && r.left < k.right && r.right > k.left && r.bottom > k.top && r.top < k.bottom + KE) can = Math.max(can, k.bottom + KE - r.top); }
+    return { can, cho: Math.max(0, innerHeight - MEP - day), tran: trai < MEP };
+  }
+  function canKhung() {
+    thu = 1; xuong = 0; cam(); place();
+    if (!opts.avoid || !ctx.tags.length || innerWidth <= 760) return;   // điện thoại: bố cục khác, không có bảng bên phải
+    for (;;) { const m = vuong();
+      if (!m.tran && m.can <= m.cho) { xuong = Math.ceil(m.can); break; }
+      if (thu <= THU_MIN) { xuong = Math.ceil(Math.min(m.can, m.cho)); break; }
+      thu = Math.round((thu - 0.04) * 100) / 100; cam(); place(); }
+    if (!xuong) return;
+    cam(); place();
+    // Lùi xuống có thể đưa một nhãn vốn nằm trên khối chữ vào đúng khối chữ: đo lại, lùi thêm nếu còn chỗ
+    for (let i = 0; i < 2; i++) { const m = vuong(), them = Math.ceil(Math.min(m.can, m.cho)); if (!them) break; xuong += them; cam(); place(); }
+  }
   function size() {
     const w = innerWidth, h = innerHeight; R.setSize(w, h);
-    if (ctx) { if (ctx.fit) ctx.fit(Math.max(0.3, (w - offset) / h));
-      ctx.camera.aspect = w / h; offset ? ctx.camera.setViewOffset(w + offset, h, offset, 0, w, h) : ctx.camera.clearViewOffset(); ctx.camera.updateProjectionMatrix(); }
+    if (ctx) { if (ctx.fit) ctx.fit(Math.max(0.3, (w - offset) / h)); canKhung(); }
   }
   addEventListener('resize', size);
   function dispose(scene) { scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); }); }
@@ -283,8 +315,9 @@ export function createStage(canvas, overlay) {
     if (!ctx) return;
     const t = clock.getElapsedTime(); if (ctx.tick) ctx.tick(t); ctx.spin.forEach(o => { o.rotation.y = t * 0.3; });
     R.render(ctx.scene, ctx.camera);
-    for (const g of ctx.tags) { const s = g.at.clone().project(ctx.camera); g.e.style.left = ((s.x + 1) / 2 * innerWidth).toFixed(1) + 'px'; g.e.style.top = ((1 - s.y) / 2 * innerHeight).toFixed(1) + 'px'; }
+    place();
   })();
   // info: vị trí xe, thành phố… của cảnh đang chiếu (chỉ cảnh bn ghi), để test và giảng viên kiểm tra
-  return { show, get info() { return ctx && ctx.info ? ctx.info : null; } };
+  // refit: gọi khi khối chữ đổi cỡ (đổi nội dung, hiện mã QR vào lớp…); khung: để test và giảng viên kiểm tra
+  return { show, refit() { if (ctx) canKhung(); }, get khung() { return { thu, xuong }; }, get info() { return ctx && ctx.info ? ctx.info : null; } };
 }
