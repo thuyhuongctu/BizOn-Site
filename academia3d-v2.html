@@ -118,7 +118,8 @@
   .t30-p{margin:0;font-size:15.5px;line-height:1.55;color:var(--clay-sub);max-width:44em}
   .t30-san{display:grid;grid-template-columns:clamp(220px,29%,330px) 1fr;margin-top:14px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#DFF3F2,#CBE9E6)}
   html[data-theme="dark"] .t30-san{background:linear-gradient(180deg,#123638,#0D2B2D)}
-  .t30-vuon{position:relative;min-height:150px;background:url(assets/hc/scene/vuon-sau-rieng.webp) center/cover}
+  /* 06/12/2026: ảnh vườn bản 2 (cảnh cận vườn + chòi đóng gói, dựng bằng scripts/3d/canh-dat-set/vuon-dong-goi.html): vật to, rõ trong ô nhỏ, không có biển chữ tiếng Anh. Ảnh cũ vẫn dùng trong game. */
+  .t30-vuon{position:relative;min-height:150px;background:url(assets/hc/scene/vuon-sau-rieng-v2.webp) center/cover}
   .t30-vuon span{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);font:800 13px var(--clay-head);color:#16302F}
   .t30-lan{display:flex;flex-direction:column;gap:6px;padding:10px 14px}
   .clay .t30-duong{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;min-height:52px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -142,7 +143,7 @@
   .t30-vs{margin-top:8px!important;font-size:14.5px;line-height:1.55;color:var(--clay-ink-2)}
   .clay .t30-cta{display:inline-flex;align-items:center;margin-top:12px;min-height:46px;padding:0 20px;border-radius:16px;background:var(--clay-orange);color:var(--clay-on-orange);font:800 16px var(--clay-head);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
   .t30-ng{margin-top:8px!important;font-size:13px;color:var(--clay-sub)}
-  @media (max-width:760px){ .t30{margin:20px 16px 0} .t30-san{grid-template-columns:1fr} .t30-vuon{min-height:82px} .t30-lan{gap:3px;padding:8px 10px} .t30-dich{min-width:0;padding:5px 10px} .clay .t30-duong{grid-template-columns:96px 1fr;min-height:48px} .t30-cont{--xe:46px} }
+  @media (max-width:760px){ .t30{margin:20px 16px 0} .t30-san{grid-template-columns:1fr} .t30-vuon{min-height:82px;background-position:center 60%} .t30-lan{gap:3px;padding:8px 10px} .t30-dich{min-width:0;padding:5px 10px} .clay .t30-duong{grid-template-columns:96px 1fr;min-height:48px} .t30-cont{--xe:46px} }
   @media (prefers-reduced-motion:reduce){ .t30-cont{transition:none} }
   /* 06/12/2026: Bến BizOn 3D làm nền mờ phía sau cả trang (bản mẫu chị gửi). Ảnh chờ có sẵn; js/trang-chu-nen.js gắn phim sau khi tải xong.
      Lớp phủ lấy màu nền trang (--clay-bg) nên đúng cả bộ Aqua, bộ Đất sét và bản tối; dày hơn ở bên chữ, dày dần khi cuộn. */
