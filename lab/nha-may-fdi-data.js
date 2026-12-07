@@ -95,7 +95,10 @@
   const context2026 = {
     wto: 'World Trade Organization (2026, 23/11). Trade-facilitating measures help offset rise in new G20 trade restrictions. https://www.wto.org/english/news_e/news26_e/tmg20_23nov26_559_e.htm',
     oecdUnctad: 'OECD & UNCTAD (2026). 33rd OECD/UNCTAD report on G20 investment measures. https://www.wto.org/english/news_e/news_docs/33_OECD_UNCTAD_report_on_G20_investment_measures.pdf',
-    g20ImportStockpileShare: 0.296   // biện pháp hạn chế nhập khẩu còn hiệu lực (từ 2009), tính đến 30/6/2026
+    g20ImportStockpileShare: 0.296,  // biện pháp hạn chế nhập khẩu còn hiệu lực (từ 2009), tính đến 30/6/2026
+    // UNCTAD (03/12/2026): tăng trưởng giá trị thương mại bốn quý tính đến 9/2026 so với cùng kỳ (câu hỏi thảo luận số 7)
+    unctadDec: 'UNCTAD (2026, 3/12). Global Trade Update (December 2026): Global trade set to reach another record amid concentrated growth and shifting trade patterns (UNCTAD/DITC/INF/2026/11). https://unctad.org/publication/global-trade-update-december-2026',
+    tradeGrowthT4Q: { aiServers: 1.04, semiconductors: 0.59, intraEastAsia: 0.30 }   // dệt may: «broadly flat»
   };
 
   const api = { industries, markets, events, benchmarks, salvage, context2026 };
