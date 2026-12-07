@@ -51,8 +51,11 @@
         if (vua) {
           var w = img.offsetWidth, h = img.offsetHeight, a = to.dung.j.rong / to.dung.j.cao, cw = w, ch = h;
           if (w / Math.max(1, h) > a) cw = h * a; else ch = w / a;
-          var op = (window.getComputedStyle(img).objectPosition || '50% 50%').split(' ').map(function (v) { return /%$/.test(v) ? parseFloat(v) / 100 : 0.5; });
-          hop.style.left = (img.offsetLeft + (w - cw) * op[0]) + 'px'; hop.style.top = (img.offsetTop + (h - ch) * (op[1] == null ? 0.5 : op[1])) + 'px';
+          var c2 = window.getComputedStyle(img), op = (c2.objectPosition || '50% 50%').split(' ').map(function (v) { return /%$/.test(v) ? parseFloat(v) / 100 : 0.5; });
+          // ảnh căn bằng transform (ví dụ translateX(-50%) ở poster phim): offsetLeft không tính phần dời này nên cộng thêm
+          // (ảnh có animation thì khung phát đã chép animation ấy, transform lúc chạy không cộng thêm)
+          var dx = 0, dy = 0; if ((!c2.animationName || c2.animationName === 'none') && c2.transform && c2.transform !== 'none' && window.DOMMatrixReadOnly) { var m = new DOMMatrixReadOnly(c2.transform); dx = m.e; dy = m.f; }
+          hop.style.left = (img.offsetLeft + dx + (w - cw) * op[0]) + 'px'; hop.style.top = (img.offsetTop + dy + (h - ch) * (op[1] == null ? 0.5 : op[1])) + 'px';
           hop.style.width = cw + 'px'; hop.style.height = ch + 'px';
         } else if (!tuyet) { hop.style.left = img.offsetLeft + 'px'; hop.style.top = img.offsetTop + 'px'; hop.style.height = img.offsetHeight + 'px'; }
       }

@@ -30,8 +30,8 @@
   // ảnh "-cut" trong assets/character/advisors/ là tranh cắt dáng có hiệu
   // ứng riêng (tia sáng, kim tuyến…), khung hình hẹp/rộng khác nhau nên hiện
   // nguyên khung (contain), không bo tròn để không cắt mất tay/hiệu ứng.
-  var FACE_NEUTRAL = { src: 'assets/character/lumina-vest.webp' };
-  var FACE_WORRIED = { src: 'assets/character/lumina-vest-worried.webp' };
+  var FACE_NEUTRAL = { src: 'assets/character/advisors/lumina-vest-cut-v2.webp' };
+  var FACE_WORRIED = { src: 'assets/character/lumina-vest-worried-v2.webp' };
   var FACE_IDEA = { src: 'assets/character/advisors/lumina-y-tuong-cut.webp', contain: true };
   var FACE_CHART = { src: 'assets/character/advisors/lumina-bien-co-thi-truong-cut.webp', contain: true };
   var FACE_CLAP = { src: 'assets/character/advisors/lumina-vo-tay-cut.webp', contain: true };

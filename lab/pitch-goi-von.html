@@ -147,7 +147,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
   <!-- Màn 1: chuẩn bị -->
   <section id="man-chuan-bi" aria-labelledby="h-chuan-bi">
     <div class="the lumina">
-      <img src="../assets/character/advisors/lumina-vest-cut.webp" alt="" width="72" height="72">
+      <img src="../assets/character/advisors/lumina-vest-cut-v2.webp" alt="" width="72" height="72">
       <div>
         <h2 id="h-chuan-bi" data-k="luatTieuDe">Luật của phòng pitch</h2>
         <div class="nhan" data-k="luminaNhan">Lumina dẫn chương trình và giữ giờ · cố vấn chạy theo luật</div>
@@ -261,7 +261,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
       <h3 style="font-size:15px;margin:16px 0 6px" data-k="cauDaGap">Câu hỏi đội đã gặp</h3>
       <ol id="ds-cau"></ol>
       <div class="lumina gop-y" id="the-lumina-gop-y" hidden>
-        <img src="../assets/character/advisors/lumina-vest-cut.webp" alt="" width="72" height="72">
+        <img src="../assets/character/advisors/lumina-vest-cut-v2.webp" alt="" width="72" height="72">
         <div>
           <h3 style="margin:0 0 4px;font-size:16px" data-k="luminaGopYTieuDe">Lumina góp ý</h3>
           <div class="nhan" data-k="luminaGopYNhan">Theo luật: thời gian, ba con số, câu trả lời quá giờ. Lumina không chấm nội dung câu trả lời.</div>
@@ -534,7 +534,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
     P3.napThree('../js/vendor/three.min.js').then(() => {
       if (S.phase !== 'hoi-dap' || p3) return;
       $('phong-3d').hidden = false; $('hoi-dong').hidden = true;
-      p3 = P3.mount($('phong-3d'), { hoiDong: D.HOI_DONG, lumina: '../assets/character/advisors/lumina-vest-cut.webp', lang, goc: '../', doan: D.DOAN, saBan: !/[?&]saban=0(&|$)/.test(location.search) });
+      p3 = P3.mount($('phong-3d'), { hoiDong: D.HOI_DONG, lumina: '../assets/character/advisors/lumina-vest-cut-v2.webp', lang, goc: '../', doan: D.DOAN, saBan: !/[?&]saban=0(&|$)/.test(location.search) });
       if (p3.trinhChieu) p3.trinhChieu('hoi');   // sa bàn (đặc tả 019): màn chiếu báo phần Hỏi đáp
       $('note-3d').textContent = ''; veCau();
     }).catch(() => { p3Hong = true; p3 = null; phang(true); });

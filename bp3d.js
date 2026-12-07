@@ -328,7 +328,7 @@ const customs = (() => {
 /* ---------- ban cố vấn ---------- */
 const CAST_FALLBACK = [
   ['Bà Sáu Lành', 'ba-sau-lanh-cut'], ['Minh Khang', 'minh-khang-cut'], ['An Nhiên', 'an-nhien-cut'],
-  ['Tu Phan', 'tu-phan-cut'], ['Lina Park', 'lina-park-cut'], ['Lumina', 'lumina-vest-cut']];
+  ['Tu Phan', 'tu-phan-cut-v4'], ['Lina Park', 'lina-park-cut'], ['Lumina', 'lumina-vest-cut-v2']];
 const CLAY = makeBPCast(THREE); const clayAnim = [];
 const bubbleTex = emojiTex('💬', null, 128, 128, 88);
 const advisors = CAST_FALLBACK.map(([name, f], i) => {

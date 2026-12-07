@@ -41,7 +41,7 @@
   };
 
   const HOI_DONG = [
-    { id: 'tu-phan', vi: 'Thầy Tu Phan', en: 'Professor Tu Phan', vaiTro: { vi: 'Chủ tịch Hội đồng · chiến lược', en: 'Board chair · strategy' }, chu: ['P', 'R'], anh: '../assets/character/advisors/tu-phan-cut-v3.webp' },
+    { id: 'tu-phan', vi: 'Thầy Tu Phan', en: 'Professor Tu Phan', vaiTro: { vi: 'Chủ tịch Hội đồng · chiến lược', en: 'Board chair · strategy' }, chu: ['P', 'R'], anh: '../assets/character/advisors/tu-phan-cut-v4.webp' },
     { id: 'victor-lam', vi: 'Victor Lâm', en: 'Victor Lâm', vaiTro: { vi: 'Thị trường và quốc tế hóa', en: 'Markets and internationalization' }, chu: ['A', 'S'], anh: '../assets/character/advisors/victor-lam-cut.webp' },
     { id: 'minh-khang', vi: 'Minh Khang', en: 'Minh Khang', vaiTro: { vi: 'Tài chính', en: 'Finance' }, chu: ['T', 'O'], anh: '../assets/character/advisors/minh-khang-cut.webp' },
   ];
