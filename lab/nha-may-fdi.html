@@ -471,7 +471,7 @@ footer a{overflow-wrap:anywhere}
     <div class="nav-l">
       <div class="brand">
         <div class="logo" aria-hidden="true">B</div>
-        <img class="wink" src="../assets/cvp-lab/dragon-wink.jpg" alt="" width="42" height="42">
+        <img class="wink" src="../assets/dragon/teo-soi-v2/good-job.webp" alt="" width="42" height="42">
         <div>
           <div class="ttl">FDI Lab</div>
           <div class="sub" id="navSub">Nhà máy FDI · Mô phỏng chuỗi giá trị toàn cầu</div>
@@ -511,7 +511,7 @@ footer a{overflow-wrap:anywhere}
   <div class="t-left">
     <div class="t-head">
       <div class="t-id">
-        <div class="t-dragon"><img src="../assets/cmr-lab/dragon-wave.jpg" alt="" width="160" height="160" id="tDragon"></div>
+        <div class="t-dragon"><img src="../assets/dragon/teo-soi-v2/wave.webp" alt="" width="160" height="160" id="tDragon"></div>
         <div>
           <div class="t-kick" id="tClass">FDI LAB · MÀN HÌNH LỚP</div>
           <h2 class="t-title" id="tRace">Đua nhóm</h2>
@@ -548,7 +548,7 @@ footer a{overflow-wrap:anywhere}
 
 <div class="scrim" id="modal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="dimg"><img src="../assets/cmr-lab/dragon-jump.jpg" alt="" width="220" height="220" id="mImg"></div>
+    <div class="dimg"><img src="../assets/dragon/teo-soi-v2/cheer.webp" alt="" width="220" height="220" id="mImg"></div>
     <div class="lvlc"><small>LVL</small><b id="mLvl">1</b></div>
     <h2 id="mTitle">Lên cấp!</h2>
     <p id="mText">Bạn đã mở khóa cấp mới</p>
@@ -796,7 +796,7 @@ function setupHTML(t) {
       <p class="intro d-only">${t.lead}</p>
       <div class="chips d-only"><span class="chip"><i style="background:var(--gold)"></i>${t.provSim}</span><span class="chip"><i style="background:var(--green)"></i>${t.provPub}</span></div>
     </div>
-    <img class="hero-dragon d-only" src="../assets/cmr-lab/dragon-magnifier.jpg" alt="${t.dragonHero}" width="280" height="280">
+    <img class="hero-dragon d-only" src="../assets/dragon/v2/magnifier.webp" alt="${t.dragonHero}" width="280" height="280">
     <div class="team-card d-only" style="background:${COLORS[S.team]};color:${fg(S.team)}">
       <div class="tc-top">
         <div><div class="tc-name">${t.team.toUpperCase()} T${no(S.team)}</div><div class="tc-level">${lvName(xp)}</div></div>
@@ -855,7 +855,7 @@ function playHTML(t) {
     <div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="${N8}" aria-valuenow="${q}" aria-label="${t.quarter} ${q}/${N8}">${prog}</div>
   </section>
   <section class="event" data-tab="0">
-    <img class="d-only" src="../assets/cvp-lab/dragon-boat.jpg" alt="${t.dragonBoat}" width="200" height="170">
+    <img class="d-only" src="../assets/dragon/v2/carry.webp" alt="${t.dragonBoat}" width="200" height="170">
     <div class="ev-body">
       <span class="ev-tag">${evTag(ev, t, q)}</span>
       <h2>${vi() ? ev.vi : ev.en}</h2>
@@ -911,7 +911,7 @@ function endHTML(t) {
   return `<div class="play">
   <section class="endhead" data-tab="0">
     <div><div class="kick">${nm(ind)}</div><h1>${t.endTitle}</h1></div>
-    <img src="../assets/cvp-lab/dragon-scroll.jpg" alt="${t.dragonScroll}" width="220" height="200">
+    <img src="../assets/dragon/v2/checklist.webp" alt="${t.dragonScroll}" width="220" height="200">
   </section>
   <section class="card endk" data-tab="1">
     <h2 class="m-only" style="margin:0;font-size:22px">${t.endTitle}</h2>
@@ -927,7 +927,7 @@ function endHTML(t) {
       <p class="sandnote">${t.realNote}</p>
     </section>
     <section class="card qs" data-tab="0">
-      <div class="ch"><h2>${t.debrief}</h2><img class="ch-dragon" src="../assets/dragon/idea-cut-v3.webp" alt="${t.dragonIdea}" width="61" height="76"></div>
+      <div class="ch"><h2>${t.debrief}</h2><img class="ch-dragon" src="../assets/dragon/v2/checklist.webp" alt="${t.dragonIdea}" width="61" height="76"></div>
       ${t.qs.map((x, i) => `<div class="qq"><b>${i + 1}</b><p>${x}</p></div>`).join('')}
     </section>
   </div>

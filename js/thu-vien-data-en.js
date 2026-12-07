@@ -198,7 +198,6 @@ window.BZ_LIB_EN={
 "dragon/v2/duo-ho-chieu.webp":["The straw-hat boy & Tèo Soi – Reading the passport","The role-picking screen before the game"],
 "dragon/v2/duo-san-sang.webp":["The straw-hat boy & Tèo Soi – Ready to go","The tutorial"],
 "hc/duo/di-cung.webp":["The straw-hat boy & Tèo Soi – Off together","The tutorial"],
-"hc/duo/om-teo.webp":["The straw-hat boy & Tèo Soi – A hug","The tutorial"],
 "hc/duo/an-sau-rieng.webp":["The straw-hat boy & Tèo Soi – Sharing a durian","Result of a profitable season"],
 "hc/duo/dut-an.webp":["The straw-hat boy & Tèo Soi – Feeding Tèo","Result of a profitable season"],
 "hc/duo/liem-mep.webp":["The straw-hat boy & Tèo Soi – Craving durian","Result of a profitable season"],

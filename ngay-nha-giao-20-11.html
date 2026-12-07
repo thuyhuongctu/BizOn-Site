@@ -100,7 +100,7 @@
       <span class="le-bong" style="width:40px;height:40px;right:24%;top:60%;background:#F2A7B8;animation-delay:-1s"></span>
       <div class="le-nen"></div>
       <img class="le-hoa-bo" src="assets/illustrations/hoa-hong-vang-dat-set.webp" alt="" width="440" height="640" draggable="false">
-      <img class="le-rong" src="assets/dragon/wave-v2.webp" alt="" width="327" height="430" draggable="false">
+      <img class="le-rong" src="assets/dragon/teo-soi-v2/wave.webp" alt="" width="327" height="430" draggable="false">
     </div>
     <span class="le-hoa" aria-hidden="true" style="left:12%;animation-duration:9s"></span>
     <span class="le-hoa" aria-hidden="true" style="left:34%;animation-duration:12s;animation-delay:-4s;background:#F6C75A"></span>
@@ -132,7 +132,7 @@
         <p class="tx-loi" id="x-loi"></p>
         <div class="tx-ky" id="x-ky"></div>
       </div>
-      <div class="tx-canh"><img src="assets/illustrations/hoa-hong-vang-dat-set.webp" alt="" width="440" height="640"><img src="assets/dragon/wave-v2.webp" alt="" width="327" height="430"></div>
+      <div class="tx-canh"><img src="assets/illustrations/hoa-hong-vang-dat-set.webp" alt="" width="440" height="640"><img src="assets/dragon/teo-soi-v2/wave.webp" alt="" width="327" height="430"></div>
     </figure>
   </section>
 
@@ -276,7 +276,7 @@
     if(ky.value.trim()){ ctx.textAlign = 'right'; ctx.font = '800 34px ' + HEAD; ctx.fillStyle = '#1F4A55'; ctx.fillText(ky.value.trim().slice(0, 60), W - 140, 500 + cao - 36); }
     /* Bệ và rồng Tèo Soi */
     ctx.fillStyle = '#E9C79C'; ctx.beginPath(); ctx.ellipse(W / 2, H - 70, 420, 50, 0, 0, Math.PI * 2); ctx.fill();
-    var anh = await Promise.all([taiAnh('assets/illustrations/hoa-hong-vang-dat-set.webp'), taiAnh('assets/dragon/wave-v2.webp')]);
+    var anh = await Promise.all([taiAnh('assets/illustrations/hoa-hong-vang-dat-set.webp'), taiAnh('assets/dragon/teo-soi-v2/wave.webp')]);
     var rh = Math.max(220, Math.min(380, H - (500 + cao + 40) - 40));
     var hw = rh * 1.04 * anh[0].width / anh[0].height, rw = rh * anh[1].width / anh[1].height;
     ctx.save(); ctx.translate(W / 2 - 10 - hw / 2, H - 76); ctx.rotate(.1); ctx.drawImage(anh[0], -hw / 2, -rh * 1.04, hw, rh * 1.04); ctx.restore();
