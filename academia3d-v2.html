@@ -99,7 +99,10 @@
   /* 06/12/2026: chị bảo đưa trống đồng lên cao hơn. Mặt trống nâng lên, to hơn một chút và dịch sang trái, để ngôi sao giữa mặt trống
      nằm giữa hai nhân vật, ngang tầm đầu (như mặt trời mọc sau lưng); trước đó tâm mặt trống ở ngang ngực thầy Tu Phan. */
   .hp-sun{position:absolute;top:-11%;right:11%;width:62%;aspect-ratio:1;border-radius:50%;background:url(assets/brand/trong-dong.svg) center/contain no-repeat;box-shadow:inset 0 -16px 0 rgba(200,110,20,.22),inset 0 10px 0 rgba(255,255,255,.4);animation:bzSpin 80s linear infinite;opacity:.9}
-  .hp-base{position:absolute;left:4%;right:4%;bottom:15%;height:20%;border-radius:50%;background:#F2C98A;box-shadow:inset 0 -14px 0 rgba(140,80,20,.18),inset 0 8px 0 rgba(255,255,255,.45),0 30px 40px -20px rgba(110,70,30,.5)}
+  /* 07/12/2026 (chị: «bục dưới chân Lumina và Tu Phan nên thật hơn»): bệ tròn thành mặt cỏ có thành đất nhiều lớp (điện thoại, máy không chạy 3D);
+     .hp-bong là bóng mờ dưới chân hai cố vấn, để hai người đứng hẳn trên mặt bệ chứ không lơ lửng. */
+  .hp-base{position:absolute;left:4%;right:4%;bottom:15%;height:20%;border-radius:50%;background:radial-gradient(ellipse 34% 30% at 30% 40%,rgba(205,235,170,.55),transparent),radial-gradient(ellipse 30% 26% at 72% 62%,rgba(70,120,60,.22),transparent),radial-gradient(ellipse 70% 80% at 46% 38%,#BFE3A8 0,#9DCF89 55%,#7FB46E 100%);box-shadow:inset 0 -8px 12px rgba(40,80,30,.28),inset 0 6px 0 rgba(255,255,255,.3),0 6px 0 #8C5F3B,0 11px 0 #734B2E,0 15px 0 #5E3D25,0 34px 34px -16px rgba(70,40,15,.55)}
+  .hp-bong{position:absolute;height:4.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(38,30,18,.5),rgba(38,30,18,.22) 60%,rgba(38,30,18,0));pointer-events:none}
   /* Đặc tả 021: hero 3D (js/trang-chu-3d.js). Canvas nằm sau ảnh; khi đã vẽ khung đầu, bệ tròn mờ đi nhường chỗ cho sa bàn.
      06/12/2026: mặt trời trống đồng giữ nguyên phía sau nhân vật (chị chọn), không còn bị địa cầu 3D thay chỗ. */
   .hp-stage canvas.hp-3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease;pointer-events:none}
@@ -283,7 +286,7 @@
     html[data-theme="dark"] .hp-game.lv2 .hp-game-kicker,html[data-theme="dark"] .hp-tool-kicker{color:#F29A62}
     html[data-theme="dark"] .hp-game.lv3 .hp-game-kicker{color:var(--clay-teal)}
     html[data-theme="dark"] .hp-tool-img{background:#F3E6CF} /* ô ảnh sáng: ảnh dùng mix-blend-mode:multiply */
-    html[data-theme="dark"] .hp-base{background:#C99A5C}
+    html[data-theme="dark"] .hp-base{background:radial-gradient(ellipse 70% 80% at 46% 38%,#7FAF7A 0,#5F8F5E 60%,#4A754B 100%);box-shadow:inset 0 -8px 12px rgba(0,0,0,.3),0 6px 0 #5E3F27,0 11px 0 #4A3020,0 15px 0 #3E281A,0 34px 34px -16px rgba(0,0,0,.6)}
     html[data-theme="dark"] .cn-refresh{box-shadow:var(--clay-tray-shadow)}
   }
 .hp-news{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;margin-top:14px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--clay-card);color:var(--clay-ink);font-size:14px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:inset 0 -4px 0 rgba(110,70,30,.1),0 10px 18px -12px rgba(110,70,30,.5)}.hp-news b{flex:none;padding:4px 10px;border-radius:999px;background:#E8762D;color:#033337;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.hp-news span{min-width:0}.hp-news:hover{color:var(--clay-teal)}.hp-news[hidden]{display:none}.hp-news.hp-le b{background:#26777A;color:#fff}.hp-news.hp-song b{display:inline-flex;align-items:center;gap:6px;background:#033337;color:#FFD58A}.hp-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}.hp-eq i{display:block;width:3px;height:4px;border-radius:2px;background:currentColor;animation:hpEq .9s ease-in-out infinite}.hp-eq i:nth-child(2){animation-delay:.18s}.hp-eq i:nth-child(3){animation-delay:.36s}@keyframes hpEq{0%,100%{height:3px}50%{height:12px}}.hp-news.hp-song{animation:hpSong 2.6s ease-in-out infinite}@keyframes hpSong{0%,100%{box-shadow:inset 0 -4px 0 rgba(110,70,30,.1),0 10px 18px -12px rgba(110,70,30,.5)}50%{box-shadow:inset 0 -4px 0 rgba(110,70,30,.1),0 0 0 4px rgba(255,213,138,.55),0 10px 22px -10px rgba(224,162,27,.7)}}@media (prefers-reduced-motion:reduce){.hp-eq i,.hp-news.hp-song{animation:none}.hp-eq i{height:8px}}
@@ -435,9 +438,11 @@
         <a class="hp-vao-ben" href="hub-3d.html"><span class="hp-vao-ben-b" data-en="Tour BizOn Wharf 3D">Tham quan Bến BizOn 3D</span><span class="hp-vao-ben-s" data-en="Pick a role and walk around with the team">Chọn một vai, đi dạo cùng đội</span></a>
         <div class="hp-sun"></div>
         <div class="hp-base"></div>
-        <img src="assets/character/huong-ao-dai-sen-v2.webp" alt="" draggable="false" style="left:30%;bottom:22%;height:62%;filter:drop-shadow(0 18px 14px rgba(110,70,30,.35));animation:bzFloat 6s ease-in-out infinite">
-        <img src="assets/character/anh-tu-ao-dai-welcome-cut-v3.webp" alt="" draggable="false" style="left:50%;bottom:22%;height:70%;filter:drop-shadow(0 18px 14px rgba(110,70,30,.35));animation:bzFloat 7s ease-in-out -2s infinite">
-        <img src="assets/character/teo-soi-wink-cut.webp" alt="" draggable="false" data-tranh-dong="assets/character/tranh-dong/teo-dung" data-tranh-dong-kieu="left:0%;width:30%" style="left:4%;bottom:36%;width:22%;filter:drop-shadow(0 14px 10px rgba(30,80,40,.35));animation:bzBob 3.6s ease-in-out infinite">
+        <span class="hp-bong" style="left:31%;bottom:20%;width:16%"></span>
+        <span class="hp-bong" style="left:56%;bottom:20%;width:21%"></span>
+        <img src="assets/character/huong-ao-dai-sen-v2.webp" alt="" draggable="false" data-tranh-dong="assets/character/tranh-dong/lumina-trangchu-dung" style="left:30%;bottom:22%;height:62%;filter:drop-shadow(0 18px 14px rgba(110,70,30,.35))">
+        <img src="assets/character/anh-tu-ao-dai-welcome-cut-v3.webp" alt="" draggable="false" data-tranh-dong="assets/character/tranh-dong/tu-trangchu-dung" data-tranh-dong-kieu="left:45.2%" style="left:50%;bottom:22%;height:70%;filter:drop-shadow(0 18px 14px rgba(110,70,30,.35))">
+        <img src="assets/character/teo-soi-bay-v1.webp" alt="" draggable="false" data-tranh-dong="assets/character/tranh-dong/teo-bay" style="left:-8%;bottom:37%;width:46%;filter:drop-shadow(0 14px 10px rgba(30,80,40,.35));animation:bzBob 3.6s ease-in-out infinite">
         <img src="assets/hc/stamp/vn-round.webp" alt="" draggable="false" style="left:-6%;top:-6%;width:20%;animation:bzRock 7s ease-in-out infinite">
         <img src="assets/hc/stamp/passport-cover-cut.webp" alt="" draggable="false" style="right:1%;top:37%;width:15%;filter:drop-shadow(0 14px 14px rgba(3,51,55,.28));animation:bzFloat 5s ease-in-out -1s infinite">
       </div>

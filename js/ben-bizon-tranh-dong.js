@@ -12,11 +12,13 @@ import * as THREE from 'three';
 
 const THU_MUC = 'assets/character/tranh-dong/';
 const DI = ['di-truoc', 'di-ngang', 'di-sau'];
-/* Tờ sprite đã có của từng nhân vật. Vai đội cần đủ ba hướng đi mới dùng làm người chơi; cố vấn chỉ cần «dung» (và «noi»). */
+/* Tờ sprite đã có của từng nhân vật. Vai đội cần đủ ba hướng đi mới dùng làm người chơi; cố vấn chỉ cần «dung» (và «noi»).
+ * 07/12/2026 (chị: «làm di chuyển cho Lumina và Tu Phan»): hai cố vấn có thêm ba tờ đi (trước, ngang, sau), đi dạo quanh chỗ đứng. */
 export const BO_TRANH = {
   ceo: [...DI, 'dung'], cfo: [...DI, 'dung'], cmo: [...DI, 'dung'], coo: [...DI, 'dung'], sec: [...DI, 'dung'],
-  lumina: ['dung', 'noi'], tu: ['dung', 'noi'],
+  lumina: [...DI, 'dung', 'noi'], tu: [...DI, 'dung', 'noi'],
 };
+const CO_VAN = ['lumina', 'tu'];   // cố vấn mở cảnh bằng dáng đứng (vai đội mở bằng dáng đi nhìn từ sau)
 /* Tờ đã làm lại thì nạp bản mới (tệp cũ giữ nguyên trong kho). Thầy Tu Phan v2 (13/11/2026): dựng thẳng từ tranh gốc áo dài
  * assets/character/anh-tu-ao-dai-cut-v2.webp, vì bản đầu làm từ ảnh mẫu vẽ lại nên chưa giống. Tờ đứng v3 (13/11/2026): đầu thu còn
  * 80 % cho cân với thân (chị thấy đầu to hơn thân), tờ nói v2 giữ nguyên vì tỷ lệ đã cân. */
@@ -34,7 +36,7 @@ const CHO_QUAY = 0.45;   // giây đứng yên trước khi quay ra nhìn ngư�
  * napHet (mặc định true): tải trước cả các tờ còn lại sau khi nhân vật đã hiện; false thì tờ còn lại chỉ tải khi cần đến (nhân vật bắt đầu đi). */
 export function taoTranhDong(id, { cao = 1.2, tocDi = 1.15, giam = false, cho = null, napHet = true } = {}) {
   const bo = BO_TRANH[id] || [], coDi = diDuoc(id), root = new THREE.Group(), to = {};
-  let san = false, hong = false, ten = coDi ? 'di-sau' : 'dung', lat = 1, khung = 0, dem = 0, dungLau = 0, dangNoi = false;
+  let san = false, hong = false, ten = coDi && !CO_VAN.includes(id) ? 'di-sau' : 'dung', lat = 1, khung = 0, dem = 0, dungLau = 0, dangNoi = false;
   const vl = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, toneMapped: false });
   const tam = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), vl); tam.visible = false; tam.renderOrder = 2; root.add(tam);
   const bong = new THREE.Mesh(new THREE.CircleGeometry(0.26, 20), new THREE.MeshBasicMaterial({ color: 0x2a2010, transparent: true, opacity: 0.22, depthWrite: false }));
@@ -44,10 +46,10 @@ export function taoTranhDong(id, { cao = 1.2, tocDi = 1.15, giam = false, cho = 
     .then(j => new Promise((ok, loi) => nap.load(tep(id, t) + '.webp', tx => { tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = THREE.RepeatWrapping; to[t] = { t: tx, j }; ok(); }, undefined, loi))));
   /* Nạp trước hai tờ cần ngay (đứng và hướng đi đầu tiên); các hướng còn lại nạp sau khi nhân vật đã hiện, hoặc ngay khi cần đến
    * (16/11/2026: trang mở nhanh hơn vì không chờ đủ bốn tờ của mọi nhân vật). Tờ chưa về thì tạm dùng tờ đã có. */
-  const dau = coDi ? bo.filter(t => t === 'dung' || t === ten) : bo;
+  const dau = coDi && !CO_VAN.includes(id) ? bo.filter(t => t === 'dung' || t === ten) : bo.filter(t => !t.startsWith('di-'));   // cố vấn: nạp ngay tờ đứng và nói, tờ đi nạp khi cần
   Promise.resolve(cho).then(() => Promise.all(dau.map(napTo)))
     .then(() => { if (!bo.length) throw new Error('khong co to sprite'); san = true; tam.visible = true; dat(ten, 1, 0);
-      if (napHet) bo.filter(t => !to[t]).reduce((p, t) => p.then(() => napTo(t)).catch(() => {}), Promise.resolve()); })
+      if (napHet) bo.filter(t => !to[t] && !(CO_VAN.includes(id) && t.startsWith('di-'))).reduce((p, t) => p.then(() => napTo(t)).catch(() => {}), Promise.resolve()); })
     .catch(() => { hong = true; });
   const coSan = t => to[t] ? t : (napTo(t).catch(() => {}), t.startsWith('di-') && to['di-sau'] ? 'di-sau' : to.dung ? 'dung' : ten);
   /* số khung thứ k của một tờ: tờ «qua lại» đi 0…K−1 rồi K−2…1 */

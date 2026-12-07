@@ -117,6 +117,23 @@ let luminaObj, tuObj, noiChuyen = null, chiTiet = null, dangDi = null, daHaToc =
 let tranh = null, tranhLui = null, tranhCoVan = [null, null];   // nhân vật «tranh động»: mặc định cho nhân vật có tờ sprite (chị duyệt 11/11/2026)
 // ?nv=3d: quay về mô hình 3D cũ (để so sánh hoặc khi máy không tải được tờ sprite)
 const NV_TRANH = !/[?&]nv=3d\b/.test(window.location.search);
+/* 07/12/2026: Lumina và thầy Tu Phan đi dạo quanh chỗ đứng: ra một điểm gần đó, đứng một lúc, rồi về chỗ cũ; người chơi lại gần
+   hoặc đang hỏi chuyện thì đứng lại (quay mặt về máy quay); giảm chuyển động thì đứng yên. Điểm dạo nào vướng vật hay ra mép nước thì bỏ. */
+const TOC_CO_VAN = 0.85, DAO_CV = [[[1.3, 0.5], [-1.1, 0.9], [0.4, -1.1]], [[-1.3, 0.6], [1.1, 0.8], [-0.3, -1.1]]], daoCoVan = [null, null];
+function datDaoCoVan(i, o) {
+  const nha = { x: o.position.x, z: o.position.z };
+  const qua = (x, z) => { for (let k = 1; k <= 8; k++) { const px = nha.x + (x - nha.x) * k / 8, pz = nha.z + (z - nha.z) * k / 8; if (Math.hypot(px - nha.x, pz - nha.z) > .75 && !diDuoc(px, pz)) return false; } return true; };
+  daoCoVan[i] = { nha, diem: DAO_CV[i].map(([dx, dz]) => ({ x: nha.x + dx, z: nha.z + dz })).filter(d => qua(d.x, d.z)), k: 0, ve: false, nghi: 6 + i * 3, quang: 0 };
+}
+function buocCoVan(i, o, dt, s) {   // → tốc độ đi trong khung này (0: đứng)
+  const dv = daoCoVan[i]; if (!dv || giam || !dv.diem.length) return 0;
+  if (noiChuyen === o || Math.hypot(s.x - o.position.x, s.z - o.position.z) < 2.6) { dv.nghi = Math.max(dv.nghi, 2.5); return 0; }
+  if (dv.nghi > 0) { dv.nghi -= dt; return 0; }
+  const d = dv.ve ? dv.nha : dv.diem[dv.k % dv.diem.length], dx = d.x - o.position.x, dz = d.z - o.position.z, kc = Math.hypot(dx, dz);
+  if (kc < 0.04) { if (dv.ve) dv.k++; dv.ve = !dv.ve; dv.nghi = dv.ve ? 3 + Math.random() * 2 : 5 + Math.random() * 3; return 0; }
+  const b = Math.min(kc, TOC_CO_VAN * dt); o.position.x += dx / kc * b; o.position.z += dz / kc * b; o.rotation.y = Math.atan2(dx, dz); dv.quang += b;
+  return TOC_CO_VAN;
+}
 const CAO_TRANH = { ceo: 1.2, cfo: 1.12, cmo: 1.2, coo: 1.12, sec: 1.1, lumina: 1.14, tu: 1.18 };   // cùng chiều cao với mô hình; khung tranh có lề 5 %
 const taoTranh = id => taoTranhDong(id, { cao: (CAO_TRANH[id] || 1.15) * 1.05, tocDi: TOC_DI, giam });
 const TOC_DI = 1.15, TOC_CHAY = 2.1;   // đơn vị của cảnh mỗi giây, hợp với sải chân của clip đi và clip chạy ở cỡ nhân vật này
@@ -372,6 +389,7 @@ function dungCanh() {
   // cố vấn
   const coVan = (i, id, x, z) => { const t = NV_TRANH && BO_TRANH[id] ? taoTranh(id) : null, o = t ? t.root : chars.build(id); tranhCoVan[i] = t; o.position.set(x, 0, z); scene.add(o); chan(x, z, 0.42); return o; };
   luminaObj = coVan(0, 'lumina', -3.3, -4.6); tuObj = coVan(1, 'tu', 3.5, -5.0);
+  [luminaObj, tuObj].forEach((o, i) => { if (tranhCoVan[i] && coTranhDi(i ? 'tu' : 'lumina')) datDaoCoVan(i, o); });
 }
 
 // ---------------------------------------------------------------- giao diện của trang
@@ -488,7 +506,7 @@ function ve(ms) {
   if (dangDi && dangDi.khoHong && !daHaToc) { daHaToc = true; dc.tocDo({ chay: 1.5 }); }
   // cố vấn quay về phía người chơi khi ở gần, nói khi đang mở hội thoại
   [luminaObj, tuObj].forEach((o, i) => {
-    if (tranhCoVan[i]) { tranhCoVan[i].noi(noiChuyen === o); tranhCoVan[i].capNhat(dt, 0, 0, camera.position.x, camera.position.z); return; }
+    if (tranhCoVan[i]) { tranhCoVan[i].noi(noiChuyen === o); tranhCoVan[i].capNhat(dt, buocCoVan(i, o, dt, s), o.rotation.y, camera.position.x, camera.position.z); return; }
     const d = Math.hypot(s.x - o.position.x, s.z - o.position.z), muon = d < 5 ? Math.atan2(s.x - o.position.x, s.z - o.position.z) : (i ? -0.5 : 0.5);
     let l = muon - o.rotation.y; l = Math.atan2(Math.sin(l), Math.cos(l)); o.rotation.y += l * Math.min(1, dt * 4);
     chars.animate(o, dongHo, noiChuyen === o ? 'talk' : 'idle', i * 1.7);
@@ -647,7 +665,7 @@ try { const cu = localStorage.getItem('bizon-ben-vai'); const b = cu && document
 
 // cửa đọc trạng thái cho test (Playwright) và để gỡ lỗi
 window.__benBizon = {
-  state() { const s = dc ? dc.state() : {}, rig = ((tranhLui || player || {}).userData || {}).rig || {}; return Object.assign(s, { ready: !!(dc && sanSang), goc, dang: dangDi && dangDi.sanSang ? dangDi.thongSo().dang : null, tranh: tranh ? Object.assign({ sanSang: tranh.sanSang, hong: tranh.hong }, tranh.thongSo()) : null, coVanTranh: tranhCoVan.map(t => t ? Object.assign({ sanSang: t.sanSang, hong: t.hong }, t.thongSo()) : null), char: vai, glb: !!rig.glb, clip: rig.glb ? rig.cur : s.mode, nhiemVu: nv ? nv.state() : null }); },
+  state() { const s = dc ? dc.state() : {}, rig = ((tranhLui || player || {}).userData || {}).rig || {}; return Object.assign(s, { ready: !!(dc && sanSang), goc, dang: dangDi && dangDi.sanSang ? dangDi.thongSo().dang : null, tranh: tranh ? Object.assign({ sanSang: tranh.sanSang, hong: tranh.hong }, tranh.thongSo()) : null, coVanTranh: tranhCoVan.map((t, i) => t ? Object.assign({ sanSang: t.sanSang, hong: t.hong, x: [luminaObj, tuObj][i].position.x, z: [luminaObj, tuObj][i].position.z, quang: daoCoVan[i] ? daoCoVan[i].quang : 0, diemDao: daoCoVan[i] ? daoCoVan[i].diem.length : 0 }, t.thongSo()) : null), char: vai, glb: !!rig.glb, clip: rig.glb ? rig.cur : s.mode, nhiemVu: nv ? nv.state() : null }); },
   info: () => ({ canh: 'ben-song', nuoc: true, cauTau: true, diaDiem: NOI.map(p => p.id), chiTiet, goc, dangDi: dangDi && dangDi.sanSang ? Object.assign({ coChay: dangDi.coChay, khoHong: dangDi.khoHong }, dangDi.thongSo()) : null, veMoiKhung: renderer ? renderer.info.render.calls : 0 }),
   datGoc, datNhip, goTo: id => dc && dc.goTo(id), amThanh: () => am.trangThai(), toanCanh: () => ({ bat: toanCanh, muc: tcMuc, cam: camera ? [camera.position.x, camera.position.y, camera.position.z] : null }), datToanCanh, mayHat: () => mayHat.trangThai(), __audio: () => mayHat.__audio(),
   laBo, dat: (x, z, yaw) => dc && dc.dat(x, z, yaw),
