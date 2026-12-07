@@ -748,7 +748,7 @@ footer{color:var(--faint)}
       <section class="hero" style="padding-bottom:6px"><div class="hero-row"><div><span class="eyebrow">${role.emoji} ${nm(role)} · ${L('Lớp', 'Class')} ${esc(APP.cls || '—')} · ${L('Đội', 'Team')} ${esc(APP.team || '—')}</span>
         <h1 style="font-size:clamp(22px,3.6vw,30px)">${L('Vụ', 'Season')} ${n}/${D.seasons.length} · ${seasonLabel(s)}</h1>
         ${flagsHTML(n)}${flowHTML()}</div>
-        <div class="hero-cast"><img src="../assets/dragon/read-strategy-cut-v2.webp" alt="${L('Rồng đọc sách Chiến lược toàn cầu dưới gốc sầu riêng', 'The dragon reading a global strategy book under a durian tree')}"></div></div>
+        <div class="hero-cast"><img src="../assets/dragon/read-strategy-cut-v3.webp" alt="${L('Rồng đọc sách Chiến lược toàn cầu dưới gốc sầu riêng', 'The dragon reading a global strategy book under a durian tree')}"></div></div>
         <div class="ops"><span class="small muted">${L('Vai đang thao tác', 'Operating role')}:</span>
           ${D.team.map(m => `<button type="button" class="chip ${APP.operator === m.id ? 'on' : ''}" data-op="${m.id}">${m.id.toUpperCase()}</button>`).join('')}
           ${APP.timerMin ? `<span class="spacer"></span><span class="small muted">${L('Còn lại', 'Time left')}</span><span class="timer" id="timer"></span>` : ''}</div>
@@ -1172,7 +1172,7 @@ footer{color:var(--faint)}
       <section class="hero"><div class="hero-row"><div><span class="eyebrow">${role.emoji} ${nm(role)} · ${L('Lớp', 'Class')} ${esc(APP.cls || '—')} · ${L('Đội', 'Team')} ${esc(APP.team || '—')}</span>
         <h1>${L('Báo cáo sau 6 vụ', 'Report after 6 seasons')}</h1>${flagsHTML(0)}
         <p class="lead">${L(`Đội cắm ${flagsWon}/6 cờ. Sai lệch bình quân giữa dự báo và lợi nhuận thực tế: ${money(mae)} mỗi vụ.`, `Your team planted ${flagsWon}/6 flags. Mean absolute gap between forecast and actual profit: ${money(mae)} per season.`)}</p></div>
-        <div class="hero-cast"><img src="${flagsWon >= 3 ? '../assets/dragon/durian-deal-cut-v2.webp' : IMG('lumina-ao-dai-thumbsup.webp')}" alt="${flagsWon >= 3 ? L('Rồng bắt tay đối tác, chốt hợp đồng sầu riêng', 'The dragon shaking hands on a durian deal') : 'Lumina'}"></div></div></section>
+        <div class="hero-cast"><img src="${flagsWon >= 3 ? '../assets/dragon/durian-deal-cut-v3.webp' : IMG('lumina-ao-dai-thumbsup.webp')}" alt="${flagsWon >= 3 ? L('Rồng bắt tay đối tác, chốt hợp đồng sầu riêng', 'The dragon shaking hands on a durian deal') : 'Lumina'}"></div></div></section>
       <div class="grid2">
         <div class="card"><div class="kpis" style="grid-template-columns:1fr 1fr">
           <div class="kpi"><small>${L('Điểm tổng trong game', 'In-game total')}</small><b class="num">${nf(S.total)}/100</b></div>
