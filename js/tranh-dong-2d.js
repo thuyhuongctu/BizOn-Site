@@ -43,8 +43,23 @@
       hop = document.createElement('span'); hop.className = 'bz-tranh-dong'; hop.setAttribute('aria-hidden', 'true');
       var kieu = img.getAttribute('style') || '', cs = window.getComputedStyle(img), tuyet = cs.position === 'absolute' || cs.position === 'fixed';
       hop.setAttribute('style', kieu + ';display:block;background-repeat:no-repeat;pointer-events:none;aspect-ratio:' + to.dung.j.rong + ' / ' + to.dung.j.cao + ';');
-      if (!tuyet) { var cha = img.parentNode; if (window.getComputedStyle(cha).position === 'static') cha.style.position = 'relative'; hop.style.position = 'absolute'; hop.style.left = img.offsetLeft + 'px'; hop.style.top = img.offsetTop + 'px'; hop.style.height = img.offsetHeight + 'px'; hop.style.width = 'auto'; hop.style.margin = '0'; }
-      else hop.style.position = cs.position;   // ảnh định vị bằng CSS của trang (không ghi trong style): khung phát định vị y như vậy
+      /* 07/12/2026: ảnh do CSS của trang đặt vào khung (position:absolute; inset:0; object-fit:contain), như ảnh minh hoạ đầu trang
+         Tài nguyên, Bằng chứng, Liên hệ…: khung phát đặt đúng phần ảnh hiện ra trong khung (theo object-position), đi theo khi đổi cỡ.
+         Tờ sprite loại này có khung cùng tỷ lệ với ảnh gốc. Ảnh không định vị: khung phát đè đúng chỗ ảnh, cũng đi theo khi đổi cỡ. */
+      var vua = tuyet && cs.objectFit === 'contain' && !/(^|;)\s*(left|right|top|bottom|inset)\s*:/.test(kieu);
+      function datCho() {
+        if (vua) {
+          var w = img.offsetWidth, h = img.offsetHeight, a = to.dung.j.rong / to.dung.j.cao, cw = w, ch = h;
+          if (w / Math.max(1, h) > a) cw = h * a; else ch = w / a;
+          var op = (window.getComputedStyle(img).objectPosition || '50% 50%').split(' ').map(function (v) { return /%$/.test(v) ? parseFloat(v) / 100 : 0.5; });
+          hop.style.left = (img.offsetLeft + (w - cw) * op[0]) + 'px'; hop.style.top = (img.offsetTop + (h - ch) * (op[1] == null ? 0.5 : op[1])) + 'px';
+          hop.style.width = cw + 'px'; hop.style.height = ch + 'px';
+        } else if (!tuyet) { hop.style.left = img.offsetLeft + 'px'; hop.style.top = img.offsetTop + 'px'; hop.style.height = img.offsetHeight + 'px'; }
+      }
+      if (!tuyet) { var cha = img.parentNode; if (window.getComputedStyle(cha).position === 'static') cha.style.position = 'relative'; hop.style.position = 'absolute'; hop.style.width = 'auto'; hop.style.margin = '0'; datCho(); }
+      else if (vua) { hop.style.position = 'absolute'; hop.style.margin = '0'; hop.style.inset = 'auto'; hop.style.filter = cs.filter; hop.style.animation = cs.animation; datCho(); }
+      else hop.style.position = cs.position;
+      if ((vua || !tuyet) && 'ResizeObserver' in window) new ResizeObserver(datCho).observe(img);   // ảnh định vị bằng CSS của trang (không ghi trong style): khung phát định vị y như vậy
       if (tuyet && /(^|;)\s*width\s*:/.test(kieu) && !/(^|;)\s*height\s*:/.test(kieu)) hop.style.height = 'auto';
       else if (tuyet && /(^|;)\s*height\s*:/.test(kieu) && !/(^|;)\s*width\s*:/.test(kieu)) hop.style.width = 'auto';
       // tờ sprite có lề và tỷ lệ khác ảnh tĩnh: data-tranh-dong-kieu chỉnh riêng khung phát (ví dụ "left:1%;width:29%")
