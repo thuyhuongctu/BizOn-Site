@@ -184,7 +184,7 @@
   .hp-river{position:relative;height:150px;margin-top:-150px;z-index:3;pointer-events:none}
 /* 07/12/2026: điện thoại có ảnh sa bàn to hơn, ghe chợ nổi hạ thấp vào giữa sóng để không che xe, đường phía trước sa bàn */
 .hp-ghe{bottom:34px}
-@media (max-width:1023px){.hp-ghe{bottom:6px}}
+@media (max-width:1023px){.hp-ghe{bottom:18px}.hp-river::after{content:"";position:absolute;left:0;right:0;top:127px;bottom:0;background:#1E7E8C}} /* 08/12/2026 chị: «Thuyền bị tràn ra? Chỗ mép biển xanh» – dưới hàng sóng trước tô kín nước, thân ghe chìm vào nước */
   .hp-wave{position:absolute;left:0;right:0;bottom:0}
   .hp-sec{max-width:1200px;margin:0 auto;padding:40px 24px}   /* 96 → 48 px (đặc tả 017, PR 3), 48 → 40 px (PR 4: chỗ cho khối «Tin mới») */
   .hp-eyebrow{font-family:var(--clay-head);font-size:16px;font-weight:700;color:var(--clay-accent)}
