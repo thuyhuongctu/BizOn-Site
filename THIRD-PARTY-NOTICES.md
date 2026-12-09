@@ -98,6 +98,8 @@ Lệnh `diagram-design` (`.claude/skills/diagram-design/`, thêm 19/11/2026) ch�
 
 Lệnh `motion-design` (`.claude/skills/motion-design/`, thêm 19/11/2026) chép nguyên thư mục skill của **LottieFiles/motion-design-skill** (© 2025 LottieFiles, giấy phép **MIT**, toàn văn trong `LICENSE` cùng thư mục; nguồn, commit và quy tắc BizOn ghi ở `NGUON.md`): hướng dẫn căn thời gian, easing, dàn dựng và 12 nguyên tắc hoạt hình áp vào giao diện. Chỉ gồm tệp Markdown, không có script. Đây là công cụ phát triển, không chạy trên trang web.
 
+Lệnh `hire-your-mck` (`.claude/skills/hire-your-mck/`, thêm 09/12/2026) chép phần skill (`SKILL.md`, `references/`, `examples/`, `scripts/`) của **brianlee0113/hire-your-mck** (© 2026 Brian Lee, giấy phép **MIT**, toàn văn trong `LICENSE` cùng thư mục; nguồn, commit và quy tắc BizOn ghi ở `NGUON.md`): hướng dẫn và script Python (python-pptx, openpyxl) để dựng deck PowerPoint kiểu tư vấn với biểu đồ sửa được và tệp Excel ghi nguồn từng con số. Không chép phần `src/` gọi API trả phí. Đây là công cụ phát triển, không chạy trên trang web; «McKinsey» chỉ là tên gọi của skill gốc, BizOn không liên quan tới công ty này.
+
 **Spec Kit** (`.specify/`, các lệnh `speckit-*` trong `.claude/skills/`) lấy nguyên từ **github/spec-kit** bản 0.9.5.dev0 (© GitHub, Inc., giấy phép **MIT**), cài qua bản sao `thuyhuongctu/spec-kit`; chỉ phần hiến chương `.specify/memory/constitution.md` là viết riêng cho BizOn. Lệnh `dac-ta` (`.claude/skills/dac-ta/`) là lối vào tiếng Việt viết riêng cho BizOn, phỏng theo quy trình của Spec Kit, gọi lại các lệnh `speckit-*` chứ không chép mẫu. Đây là công cụ phát triển, không chạy trên trang web.
 
 ## 7 · Nội dung được tạo với sự hỗ trợ của công cụ AI
