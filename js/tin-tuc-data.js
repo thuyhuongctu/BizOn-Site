@@ -12,6 +12,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'doi-chieu-noi-dung-game', ngay:'2026-12-09', loai:'nghien-cuu', href:'thiet-ke-nghien-cuu.html#doi-chieu-noi-dung',
+      vi:{ t:'Thiết kế nghiên cứu: mô tả game dạy được nội dung gì',
+           s:'Khung đối chiếu mới với Romagnoli và cộng sự (2027): chấm độ sâu nội dung của 35 serious game, gợi ý kèm bảng chuẩn đầu ra khi báo cáo hiệu quả.' },
+      en:{ t:'Research design: describing what a game can teach',
+           s:'A new comparison box on Romagnoli et al. (2027): content depth scored across 35 serious games, and a reporting habit for BizOn\'s efficacy results.' } },
     { id:'doi-chieu-rct-mo-phong', ngay:'2026-12-06', loai:'nghien-cuu', href:'thiet-ke-nghien-cuu.html#doi-chieu',
       vi:{ t:'Một thử nghiệm ngẫu nhiên mới về mô phỏng kinh doanh quốc tế',
            s:'Zhang và cộng sự (2027) so sánh mô phỏng với bài giảng cùng nội dung trên 318 sinh viên: trí tuệ văn hóa tăng nhiều hơn ở nhánh mô phỏng, còn vai trò của debriefing chưa rõ. Trang «Thiết kế nghiên cứu» thêm khung đối chiếu với thiết kế hai nhánh của BizOn.' },
