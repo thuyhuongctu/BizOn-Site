@@ -12,6 +12,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'hop-tac-xa-phu-nu', ngay:'2026-12-13', loai:'lop-hoc', href:'hop-tac-xa.html',
+      vi:{ t:'Đề xuất: tập huấn qua trò chơi cho hợp tác xã do phụ nữ quản lý',
+           s:'Trang mới ghép sáu nhu cầu kinh doanh với các trò chơi BizOn sẵn có và phác một buổi tập huấn khoảng ba giờ cho hợp tác xã, tổ hợp tác ở Cần Thơ. Đây là đề xuất thử nghiệm, chưa triển khai với hợp tác xã nào; trang ghi rõ phần BizOn chưa có.' },
+      en:{ t:'Proposal: game-based training for cooperatives managed by women',
+           s:'A new page pairs six business needs with existing BizOn games and outlines a three-hour workshop for cooperatives and producer groups in Cần Thơ. It is a pilot proposal, not yet run with any cooperative; the page says what BizOn does not cover.' } },
     { id:'doi-chieu-noi-dung-game', ngay:'2026-12-09', loai:'nghien-cuu', href:'thiet-ke-nghien-cuu.html#doi-chieu-noi-dung',
       vi:{ t:'Thiết kế nghiên cứu: mô tả game dạy được nội dung gì',
            s:'Khung đối chiếu mới với Romagnoli và cộng sự (2027): chấm độ sâu nội dung của 35 serious game, gợi ý kèm bảng chuẩn đầu ra khi báo cáo hiệu quả.' },

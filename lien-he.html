@@ -142,7 +142,7 @@
 </main>
 
 <script>
-/* Điền sẵn theo ý định từ trang Giải pháp (?y=…, đặc tả specs/001-giai-phap-cta): chỉ nhận 4 giá trị, chọn chủ đề
+/* Điền sẵn theo ý định từ trang Giải pháp (?y=…, đặc tả specs/001-giai-phap-cta): chỉ nhận 5 giá trị (thêm hop-tac-xa từ 13/12/2026), chọn chủ đề
    «Hợp tác giảng dạy», điền lời nhắn theo ngôn ngữ đang xem và chỉ khi ô còn trống. Chạy trong trình duyệt, không gửi gì. */
 (function(){
   var y = (location.search.match(/[?&]y=([a-z-]+)(?:&|$)/) || [])[1];
@@ -154,7 +154,9 @@
     'instructor-pro': ['Tôi quan tâm gói Instructor Pro (theo giảng viên, theo năm).\nCác học phần tôi dạy: \nSố lớp mỗi năm: ',
                        'I am interested in the Instructor Pro package (per instructor, per year).\nCourses I teach: \nClasses per year: '],
     'institution': ['Tôi muốn đặt lịch demo gói Institution Pass cho đơn vị.\nKhoa / trường: \nThời gian thuận tiện: ',
-                    'I would like to book an Institution Pass demo for our unit.\nFaculty / university: \nConvenient times: ']
+                    'I would like to book an Institution Pass demo for our unit.\nFaculty / university: \nConvenient times: '],
+    'hop-tac-xa': ['Tôi muốn đề xuất một buổi tập huấn thử cho hợp tác xã, tổ hợp tác do phụ nữ quản lý.\nĐơn vị: \nĐịa bàn: \nSố người dự kiến: \nNhu cầu chính (định giá, thị trường, liên kết chuỗi, xin vốn): \nThời gian thuận tiện: ',
+                   'I would like to propose a trial workshop for cooperatives or producer groups managed by women.\nOrganisation: \nLocation: \nExpected participants: \nMain needs (pricing, market, value chain, funding): \nConvenient times: ']
   };
   if (!y || !M.hasOwnProperty(y)) return;
   var en = false; try { en = localStorage.getItem('bizon-lang') === 'en'; } catch (e) { en = document.documentElement.lang === 'en'; }

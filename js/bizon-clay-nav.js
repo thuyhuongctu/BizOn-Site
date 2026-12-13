@@ -29,6 +29,7 @@
         { href:'hanh-trinh.html', vi:'Cho sinh viên', en:'For students', dvi:'Hành trình 3 bậc, từ Bến Phù Sa ra thế giới', den:'A 3-level journey from Bến Phù Sa to the world' },
         { href:'giang-vien.html', vi:'Cho giảng viên', en:'For instructors', dvi:'Mở lớp, theo dõi đội, chấm và tổng kết', den:'Set up a class, follow teams, grade and debrief' },
         { href:'giai-phap.html',  vi:'Cho trường & đối tác', en:'For institutions & partners', dvi:'Gói triển khai, Pilot và hợp tác', den:'Deployment packages, pilots and partnerships' },
+        { href:'hop-tac-xa.html', vi:'Cho hợp tác xã phụ nữ', en:'For women-led cooperatives', dvi:'Tập huấn qua trò chơi (đề xuất thử nghiệm)', den:'Game-based training (pilot proposal)' },
         { href:'chinh-sach.html', vi:'Giấy phép & quyền riêng tư', en:'Licence & privacy', dvi:'Gói Khám phá miễn phí, mã lớp, dữ liệu người học', den:'Free Discovery Pack, class codes, learner data' }
       ]},
       { id:'nghien-cuu', vi:'Nghiên cứu', en:'Research', items: [

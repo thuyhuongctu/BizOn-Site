@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Đề xuất thử nghiệm (13/12/2026): dùng các trò chơi sẵn có của BizOn cho một buổi tập huấn với hợp tác xã, tổ hợp tác
+     do phụ nữ quản lý. Trang chỉ giới thiệu và dẫn nguồn; chưa có buổi nào được tổ chức, chưa có đối tác nào ký kết.
+     Số liệu lấy từ nguồn ghi ở mục «Nguồn» (tra ngày 13/12/2026). Câu chữ về quyền truy cập khớp chinh-sach.html (Gói Khám phá). -->
+<link rel="canonical" href="https://bizonland.com/hop-tac-xa.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/hop-tac-xa.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/hop-tac-xa.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/hop-tac-xa.html">
+<meta property="og:url" content="https://bizonland.com/hop-tac-xa.html">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="For women-led cooperatives (pilot proposal) · BizOn">Cho hợp tác xã do phụ nữ quản lý (đề xuất thử nghiệm) · BizOn</title>
+<meta name="description" data-en-content="A pilot proposal: a short, game-based business workshop for cooperatives and producer groups managed by women in Cần Thơ and the Mekong Delta, using BizOn's existing games for pricing, reading the market, value-chain links and pitching for funds. Not yet run with any cooperative." content="Đề xuất thử nghiệm: một buổi tập huấn kinh doanh qua trò chơi cho hợp tác xã, tổ hợp tác do phụ nữ quản lý ở Cần Thơ và đồng bằng sông Cửu Long, dùng các trò chơi sẵn có của BizOn về định giá, đọc thị trường, liên kết chuỗi và trình bày xin vốn. Chưa triển khai với hợp tác xã nào.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<style>
+  .htx-sec{margin-bottom:56px}
+  .htx-sec h2{margin:0 0 10px;font-size:var(--clay-fs-h2)}
+  .htx-lead{margin:0 0 22px;max-width:46em;font-size:var(--clay-fs-lead);line-height:1.6;color:var(--clay-sub)}
+  .htx-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .clay a.htx-btn2{background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -5px 0 rgba(110,70,30,.12),inset 0 3px 0 #fff)}
+  .htx-chua{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:16px;background:var(--clay-card);color:var(--clay-ink);font-size:14px;font-weight:700;line-height:1.45;box-shadow:inset 0 -3px 0 rgba(0,0,0,.07)}
+  .htx-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+  .htx-so>div{padding:22px;border-radius:28px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -8px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 22px 30px -22px rgba(110,70,30,.55))}
+  .htx-so b{display:block;font-family:var(--clay-head);font-size:34px;line-height:1.1;color:var(--clay-teal)}
+  .htx-so p{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--clay-ink-2)}
+  .htx-kho{margin:20px 0 0;padding:20px 22px;border-radius:26px;background:var(--clay-tray);font-size:15px;line-height:1.6;color:var(--clay-ink-2);box-shadow:inset 0 5px 10px rgba(110,70,30,.12)}
+  .htx-kho p{margin:0}
+  .htx-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+  .htx-o{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:28px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -8px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 22px 30px -22px rgba(110,70,30,.55))}
+  .htx-o .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--clay-sub)}
+  .htx-o h3{margin:0;font-size:21px;line-height:1.2}
+  .htx-o .cc{font-size:15px;font-weight:800;color:var(--clay-ink)}
+  .htx-o p{margin:0;flex:1;font-size:14px;line-height:1.6;color:var(--clay-ink-2)}
+  .htx-the{align-self:flex-start;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.4}
+  .htx-the.mp{background:#CFEBD8;color:#0B4A2A}
+  .htx-the.ma{background:#FFE3A8;color:#6A3B06}
+  .htx-the.ko{background:#F3D3CF;color:#7A1F14}
+  .htx-o .di{display:flex;flex-wrap:wrap;gap:8px}
+  .htx-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--clay-tray);color:var(--clay-ink);font-size:14px;font-weight:800;box-shadow:inset 0 -3px 0 rgba(110,70,30,.15)}
+  .htx-link:hover{background:var(--clay-teal);color:#fff}
+  .htx-buoi{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .htx-buoi li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:16px 20px;border-radius:22px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -6px 0 rgba(110,70,30,.08),inset 0 4px 0 #fff)}
+  .htx-buoi .g{font-family:var(--clay-head);font-size:17px;font-weight:800;color:var(--clay-teal)}
+  .htx-buoi b{display:block;font-size:16px;line-height:1.3}
+  .htx-buoi span.m{display:block;margin-top:4px;font-size:14px;line-height:1.55;color:var(--clay-ink-2)}
+  .htx-ds{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:15px;line-height:1.6;color:var(--clay-ink-2);max-width:52em}
+  .htx-nguon{margin:0;padding-left:1.4em;display:grid;gap:8px;font-size:14px;line-height:1.55;color:var(--clay-ink-2);max-width:56em}
+  .htx-nguon a,.htx-ds a,.htx-kho a{font-weight:800;overflow-wrap:anywhere}
+  .htx-sup{font-size:.75em;font-weight:800;vertical-align:super;line-height:0}
+  .htx-cta{padding:38px 28px;border-radius:36px;background:var(--clay-teal);color:#fff;text-align:center;margin-bottom:64px;box-shadow:inset 0 -12px 0 rgba(0,0,0,.18),inset 0 6px 0 rgba(255,255,255,.18),0 30px 40px -26px rgba(0,60,80,.8)}
+  .htx-cta h2{margin:0;font-size:var(--clay-fs-h2);color:#fff}
+  .htx-cta p{margin:12px auto 0;max-width:38em;font-size:var(--clay-fs-lead);line-height:1.6;color:#D6EEF2}
+  .htx-cta .htx-btns{justify-content:center}
+  .htx-cta a{display:inline-flex;align-items:center;min-height:48px;font-family:var(--clay-head);font-size:17px;font-weight:800;padding:12px 22px;border-radius:20px}
+  @media (max-width:560px){ .htx-buoi li{grid-template-columns:1fr;gap:4px} }
+  @media screen{
+    html[data-theme="dark"] .htx-link:hover{color:var(--clay-on-teal)}
+    html[data-theme="dark"] .htx-cta{background:#0F4F5A}
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cho hợp tác xã do phụ nữ quản lý (đề xuất thử nghiệm) · BizOn">
+<meta property="og:description" content="Đề xuất một buổi tập huấn kinh doanh qua trò chơi cho hợp tác xã, tổ hợp tác do phụ nữ quản lý ở Cần Thơ và đồng bằng sông Cửu Long.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="js/capture-guard.js"></script>
+</head>
+<body class="clay">
+
+<main class="clay-main" style="max-width:1120px">
+  <section class="clay-hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="grid">
+      <div class="htext">
+        <span class="clay-eyebrow" data-en="Solutions · pilot proposal">Giải pháp · đề xuất thử nghiệm</span>
+        <h1 data-en="Game-based business training for cooperatives managed by women">Tập huấn kinh doanh qua trò chơi cho hợp tác xã do phụ nữ quản lý</h1>
+        <p class="lead" style="max-width:38em" data-en="BizOn was built for university classes. This page proposes using the same games in a short workshop for cooperatives, producer groups and household businesses managed by women in Cần Thơ and the Mekong Delta: pricing, reading the market, value-chain links and pitching for funds, learned by playing in small groups on a phone.">BizOn được làm cho lớp học đại học. Trang này đề xuất dùng chính các trò chơi ấy cho một buổi tập huấn ngắn với hợp tác xã, tổ hợp tác và hộ kinh doanh do phụ nữ quản lý ở Cần Thơ và đồng bằng sông Cửu Long: định giá, đọc thị trường, liên kết chuỗi và trình bày xin vốn, học bằng cách chơi theo nhóm trên điện thoại.</p>
+        <p class="htx-chua" id="htx-chua" data-en="Not yet run with any cooperative. BizOn is looking for a partner to try the first session.">Chưa triển khai với hợp tác xã nào. BizOn đang tìm đơn vị cùng thử buổi đầu tiên.</p>
+        <div class="htx-btns">
+          <a class="clay-btn" href="lien-he.html?y=hop-tac-xa" data-en="Propose a trial workshop →">Đề xuất một buổi tập huấn thử →</a>
+          <a class="clay-btn htx-btn2" href="ben-phu-sa.html" data-en="Play Bến Phù Sa – free">Chơi Bến Phù Sa – miễn phí</a>
+        </div>
+      </div>
+      <div class="art" style="width:min(18vw,160px);aspect-ratio:269/841"><img src="assets/character/anh-tu-ao-dai-smile-cut.webp" data-tranh-dong="assets/character/tranh-dong/tu-aodai-cuoi" alt="" loading="lazy"></div>
+    </div>
+    <div class="wave" aria-hidden="true"></div>
+  </section>
+
+  <section class="htx-sec" id="boi-canh">
+    <h2 data-en="Why now">Vì sao là lúc này</h2>
+    <p class="htx-lead" data-en="The national programme to support women entrepreneurs for 2026–2035 now names cooperatives and producer groups managed by women among those it supports, and Cần Thơ began its own plan in May 2026.">Đề án Hỗ trợ phụ nữ khởi nghiệp giai đoạn 2026–2035 nêu rõ hợp tác xã, tổ hợp tác do phụ nữ quản lý là đối tượng được hỗ trợ, và Cần Thơ đã khởi động kế hoạch của thành phố từ tháng 5/2026.</p>
+    <div class="htx-so">
+      <div><b data-en="Over 225">Hơn 225</b><p><span data-en="producer groups, cooperatives and collective-economy models in Cần Thơ have women in management, providing jobs for more than 3,800 women workers.">tổ hợp tác, hợp tác xã và mô hình kinh tế tập thể ở Cần Thơ có phụ nữ tham gia quản lý, tạo việc làm cho hơn 3.800 lao động nữ.</span> <a class="htx-sup" href="#nguon-1" aria-label="Nguồn 1" data-en-aria="Source 1">[1]</a></p></div>
+      <div><b>50.000</b><p><span data-en="women who own businesses, household businesses, cooperatives or producer groups are to gain business knowledge and skills in 2026–2030, a target of the national programme.">phụ nữ là chủ doanh nghiệp, hộ kinh doanh, hợp tác xã, tổ hợp tác được nâng cao kiến thức, kỹ năng kinh doanh trong giai đoạn 2026–2030, theo mục tiêu của Đề án.</span> <a class="htx-sup" href="#nguon-2" aria-label="Nguồn 2" data-en-aria="Source 2">[2]</a></p></div>
+      <div><b data-en="About 4,000">Khoảng 4.000</b><p><span data-en="businesses, cooperatives and household businesses owned by women are what Cần Thơ aims to help reach preferential credit and innovation funds.">doanh nghiệp, hợp tác xã và hộ kinh doanh do phụ nữ làm chủ là con số Cần Thơ đặt mục tiêu hỗ trợ tiếp cận vốn ưu đãi và các quỹ hỗ trợ đổi mới sáng tạo.</span> <a class="htx-sup" href="#nguon-1" aria-label="Nguồn 1" data-en-aria="Source 1">[1]</a></p></div>
+    </div>
+    <div class="htx-kho">
+      <p><span data-en="The difficulties reported for these models in Cần Thơ: electronic invoices, tax filing, linking production with sales along a chain, and limited use of technology, digital tools and e-commerce.">Khó khăn được nêu với các mô hình này ở Cần Thơ: hóa đơn điện tử, kê khai thuế, liên kết chuỗi sản xuất và tiêu thụ, cùng hạn chế về ứng dụng công nghệ, chuyển đổi số và thương mại điện tử.</span> <a class="htx-sup" href="#nguon-1" aria-label="Nguồn 1" data-en-aria="Source 1">[1]</a> <span data-en="BizOn can help with part of this list, not all of it; the next section says which part.">BizOn giúp được một phần trong danh sách này, không phải tất cả; mục dưới đây ghi rõ phần nào.</span></p>
+    </div>
+  </section>
+
+  <section class="htx-sec" id="cong-cu">
+    <h2 data-en="Which need, which tool">Nhu cầu nào, công cụ nào</h2>
+    <p class="htx-lead" data-en="Each card pairs one need with a BizOn tool that already exists. «Free» means anyone can open it today; «Class code» means the workshop organiser gets a code from BizOn first.">Mỗi thẻ ghép một nhu cầu với một công cụ BizOn đã có sẵn. «Miễn phí» là ai cũng mở được ngay hôm nay; «Cần mã lớp» là đơn vị tổ chức xin mã từ BizOn trước buổi học.</p>
+    <div class="htx-map">
+      <div class="htx-o">
+        <span class="k" data-en="Need">Nhu cầu</span>
+        <h3 data-en="Read the market, try small, then grow">Đọc thị trường, thử nhỏ rồi mới mở rộng</h3>
+        <span class="cc">Bến Phù Sa</span>
+        <span class="htx-the mp" data-en="Free">Miễn phí</span>
+        <p data-en="Five weeks of street vending in a riverside market town: each week pick how to sell, what to sell and where. 5–10 minutes, played alone, works offline.">Năm tuần bán hàng rong ở phố chợ ven sông: mỗi tuần chọn cách bán, món bán và chỗ bán. 5–10 phút, chơi một mình, chạy được khi mất mạng.</p>
+        <span class="di"><a class="htx-link" href="ben-phu-sa.html" data-en="Open Bến Phù Sa →">Mở Bến Phù Sa →</a></span>
+      </div>
+      <div class="htx-o">
+        <span class="k" data-en="Need">Nhu cầu</span>
+        <h3 data-en="Set a price and know the break-even point">Định giá và biết điểm hòa vốn</h3>
+        <span class="cc">CVP Lab</span>
+        <span class="htx-the mp" data-en="Free">Miễn phí</span>
+        <p data-en="A cost–volume–profit workshop: the CVP chart, break-even point, target profit and margin of safety, with six team challenges.">Buổi thực hành chi phí, sản lượng, lợi nhuận: đồ thị CVP, điểm hòa vốn, lợi nhuận mục tiêu và biên an toàn, kèm sáu thử thách đua nhóm.</p>
+        <span class="di"><a class="htx-link" href="lab/cvp-studio.html" data-en="Open CVP Lab →">Mở CVP Lab →</a></span>
+      </div>
+      <div class="htx-o">
+        <span class="k" data-en="Need">Nhu cầu</span>
+        <h3 data-en="Link into a chain and meet export standards">Liên kết chuỗi và đạt chuẩn xuất khẩu</h3>
+        <span class="cc" data-en="«The returned container» and Durian Passport">«Container bị trả về» và Hộ Chiếu Sầu Riêng</span>
+        <span class="htx-the mp" data-en="Explainer: free · Game: class code">Bài khám phá: miễn phí · Game: cần mã lớp</span>
+        <p data-en="Take a durian container through four gates: growing-area code, residue tests, Incoterms and the letter of credit. Each gate shows a real rule with its source. The game continues the story across six seasons.">Đưa một container sầu riêng qua bốn cửa: mã vùng trồng, kiểm nghiệm, Incoterms và thư tín dụng. Mỗi cửa nêu một quy định có thật, kèm nguồn. Game kể tiếp câu chuyện qua sáu vụ.</p>
+        <span class="di"><a class="htx-link" href="container-bi-tra-ve.html" data-en="Open the explainer →">Mở bài khám phá →</a><a class="htx-link" href="lab/ho-chieu-sau-rieng.html" data-en="Durian Passport →">Hộ Chiếu Sầu Riêng →</a></span>
+      </div>
+      <div class="htx-o">
+        <span class="k" data-en="Need">Nhu cầu</span>
+        <h3 data-en="Test an idea before putting money in">Kiểm chứng ý tưởng trước khi bỏ vốn</h3>
+        <span class="cc" data-en="Start-up cases">Tình huống khởi nghiệp</span>
+        <span class="htx-the ma" data-en="Class code">Cần mã lớp</span>
+        <p data-en="Two case sets, «Test the idea» and «Go to market»: pick an option at each decision, write your reason, see the consequence and a sourced «Why?». Fictional cases, no scores, no AI.">Hai bộ «Kiểm định ý tưởng» và «Ra thị trường»: ở mỗi quyết định, chọn phương án, ghi lý do, xem hệ quả và phần «Vì sao?» có trích nguồn. Tình huống giả định, không chấm điểm, không dùng AI.</p>
+        <span class="di"><a class="htx-link" href="lab/khoi-nghiep-tinh-huong.html" data-en="Open the cases →">Mở tình huống →</a></span>
+      </div>
+      <div class="htx-o">
+        <span class="k" data-en="Need">Nhu cầu</span>
+        <h3 data-en="Take a brand into a new market">Đưa thương hiệu sang thị trường mới</h3>
+        <span class="cc" data-en="Brand Passport Mini">Hộ Chiếu Thương Hiệu Mini</span>
+        <span class="htx-the ma" data-en="Class code">Cần mã lớp</span>
+        <p data-en="A condensed version of about 30 minutes: three markets and only three decisions each quarter.">Bản rút gọn khoảng 30 phút: ba thị trường, mỗi quý chỉ ba quyết định.</p>
+        <span class="di"><a class="htx-link" href="Ho%20Chieu%20Mini.dc.html" data-en="Open the Mini version →">Mở bản Mini →</a></span>
+      </div>
+      <div class="htx-o">
+        <span class="k" data-en="Need">Nhu cầu</span>
+        <h3 data-en="Present a funding request to a bank, a fund or a jury">Trình bày xin vốn trước ngân hàng, quỹ hoặc ban giám khảo</h3>
+        <span class="cc" data-en="Funding pitch practice room">Phòng luyện pitch gọi vốn</span>
+        <span class="htx-the ma" data-en="Class code">Cần mã lớp</span>
+        <p data-en="A 7-minute clock split across five roles; the panel asks prepared questions on the PASTOR frame. No AI, no recording, works offline.">Đồng hồ 7 phút chia theo năm vai; Hội đồng đặt câu hỏi soạn sẵn theo khung PASTOR. Không dùng AI, không ghi âm, chạy ngoại tuyến.</p>
+        <span class="di"><a class="htx-link" href="lab/pitch-goi-von.html" data-en="Open the pitch room →">Mở phòng pitch →</a></span>
+      </div>
+      <div class="htx-o" id="htx-chua-co">
+        <span class="k" data-en="Need">Nhu cầu</span>
+        <h3 data-en="Electronic invoices, tax filing, registering as a company">Hóa đơn điện tử, kê khai thuế, chuyển hộ kinh doanh thành doanh nghiệp</h3>
+        <span class="cc" data-en="BizOn has nothing for this yet">BizOn chưa có nội dung này</span>
+        <span class="htx-the ko" data-en="Not covered">Chưa có</span>
+        <p data-en="These are procedures, not strategy, and BizOn's games do not teach them. In the same session, invite the tax office or a specialist unit to cover this part.">Đây là thủ tục, không phải chiến lược, và các trò chơi của BizOn không dạy phần này. Trong cùng buổi, nên mời cơ quan thuế hoặc đơn vị chuyên môn trình bày.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="htx-sec" id="buoi-tap-huan">
+    <h2 data-en="A proposed workshop of about three hours">Một buổi tập huấn đề xuất, khoảng ba giờ</h2>
+    <p class="htx-lead" data-en="This is a proposed outline that has not been run with a cooperative. Timings and games will change after the first session.">Đây là khung đề xuất, chưa chạy thử với hợp tác xã nào. Thời lượng và trò chơi sẽ được chỉnh sau buổi đầu.</p>
+    <ol class="htx-buoi">
+      <li><span class="g" data-en="0–20 min">0–20 phút</span><span><b data-en="Getting started">Làm quen</b><span class="m" data-en="Groups of three to five from the same cooperative, one phone or laptop per group. The facilitator shows how to open the site.">Chia nhóm ba đến năm người cùng hợp tác xã, mỗi nhóm một điện thoại hoặc máy tính. Người hướng dẫn chỉ cách mở trang.</span></span></li>
+      <li><span class="g" data-en="20–50 min">20–50 phút</span><span><b>Bến Phù Sa</b><span class="m" data-en="Each group plays one game, then the room talks about one question: what did you try small before you spent more?">Mỗi nhóm chơi một ván, rồi cả phòng nói về một câu hỏi: mình đã thử nhỏ điều gì trước khi bỏ thêm tiền?</span></span></li>
+      <li><span class="g" data-en="50–90 min">50–90 phút</span><span><b data-en="CVP Lab: break-even">CVP Lab: điểm hòa vốn</b><span class="m" data-en="Groups work through the break-even challenges, then compare with the price and costs of one real product of their own.">Các nhóm làm các thử thách hòa vốn, rồi đối chiếu với giá bán và chi phí của một sản phẩm thật của mình.</span></span></li>
+      <li><span class="g" data-en="90–100 min">90–100 phút</span><span><b data-en="Break">Nghỉ</b></span></li>
+      <li><span class="g" data-en="100–140 min">100–140 phút</span><span><b data-en="«The returned container»">«Container bị trả về»</b><span class="m" data-en="The whole room goes through the four gates on the projector and relates them to its own growing-area codes and traceability.">Cả phòng cùng đi qua bốn cửa trên máy chiếu và liên hệ với mã vùng trồng, truy xuất nguồn gốc của chính hợp tác xã.</span></span></li>
+      <li><span class="g" data-en="140–180 min">140–180 phút</span><span><b data-en="Pitch for funds">Trình bày xin vốn</b><span class="m" data-en="Two or three volunteer groups present a loan request or a competition entry against the 7-minute clock; the other groups act as the panel.">Hai hoặc ba nhóm xung phong trình bày một đề nghị vay vốn hoặc một dự án dự thi theo đồng hồ 7 phút; các nhóm còn lại làm Hội đồng.</span></span></li>
+    </ol>
+  </section>
+
+  <section class="htx-sec" id="gioi-han">
+    <h2 data-en="Conditions and limits">Điều kiện và giới hạn</h2>
+    <ul class="htx-ds">
+      <li data-en="Devices: a phone or computer with a browser, nothing to install. Vietnamese and English.">Thiết bị: điện thoại hoặc máy tính có trình duyệt, không cần cài đặt. Có tiếng Việt và tiếng Anh.</li>
+      <li data-en="The wording and examples were written for university students. Some terms will need the facilitator to explain them.">Câu chữ và ví dụ đang viết cho sinh viên đại học. Một số thuật ngữ cần người hướng dẫn giải thích thêm.</li>
+      <li data-en="The games are simulations for learning. They do not replace tax, legal or credit advice.">Các trò chơi là mô phỏng để học. Chúng không thay cho tư vấn thuế, pháp lý hay tín dụng.</li>
+      <li><span data-en="The evidence so far comes from university classes; there are no results with cooperatives yet. See">Bằng chứng hiện có đến từ lớp học đại học; chưa có kết quả nào với hợp tác xã. Xem</span> <a href="bang-chung.html" data-en="Classroom evidence">Bằng chứng lớp học</a>.</li>
+      <li data-en="The in-game advisor Lumina follows fixed rules and does not use AI.">Cố vấn Lumina trong game chạy theo luật cố định, không dùng AI.</li>
+      <li><span data-en="Data: the free tools need no account. If a session includes a survey, participants are asked for consent and only aggregate figures are published. See">Dữ liệu: các công cụ miễn phí không cần tài khoản. Nếu buổi học có khảo sát, người tham gia được hỏi đồng thuận và chỉ số liệu tổng hợp được công bố. Xem</span> <a href="chinh-sach.html" data-en="Licence &amp; privacy">Giấy phép &amp; quyền riêng tư</a>.</li>
+    </ul>
+  </section>
+
+  <section class="htx-sec" id="cuoc-thi">
+    <h2 data-en="Competitions and tools worth following">Cuộc thi và công cụ đáng theo dõi</h2>
+    <p class="htx-lead" data-en="These are run by the Women's Union, not by BizOn. BizOn is not affiliated with them; rules and how to take part are on the Union's official channels.">Các hoạt động dưới đây do Hội Liên hiệp Phụ nữ tổ chức, không phải của BizOn. BizOn không liên kết với các hoạt động này; thể lệ và cách tham gia xem ở kênh chính thức của Hội.</p>
+    <ul class="htx-ds">
+      <li><span data-en="The 2027 competition «Women's innovative start-ups, raising Vietnamese brands», launched by the Vietnam Women's Union on 16 October 2026 with the message «Twin transition – a new driver of economic growth». It is for projects and business models owned or co-managed by women.">Cuộc thi «Phụ nữ khởi nghiệp đổi mới sáng tạo, nâng tầm thương hiệu Việt» năm 2027, do Hội Liên hiệp Phụ nữ Việt Nam phát động ngày 16/10/2026 với thông điệp «Chuyển đổi kép – Động lực mới cho tăng trưởng kinh tế». Cuộc thi dành cho dự án, mô hình kinh doanh do phụ nữ làm chủ hoặc tham gia quản lý.</span> <a class="htx-sup" href="#nguon-3" aria-label="Nguồn 3" data-en-aria="Source 3">[3]</a></li>
+      <li id="htx-ai"><span data-en="«AI Women Start Up»: an artificial-intelligence assistant introduced with the 2027 competition to provide, answer and connect information about the competition and about support for women entrepreneurs.">«AI Women Start Up»: công cụ trí tuệ nhân tạo được giới thiệu cùng cuộc thi năm 2027 để cung cấp, giải đáp và kết nối thông tin về cuộc thi và về hỗ trợ phụ nữ khởi nghiệp.</span> <a class="htx-sup" href="#nguon-3" aria-label="Nguồn 3" data-en-aria="Source 3">[3]</a> <span data-en="At the Women's Innovative Start-up Forum of TECHFEST 2026, the initiative was mentioned under the name «AI for Women Startups».">Tại Diễn đàn Phụ nữ khởi nghiệp sáng tạo của TECHFEST quốc gia 2026, sáng kiến được nhắc với tên «AI for Women Startups».</span> <a class="htx-sup" href="#nguon-4" aria-label="Nguồn 4" data-en-aria="Source 4">[4]</a></li>
+      <li><span data-en="The 2026 Cần Thơ «Women's start-up» competition, themed «Cần Thơ women – innovative start-ups in the digital era», launched on 19 May 2026. BizOn has not found the 2027 rules yet (checked 13 December 2026).">Cuộc thi «Phụ nữ khởi nghiệp» thành phố Cần Thơ năm 2026, chủ đề «Phụ nữ Cần Thơ – Khởi nghiệp sáng tạo trong kỷ nguyên số», phát động ngày 19/5/2026. BizOn chưa tìm thấy thể lệ năm 2027 (tra ngày 13/12/2026).</span> <a class="htx-sup" href="#nguon-5" aria-label="Nguồn 5" data-en-aria="Source 5">[5]</a></li>
+    </ul>
+  </section>
+
+  <section class="htx-sec" id="nguon">
+    <h2 data-en="Sources">Nguồn</h2>
+    <ol class="htx-nguon">
+      <li id="nguon-1"><span data-en="Ministry of Science and Technology portal, «Cần Thơ strengthens resources to support women entrepreneurs», 25 May 2026.">Cổng Thông tin điện tử Bộ Khoa học và Công nghệ, «Cần Thơ tăng cường nguồn lực hỗ trợ phụ nữ khởi nghiệp», 25/05/2026.</span> <a href="https://mst.gov.vn/can-tho-tang-cuong-nguon-luc-ho-tro-phu-nu-khoi-nghiep-197260904100359274.htm" target="_blank" rel="noopener">mst.gov.vn</a></li>
+      <li id="nguon-2"><span data-en="Prime Minister's Decision No. 2415/QĐ-TTg of 31 October 2025 approving the programme to support women entrepreneurs, 2026–2035; summary by the Vietnam Women's Union.">Quyết định số 2415/QĐ-TTg ngày 31/10/2025 của Thủ tướng Chính phủ phê duyệt Đề án Hỗ trợ phụ nữ khởi nghiệp giai đoạn 2026–2035; bản tóm tắt của Hội Liên hiệp Phụ nữ Việt Nam.</span> <a href="https://chinhphu.vn/?pageid=27160&amp;docid=215756" target="_blank" rel="noopener">chinhphu.vn</a> · <a href="https://www.hoilhpn.org.vn/web/guest/tin-chi-tiet/-/chi-tiet/thu-tuong-phe-duyet-%C4%91e-an-ho-tro-phu-nu-khoi-nghiep-giai-%C4%91oan-2026-2035-694401-402.html" target="_blank" rel="noopener">hoilhpn.org.vn</a></li>
+      <li id="nguon-3"><span data-en="Doanh nghiệp &amp; Hội nhập, «Women's start-ups in 2027 aim for the twin transition and stronger Vietnamese brands», 17 October 2026.">Doanh nghiệp &amp; Hội nhập, «Phụ nữ khởi nghiệp năm 2027 hướng tới chuyển đổi kép và nâng tầm thương hiệu Việt», 17/10/2026.</span> <a href="https://doanhnghiephoinhap.vn/phu-nu-khoi-nghiep-nam-2027-huong-toi-chuyen-doi-kep-va-nang-tam-thuong-hieu-viet-151850.html" target="_blank" rel="noopener">doanhnghiephoinhap.vn</a></li>
+      <li id="nguon-4"><span data-en="Ministry of Science and Technology portal, «Unlocking potential, opening the way for women entrepreneurs», 13 December 2026.">Cổng Thông tin điện tử Bộ Khoa học và Công nghệ, «Khơi dậy tiềm năng, mở đường cho phụ nữ khởi nghiệp», 13/12/2026.</span> <a href="https://mst.gov.vn/khoi-day-tiem-nang-mo-duong-cho-phu-nu-khoi-nghiep-197261212161604819.htm" target="_blank" rel="noopener">mst.gov.vn</a></li>
+      <li id="nguon-5"><span data-en="Tạp chí Việt Đức, «Cần Thơ launches the 2026–2035 programme to support women entrepreneurs and promotes digital transformation», 19 May 2026.">Tạp chí Việt Đức, «Cần Thơ: Khởi động Đề án Hỗ trợ Phụ nữ khởi nghiệp giai đoạn 2026 – 2035 và thúc đẩy chuyển đổi số», 19/05/2026.</span> <a href="https://tapchivietduc.vn/can-tho-khoi-dong-de-an-ho-tro-phu-nu-khoi-nghiep-giai-doan-2026-2035-va-thuc-day-chuyen-doi-so-a33744.html" target="_blank" rel="noopener">tapchivietduc.vn</a></li>
+    </ol>
+  </section>
+
+  <section class="htx-cta">
+    <h2 data-en="Want to try the first session together?">Cùng thử buổi đầu tiên?</h2>
+    <p data-en="If you work at a Women's Union chapter, a cooperative alliance or a cooperative and would like to try one session, write to the team. We will agree the games, the date and what to measure together.">Nếu chị, anh đang làm ở Hội Liên hiệp Phụ nữ, Liên minh Hợp tác xã hoặc một hợp tác xã và muốn thử một buổi, hãy viết cho nhóm. Hai bên cùng chọn trò chơi, ngày tổ chức và điều cần đo.</p>
+    <div class="htx-btns">
+      <a style="background:var(--clay-gold);color:var(--clay-ink);box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),inset 0 3px 0 rgba(255,255,255,.4)" href="lien-he.html?y=hop-tac-xa" data-en="Propose a trial workshop">Đề xuất một buổi tập huấn thử</a>
+      <a class="htx-btn2" href="giai-phap.html" data-en="For institutions &amp; partners">Cho trường &amp; đối tác</a>
+    </div>
+  </section>
+</main>
+
+<script src="js/site-vnmap.js" defer></script>
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+<script src="js/tranh-dong-2d.js" defer></script>
+</body>
+</html>
