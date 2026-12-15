@@ -1,0 +1,60 @@
+/* BizOn – thuật ngữ gạch chân, chạm là hiểu (đặc tả 023). Đi cùng js/thuat-ngu.js.
+   Thuật ngữ nằm lẫn trong câu chữ của nhiều game, mỗi game có luật riêng cho «button» (viền, nền, chiều cao tối thiểu).
+   Vì thế các dòng đặt lại kiểu nút dưới đây dùng !important: thuật ngữ phải trông như chữ thường có gạch chân chấm. */
+.tn{
+  -webkit-appearance:none!important;appearance:none!important;display:inline!important;position:static!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:3px!important;background:none!important;box-shadow:none!important;
+  min-width:0!important;min-height:0!important;width:auto!important;height:auto!important;flex:none!important;
+  font:inherit!important;color:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;
+  text-align:inherit!important;white-space:inherit!important;line-height:inherit!important;vertical-align:baseline!important;
+  text-decoration:underline dotted!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important;
+  cursor:help!important;-webkit-tap-highlight-color:transparent;
+}
+.tn:hover{text-decoration-style:solid!important}
+.tn:focus-visible{outline:3px solid #fda127!important;outline-offset:2px!important}
+.tn[aria-expanded="true"]{background:rgba(253,161,39,.28)!important;text-decoration-style:solid!important}
+
+/* Ô giải thích: một tấm thẻ giấy sáng, chữ đậm màu, dùng chung cho nền sáng và nền tối (tương phản chữ/nền từ 7:1).
+   Bố cục: hàng đầu (tên + nút đóng), định nghĩa, khung ví dụ, dòng nguồn. Lề trái phải bằng nhau, chữ canh đều hai bên. */
+.tn-o{
+  position:fixed;z-index:2147482000;box-sizing:border-box;top:8px;left:8px;width:340px;max-width:calc(100vw - 16px);overflow:auto;
+  padding:0 16px 14px;border:1px solid #c9b48a;border-radius:14px;background:#fffdf7;color:#1e2a22;
+  box-shadow:0 10px 30px rgba(20,30,25,.28);font:400 14px/1.55 "Plus Jakarta Sans","Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  text-align:left;overscroll-behavior:contain;
+}
+.tn-o[hidden]{display:none}
+.tn-o:focus{outline:none}
+.tn-o:focus-visible{outline:3px solid #fda127;outline-offset:2px}
+.tn-o p,.tn-bang p{margin:0;font-size:14px;line-height:1.55;color:#1e2a22}
+.tn-o-dau{display:flex;align-items:center;gap:8px;margin:0 -10px 10px 0;padding:4px 0;border-bottom:1px solid #e6d9bb}
+.tn-o .tn-o-ten{flex:1;min-width:0;font-size:15px;font-weight:800;line-height:1.35;color:#0b3d3a;text-wrap:balance}
+.tn-o-dong{
+  flex:none;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:12px;background:transparent;
+  color:#1e2a22;font:700 22px/1 system-ui,sans-serif;cursor:pointer;
+}
+.tn-o-dong:hover{background:#f4ecd9}
+.tn-o-dn,.tn-o-vd span{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+.tn-o .tn-o-vd,.tn-bang .tn-o-vd{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f4ecd9}
+.tn-o-vd b,.tn-o-nguon span{display:block;margin-bottom:2px;font-size:12px;font-weight:800;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;color:#44544c}
+.tn-o-vd span{display:block}
+.tn-o .tn-o-nguon,.tn-bang .tn-o-nguon{margin-top:10px;padding-top:8px;border-top:1px solid #e6d9bb;font-size:12.5px;line-height:1.5;color:#44544c;overflow-wrap:anywhere}
+.tn-o-nguon a{color:#005a78;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.tn-o-dong:focus-visible,.tn-o a:focus-visible{outline:3px solid #fda127;outline-offset:1px}
+
+/* Bảng thuật ngữ (mở bằng data-tn-bang): hộp thoại giữa màn hình, mỗi thuật ngữ một dòng gấp mở. */
+.tn-bang{position:fixed;inset:0;z-index:2147482100;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(20,32,24,.6)}
+.tn-bang[hidden]{display:none}
+.tn-bang-hop{box-sizing:border-box;width:100%;max-width:560px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid #c9b48a;border-radius:16px;
+  background:#fffdf7;color:#1e2a22;box-shadow:0 14px 40px rgba(20,30,25,.35);font:400 14px/1.5 "Plus Jakarta Sans","Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.tn-bang-hop:focus{outline:none}
+.tn-bang-dau{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border-bottom:1px solid #e6d9bb}
+.tn-bang-dau h2{flex:1;min-width:0;margin:0;font-size:16px;font-weight:800;line-height:1.3;color:#0b3d3a}
+.tn-bang-dong{flex:none;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:12px;background:transparent;color:#1e2a22;font:700 22px/1 system-ui,sans-serif;cursor:pointer}
+.tn-bang-dong:hover{background:#f4ecd9}
+.tn-bang-ds{overflow:auto;padding:4px 16px 14px;overscroll-behavior:contain}
+.tn-bang .tn-bang-chu{margin:8px 0 4px;font-size:13px;color:#44544c}
+.tn-bang details{border-bottom:1px solid #eee3c8}
+.tn-bang details[open]{padding-bottom:14px}
+.tn-bang summary{padding:12px 0;font-size:14px;font-weight:700;line-height:1.45;color:#0b3d3a;cursor:pointer}
+.tn-bang-dong:focus-visible,.tn-bang summary:focus-visible,.tn-bang a:focus-visible{outline:3px solid #fda127;outline-offset:1px}
+@media print{.tn-bang{display:none!important}.tn-o{display:none!important}.tn{text-decoration:none!important}}

@@ -20,6 +20,7 @@
 <title>Hộ Chiếu Sầu Riêng · Bản lớp học</title>
 <link rel="icon" href="../assets/brand/bizon-favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="../css/thuat-ngu.css">
 <meta name="theme-color" content="#FBF4E8">
 <meta name="description" content="Hộ Chiếu Sầu Riêng – bản lớp học: đội 5 vai (CEO, CMO, COO, CFO, SEC) điều hành chuỗi xuất khẩu sầu riêng Việt Nam qua 6 vụ, cạnh tranh với 3 đối thủ ảo, mô phỏng «Nếu – Thì», hỏi Lumina, phiếu quyết định, nhật ký SEC và nhật ký sự kiện cho nghiên cứu.">
 <style>
@@ -268,7 +269,7 @@ footer{color:var(--faint)}
 </div></div>
 <div id="rulesModal" class="rules-modal" hidden><div class="rules-box" role="dialog" aria-labelledby="rulesTitle"><div class="rules-head"><b id="rulesTitle"></b><button class="tbtn" id="rulesClose" type="button" aria-label="Đóng">×</button></div><div id="rulesBody" class="rules-body"></div></div></div>
 
-<main class="wrap" id="app"></main>
+<main class="wrap" id="app" data-tn-quet></main>
 <audio id="bgm" src="../assets/audio/huong-ngot-phu-sa-v2.mp3" preload="none" loop></audio>
 <script>
   // Hai bài nền của trang chơi: «Hương Ngọt Phù Sa» (tiếng Việt) và «Durian Passport» (tiếng Anh)
@@ -292,6 +293,9 @@ footer{color:var(--faint)}
 <script src="../js/durian-voice.js"></script>
 <script src="../js/backend-config.js"></script>
 <script src="../js/official-cert.js"></script>
+<!-- Thuật ngữ gạch chân, chạm là hiểu (đặc tả 023): bảng dùng chung + thành phần chạm mở -->
+<script src="../js/thuat-ngu-data.js"></script>
+<script src="../js/thuat-ngu.js"></script>
 <script>
 (function () {
   'use strict';
@@ -459,16 +463,8 @@ footer{color:var(--faint)}
           <li>${L('Chọn nhân vật đại diện (mục 1b)', 'Pick your avatar (section 1b)')}</li>
           <li>${L('Chọn doanh nghiệp của đội (mục 2a)', 'Choose your team\'s firm (section 2a)')}</li></ol>
         <p class="small muted" style="margin-top:8px">⚡ ${L('Mới chơi lần đầu? Thử', 'New here? Try the')} <a href="ho-chieu-sau-rieng-v2.html">${L('bản gọn', 'lean version')}</a>${L(': mỗi vụ một thẻ ba bước, cùng engine, cùng đối thủ và cùng ván lưu với bản này.', ': one three-step card per season, same engine, rivals and saved game as this edition.')}</p>
-        <details class="gv" style="margin-top:10px"><summary>${L('📖 Từ điển nhanh: các từ chuyên môn hay gặp', '📖 Quick glossary: common trade terms')}</summary>
-          <dl class="glossary small">
-            <dt>${L('Chính ngạch', 'Official trade (chính ngạch)')}</dt><dd>${L('Xuất khẩu qua cửa khẩu có đăng ký, đủ giấy tờ hải quan/kiểm dịch – con đường chính thức, ổn định hơn.', 'Exporting through a registered border gate with full customs/quarantine paperwork – the formal, more stable route.')}</dd>
-            <dt>${L('Tiểu ngạch', 'Informal/border trade (tiểu ngạch)')}</dt><dd>${L('Trao đổi hàng hóa biên mậu quy mô nhỏ, thủ tục đơn giản hơn nhưng rủi ro bị ách/chặn cao hơn.', 'Small-scale cross-border trade with simpler procedures but a higher risk of being held or blocked.')}</dd>
-            <dt>GACC</dt><dd>${L('Tổng cục Hải quan Trung Quốc (General Administration of Customs China) – cơ quan cấp và quản lý mã số vùng trồng/cơ sở đóng gói cho hàng nhập khẩu vào Trung Quốc.', 'China\'s General Administration of Customs – issues and manages growing-area/packing-facility codes for goods entering China.')}</dd>
-            <dt>${L('Mã số vùng trồng', 'Growing-area code')}</dt><dd>${L('Mã định danh một vùng trồng cụ thể đã được GACC phê duyệt, dùng để truy xuất nguồn gốc lô hàng.', 'An identifier for a specific growing area approved by GACC, used to trace a shipment\'s origin.')}</dd>
-            <dt>${L('Mã cơ sở đóng gói', 'Packing-facility code')}</dt><dd>${L('Mã định danh nhà máy/cơ sở đóng gói đã được phê duyệt, bắt buộc phải có cùng với mã vùng trồng để xuất chính ngạch.', 'An identifier for an approved packing facility, required together with the growing-area code for official-channel export.')}</dd>
-            <dt>Phytosanitary Certificate</dt><dd>${L('Giấy chứng nhận kiểm dịch thực vật – xác nhận lô hàng không mang sâu bệnh, do cơ quan kiểm dịch Việt Nam cấp trước khi xuất.', 'A phytosanitary certificate confirming the shipment is pest-free, issued by Vietnam\'s plant-quarantine authority before export.')}</dd>
-            <dt>MRL</dt><dd>${L('Maximum Residue Limit – ngưỡng dư lượng tối đa cho phép (thuốc BVTV, kim loại nặng...) trong nông sản.', 'Maximum Residue Limit – the allowed ceiling for pesticide/heavy-metal residue etc. in produce.')}</dd>
-          </dl></details></div>
+        <details class="gv" style="margin-top:10px"${window.BizOnThuatNguUI && BizOnThuatNguUI.san ? '' : ' hidden'}><summary>${L('📖 Từ điển nhanh: các từ chuyên môn hay gặp', '📖 Quick glossary: common trade terms')}</summary>
+          <dl class="glossary small" data-tn-khong>${window.BizOnThuatNguUI && BizOnThuatNguUI.san ? BizOnThuatNguUI.dl(BizOnThuatNgu.tuDienNhanh, LANG) : ''}</dl></details></div>
 
       <div class="card"><h2>${L('📘 Cách chơi 6 vụ', '📘 How to play the 6 seasons')}</h2>
         <p class="small muted">${L('Vòng chơi, năm quyết định theo vai, đầu tư gì mở kênh gì, đối thủ và cờ, cách tính điểm. Mọi con số lấy thẳng từ engine; trong lúc chơi bấm «📘 Cách chơi» trên thanh đầu trang để xem lại.', 'The round, five role decisions, what unlocks what, rivals and flags, scoring. Every number comes straight from the engine; during play, tap «📘 How to play» in the top bar to reread it.')}</p>
