@@ -21,6 +21,7 @@
 <link rel="icon" href="../assets/brand/bizon-favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/bizon-clay-fonts.css">
 <link rel="stylesheet" href="../css/thuat-ngu.css">
+<link rel="stylesheet" href="../css/tang-giam.css">
 <meta name="theme-color" content="#FBF4E8">
 <meta name="description" content="Hộ Chiếu Sầu Riêng – bản lớp học: đội 5 vai (CEO, CMO, COO, CFO, SEC) điều hành chuỗi xuất khẩu sầu riêng Việt Nam qua 6 vụ, cạnh tranh với 3 đối thủ ảo, mô phỏng «Nếu – Thì», hỏi Lumina, phiếu quyết định, nhật ký SEC và nhật ký sự kiện cho nghiên cứu.">
 <style>
@@ -321,6 +322,7 @@ footer{color:var(--faint)}
   const nf = (x, d) => (Number.isFinite(x) ? x : 0).toLocaleString(LANG === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 });
   const pct = x => nf(x * 100) + '%';
   const money = x => nf(x, 2) + ' ' + L('tỷ', 'bn');
+  const TGF = { money: x => money(x), nf: (x, d) => nf(x, d), esc: x => esc(x) };   // đặc tả 023: định dạng cho bảng «Vụ này thay đổi gì»
   const fact = k => { const f = D.facts[k]; return f ? `${nm(f)} <span class="src">[${f.src}]</span>` : ''; };
   const seasonLabel = s => s.label.replace(/chính vụ|nghịch vụ/, m => L(m, m === 'chính vụ' ? 'main season' : 'off-season'));
   const CH_IDS = D.channels.map(c => c.id);
@@ -750,6 +752,7 @@ footer{color:var(--faint)}
           ${APP.timerMin ? `<span class="spacer"></span><span class="small muted">${L('Còn lại', 'Time left')}</span><span class="timer" id="timer"></span>` : ''}</div>
         ${n === 3 || n === 4 ? `<p class="hint" style="margin-top:6px">🔄 ${L('Gợi ý: luân chuyển vai ở vụ 3 hoặc 4 để mỗi bạn trải nghiệm một chức năng khác.', 'Tip: rotate roles in season 3 or 4 so everyone experiences another function.')}</p>` : ''}
       </section>
+      ${DurianCore.theViSao(APP, D, n - 1, L, TGF)}
 
       <details class="refcard" id="rivalCards" ${n === 1 ? 'open' : ''}><summary><h2>${L('👥 Ba đối thủ ảo của ván này', '👥 The three virtual rivals in this game')}</h2><span class="tag">${L('kịch bản cố định · mốc so sánh', 'fixed scripts · benchmark')}</span><span class="chev">▸</span></summary>
         <div class="body"><div class="rvs7 rvs3">${RIVALS.map(r => DurianCore.rivalCard(D, rivalInfo(r.id), L)).map(c => `<div class="rv"><img src="${IMG(c.img)}" alt="CEO ${esc(c.ceo)}" loading="lazy"><b>${esc(c.name)} ${c.flag}</b><span class="hint ctr">CEO ${esc(c.ceo)} · ${esc(c.hub)}</span><span class="hint ctr"><span class="tag">${esc(c.group)}</span></span><span class="hint ln">${esc(c.style)}</span><span class="hint ln"><b>${L('Kế hoạch 6 vụ', '6-season plan')}:</b> ${esc(c.planText)}</span><span class="hint ln"><b>${L('Chia kênh', 'Channel split')}:</b> ${esc(c.alloc)}</span><span class="hint ln">${esc(c.linked)}</span></div>`).join('')}</div>
@@ -996,6 +999,7 @@ footer{color:var(--faint)}
           <p class="hint">${L('Giá vựa thực tế', 'Actual depot price')} ${nf(r.depot)} ${L('nghìn đ/kg', 'VND k/kg')}${r.blockedCN ? ' · ' + L('lô chính ngạch bị chặn', 'official lot blocked') : ''}.</p></div>
       </div>
 
+      ${(() => { const b = DurianCore.bangTangGiam((APP.tangGiam || {})[n], n, L, TGF); return b ? `<div class="card"><h2>${L('Vụ này thay đổi gì', 'What this season changed')}</h2>${b}<p class="hint">${L('Lời giải thích «vì sao» hiện ở đầu vụ sau, khi đội đã lưu nhật ký.', 'The “why” appears at the start of the next season, once the team has saved its journal.')}</p></div>` : ''; })()}
       <div class="card sheet"><h2 class="j-head">${L('Nhật ký SEC', 'SEC journal')}<img class="j-dragon" src="../assets/dragon/reflect-journal-cut-v3.webp" alt="${L('Rồng ghi nhật ký phản tư', 'The dragon writing a reflection journal')}" width="75" height="92"></h2>
         <label class="ctl req">${L('Nguyên nhân chính của sai lệch', 'Main cause of the gap')}</label>
         <div class="radios">${Object.entries(CAUSES())
@@ -1169,6 +1173,7 @@ footer{color:var(--faint)}
         <h1>${L('Báo cáo sau 6 vụ', 'Report after 6 seasons')}</h1>${flagsHTML(0)}
         <p class="lead">${L(`Đội cắm ${flagsWon}/6 cờ. Sai lệch bình quân giữa dự báo và lợi nhuận thực tế: ${money(mae)} mỗi vụ.`, `Your team planted ${flagsWon}/6 flags. Mean absolute gap between forecast and actual profit: ${money(mae)} per season.`)}</p></div>
         <div class="hero-cast"><img src="${flagsWon >= 3 ? '../assets/dragon/durian-deal-cut-v3.webp' : IMG('lumina-ao-dai-thumbsup.webp')}" alt="${flagsWon >= 3 ? L('Rồng bắt tay đối tác, chốt hợp đồng sầu riêng', 'The dragon shaking hands on a durian deal') : 'Lumina'}"></div></div></section>
+      ${DurianCore.theViSao(APP, D, g.history.length, L, TGF)}
       <div class="grid2">
         <div class="card"><div class="kpis" style="grid-template-columns:1fr 1fr">
           <div class="kpi"><small>${L('Điểm tổng trong game', 'In-game total')}</small><b class="num">${nf(S.total)}/100</b></div>

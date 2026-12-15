@@ -26,6 +26,7 @@ const DP2 = (() => {
   const nf = (x, d) => (Number.isFinite(x) ? x : 0).toLocaleString(lang() === 'en' ? 'en-US' : 'vi-VN', { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 });
   const pct = x => nf(x * 100) + '%';
   const money = x => nf(x, 2) + T(' tỷ', ' bn');
+  const TGF = { money: x => money(x), nf: (x, d) => nf(x, d), esc: x => esc(x) };   // đặc tả 023: định dạng cho bảng «Vụ này thay đổi gì»
   const sgnMoney = x => (x > 0 ? '+' : '') + money(x);
   const IMG = p => '../assets/character/' + p;
   const CH_IDS = D.channels.map(c => c.id);
@@ -210,7 +211,7 @@ const DP2 = (() => {
     const coded = codedShare(), warnCN = ok.includes('CN') && (nz.CN || 0) > coded + 1e-9;
     const goals = C.goals(T), complete = C.sheetComplete(sh);
     const nd = NEED();
-    return `<section class="bn2-card" aria-labelledby="dp2-dec-h">
+    return `${C.theViSao(APP, D, n - 1, T, TGF)}<section class="bn2-card" aria-labelledby="dp2-dec-h">
       <p class="bn2-eyebrow">${T('Vụ', 'Season')} ${n}/${D.seasons.length} · ${esc(seasonLabel(s))}</p>
       <h2 id="dp2-dec-h" style="font-size:22px;margin-top:4px">${esc(nm(s))}</h2>
       <div class="dp2-ms">${esc(lang() === 'en' ? s.textEn : s.textVi)}<br><span class="src">${fact(s.anchor)}</span></div>
@@ -274,6 +275,7 @@ const DP2 = (() => {
       <div class="bn2-flag ${fl.win ? 'win' : 'lose'}" id="dp2-res-h">${fl.win ? '🟩 ' + T('Đội cắm cờ vụ này!', 'Your team plants the flag!') : '🟥 ' + T('Đối thủ giữ cờ vụ này', 'A rival takes this season\'s flag')}</div>
       <p class="bn2-small bn2-muted" style="margin:6px 0 0">${cf.win ? '🏁 ' : ''}${T('Lũy kế sau vụ', 'Cumulative after season')} ${n}: ${T('hạng', 'rank')} ${cf.rank}/${cf.of} · ${money(cf.team)}</p>
       <div class="dp2-kpis"><div><span>${T('Doanh thu', 'Revenue')}</span><b>${money(r.revenue)}</b></div><div><span>${T('Mua hàng / giá thành', 'Purchases / farm cost')}</span><b>${money(r.purchase)}</b></div><div><span>${T('Hao hụt', 'Losses')}</span><b>${pct(r.loss)}</b></div><div><span>${T('Lợi nhuận vụ', 'Season profit')}</span><b class="${r.profit >= 0 ? 'pos' : 'neg'}">${sgnMoney(r.profit)}</b></div></div>
+      ${(() => { const b = C.bangTangGiam((APP.tangGiam || {})[n], n, T, TGF); return b ? `<h3 style="font-size:17px;margin:16px 0 2px">${T('Vụ này thay đổi gì', 'What this season changed')}</h3>${b}` : ''; })()}
       <table class="bp2-table" style="margin-top:10px"><thead><tr><th>${T('Kênh', 'Channel')}</th><th>${T('Tấn', 'Tonnes')}</th><th>${T('Giá', 'Price')}</th><th>${T('Doanh thu', 'Revenue')}</th><th>${T('Tình trạng', 'Status')}</th></tr></thead><tbody>
         ${r.byChannel.filter(c => c.qty > 0.5).map(c => { const ch = D.channels.find(x => x.id === c.id); return `<tr><td>${ch.emoji} ${esc(nm(ch))}</td><td>${nf(c.qty)}</td><td>${nf(c.price)}</td><td>${money(c.revenue)}</td><td class="${c.status === 'ok' ? 'pos' : 'neg'}">${ST[c.status] || esc(c.status)}</td></tr>`; }).join('')}</tbody></table>
       ${r.audit ? `<div class="bp2-note">${AUDIT[r.audit] || ''}</div>` : ''}${(r.notes || []).map(x => NOTES[x] ? `<div class="bp2-note">${NOTES[x]}</div>` : '').join('')}
@@ -299,7 +301,7 @@ const DP2 = (() => {
     const part = { profit: T('Lợi nhuận', 'Profit'), reputation: T('Uy tín', 'Reputation'), capability: T('Năng lực', 'Capability'), adaptation: T('Ứng phó biến cố', 'Shock response'), sustainability: T('Bền vững', 'Sustainability') };
     const rv = id => D.rivals.find(x => x.id === id);
     const board = [{ name: APP.team || T('Đội của bạn', 'Your team'), me: true, S }].concat(RIVALS.map(x => ({ name: nm(rv(x.id)) + ' ' + (rv(x.id).flag || ''), img: IMG(rv(x.id).img), S: E.summary(D, x.state) }))).sort((a, b) => b.S.total - a.S.total);
-    return `<section class="bn2-card" style="text-align:center"><p class="bn2-eyebrow">${T('Hết 6 vụ', 'Six seasons are over')}</p>
+    return `${C.theViSao(APP, D, G.history.length, T, TGF)}<section class="bn2-card" style="text-align:center"><p class="bn2-eyebrow">${T('Hết 6 vụ', 'Six seasons are over')}</p>
       <h1 style="font-size:30px;margin:6px 0">${esc(APP.team || T('Đội của bạn', 'Your team'))} · ${nf(S.total)}/100</h1>
       <p class="bn2-muted" style="margin:6px 0 0">${T(`Đội cắm ${won}/${D.seasons.length} cờ vụ. Tổng lợi nhuận ${money(S.profit)} (mốc của vai: ${money(S.bench)}).`, `Your team planted ${won}/${D.seasons.length} season flags. Total profit ${money(S.profit)} (role benchmark: ${money(S.bench)}).`)}</p>
       <div class="dp2-score" style="text-align:left">${Object.keys(D.scoreWeights).map(k => `<div class="row"><span>${part[k]} (${D.scoreWeights[k]}%)</span><div class="bar"><i style="width:${Math.max(0, Math.min(100, S.parts[k]))}%"></i></div><b>${nf(S.parts[k])}</b></div>`).join('')}</div>

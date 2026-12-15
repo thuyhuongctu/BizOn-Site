@@ -212,13 +212,23 @@ export function khoiDong(stage) {
       hop3.setFromObject(noi[id].g); const c = [];
       for (const x of [hop3.min.x, hop3.max.x]) for (const y of [hop3.min.y, hop3.max.y]) for (const z of [hop3.min.z, hop3.max.z]) c.push(new THREE.Vector3(x, y, z));
       const xs = c.map(v => v.x), ys = c.map(v => -v.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-      for (let i = 1; i < 12; i++) for (let j = 1; j < 12; j++) {
-        const x = x0 + (x1 - x0) * i / 12, y = y0 + (y1 - y0) * j / 12, e = mo(x, y);
-        if (e && e.tagName !== 'IMG' && !(e.closest && e.closest('a')) && nhinTai(x, y) === id) return { x, y };
+      // lưới 24 × 24 trên khung bao; chọn ô trúng có nhiều ô trúng quanh nó nhất (sâu trong mô hình, xa mép):
+      // điểm sát mép dễ bị nhân vật che hoặc trượt khỏi mô hình khi sa bàn và lớp ảnh dịch theo chuột
+      const N = 24, o = [];
+      for (let i = 0; i < N; i++) { o.push([]); for (let j = 0; j < N; j++) {
+        const x = x0 + (x1 - x0) * (i + .5) / N, y = y0 + (y1 - y0) * (j + .5) / N, e = mo(x, y);
+        o[i].push(e && e.tagName !== 'IMG' && !(e.closest && e.closest('a')) && nhinTai(x, y) === id ? { x, y } : null);
+      } }
+      let tot = null, diemTot = -1;
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+        if (!o[i][j]) continue; let d = 0;
+        for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) if (o[i + a] && o[i + a][j + b]) d++;
+        if (d > diemTot) { diemTot = d; tot = o[i][j]; }
       }
-      return null;
+      return tot;
     }
 
+    let tNghieng = 0;
     function ve(t, dt) {
       for (const id in noi) {
         const n = noi[id], len = chon === id ? 1 : 0;
@@ -233,7 +243,10 @@ export function khoiDong(stage) {
       const nang = (Math.sin(t * .9) + 1) / 2; moc.position.z = -(.25 + nang * .9) * S; dayCau.scale.z = (.25 + nang * .9) * S; dayCau.position.z = (.25 + nang * .9) * S / 2;
       sunEl.style.translate = lechCau.toFixed(2) + 'px 0';   // mặt trống đồng dịch nhẹ theo chuột
       const a = lap.geometry.attributes.position; ls.forEach((l, i) => { l[0] = (l[0] + dt * .05) % 1; const p = song.getPointAt(l[0]); a.setXYZ(i, p.x + l[1] * S * .6, p.y + l[1] * S * .3, 2); }); a.needsUpdate = true;
-      ban.rotation.z += ((px * .12) - ban.rotation.z) * .04;
+      // nghiêng theo chuột tính theo thời gian thật, không theo số khung: máy vẽ 13 khung/giây hay 60 khung/giây đều nghiêng xong trong
+      // khoảng một giây (trước đây 4 % mỗi khung, máy chậm phải vài giây mới tới, mô hình trượt khỏi con trỏ khi đang rê)
+      const dtN = tNghieng ? Math.min(.5, Math.max(0, t - tNghieng)) : dt; tNghieng = t;
+      ban.rotation.z += ((px * .12) - ban.rotation.z) * (1 - Math.pow(.96, dtN * 60));
       renderer.render(scene, cam);
     }
     let lechCau = 0;

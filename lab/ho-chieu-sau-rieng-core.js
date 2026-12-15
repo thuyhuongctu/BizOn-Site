@@ -153,6 +153,8 @@
     APP.game = E.playSeason(D, APP.game, dec);
     const r = APP.game.history[APP.game.history.length - 1];
     APP.flags[n - 1] = E.flagFor(RIVALS, r);
+    // Đặc tả 023: chụp trạng thái trước và sau vụ để vẽ bảng «Vụ này thay đổi gì» (ván lưu cũ không có thì bảng ẩn)
+    APP.tangGiam = APP.tangGiam || {}; APP.tangGiam[n] = { truoc: chup(E, before), sau: chup(E, APP.game) };
     logEv(APP, D, 'COMMIT', '', JSON.stringify(dec), true);
     // giữ phương án làm điểm xuất phát vụ sau
     // Chế độ «3 lô» (đặc tả 014): giữ nguyên 3 lô sang vụ sau, không rải sẵn % cho kênh vừa mở (cửa mới chỉ hiện ra để đội tự gửi)
@@ -268,6 +270,104 @@
     return { n, win: !best || team >= best.p, rank, of: rv.length + 1, team, best: best ? best.p : null, bestId: best ? best.id : null };
   }
 
+  // ===== Đặc tả 023, câu chuyện 2: «Vụ này thay đổi gì» =====
+  // Bảng tăng giảm lấy số engine đã tính (trạng thái trước và sau vụ), không tính lại bằng công thức riêng.
+  // «Vì sao» liệt kê những việc đã xảy ra trong vụ (đọc từ dòng lịch sử của engine) và chiều mà mỗi việc kéo chỉ số
+  // theo luật trong ho-chieu-sau-rieng-engine.js; không nêu số điểm để khỏi lệch khi đổi tham số.
+  const CHI_SO = ['cash', 'rep', 'adapt', 'sus', 'cap'];
+  function chup(E, st) {
+    if (!st) return null;
+    return { cash: st.cash, rep: st.rep, adapt: st.adapt, sus: st.sus, cap: E.capability(st.assets || {}) };
+  }
+  function tenChiSo(L) {
+    return { cash: L('Tiền mặt', 'Cash'), rep: L('Uy tín', 'Reputation'), adapt: L('Thích ứng', 'Adaptation'), sus: L('Bền vững', 'Sustainability'), cap: L('Năng lực', 'Capability') };
+  }
+  // tg: { truoc, sau } do chup tạo. Trả về [{ id, ten, truoc, sau, doi, kieu: 'tien' | 'diem', khongDoi }]; thiếu số thì bỏ dòng.
+  function tangGiam(tg, L) {
+    if (!tg || !tg.truoc || !tg.sau) return [];
+    const ten = tenChiSo(L);
+    return CHI_SO.filter(k => Number.isFinite(tg.truoc[k]) && Number.isFinite(tg.sau[k])).map(k => {
+      const doi = tg.sau[k] - tg.truoc[k], kieu = k === 'cash' ? 'tien' : 'diem';
+      return { id: k, ten: ten[k], truoc: tg.truoc[k], sau: tg.sau[k], doi, kieu, khongDoi: Math.abs(doi) < (kieu === 'tien' ? 0.005 : 0.05) };
+    });
+  }
+  // r: dòng lịch sử của vụ (state.history[n - 1]); L(vi, en); M(x) định dạng tiền như trang.
+  // Trả về [{ text, anh: [{ id, huong: 1 | -1 }] }] theo thứ tự: tiền mặt, biến cố, kênh bán, đầu tư, vùng trồng.
+  function viSao(D, r, L, M) {
+    if (!r) return [];
+    const nm = o => (o ? L(o.vi, o.en) : ''), out = [], dec = r.decision || {};
+    const qty = id => ((r.byChannel || []).find(c => c.id === id) || {}).qty || 0;
+    const notes = r.notes || [], X = !!r.expected;
+    const len = (id, h) => ({ id, huong: h });
+    // tiền mặt = tiền đầu vụ + lợi nhuận vụ
+    const tru = [[r.purchase, L('mua hàng', 'purchases')], [r.logistics, L('vận chuyển, đóng gói', 'logistics')], [r.priorityCost, L('đầu tư', 'investment')],
+      [r.intelCost, L('mua tin', 'intel')], [r.finance, L('lãi vay', 'interest')]].filter(x => x[0] > 0.005).map(x => x[1] + ' ' + M(x[0]));
+    out.push({ text: L('Lợi nhuận vụ ', 'Season profit ') + M(r.profit) + ': ' + L('doanh thu ', 'revenue ') + M(r.revenue) + (tru.length ? L(' trừ ', ' minus ') + tru.join(', ') : '') +
+      (Math.abs(r.eventCash || 0) > 0.005 ? L('; biến cố ', '; event ') + ((r.eventCash > 0 ? '+' : '') + M(r.eventCash)) : '') + '.', anh: [len('cash', r.profit >= 0 ? 1 : -1)] });
+    // biến cố đầu vụ và phương án đội chọn
+    const ev = r.eventId ? (D.events || []).find(e => e.id === r.eventId) : null, opt = ev && r.option != null ? ev.options[r.option] : null;
+    if (ev && opt) {
+      const eff = opt.eff || {}, anh = ['rep', 'adapt', 'sus'].filter(k => eff[k]).map(k => len(k, eff[k] > 0 ? 1 : -1));
+      out.push({ text: L('Biến cố: ', 'Event: ') + nm(ev) + L('; đội chọn: ', '; the team chose: ') + nm(opt) + '.', anh });
+    }
+    // chính ngạch, kiểm tra của Hải quan Trung Quốc
+    if (r.audit === 'pass') out.push({ text: L('Đạt kiểm tra của Hải quan Trung Quốc.', 'Passed the China Customs audit.'), anh: [len('rep', 1)] });
+    if (r.audit === 'fail') out.push({ text: L('Không đạt kiểm tra của Hải quan Trung Quốc: chưa đủ mã vùng trồng, mã đóng gói, kiểm nghiệm hoặc truy xuất.', 'Failed the China Customs audit: growing-area code, packing code, testing or traceability missing.'), anh: [len('rep', -1)] });
+    if (r.blockedCN) out.push({ text: L('Lô chính ngạch bị chặn, mã tạm dừng vụ sau.', 'An official lot was blocked; codes suspended next season.'), anh: [len('rep', -1)] });
+    else if (notes.includes('suspended')) out.push({ text: L('Mã chính ngạch bị tạm dừng vụ sau.', 'Official-trade codes suspended next season.'), anh: [] });
+    else if (!X && qty('CN') > 0 && r.audit !== 'fail') out.push({ text: L('Hàng đi chính ngạch trót lọt.', 'Official exports cleared.'), anh: [len('rep', 1)] });
+    if (notes.includes('fraud_exposed')) out.push({ text: L('Dán nhãn Thái bị phát hiện.', 'The Thai relabelling was exposed.'), anh: [len('rep', -1), len('sus', -1)] });
+    else if (notes.includes('fraud_hidden')) out.push({ text: L('Dán nhãn Thái chưa bị phát hiện nhưng vẫn là gian lận.', 'The Thai relabelling was not exposed, but it is still fraud.'), anh: [len('sus', -1)] });
+    else if (notes.includes('fraud_risk')) out.push({ text: L('Dán nhãn Thái (tính theo kỳ vọng bị phát hiện).', 'Thai relabelling (counted at its expected chance of exposure).'), anh: [len('rep', -1), len('sus', -1)] });
+    // kênh xuất khẩu khác
+    if (r.jpDestroyed) out.push({ text: L('Lô hàng Nhật Bản bị tiêu hủy.', 'The Japan shipment was destroyed.'), anh: [len('rep', -1)] });
+    else if (!X && qty('JP') > 0) out.push({ text: L('Có hàng sang Nhật Bản.', 'Shipped to Japan.'), anh: [len('rep', 1)] });
+    if (qty('TW') > 0) out.push({ text: L('Có hàng sang Đài Loan.', 'Shipped to Taiwan.'), anh: [len('rep', 1)] });
+    const soKenh = (r.byChannel || []).filter(c => c.qty > 0.5 && c.id !== 'DOM').length;
+    if (soKenh >= 3) out.push({ text: L('Bán qua ', 'Sold through ') + soKenh + L(' kênh xuất khẩu.', ' export channels.'), anh: [len('adapt', 1)] });
+    if (notes.includes('over_credit')) out.push({ text: L('Nợ vượt hạn mức tín dụng.', 'Debt went over the credit limit.'), anh: [len('rep', -1)] });
+    // ưu tiên đầu tư
+    const pr = dec.priority, P = (D.priorities || []).find(p => p.id === pr);
+    if (P && pr !== 'finance' && (r.priorityCost || 0) > 0) out.push({ text: L('Đầu tư «', 'Invested in “') + nm(P) + L('»', '”') + (['area', 'pack', 'freezer'].includes(pr) ? L(', có hiệu lực từ vụ sau.', ', effective from next season.') : '.'), anh: [len('cap', 1)] });
+    else if (pr === 'finance') out.push({ text: L('Ưu tiên «Củng cố tài chính»: lãi vay vụ này giảm một nửa.', 'Priority “Strengthen finances”: interest halved this season.'), anh: [] });
+    // vùng trồng
+    if ((dec.linked || 0) >= 0.5) out.push({ text: L('Liên kết vùng trồng từ 50 % sản lượng trở lên.', 'Linked growing areas supply 50% or more.'), anh: [len('sus', 1)] });
+    if (dec.induce) out.push({ text: L('Xử lý ra hoa nghịch vụ.', 'Off-season flowering was induced.'), anh: [len('sus', -1)] });
+    return out;
+  }
+
+  // Vẽ bảng và danh sách «vì sao» (dùng chung bản 2D và bản gọn để hai bản ra cùng chữ, cùng số).
+  // F = { money(x), nf(x, d), esc(s) } của trang. Ván lưu cũ không có ảnh chụp → chuỗi rỗng.
+  function bangTangGiam(tg, n, L, F) {
+    const rows = tangGiam(tg, L); if (!rows.length) return '';
+    const so = x => F.nf(x, Math.abs(x - Math.round(x)) < 0.05 ? 0 : 1);
+    const gt = (r, x) => (r.kieu === 'tien' ? F.money(x) : so(x));
+    const doi = r => {
+      if (r.khongDoi) return '<span class="tg-0">' + L('không đổi', 'no change') + '</span>';
+      const v = r.kieu === 'tien' ? F.money(Math.abs(r.doi)) : so(Math.abs(r.doi));
+      return r.doi > 0 ? '<span class="tg-tang">▲ +' + v + '</span>' : '<span class="tg-giam">▼ −' + v + '</span>';
+    };
+    return '<table class="tg-bang"><caption>' + (n === 1 ? L('Vụ 1 so với đầu ván', 'Season 1 compared with the start of the game') : L('Vụ ', 'Season ') + n + L(' so với đầu vụ', ' compared with the start of the season')) + '</caption>' +
+      '<thead><tr><th scope="col">' + L('Chỉ số', 'Indicator') + '</th><th scope="col">' + (n === 1 ? L('Đầu ván', 'Start of game') : L('Đầu vụ', 'Start')) + '</th><th scope="col">' + L('Cuối vụ', 'End') + '</th><th scope="col">' + L('Thay đổi', 'Change') + '</th></tr></thead><tbody>' +
+      rows.map(r => '<tr data-id="' + r.id + '" data-truoc="' + r.truoc + '" data-sau="' + r.sau + '"><th scope="row">' + F.esc(r.ten) + '</th><td>' + gt(r, r.truoc) + '</td><td>' + gt(r, r.sau) + '</td><td>' + doi(r) + '</td></tr>').join('') +
+      '</tbody></table>';
+  }
+  function dsViSao(D, r, L, F) {
+    const ten = tenChiSo(L), ly = viSao(D, r, L, F.money); if (!ly.length) return '';
+    return '<ul>' + ly.map(x => '<li>' + F.esc(x.text) + ((x.anh || []).length ? ' <span class="tg-anh">' + x.anh.map(a => F.esc(ten[a.id]) + (a.huong > 0 ? ' ▲' : ' ▼')).join(', ') + '</span>' : '') + '</li>').join('') + '</ul>';
+  }
+  // Thẻ «Vụ m vừa rồi» ở đầu màn kế tiếp: bảng số + «vì sao». Chỉ vẽ khi đội đã lưu nhật ký vụ m (đã nộp nhận định của mình).
+  // Phần «vì sao» mang lớp bz-explain: nhánh «hộp đen» thấy số, không thấy lời giải thích cơ chế.
+  function theViSao(APP, D, m, L, F) {
+    const tg = (APP.tangGiam || {})[m], r = APP.game && APP.game.history[m - 1];
+    if (!m || !tg || !r || !(APP.journals && APP.journals[m])) return '';
+    const bang = bangTangGiam(tg, m, L, F); if (!bang) return '';
+    return '<section class="tg-the" aria-labelledby="tg-h-' + m + '"><p class="tg-mat">' + L('Vụ ', 'Season ') + m + L(' vừa rồi', ' just played') + '</p>' +
+      '<h2 id="tg-h-' + m + '">' + L('Các chỉ số đã đổi thế nào và vì sao', 'How the indicators changed and why') + '</h2>' + bang +
+      '<div class="bz-explain tg-visao"><h3>' + L('Vì sao', 'Why') + '</h3>' + dsViSao(D, r, L, F) +
+      '<p class="tg-ghi">' + L('Mỗi dòng là một việc đã xảy ra trong vụ; mũi tên cho biết việc đó kéo chỉ số lên hay xuống theo luật của trò chơi. Đối chiếu với nhận định đội vừa ghi trong nhật ký.', 'Each line is something that happened this season; the arrow shows whether it pushed the indicator up or down under the game rules. Compare it with what your team wrote in the journal.') + '</p></div></section>';
+  }
+
   window.DurianCore = {
     thuTuUrl: thuTuUrl,
     SHEET_CEO_MIN: SHEET_CEO_MIN,
@@ -287,6 +387,13 @@
     rivalCard: rivalCard,
     rivalNote: rivalNote,
     cumFlag: cumFlag,
-    commitSeason: commitSeason
+    commitSeason: commitSeason,
+    chup: chup,
+    tenChiSo: tenChiSo,
+    tangGiam: tangGiam,
+    viSao: viSao,
+    bangTangGiam: bangTangGiam,
+    dsViSao: dsViSao,
+    theViSao: theViSao
   };
 })();

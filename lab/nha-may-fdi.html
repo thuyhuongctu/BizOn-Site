@@ -463,6 +463,7 @@ footer a{overflow-wrap:anywhere}
 <link rel="stylesheet" href="../css/bizon-clay-chrome.css">
 <link rel="stylesheet" href="../css/clay-legacy.css">
 <link rel="stylesheet" href="../css/thuat-ngu.css">
+<link rel="stylesheet" href="../css/tang-giam.css">
 <style>header.nav .seg,header.nav .lang1{display:none}</style>
 <script src="../js/capture-guard.js"></script>
 </head>
@@ -649,7 +650,9 @@ const START_XP = [70, 150, 40, 120, 95];
 const INVESTS = [0, 250000, 500000, 1000000];
 const STORE = 'fdilab-v1';
 const DEF_DEC = () => ({ local: 0.2, alloc: { US: 45, EU: 30, JPKR: 20, CNAS: 25 }, invest: 0 });
-const DEFAULT_STATE = () => ({ lang: 'vi', team: 0, xp: START_XP.slice(), ind: 'electronics', cohort: '', game: null, dec: DEF_DEC(), gate: 1, tab: 0 });
+const DEFAULT_STATE = () => ({ lang: 'vi', team: 0, xp: START_XP.slice(), ind: 'electronics', cohort: '', game: null, dec: DEF_DEC(), gate: 1, tab: 0, yeuTo: {} });
+// Đặc tả 023: «yếu tố chính của quý» đội tự chọn trước khi xem lời giải thích (chỉ lưu trên máy, không gửi đi)
+const YEU_TO = ['event', 'tariff', 'demand', 'local', 'supplier', 'other'];
 
 let S = DEFAULT_STATE();
 let modal = false, toast = 0, toastTimer = null, view = 'student';
@@ -688,6 +691,7 @@ function load() {
       n.dec = validDec(d.dec);
       if (Number.isInteger(d.gate) && d.gate >= 1 && d.gate <= N8) n.gate = d.gate;
       if (Number.isInteger(d.tab) && d.tab >= 0 && d.tab < 4) n.tab = d.tab;
+      if (d.yeuTo && typeof d.yeuTo === 'object') Object.keys(d.yeuTo).forEach(q => { if (/^[1-9]$/.test(q) && YEU_TO.indexOf(d.yeuTo[q]) >= 0) n.yeuTo[q] = d.yeuTo[q]; });
       if (n.game) n.dec.local = Math.min(n.dec.local, D.industries[n.game.industryId].maxLocal);
       S = n;
     }
@@ -695,7 +699,7 @@ function load() {
   siteLang();
 }
 function save() {
-  try { localStorage.setItem(STORE, JSON.stringify({ lang: S.lang, team: S.team, xp: S.xp, ind: S.ind, cohort: S.cohort, game: S.game, dec: S.dec, gate: S.gate, tab: S.tab })); } catch (e) {}
+  try { localStorage.setItem(STORE, JSON.stringify({ lang: S.lang, team: S.team, xp: S.xp, ind: S.ind, cohort: S.cohort, game: S.game, dec: S.dec, gate: S.gate, tab: S.tab, yeuTo: S.yeuTo })); } catch (e) {}
 }
 
 // ---------- định dạng ----------
@@ -832,10 +836,58 @@ function setupHTML(t) {
 }
 
 // ---------- màn 2: chơi ----------
+// ---------- Đặc tả 023, câu chuyện 2: «Quý này thay đổi gì» ----------
+// Số lấy từ hai dòng lịch sử liền nhau của engine (không tính lại). «Vì sao» chỉ hiện sau khi đội chọn «yếu tố chính»,
+// và mang lớp bz-explain (nhánh «hộp đen» không thấy lời giải thích cơ chế nếu sau này trang này vào nhánh đó).
+const tv = (a, b) => (vi() ? a : b);
+function tgFdiHTML(r, ind) {
+  const h = S.game ? S.game.history : [], p = r.quarter > 1 ? h[r.quarter - 2] : null, q = r.quarter;
+  const ROWS = [['profit', tv('Lợi nhuận', 'Profit'), 'usd'], ['exports', tv('Xuất khẩu', 'Exports'), 'usd'], ['imports', tv('Nhập khẩu đầu vào', 'Imported inputs'), 'usd'], ['dvaRatio', tv('Tỉ lệ giá trị gia tăng trong nước', 'Domestic value-added share'), 'pct']];
+  const gt = (k, x) => (k === 'pct' ? pct(x) : musd(x));   // tiền: triệu USD, ghi một lần ở tiêu đề bảng
+  const doi = (k, a, b) => {
+    const d = b - a, nho = k === 'pct' ? Math.abs(d) < 0.0005 : Math.abs(d) < 500;
+    if (nho) return `<span class="tg-0">${tv('không đổi', 'no change')}</span>`;
+    const v = k === 'pct' ? nf(Math.abs(d) * 100, 1) + tv(' điểm %', ' pts') : musd(Math.abs(d));
+    return d > 0 ? `<span class="tg-tang">▲ +${v}</span>` : `<span class="tg-giam">▼ −${v}</span>`;
+  };
+  const bang = `<table class="tg-bang"><caption>${p ? tv('Quý ', 'Quarter ') + q + tv(' so với quý ', ' compared with quarter ') + (q - 1) : tv('Quý 1 là quý đầu: chưa có quý trước để so', 'Quarter 1 is the first quarter: nothing to compare with yet')}${tv(' · tiền: triệu USD', ' · money: USD million')}</caption>
+    <thead><tr><th scope="col">${tv('Chỉ số', 'Indicator')}</th><th scope="col">${tv('Quý trước', 'Previous')}</th><th scope="col">${tv('Quý này', 'This quarter')}</th><th scope="col">${tv('Thay đổi', 'Change')}</th></tr></thead><tbody>
+    ${ROWS.map(([k, ten, kieu]) => `<tr data-id="${k}" data-truoc="${p ? p[k] : ''}" data-sau="${r[k]}"><th scope="row">${ten}</th><td>${p ? gt(kieu, p[k]) : '—'}</td><td>${gt(kieu, r[k])}</td><td>${p ? doi(kieu, p[k], r[k]) : tv('quý đầu', 'first quarter')}</td></tr>`).join('')}
+    </tbody></table>`;
+  const chon = S.yeuTo && S.yeuTo[q];
+  const TEN = { event: tv('Biến cố của quý', 'The quarter’s event'), tariff: tv('Thuế quan', 'Tariffs'), demand: tv('Cầu thị trường', 'Market demand'), local: tv('Tỉ lệ đầu vào mua trong nước', 'Local input share'), supplier: tv('Đầu tư nhà cung cấp', 'Supplier investment'), other: tv('Khác', 'Other') };
+  const o = `<label class="tg-yeu-to">${tv('Theo đội, yếu tố nào tác động nhiều nhất đến kết quả quý này?', 'In your team’s view, which factor drove this quarter’s result most?')}
+    <select data-yeu-to data-q="${q}"><option value="">${tv('— Chọn một yếu tố —', '— Pick one factor —')}</option>${YEU_TO.map(k => `<option value="${k}"${chon === k ? ' selected' : ''}>${TEN[k]}</option>`).join('')}</select></label>`;
+  const ly = chon ? `<div class="bz-explain tg-visao"><h3>${tv('Vì sao (đội chọn: ', 'Why (your team picked: ') + TEN[chon] + ')'}</h3><ul>${viSaoFdi(r, p, ind).map(x => `<li>${x}</li>`).join('')}</ul>
+    <p class="tg-ghi">${tv('Mỗi dòng là một việc đã xảy ra trong quý, đọc từ kết quả của mô phỏng. Đối chiếu với yếu tố đội vừa chọn.', 'Each line is something that happened this quarter, read from the simulation result. Compare it with the factor your team picked.')}</p></div>` : '';
+  return `<div class="tg-fdi"><h3 style="margin:14px 0 2px;font-size:16px">${tv('Quý này thay đổi gì', 'What this quarter changed')}</h3>${bang}${o}${ly}</div>`;
+}
+// Những việc đã xảy ra trong quý (từ dòng lịch sử và dữ liệu biến cố); không gợi ý phương án nên chọn.
+function viSaoFdi(r, p, ind) {
+  const ev = D.events[r.quarter - 1] || {}, out = [], dc = r.decision || {}, M = x => musd(x) + ' ' + tv('tr USD', 'USD m');
+  out.push(tv('Lợi nhuận quý ', 'Quarter profit ') + M(r.profit) + tv(' = xuất khẩu ', ' = exports ') + M(r.exports) + (r.salvage > 0.5 ? tv(' + bán thanh lý ', ' + salvage ') + M(r.salvage) : '') +
+    tv(' − nhập khẩu ', ' − imports ') + M(r.imports) + tv(' − mua trong nước ', ' − local purchases ') + M(r.localPurchases) + tv(' − chi phí khác ', ' − other costs ') + M(r.otherCost) + (dc.invest > 0 ? tv(' − đầu tư nhà cung cấp ', ' − supplier investment ') + M(dc.invest) : '') + '.');
+  out.push(tv('Tỉ lệ giá trị gia tăng trong nước ', 'Domestic value-added share ') + pct(r.dvaRatio) + tv(' = (xuất khẩu − nhập khẩu) / xuất khẩu.', ' = (exports − imports) / exports.'));
+  out.push(tv('Biến cố: ', 'Event: ') + esc(vi() ? ev.vi : ev.en) + '.');
+  if (ev.disruption) out.push(tv('Nguồn nhập bị gián đoạn: phần đầu vào phụ thuộc nhập khẩu bị hụt, nhà máy sản xuất ', 'Imports were disrupted: the import-dependent share of inputs fell short; the plant produced ') + nf(r.produced) + ' ' + (vi() ? ind.unitVi : ind.unitEn) + '.');
+  if (ev.importFreight) out.push(tv('Cước vận chuyển đầu vào nhập khẩu tăng ', 'Freight on imported inputs rose by ') + pct(ev.importFreight) + '.');
+  if (ev.demand) out.push(tv('Cầu thay đổi: ', 'Demand changed: ') + Object.keys(ev.demand).map(id => mName(id) + ' ×' + nf(ev.demand[id], 2)).join(', ') + '.');
+  if (ev.priceCut) out.push(tv('Giá bán giảm: ', 'Price cut: ') + Object.keys(ev.priceCut).map(id => mName(id) + ' −' + pct(ev.priceCut[id])).join(', ') + '.');
+  (r.byMarket || []).filter(x => x.sold > 0.5).forEach(x => {
+    const m = D.markets.find(mm => mm.id === x.id) || {}, uuDai = m.roo !== null && m.roo !== undefined && dc.local >= m.roo;
+    out.push(mName(x.id) + tv(': thuế ', ': tariff ') + pct(x.tariff) + (m.roo === null || m.roo === undefined ? '' : uuDai ? tv(' (đạt quy tắc xuất xứ, tỉ lệ nội địa ', ' (rules of origin met, local share ') + pct(dc.local) + ' ≥ ' + pct(m.roo) + ')' : tv(' (chưa đạt quy tắc xuất xứ, cần tỉ lệ nội địa từ ', ' (rules of origin not met; needs a local share of ') + pct(m.roo) + ')') + '.');
+  });
+  const ton = (r.byMarket || []).filter(x => x.unsold > 0.5);
+  if (ton.length) out.push(tv('Chia hàng nhiều hơn cầu ở ', 'Allocated more than demand in ') + ton.map(x => mName(x.id) + ' (' + nf(x.unsold) + ')').join(', ') + tv(': phần không bán được phải thanh lý giá thấp.', ': the unsold part was sold off cheaply.'));
+  if (p && p.decision && Math.abs((p.decision.local || 0) - (dc.local || 0)) > 1e-9) out.push(tv('Tỉ lệ đầu vào mua trong nước ', 'Local input share ') + pct(dc.local) + tv(' (quý trước ', ' (previous quarter ') + pct(p.decision.local) + tv('): mua trong nước nhiều hơn thì nhập khẩu ít hơn, nhưng hàng trong nước đắt hơn hàng nhập.', '): buying more locally means fewer imports, but local inputs cost more than imports.'));
+  if (dc.invest > 0) out.push(tv('Đầu tư nhà cung cấp ', 'Supplier investment ') + M(dc.invest) + tv(': trừ vào lợi nhuận quý này; phụ giá hàng trong nước giảm dần ở các quý sau (quý này ', ': deducted from this quarter’s profit; the local premium falls in later quarters (this quarter ') + pct(r.premium) + ').');
+  return out;
+}
 function resultsInner(r, ind, t) {
   const unit = vi() ? ind.unitVi : ind.unitEn;
   const tc = x => x.tariff >= 0.2 ? 'var(--burg)' : x.tariff > 0 ? 'var(--copper)' : 'var(--green)';
   return `${kpiTiles(r.profit, r.exports, r.imports, r.dvaRatio, t)}
+    ${tgFdiHTML(r, ind)}
     <div class="mt d-only" role="table" aria-label="${t.market}">
       <div class="th" role="row"><span role="columnheader">${t.market}</span><span role="columnheader">${t.offered}</span><span role="columnheader">${t.sold}</span><span role="columnheader">${t.tariff}</span><span role="columnheader">${t.revenue} (${t.m})</span></div>
       ${r.byMarket.map(x => `<div role="row"><span role="cell">${mName(x.id)}</span><span role="cell" class="num">${nf(x.offered)}</span><span role="cell" class="num">${nf(x.sold)}</span><span role="cell" class="num" style="font-weight:800;color:${tc(x)}">${pct(x.tariff)}</span><span role="cell" class="num">${musd(x.revenue)}</span></div>`).join('')}
@@ -1032,7 +1084,7 @@ function commit() {
 
 function download() {
   const g = S.game; if (!g) return;
-  const blob = new Blob([JSON.stringify({ game: 'nha-may-fdi', industry: g.industryId, team: 'T' + no(S.team), summary: E.summary(g), log: E.decisionLog(g, { cohort: S.cohort.trim() || 'local' }) }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ game: 'nha-may-fdi', industry: g.industryId, team: 'T' + no(S.team), summary: E.summary(g), log: E.decisionLog(g, { cohort: S.cohort.trim() || 'local' }), yeuTo: S.yeuTo }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nha-may-fdi-nhat-ky.json';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -1053,17 +1105,17 @@ document.addEventListener('click', e => {
   else if (act === 'start') {
     const c = S.cohort.trim();
     const seed = c ? E.seedFrom(c + '|' + S.ind) : (Date.now() >>> 0);
-    S.game = E.newGame(D, S.ind, seed); S.dec = DEF_DEC(); S.tab = 0; top = true;
+    S.game = E.newGame(D, S.ind, seed); S.dec = DEF_DEC(); S.tab = 0; S.yeuTo = {}; top = true;
   }
   else if (act === 'inv') { const v = Number(el.dataset.v); if (INVESTS.indexOf(v) < 0) return; S.dec = Object.assign({}, S.dec, { invest: v }); }
   else if (act === 'commit') { if (!commit()) return; top = true; }
   else if (act === 'download') { download(); return; }
-  else if (act === 'again') { S.game = null; S.dec = DEF_DEC(); S.tab = 0; top = true; }
+  else if (act === 'again') { S.game = null; S.dec = DEF_DEC(); S.tab = 0; S.yeuTo = {}; top = true; }
   else if (act === 'tab') { S.tab = i; top = true; }
   else if (act === 'close') { modal = false; }
   else if (act === 'gate') { if (i >= 1 && i <= N8) S.gate = i; }
   else if (act === 'award') { S.xp = S.xp.slice(); S.xp[i] += 10; }
-  else if (act === 'reset') { S.xp = START_XP.slice(); S.gate = 1; S.game = null; S.dec = DEF_DEC(); S.tab = 0; }
+  else if (act === 'reset') { S.xp = START_XP.slice(); S.gate = 1; S.game = null; S.dec = DEF_DEC(); S.tab = 0; S.yeuTo = {}; }
   else if (act === 'student') { history.replaceState(null, '', location.pathname); applyView(); window.scrollTo(0, 0); return; }
   else return;
   save();
@@ -1082,6 +1134,15 @@ document.addEventListener('input', e => {
   else if (el.dataset && el.dataset.m) S.dec = Object.assign({}, S.dec, { alloc: Object.assign({}, S.dec.alloc, { [el.dataset.m]: Number(el.value) }) });
   else return;
   updateDec(); save();
+});
+
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (!el || !el.matches || !el.matches('select[data-yeu-to]')) return;
+  const q = el.dataset.q, v = el.value;
+  S.yeuTo = Object.assign({}, S.yeuTo); if (YEU_TO.indexOf(v) >= 0) S.yeuTo[q] = v; else delete S.yeuTo[q];
+  save(); render();
+  const lai = document.querySelector('select[data-yeu-to][data-q="' + q + '"]'); if (lai) lai.focus();
 });
 
 document.addEventListener('keydown', e => {

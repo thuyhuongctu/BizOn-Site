@@ -1,0 +1,26 @@
+/* BizOn – bảng «Vụ này thay đổi gì» và khối «vì sao» (đặc tả 023, câu chuyện 2).
+   Dùng chung cho Hộ Chiếu Sầu Riêng (bản 2D, bản gọn) và Nhà máy FDI. Chữ từ 12 px; điện thoại 360 px không tràn ngang.
+   Tăng giảm phân biệt bằng mũi tên ▲ ▼ và dấu + −. Bảng nằm trong trang lấy màu chữ của trang (bản gọn có chế độ tối);
+   màu xanh, đỏ chỉ dùng trong thẻ «vì sao» vì thẻ có nền sáng riêng. */
+.tg-bang{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums;color:inherit}
+.tg-bang caption{caption-side:top;text-align:left;font-size:12.5px;font-weight:700;padding:0 0 6px;color:inherit;opacity:.85}
+.tg-bang th,.tg-bang td{padding:7px 6px;border-bottom:1px solid rgba(110,90,60,.18);text-align:right;vertical-align:baseline}
+.tg-bang thead th{font-size:12px;font-weight:800;letter-spacing:.02em;border-bottom-width:2px}
+.tg-bang th[scope="row"],.tg-bang thead th:first-child{text-align:left;font-weight:700}
+.tg-bang td:last-child{white-space:nowrap}
+.tg-tang,.tg-giam{font-weight:800}
+.tg-the .tg-tang{color:#1f6b3a}
+.tg-the .tg-giam{color:#b3261e}
+.tg-0{color:inherit;opacity:.8;font-style:italic}
+.tg-the{margin:0 0 14px;padding:14px 16px;border:1px solid rgba(110,90,60,.22);border-radius:16px;background:rgba(255,253,247,.92);color:#1e2a22}
+.tg-the h2{margin:2px 0 6px;font-size:17px;line-height:1.3}
+.tg-the h3{margin:12px 0 4px;font-size:14px}
+.tg-the .tg-mat{margin:0;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.tg-visao h3{margin:12px 0 4px;font-size:15px;line-height:1.35}
+.tg-visao ul{margin:4px 0 0;padding-left:20px}
+.tg-visao li{margin:3px 0;font-size:14px;line-height:1.5}
+.tg-visao .tg-anh{display:inline-block;font-size:12.5px;font-weight:700;opacity:.85;white-space:nowrap}
+.tg-visao .tg-ghi{margin:8px 0 0;font-size:12.5px;line-height:1.5;opacity:.85}
+.tg-yeu-to{display:block;margin:10px 0 0;font-size:14px;font-weight:700}
+.tg-yeu-to select{display:block;width:100%;max-width:420px;min-height:44px;margin-top:6px;padding:6px 10px;font:inherit;font-weight:600;border-radius:10px;border:1px solid rgba(110,90,60,.35);background:#fffdf7;color:#1e2a22}
+@media (max-width:420px){.tg-bang{font-size:13px}.tg-bang th,.tg-bang td{padding:6px 3px}.tg-the{padding:12px}}
