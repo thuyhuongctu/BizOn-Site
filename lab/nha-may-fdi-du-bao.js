@@ -13,7 +13,7 @@
 (function (root) {
   'use strict';
 
-  const DU_BAO_TU = '2026-12-28';   // đầu học kỳ sau (chị chốt 15/12/2026: «cuối tháng 12 năm 2026»)
+  const DU_BAO_TU = '2026-12-16';   // chị cho bật ngay 16/12/2026 (trước đó định 28/12/2026, đầu học kỳ sau)
   const SO_LAN = 2;                 // số lần «Thử trước» mỗi quý
   const BIEN_CAU = 0.12;            // cầu có thể lệch ±12% so với mức thông báo
   const BIEN_GIA = 0.05;            // giá bán ròng có thể lệch ±5%
