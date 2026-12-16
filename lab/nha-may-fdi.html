@@ -465,6 +465,21 @@ footer a{overflow-wrap:anywhere}
 <link rel="stylesheet" href="../css/thuat-ngu.css">
 <link rel="stylesheet" href="../css/tang-giam.css">
 <style>header.nav .seg,header.nav .lang1{display:none}</style>
+<style>
+/* Đặc tả 023, câu chuyện 3: «Thử trước» – dải ước tính trước khi chốt quý */
+.db{margin:4px 0 14px;display:flex;flex-direction:column;gap:8px}
+.db .btn.db-nut{min-height:48px;padding:12px 16px;font-size:17px;border-radius:20px}
+.db-het{margin:0;font-size:14px;font-weight:700;color:var(--muted3)}
+.db-hop{background:var(--sand);border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--ink)}
+.db-hop h3{margin:0 0 6px;font-size:15px}
+.db-hop [data-db]{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed rgba(110,90,60,.25)}
+.db-hop [data-db] b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.db-hop p{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--muted3)}
+.db-hop .db-doi{color:var(--burg-d);font-weight:800}
+.db-so .db-ngoai{color:var(--burg-d);font-weight:800}
+.db-so .db-trong{color:var(--green);font-weight:800}
+.db-so td:nth-child(2){white-space:nowrap}
+</style>
 <script src="../js/capture-guard.js"></script>
 </head>
 <body>
@@ -562,13 +577,16 @@ footer a{overflow-wrap:anywhere}
 
 <script src="nha-may-fdi-engine.js"></script>
 <script src="nha-may-fdi-data.js"></script>
+<script src="nha-may-fdi-du-bao.js"></script>
 <!-- Thuật ngữ gạch chân, chạm là hiểu (đặc tả 023) -->
 <script src="../js/thuat-ngu-data.js"></script>
 <script src="../js/thuat-ngu.js"></script>
 <script>
 (function () {
 'use strict';
-const E = window.FactoryEngine, D = window.FactoryData;
+const E = window.FactoryEngine, D = window.FactoryData, FC = window.FactoryForecast;
+// Đặc tả 023, câu chuyện 3: «Thử trước» bật từ ngày FC.DU_BAO_TU (giờ Việt Nam); ?dubao=1 bật sớm, ?dubao=0 tắt.
+const DU_BAO = !!(FC && FC.dangBat(Date.now(), location.search));
 const N8 = D.events.length;
 
 const T = {
@@ -650,7 +668,7 @@ const START_XP = [70, 150, 40, 120, 95];
 const INVESTS = [0, 250000, 500000, 1000000];
 const STORE = 'fdilab-v1';
 const DEF_DEC = () => ({ local: 0.2, alloc: { US: 45, EU: 30, JPKR: 20, CNAS: 25 }, invest: 0 });
-const DEFAULT_STATE = () => ({ lang: 'vi', team: 0, xp: START_XP.slice(), ind: 'electronics', cohort: '', game: null, dec: DEF_DEC(), gate: 1, tab: 0, yeuTo: {} });
+const DEFAULT_STATE = () => ({ lang: 'vi', team: 0, xp: START_XP.slice(), ind: 'electronics', cohort: '', game: null, dec: DEF_DEC(), gate: 1, tab: 0, yeuTo: {}, duBao: {} });
 // Đặc tả 023: «yếu tố chính của quý» đội tự chọn trước khi xem lời giải thích (chỉ lưu trên máy, không gửi đi)
 const YEU_TO = ['event', 'tariff', 'demand', 'local', 'supplier', 'other'];
 
@@ -676,6 +694,12 @@ function validDec(d) {
   if (INVESTS.indexOf(d.invest) >= 0) n.invest = d.invest;
   return n;
 }
+function validDuBao(v) {
+  if (!v || typeof v !== 'object' || !Number.isInteger(v.lan) || v.lan < 1 || v.lan > ((FC && FC.SO_LAN) || 2) || !v.dai || !v.dec || typeof v.dec !== 'object') return null;
+  const dai = {};
+  for (const k of ['profit', 'exports', 'dvaRatio']) { const a = v.dai[k]; if (!Array.isArray(a) || a.length !== 2 || !isNum(a[0]) || !isNum(a[1]) || a[0] > a[1]) return null; dai[k] = [a[0], a[1]]; }
+  return { lan: v.lan, dai, dec: v.dec };
+}
 function siteLang() { try { const g = localStorage.getItem('bizon-lang'); if (g === 'vi' || g === 'en') S.lang = g; } catch (e) {} }
 function load() {
   try {
@@ -692,6 +716,7 @@ function load() {
       if (Number.isInteger(d.gate) && d.gate >= 1 && d.gate <= N8) n.gate = d.gate;
       if (Number.isInteger(d.tab) && d.tab >= 0 && d.tab < 4) n.tab = d.tab;
       if (d.yeuTo && typeof d.yeuTo === 'object') Object.keys(d.yeuTo).forEach(q => { if (/^[1-9]$/.test(q) && YEU_TO.indexOf(d.yeuTo[q]) >= 0) n.yeuTo[q] = d.yeuTo[q]; });
+      if (d.duBao && typeof d.duBao === 'object') Object.keys(d.duBao).forEach(q => { const v = validDuBao(d.duBao[q]); if (/^[1-9]$/.test(q) && v) n.duBao[q] = v; });
       if (n.game) n.dec.local = Math.min(n.dec.local, D.industries[n.game.industryId].maxLocal);
       S = n;
     }
@@ -699,7 +724,7 @@ function load() {
   siteLang();
 }
 function save() {
-  try { localStorage.setItem(STORE, JSON.stringify({ lang: S.lang, team: S.team, xp: S.xp, ind: S.ind, cohort: S.cohort, game: S.game, dec: S.dec, gate: S.gate, tab: S.tab, yeuTo: S.yeuTo })); } catch (e) {}
+  try { localStorage.setItem(STORE, JSON.stringify({ lang: S.lang, team: S.team, xp: S.xp, ind: S.ind, cohort: S.cohort, game: S.game, dec: S.dec, gate: S.gate, tab: S.tab, yeuTo: S.yeuTo, duBao: S.duBao })); } catch (e) {}
 }
 
 // ---------- định dạng ----------
@@ -883,10 +908,48 @@ function viSaoFdi(r, p, ind) {
   if (dc.invest > 0) out.push(tv('Đầu tư nhà cung cấp ', 'Supplier investment ') + M(dc.invest) + tv(': trừ vào lợi nhuận quý này; phụ giá hàng trong nước giảm dần ở các quý sau (quý này ', ': deducted from this quarter’s profit; the local premium falls in later quarters (this quarter ') + pct(r.premium) + ').');
   return out;
 }
+// ---------- Đặc tả 023, câu chuyện 3: «Thử trước» ----------
+// Dải tính bằng FC.duBao trên bản sao trạng thái (không dùng hạt giống của ván, không sửa engine). Làm tròn ra phía ngoài.
+const DB_DONG = () => [['profit', tv('Lợi nhuận', 'Profit'), 'usd'], ['exports', tv('Xuất khẩu', 'Exports'), 'usd'], ['dvaRatio', tv('Tỉ lệ giá trị gia tăng trong nước', 'Domestic value-added share'), 'pct']];
+function daiHTML(a, kieu, boDonVi) {
+  if (kieu === 'pct') return nf(Math.floor(a[0] * 100 + 1e-9), 0) + '% – ' + nf(Math.ceil(a[1] * 100 - 1e-9), 0) + '%';
+  return musd(Math.floor(a[0] / 1e4 + 1e-9) * 1e4) + ' – ' + musd(Math.ceil(a[1] / 1e4 - 1e-9) * 1e4) + (boDonVi ? '' : ' ' + tv('tr USD', 'USD m'));
+}
+function quyetDinhNay() { return { local: S.dec.local, alloc: Object.assign({}, S.dec.alloc), invest: S.dec.invest }; }
+function daDoiQuyetDinh(v) { return !!v && !FC.cungQuyetDinh(FC.chuanHoa(E, D, S.game, quyetDinhNay()), v.dec); }
+function duBaoHTML(q) {
+  const v = S.duBao[q], dung = v ? v.lan : 0, con = FC.SO_LAN - dung;
+  const nut = `<button type="button" class="btn ghost db-nut" data-act="thu"${con <= 0 ? ' disabled aria-describedby="dbHet"' : ''}>${tv('Thử trước', 'Try first')} · ${con > 0 ? tv('còn ', '') + con + tv(' lượt', con === 1 ? ' try left' : ' tries left') : tv('hết lượt', 'no tries left')}</button>`;
+  const het = con <= 0 ? `<p class="db-het" id="dbHet">${tv('Đã dùng hết ' + FC.SO_LAN + ' lượt thử của quý này. Chốt quý để xem kết quả thật.', 'All ' + FC.SO_LAN + ' tries for this quarter are used. Commit the quarter to see the real result.')}</p>` : '';
+  const hop = v ? `<div class="db-hop" role="status"><h3>${tv('Ước tính quý ', 'Estimate for quarter ') + q + tv(' (lần ', ' (try ') + dung + '/' + FC.SO_LAN + ')'}</h3>
+    ${DB_DONG().map(([k, ten, kieu]) => `<div data-db="${k}"><span>${ten}</span><b>${daiHTML(v.dai[k], kieu)}</b></div>`).join('')}
+    <p>${tv('Đây là ước tính cho quyết định lúc bấm thử, không phải đáp án: kết quả thật có thể nằm ngoài dải.', 'This is an estimate for the decision at the time you tried, not an answer: the real result may fall outside the range.')}</p>
+    <p class="bz-explain">${tv('Cách tính: chạy lại quý này với cầu thấp hơn và cao hơn ' + pct(FC.BIEN_CAU) + ', giá bán ròng thấp hơn và cao hơn ' + pct(FC.BIEN_GIA) + ' so với mức thông báo.', 'How it is computed: the quarter is re-run with demand ' + pct(FC.BIEN_CAU) + ' lower and higher, and net prices ' + pct(FC.BIEN_GIA) + ' lower and higher, than announced.')}</p>
+    <p class="db-doi" id="dbDoi"${daDoiQuyetDinh(v) ? '' : ' hidden'}>${tv('Quyết định đã đổi sau lần thử: dải trên tính cho quyết định cũ.', 'The decision changed after this try: the range above is for the earlier decision.')}</p></div>` : '';
+  return `<div class="db">${nut}${het}${hop}</div>`;
+}
+function thuTruoc() {
+  const g = S.game; if (!DU_BAO || !g || g.quarter > N8) return false;
+  const q = g.quarter, v = S.duBao[q], dung = v ? v.lan : 0;
+  if (dung >= FC.SO_LAN) return false;
+  const f = FC.duBao(D, g, quyetDinhNay(), E); if (!f) return false;
+  S.duBao = Object.assign({}, S.duBao, { [q]: { lan: dung + 1, dai: { profit: f.profit, exports: f.exports, dvaRatio: f.dvaRatio }, dec: f.dec } });
+  return true;
+}
+// Màn kết quả: so dải của lần thử cuối với kết quả thật (chỉ khi đội đã thử ở quý đó).
+function soSanhDuBaoHTML(r) {
+  const v = S.duBao && S.duBao[r.quarter]; if (!v || !FC) return '';
+  const doi = !FC.cungQuyetDinh(FC.chuanHoa(E, D, { industryId: S.game.industryId }, r.decision), v.dec);
+  return `<table class="tg-bang db-so"><caption>${tv('Dự báo so với thực tế (lần thử cuối, quý ', 'Forecast vs actual (last try, quarter ') + r.quarter + ')' + tv(' · tiền: triệu USD', ' · money: USD million')}</caption>
+    <thead><tr><th scope="col">${tv('Chỉ số', 'Indicator')}</th><th scope="col">${tv('Dải đã báo', 'Estimated range')}</th><th scope="col">${tv('Thực tế', 'Actual')}</th><th scope="col">${tv('So với dải', 'Vs range')}</th></tr></thead><tbody>
+    ${DB_DONG().map(([k, ten, kieu]) => { const trong = FC.trongDai(r[k], v.dai[k]); return `<tr data-id="${k}" data-thuc="${r[k]}" data-trong="${trong}"><th scope="row">${ten}</th><td>${daiHTML(v.dai[k], kieu, true)}</td><td>${kieu === 'pct' ? pct(r[k]) : musd(r[k])}</td><td class="${trong ? 'db-trong' : 'db-ngoai'}">${trong ? tv('trong dải', 'inside') : r[k] < v.dai[k][0] ? tv('thấp hơn dải', 'below') : tv('cao hơn dải', 'above')}</td></tr>`; }).join('')}
+    </tbody></table>${doi ? `<p class="note">${tv('Đội đã đổi quyết định sau lần thử cuối, nên dải trên tính cho quyết định khác với quyết định đã chốt.', 'The team changed its decision after the last try, so the range was computed for a different decision from the one committed.')}</p>` : ''}`;
+}
 function resultsInner(r, ind, t) {
   const unit = vi() ? ind.unitVi : ind.unitEn;
   const tc = x => x.tariff >= 0.2 ? 'var(--burg)' : x.tariff > 0 ? 'var(--copper)' : 'var(--green)';
   return `${kpiTiles(r.profit, r.exports, r.imports, r.dvaRatio, t)}
+    ${soSanhDuBaoHTML(r)}
     ${tgFdiHTML(r, ind)}
     <div class="mt d-only" role="table" aria-label="${t.market}">
       <div class="th" role="row"><span role="columnheader">${t.market}</span><span role="columnheader">${t.offered}</span><span role="columnheader">${t.sold}</span><span role="columnheader">${t.tariff}</span><span role="columnheader">${t.revenue} (${t.m})</span></div>
@@ -933,6 +996,7 @@ function playHTML(t) {
       </div>
       <div class="grp"><h3>${t.markets}</h3>${mk}</div>
       <div class="grp"><div class="ivt"><span class="long">${t.invest}</span><span class="short">${t.investS}</span></div><div class="invs" role="group" aria-label="${t.invest}">${inv}</div></div>
+      ${DU_BAO ? duBaoHTML(q) : ''}
       <button type="button" class="btn" data-act="commit" id="commitBtn"${locked ? ' disabled' : ''}>${locked ? `${t.wait} ${q}` : `${t.commit} ${q} →`}</button>
       ${locked ? `<div class="waitnote"><img src="../assets/dragon/zen-meditate-cut-v3.webp" alt="${t.dragonZen}" width="64" height="90"><span>${t.waitNote}<br><button type="button" class="selfopen" data-act="gate" data-i="${q}">${t.selfOpen}</button></span></div>` : ''}
       <p class="rules-t d-only">${t.xpRules}</p>
@@ -956,6 +1020,7 @@ function updateDec() {
   if (r) r.style.background = dec.local >= 0.4 ? 'var(--green)' : 'var(--off)';
   if (s) s.style.background = dec.local < 0.3 ? 'var(--burg)' : 'var(--off)';
   D.markets.forEach(m => txt('pct-' + m.id, pct(norm[m.id])));
+  const nhac = $('dbDoi'); if (nhac && S.game) nhac.hidden = !daDoiQuyetDinh(S.duBao[S.game.quarter]);
 }
 
 // ---------- màn 3: báo cáo ----------
@@ -1084,7 +1149,7 @@ function commit() {
 
 function download() {
   const g = S.game; if (!g) return;
-  const blob = new Blob([JSON.stringify({ game: 'nha-may-fdi', industry: g.industryId, team: 'T' + no(S.team), summary: E.summary(g), log: E.decisionLog(g, { cohort: S.cohort.trim() || 'local' }), yeuTo: S.yeuTo }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ game: 'nha-may-fdi', industry: g.industryId, team: 'T' + no(S.team), summary: E.summary(g), log: E.decisionLog(g, { cohort: S.cohort.trim() || 'local' }), yeuTo: S.yeuTo, duBao: S.duBao }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nha-may-fdi-nhat-ky.json';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -1105,17 +1170,18 @@ document.addEventListener('click', e => {
   else if (act === 'start') {
     const c = S.cohort.trim();
     const seed = c ? E.seedFrom(c + '|' + S.ind) : (Date.now() >>> 0);
-    S.game = E.newGame(D, S.ind, seed); S.dec = DEF_DEC(); S.tab = 0; S.yeuTo = {}; top = true;
+    S.game = E.newGame(D, S.ind, seed); S.dec = DEF_DEC(); S.tab = 0; S.yeuTo = {}; S.duBao = {}; top = true;
   }
   else if (act === 'inv') { const v = Number(el.dataset.v); if (INVESTS.indexOf(v) < 0) return; S.dec = Object.assign({}, S.dec, { invest: v }); }
   else if (act === 'commit') { if (!commit()) return; top = true; }
+  else if (act === 'thu') { if (!thuTruoc()) return; }
   else if (act === 'download') { download(); return; }
-  else if (act === 'again') { S.game = null; S.dec = DEF_DEC(); S.tab = 0; S.yeuTo = {}; top = true; }
+  else if (act === 'again') { S.game = null; S.dec = DEF_DEC(); S.tab = 0; S.yeuTo = {}; S.duBao = {}; top = true; }
   else if (act === 'tab') { S.tab = i; top = true; }
   else if (act === 'close') { modal = false; }
   else if (act === 'gate') { if (i >= 1 && i <= N8) S.gate = i; }
   else if (act === 'award') { S.xp = S.xp.slice(); S.xp[i] += 10; }
-  else if (act === 'reset') { S.xp = START_XP.slice(); S.gate = 1; S.game = null; S.dec = DEF_DEC(); S.tab = 0; S.yeuTo = {}; }
+  else if (act === 'reset') { S.xp = START_XP.slice(); S.gate = 1; S.game = null; S.dec = DEF_DEC(); S.tab = 0; S.yeuTo = {}; S.duBao = {}; }
   else if (act === 'student') { history.replaceState(null, '', location.pathname); applyView(); window.scrollTo(0, 0); return; }
   else return;
   save();
@@ -1123,6 +1189,7 @@ document.addEventListener('click', e => {
   if (top) window.scrollTo(0, 0);
   if (modal && view === 'student' && (act === 'commit')) $('mCont').focus();
   else if (act === 'close') { const c = $('commitBtn') || document.querySelector('[data-act="again"]'); if (c) c.focus(); }
+  else if (act === 'thu') { const n = document.querySelector('[data-act="thu"]:not(:disabled)') || $('dbHet'); if (n) { if (n.id === 'dbHet') n.tabIndex = -1; n.focus({ preventScroll: true }); } }
   else if (refocus) { const n = document.querySelector(refocus); if (n) n.focus({ preventScroll: true }); }
 });
 
