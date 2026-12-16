@@ -140,4 +140,18 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
+
+  // Tuyết rơi mùa đông (16/12/2026, như Google Stitch, có nút «Ẩn tuyết»): js/tuyet-roi.js tự kiểm mùa (1/12–10/1)
+  // và lựa chọn ẩn của khách. Không nạp ở trang game và cảnh 3D (đã có hiệu ứng, điều khiển riêng). Tuyết đọng trên
+  // nút ⋯ của dock tiện ích; nút «Ẩn tuyết» ngay trên nút ⋯ ở góc dưới phải.
+  (function () {
+    if (/(game|3d|universe)[^/]*\.html$/i.test(location.pathname) || document.querySelector('script[src*="tuyet-roi.js"]')) return;
+    var t = document.createElement('script');
+    t.src = base('js/tuyet-roi.js');
+    t.defer = true;
+    t.setAttribute('data-dong', '#bz-dock-btn');
+    t.setAttribute('data-vi-tri', 'phai');
+    t.setAttribute('data-cach-day', '74');   // ngay trên nút ⋯ (góc trái dưới có hộp «Xem bằng tiếng Việt?»)
+    document.head.appendChild(t);
+  })();
 })();

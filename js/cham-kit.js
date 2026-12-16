@@ -29,5 +29,17 @@
     if (el.dataset.viAlt == null) el.dataset.viAlt = el.alt;
     el.alt = K.en() ? el.dataset.enAlt : el.dataset.viAlt;
   }));
+  /* Tuyết rơi mùa đông (16/12/2026): các trang cham/ không nạp site-vnmap.js nên nạp js/tuyet-roi.js từ đây.
+     Tệp tự kiểm mùa (1/12–10/1), giảm chuyển động và lựa chọn «Ẩn tuyết» của khách. */
+  (function () {
+    if (typeof document === 'undefined' || document.querySelector('script[src*="tuyet-roi.js"]')) return;
+    const me = document.currentScript && document.currentScript.src;
+    const t = document.createElement('script');
+    t.src = me ? me.replace(/cham-kit\.js(\?.*)?$/, 'tuyet-roi.js') : '../js/tuyet-roi.js';
+    t.defer = true;
+    t.setAttribute('data-vi-tri', 'phai');
+    t.setAttribute('data-cach-day', '74');   // trên hộp «Xem bằng tiếng Việt?» ở điện thoại
+    document.head.appendChild(t);
+  })();
   root.ChamKit = K;
 })(typeof self !== 'undefined' ? self : this);
