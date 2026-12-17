@@ -22,6 +22,7 @@ export function khoiDong(stage) {
   if (!stage || stage.__bz3d) return stage && stage.__bz3d;
   const sunEl = stage.querySelector('.hp-sun'), baseEl = stage.querySelector('.hp-base');
   if (!sunEl || !baseEl) return null;
+  const CAO_KHUNG = 1.08, THU_BAN = .9, HA_BAN = .06;   // khung vẽ so với sân khấu; cỡ sa bàn; độ hạ sa bàn (phần chiều cao sân khấu)
   const tt = window.__bzTrangChu3d = { khung: 0, dung: false, mau: {}, chon: null };
   const coChuot = matchMedia('(hover:hover) and (pointer:fine)').matches;
   let canh = null, thay = true, an = document.hidden, px = 0;
@@ -31,6 +32,10 @@ export function khoiDong(stage) {
   function dung() {
     const W = stage.clientWidth, H = stage.clientHeight;
     if (W < 50 || H < 50) return null;
+    /* 17/12/2026 (chị: «ảnh sa bàn ở trang chủ trả về lúc 2 nhân vật đứng không đè lên dòng sông»): ở bản 3D chân Lumina và thầy
+       Tu Phan rơi đúng trên dải sông. Sa bàn thu còn 90 % và hạ xuống 6 % (hai người thì nhích lên 5 %, xem --hp-chan ở index.html)
+       để hai người đứng trên bãi cỏ phía sau sông; khung vẽ cao hơn sân khấu 8 % (HC) cho mép dưới sa bàn không bị cắt. */
+    const HC = Math.round(H * CAO_KHUNG);
     const toi = document.documentElement.getAttribute('data-theme') === 'dark';
     const M = {
       teal: mauBien('--clay-teal', '#0E6A6F'), cam: mauBien('--clay-orange', '#E8762D'), song: mauBien('--clay-c1', '#85CED1'),
@@ -39,12 +44,12 @@ export function khoiDong(stage) {
     tt.mau = { song: '#' + M.song.getHexString() };
     const clay = (c, r = .85) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, side: THREE.DoubleSide });
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(W, HC, false);
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;   // 07/12/2026: cây, bến, cảng, tàu đổ bóng xuống mặt cỏ
     const cv = renderer.domElement; cv.className = 'hp-3d'; cv.setAttribute('aria-hidden', 'true');
     stage.insertBefore(cv, stage.firstChild);
     const scene = new THREE.Scene();
-    const cam = new THREE.OrthographicCamera(0, W, 0, -H, -3000, 3000); cam.position.z = 1500;
+    const cam = new THREE.OrthographicCamera(0, W, 0, -HC, -3000, 3000); cam.position.z = 1500;
     scene.add(new THREE.HemisphereLight(0xffffff, 0xb9dede, toi ? 1.1 : 1.7));
     const anhSang = new THREE.DirectionalLight(0xffffff, toi ? 1.1 : 1.5); scene.add(anhSang, anhSang.target);
     const hop = el => ({ x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2, w: el.offsetWidth, h: el.offsetHeight });
@@ -80,8 +85,8 @@ export function khoiDong(stage) {
 
 
     /* ---- Sa bàn ---- */
-    const BR = base.w / 2, nghieng = -Math.acos(Math.min(.98, base.h / base.w * 1.6));
-    const ban = new THREE.Group(); ban.position.set(base.x, -(base.y + base.h * .08), 0); ban.rotation.x = nghieng; scene.add(ban);
+    const BR = base.w / 2 * THU_BAN, nghieng = -Math.acos(Math.min(.98, base.h / base.w * 1.6));
+    const ban = new THREE.Group(); ban.position.set(base.x, -(base.y + base.h * .08 + H * HA_BAN), 0); ban.rotation.x = nghieng; scene.add(ban);
     const day = BR * .12, datM = new THREE.MeshStandardMaterial({ map: texDat, roughness: .95 }), dayM = clay(toi ? '#3E281A' : '#6B4A30');
     const mat = new THREE.Mesh(new THREE.CylinderGeometry(BR, BR * .95, day, 96, 1, false), [datM, dayM, dayM]);
     mat.rotation.x = Math.PI / 2; mat.position.z = -day / 2; ban.add(mat);
@@ -194,7 +199,7 @@ export function khoiDong(stage) {
     let chon = null;
     const tia = new THREE.Raycaster(), ndc = new THREE.Vector2(), tam = new THREE.Vector3();
     function nhinTai(x, y) {   // x, y theo điểm ảnh của sân khấu
-      ndc.set(x / W * 2 - 1, -(y / H) * 2 + 1); tia.setFromCamera(ndc, cam);
+      ndc.set(x / W * 2 - 1, -(y / HC) * 2 + 1); tia.setFromCamera(ndc, cam);
       let gan = null, kc = Infinity;
       for (const id in noi) {   // kiểm trúng theo chỗ gốc (chưa nhô lên), để con trỏ không trượt khỏi nơi vừa nhô
         const n = noi[id], z = n.g.position.z;
@@ -250,9 +255,12 @@ export function khoiDong(stage) {
       renderer.render(scene, cam);
     }
     let lechCau = 0;
+    /* Cho test: dải sông (kể cả bờ cát) và mặt cỏ theo điểm ảnh của sân khấu, để kiểm chân hai cố vấn không đứng trên sông */
+    const songMH = () => { ban.updateMatrixWorld(true); const v = (x, y) => ban.localToWorld(new THREE.Vector3(x, y, 1)); return sp.filter((_, i) => i % 4 === 0).map((p, k) => { const i = k * 4, t = song.getTangentAt(i / 140), n = new THREE.Vector3(-t.y, t.x, 0).multiplyScalar(S * (.45 + .3 * i / 140) * 1.45), a = v(p.x + n.x, p.y + n.y), b = v(p.x - n.x, p.y - n.y); return { x: (a.x + b.x) / 2, tren: Math.min(-a.y, -b.y), duoi: Math.max(-a.y, -b.y) }; }); };
+    const matCo = () => { ban.updateMatrixWorld(true); const c = ban.localToWorld(new THREE.Vector3(0, 0, 1)), t = ban.localToWorld(new THREE.Vector3(0, BR, 1)); return { x: c.x, y: -c.y, rx: BR, ry: Math.abs(t.y - c.y) }; };
     const trangThai = () => { const w = new THREE.Vector3(); hangMoc.getWorldPosition(w); const tl = tau.position; return { moc: -w.y, tau: [tl.x, tl.y], tauR: Math.hypot(tl.x, tl.y) / BR, xe: [xe.position.x, xe.position.y] }; };
     return {
-      den, trangThai, lechCau: v => { lechCau = v; },
+      den, trangThai, songMH, matCo, lechCau: v => { lechCau = v; },
       cv, ve, nhinTai, viTri, diemThu, chon: id => { chon = id; },
       huy() { renderer.setAnimationLoop(null); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => m.dispose()); }); tex.forEach(t => t.dispose()); renderer.dispose(); cv.remove(); }
     };
@@ -363,6 +371,7 @@ export function khoiDong(stage) {
     if (vao && !trongTeo) voCanh(el); trongTeo = vao; return vao;
   }
   tt.dong = () => canh.trangThai();
+  tt.song = () => canh.songMH(); tt.matCo = () => canh.matCo();
   tt.den = canh.den;
   new IntersectionObserver(es => { thay = es[0].isIntersecting; tt.dung = !thay; }, { rootMargin: '80px' }).observe(stage);
   document.addEventListener('visibilitychange', () => { an = document.hidden; tt.dung = an; last = performance.now(); });

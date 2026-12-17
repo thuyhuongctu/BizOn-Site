@@ -113,10 +113,15 @@
   /* js/sa-ban-xe-tau.js: khi chạy được thì đổi sang ảnh nền không xe, không tàu và đặt hai lớp xe, tàu chạy lên trên */
   .hp-sb.co-xe{background-image:url(assets/scene/sa-ban-trang-chu-sang-v2.webp)}
   .hp-sb-vat{position:absolute;display:block;background-repeat:no-repeat;pointer-events:none}
+  /* 17/12/2026 (chị: «ảnh sa bàn ở trang chủ trả về lúc 2 nhân vật đứng không đè lên dòng sông»): ở màn rộng (sa bàn 3D) chân Lumina
+     và thầy Tu Phan rơi đúng trên dải sông. Hai người, bóng dưới chân và mặt trống nhích lên 5 % (biến --hp-chan); sa bàn 3D thu còn
+     90 % và hạ xuống (js/trang-chu-3d.js) để hai người đứng trên bãi cỏ phía sau sông, như bản điện thoại. Ảnh sa bàn dự phòng (máy
+     không chạy 3D) nhích lên cùng mức để vẫn khớp chân. */
+  @media (min-width:1024px){ .hp-stage{--hp-chan:27%} .hp-sun{top:-16%} .hp-sb{top:-11.5%} }
   .hp-bong{position:absolute;height:4.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(38,30,18,.5),rgba(38,30,18,.22) 60%,rgba(38,30,18,0));pointer-events:none}
   /* Đặc tả 021: hero 3D (js/trang-chu-3d.js). Canvas nằm sau ảnh; khi đã vẽ khung đầu, bệ tròn mờ đi nhường chỗ cho sa bàn.
      06/12/2026: mặt trời trống đồng giữ nguyên phía sau nhân vật (chị chọn), không còn bị địa cầu 3D thay chỗ. */
-  .hp-stage canvas.hp-3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease;pointer-events:none}
+  .hp-stage canvas.hp-3d{position:absolute;left:0;top:0;width:100%;height:108%;opacity:0;transition:opacity .6s ease;pointer-events:none}
   .hp-stage.co-3d canvas.hp-3d{opacity:1}
   .hp-stage .hp-base{transition:opacity .6s ease}
   .hp-stage.co-3d .hp-base{opacity:0}
@@ -454,11 +459,11 @@
         <a class="hp-vao-ben" href="hub-3d.html"><span class="hp-vao-ben-b" data-en="Tour BizOn Wharf 3D">Tham quan Bến BizOn 3D</span><span class="hp-vao-ben-s" data-en="Pick a role and walk around with the team">Chọn một vai, đi dạo cùng đội</span></a>
         <div class="hp-sun"></div>
         <div class="hp-base"><span class="hp-sb"></span></div>
-        <span class="hp-bong" style="left:31%;bottom:20%;width:16%"></span>
-        <span class="hp-bong" style="left:56%;bottom:20%;width:21%"></span>
-        <img src="assets/character/huong-ao-dai-sen-v3.webp" alt="" draggable="false" data-tranh-dong="assets/character/tranh-dong/lumina-trangchu-dung-v2" style="left:30%;bottom:22%;height:62%;filter:drop-shadow(0 18px 14px rgba(110,70,30,.35))">
+        <span class="hp-bong" style="left:31%;bottom:calc(var(--hp-chan,22%) - 2%);width:16%"></span>
+        <span class="hp-bong" style="left:56%;bottom:calc(var(--hp-chan,22%) - 2%);width:21%"></span>
+        <img src="assets/character/huong-ao-dai-sen-v3.webp" alt="" draggable="false" data-tranh-dong="assets/character/tranh-dong/lumina-trangchu-dung-v2" style="left:30%;bottom:var(--hp-chan,22%);height:62%;filter:drop-shadow(0 18px 14px rgba(110,70,30,.35))">
         <!-- 17/12/2026 (chị: «Khôi phục lại ảnh thầy Tú ban đầu, cho di chuyển nhẹ thôi, không cử động miệng»): bỏ tờ tranh động, dùng lại ảnh gốc đã duyệt; chỉ đung đưa rất nhẹ quanh gót chân -->
-        <img src="assets/character/anh-tu-ao-dai-welcome-cut-v3.webp" alt="" draggable="false" style="left:50%;bottom:22%;height:70%;filter:drop-shadow(0 18px 14px rgba(110,70,30,.35));transform-origin:50% 100%;animation:bzDungNhe 6s ease-in-out infinite">
+        <img src="assets/character/anh-tu-ao-dai-welcome-cut-v3.webp" alt="" draggable="false" style="left:50%;bottom:var(--hp-chan,22%);height:70%;filter:drop-shadow(0 18px 14px rgba(110,70,30,.35));transform-origin:50% 100%;animation:bzDungNhe 6s ease-in-out infinite">
         <img src="assets/character/teo-soi-bay-v1.webp" alt="" draggable="false" data-tranh-dong="assets/character/tranh-dong/teo-bay" style="left:-8%;bottom:37%;width:46%;filter:drop-shadow(0 14px 10px rgba(30,80,40,.35));animation:bzBob 3.6s ease-in-out infinite">
         <img src="assets/hc/stamp/vn-round.webp" alt="" draggable="false" style="left:-6%;top:-6%;width:20%;animation:bzRock 7s ease-in-out infinite">
         <img src="assets/hc/stamp/passport-cover-cut.webp" alt="" draggable="false" style="right:1%;top:37%;width:15%;filter:drop-shadow(0 14px 14px rgba(3,51,55,.28));animation:bzFloat 5s ease-in-out -1s infinite">

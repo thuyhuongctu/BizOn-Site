@@ -110,4 +110,42 @@
 
   /* Dịch chân trang vừa bơm theo ngôn ngữ hiện tại, không lưu lựa chọn */
   if(window.clayRefreshLang) window.clayRefreshLang();
+
+  /* 17/12/2026 – canh đều chữ. Chị: «Trang BizOn cũng cần canh đều chữ».
+     Đoạn văn (p, li, figcaption, dd, blockquote) dài từ hai dòng và từ 60 ký tự trở lên được canh đều hai bên; đoạn vốn canh giữa
+     thì canh đều, dòng cuối vẫn ở giữa. Giữ nguyên: chữ một dòng, tiêu đề, nút, menu, chân trang, ô nhập, khối có ảnh hay khối con,
+     chữ có xuống dòng tay (<br>). Canh đều không đổi chỗ ngắt dòng nên trang không xô lệch (CLS không đổi).
+     Chừa một đoạn: thêm data-khong-deu. Tắt cả trang: <html data-khong-deu>. */
+  (function(){
+    var goc = document.documentElement;
+    if(goc.hasAttribute('data-khong-deu') || !window.getComputedStyle) return;
+    var kieu = document.createElement('style'); kieu.id = 'bz-canh-deu';
+    kieu.textContent = '.bz-deu{text-align:justify;text-justify:inter-word;hyphens:manual}.bz-deu-giua{text-align:justify;text-justify:inter-word;text-align-last:center;hyphens:manual}';
+    document.head.appendChild(kieu);
+    function canhDeu(){
+      var ds = document.body.querySelectorAll('p, li, figcaption, dd, blockquote'), viec = [];
+      for(var i = 0; i < ds.length; i++){
+        var el = ds[i];
+        if(el.closest('nav, header, footer, dialog, pre, form, [hidden], [data-khong-deu], [contenteditable]')) continue;
+        if(el.querySelector('br, p, ul, ol, div, table, figure, img, video, audio, canvas, svg, button, input, select, textarea, h1, h2, h3, h4, pre')) continue;
+        if((el.textContent || '').replace(/\s+/g, ' ').trim().length < 60) continue;
+        var cs = getComputedStyle(el);
+        if(cs.display !== 'block' && cs.display !== 'list-item') continue;
+        var dong = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
+        var cao = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        var ta = cs.textAlign, giua = ta === 'center' || ta === '-webkit-center';
+        var da = el.classList.contains('bz-deu') || el.classList.contains('bz-deu-giua');
+        if(!da && !(ta === 'start' || ta === 'left' || giua)) continue;
+        viec.push([el, cao > dong * 1.6, da ? el.classList.contains('bz-deu-giua') : giua]);
+      }
+      viec.forEach(function(v){ v[0].classList.toggle('bz-deu', v[1] && !v[2]); v[0].classList.toggle('bz-deu-giua', v[1] && v[2]); });
+    }
+    var hen = 0, lai = function(){ clearTimeout(hen); hen = setTimeout(canhDeu, 180); };
+    window.bzCanhDeu = canhDeu;
+    canhDeu();
+    window.addEventListener('load', lai);
+    window.addEventListener('resize', lai);
+    window.addEventListener('bizon:langchange', lai);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(lai);
+  })();
 })();
