@@ -112,8 +112,9 @@
   if(window.clayRefreshLang) window.clayRefreshLang();
 
   /* 17/12/2026 – canh đều chữ. Chị: «Trang BizOn cũng cần canh đều chữ».
-     Đoạn văn (p, li, figcaption, dd, blockquote) dài từ hai dòng và từ 60 ký tự trở lên được canh đều hai bên; đoạn vốn canh giữa
-     thì canh đều, dòng cuối vẫn ở giữa. Giữ nguyên: chữ một dòng, tiêu đề, nút, menu, chân trang, ô nhập, khối có ảnh hay khối con,
+     Đoạn văn (p, li, figcaption, dd, blockquote) dài từ hai dòng và từ 60 ký tự trở lên được canh đều hai bên.
+     17/12/2026 (chị: «canh đều nhưng cần linh động các nội dung canh giữa»): đoạn vốn canh giữa giữ nguyên canh giữa; đoạn có
+     một chuỗi dài liền mạch (địa chỉ thư, đường dẫn) không canh đều, vì dòng đứng trước chuỗi ấy bị giãn khoảng trắng rất rộng. Giữ nguyên: chữ một dòng, tiêu đề, nút, menu, chân trang, ô nhập, khối có ảnh hay khối con,
      chữ có xuống dòng tay (<br>). Canh đều không đổi chỗ ngắt dòng nên trang không xô lệch (CLS không đổi).
      Chừa một đoạn: thêm data-khong-deu. Tắt cả trang: <html data-khong-deu>. */
   (function(){
@@ -133,10 +134,12 @@
         if(cs.display !== 'block' && cs.display !== 'list-item') continue;
         var dong = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
         var cao = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-        var ta = cs.textAlign, giua = ta === 'center' || ta === '-webkit-center';
-        var da = el.classList.contains('bz-deu') || el.classList.contains('bz-deu-giua');
-        if(!da && !(ta === 'start' || ta === 'left' || giua)) continue;
-        viec.push([el, cao > dong * 1.6, da ? el.classList.contains('bz-deu-giua') : giua]);
+        var ta = cs.textAlign;
+        el.classList.remove('bz-deu-giua');
+        var da = el.classList.contains('bz-deu');
+        if(!da && !(ta === 'start' || ta === 'left')) continue;   // canh giữa, canh phải: để nguyên
+        if(/\S{22,}/.test(el.textContent || '')){ el.classList.remove('bz-deu'); continue; }   // chuỗi dài liền mạch (thư, đường dẫn): không canh đều
+        viec.push([el, cao > dong * 1.6, false]);
       }
       viec.forEach(function(v){ v[0].classList.toggle('bz-deu', v[1] && !v[2]); v[0].classList.toggle('bz-deu-giua', v[1] && v[2]); });
     }
