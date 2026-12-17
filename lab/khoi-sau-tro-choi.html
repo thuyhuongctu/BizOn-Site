@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!-- BizOn 2026 – © Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền. -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://bizonland.com/lab/khoi-sau-tro-choi.html">
+<title>Khối sáu trò chơi (bản thử) · BizOn</title>
+<meta name="description" content="Bản thử: sáu trò chơi chính của BizOn trên sáu mặt một khối lập phương. Kéo để xoay, bấm một mặt để vào chơi.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền.">
+<link rel="icon" href="../assets/brand/bizon-favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+<!-- 17/12/2026 – trang thử cho trang Trò chơi (task «hiệu ứng từ tệp chị tải lên»). Lấy ý từ hiệu ứng «Six Apps, One Cube»
+     chị gửi: mỗi mặt khối là một trò chơi thật, chữ là HTML thật (chọn được, đọc màn hình được), kéo để xoay. Mã viết mới,
+     không chép từ tệp tải lên. Rubric nghiệm thu: docs/rubric-khoi-sau-tro-choi.md. Chưa gắn vào games.html (38 test chạm trang đó). -->
+<style>
+@font-face{font-family:'Baloo 2';font-weight:400 800;font-display:swap;src:url(../assets/fonts/Baloo2-var-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Baloo 2';font-weight:400 800;font-display:swap;src:url(../assets/fonts/Baloo2-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-weight:200 1000;font-display:swap;src:url(../assets/fonts/Nunito-var-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Nunito';font-weight:200 1000;font-display:swap;src:url(../assets/fonts/Nunito-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ink:#0F2E30;--sub:#4C6466;--nen:#EAF6F6;--the:#FBFDFD;--teal:#0E6A6F;--cam:#E8762D;--vang:#F2B544;
+  --head:'Baloo 2','Nunito',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;--canh:min(78vw,420px)}
+:root{--canh:min(86vw,440px)}
+@media(min-width:700px){:root{--canh:440px}}
+@media(prefers-color-scheme:dark){:root{--ink:#EAF4F4;--sub:#A9C2C4;--nen:#0B1A1C;--the:#132629}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--teal) 16%,var(--nen)),var(--nen) 70%);color:var(--ink);font:400 16px/1.55 var(--body);min-height:100vh}
+a{color:inherit}
+.dau{max-width:960px;margin:0 auto;padding:22px 16px 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.dau a.ve{font-weight:800;text-decoration:none;color:var(--teal)}
+.ngon{display:flex;gap:4px}
+.ngon button{min-height:44px;min-width:48px;border:0;border-radius:14px;font:800 14px var(--body);background:var(--the);color:var(--ink);cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.ngon button[aria-pressed=true]{background:var(--teal);color:#fff}
+main{max-width:960px;margin:0 auto;padding:0 16px 48px}
+h1{font:800 clamp(28px,6vw,44px)/1.1 var(--head);margin:10px 0 6px}
+.dan{margin:0 0 18px;color:var(--sub);max-width:640px}
+.thu{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--vang);color:#3a2a06;font:800 12px var(--body);letter-spacing:.06em;text-transform:uppercase}
+.san{perspective:1400px;display:grid;place-items:center;padding:calc(var(--canh)*.12) 0}
+.khoi{position:relative;width:var(--canh);height:var(--canh);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.khoi.dang-keo{transition:none;cursor:grabbing}
+.mat{position:absolute;inset:0;display:flex;flex-direction:column;padding:14px;border-radius:26px;background:var(--the);color:var(--ink);overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.06),inset 0 6px 0 rgba(255,255,255,.55),0 0 0 3px color-mix(in srgb,var(--m) 70%,transparent)}
+.mat img{display:block;width:100%;height:auto;aspect-ratio:2/1;flex:none;object-fit:cover;border-radius:18px;background:color-mix(in srgb,var(--m) 25%,var(--nen))}
+.mat .bac{margin:10px 0 0;font:800 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--m) 75%,var(--ink))}
+.mat h2{margin:2px 0 0;font:800 clamp(20px,5.2vw,26px)/1.15 var(--head)}
+.mat .mo{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--sub);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.mat .mo{flex:none}
+.mat .clo{flex:1 1 auto;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;line-clamp:1}
+.mat .nut{flex:none}
+@media(max-width:520px){.mat img{aspect-ratio:5/2}.mat{padding:12px}.mat .mo{font-size:13.5px}}
+.mat .clo{margin:6px 0 0;font-size:12.5px;font-weight:700;color:var(--sub);min-height:0;overflow:hidden}
+.mat .nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mat .nut a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:16px;font:800 15px var(--head);text-decoration:none;background:var(--teal);color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+.mat .nut a+a{background:color-mix(in srgb,var(--m) 30%,var(--the));color:var(--ink)}
+.mat a:focus-visible,.chon button:focus-visible,.ngon button:focus-visible{outline:3px solid var(--cam);outline-offset:2px}
+/* Sáu mặt: trước, phải, sau, trái, trên, dưới */
+.mat[data-i="0"]{transform:translateZ(calc(var(--canh)/2))}
+.mat[data-i="1"]{transform:rotateY(90deg) translateZ(calc(var(--canh)/2))}
+.mat[data-i="2"]{transform:rotateY(180deg) translateZ(calc(var(--canh)/2))}
+.mat[data-i="3"]{transform:rotateY(-90deg) translateZ(calc(var(--canh)/2))}
+.mat[data-i="4"]{transform:rotateX(90deg) translateZ(calc(var(--canh)/2))}
+.mat[data-i="5"]{transform:rotateX(-90deg) translateZ(calc(var(--canh)/2))}
+/* Khối đứng yên: mặt đang xem đặt phẳng ra trước để bấm chắc chắn; các mặt khác ẩn (không lọt Tab) */
+.khoi.yen{transition:none}
+.khoi.yen .mat{visibility:hidden}
+.khoi.yen .mat.dang{visibility:visible;transform:translateZ(calc(var(--canh)/2));
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.06),inset 0 6px 0 rgba(255,255,255,.55),0 0 0 3px color-mix(in srgb,var(--m) 70%,transparent),
+  7px 9px 0 color-mix(in srgb,var(--m) 55%,#5a4632),14px 18px 0 color-mix(in srgb,var(--m) 35%,#3c2e20),18px 30px 34px rgba(15,46,48,.28)}
+.chon{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 4px}
+.chon button{min-height:44px;padding:0 14px;border:0;border-radius:14px;font:800 14px var(--body);background:var(--the);color:var(--ink);cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08),0 0 0 2px color-mix(in srgb,var(--m) 55%,transparent)}
+.chon button[aria-current=true]{background:var(--m);color:#10282a}
+.goi{text-align:center;margin:6px 0 0;color:var(--sub);font-size:14px}
+/* Không JS hoặc giảm chuyển động: lưới thẻ phẳng */
+.phang .san{perspective:none;padding:0}
+.phang .khoi{width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;transform:none!important;cursor:auto;width:100%}
+.phang .mat{position:relative;inset:auto;transform:none!important;visibility:visible!important;min-height:420px}
+.phang .chon,.phang .goi{display:none}
+html[lang=vi] [data-en],html[lang=en] [data-vi]{display:none}
+</style>
+</head>
+<body class="phang">
+<header class="dau">
+  <a class="ve" href="../games.html"><span data-vi>← Trang Trò chơi</span><span data-en>← Games page</span></a>
+  <div class="ngon" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-ngon="vi" aria-pressed="true">VI</button><button type="button" data-ngon="en" aria-pressed="false">EN</button></div>
+</header>
+<main id="main">
+  <p><span class="thu"><span data-vi>Bản thử</span><span data-en>Trial</span></span></p>
+  <h1><span data-vi>Sáu trò chơi trên một khối</span><span data-en>Six games on one cube</span></h1>
+  <p class="dan"><span data-vi>Mỗi mặt khối là một trò chơi của BizOn, từ Bậc 1 tới Bậc 3. Kéo để xoay, hoặc chọn tên trò chơi bên dưới; bấm «Chơi» để vào.</span><span data-en>Each face is one BizOn game, from Level 1 to Level 3. Drag to turn the cube, or pick a game below; press “Play” to start.</span></p>
+  <div class="san">
+    <div class="khoi" id="khoi" role="group" aria-roledescription="khối xoay" aria-label="Sáu trò chơi BizOn / Six BizOn games">
+      <section class="mat" data-i="0" style="--m:#F2B544" aria-labelledby="t0">
+        <img src="../assets/covers/ben-phu-sa-3d.webp" alt="" width="640" height="360" draggable="false" loading="lazy" decoding="async">
+        <p class="bac"><span data-vi>Bậc 1 · Khởi sự kinh doanh</span><span data-en>Level 1 · Venture start-up</span></p>
+        <h2 id="t0">Bến Phù Sa</h2>
+        <p class="mo"><span data-vi>Khởi nghiệp hàng rong 5 tuần ở thị trấn sông nước: mỗi tuần chọn phương thức, món hàng, địa điểm.</span><span data-en>A 5-week street-vendor venture in a river town: each week pick a mode, a product and a place.</span></p>
+        <p class="clo"><span data-vi>Trọng tâm: đọc thị trường, bài toán hòa vốn</span><span data-en>Focus: reading the market, break-even</span></p>
+        <p class="nut"><a href="../ben-phu-sa.html"><span data-vi>Chơi</span><span data-en>Play</span></a><a href="../ben-phu-sa-3d.html">3D</a></p>
+      </section>
+      <section class="mat" data-i="1" style="--m:#5DB8C4" aria-labelledby="t1">
+        <img src="../assets/covers/bat-nghiep-3d-v4.webp" alt="" width="640" height="360" draggable="false" loading="lazy" decoding="async">
+        <p class="bac"><span data-vi>Bậc 2 · Vận hành doanh nghiệp</span><span data-en>Level 2 · Running a business</span></p>
+        <h2 id="t1">Bật Nghiệp</h2>
+        <p class="mo"><span data-vi>Mô phỏng chiến lược 6 vòng: định giá, sản xuất, marketing, nhân sự, tài chính, đấu với 3 đối thủ.</span><span data-en>A 6-round strategy simulation: pricing, production, marketing, HR and finance against 3 rivals.</span></p>
+        <p class="clo"><span data-vi>Trọng tâm: ra quyết định liên chức năng</span><span data-en>Focus: cross-functional decisions</span></p>
+        <p class="nut"><a href="../game.html"><span data-vi>Chơi</span><span data-en>Play</span></a><a href="../BizOn%20Game%203D.html">3D</a></p>
+      </section>
+      <section class="mat" data-i="2" style="--m:#E8762D" aria-labelledby="t2">
+        <img src="../assets/covers/ho-chieu-thuong-hieu-3d-v2.webp" alt="" width="640" height="360" draggable="false" loading="lazy" decoding="async">
+        <p class="bac"><span data-vi>Bậc 3 · Quốc tế hóa</span><span data-en>Level 3 · Internationalisation</span></p>
+        <h2 id="t2"><span data-vi>Hộ Chiếu Thương Hiệu</span><span data-en>Brand Passport</span></h2>
+        <p class="mo"><span data-vi>Đưa một thương hiệu Việt ra 7 thị trường giả tưởng trong 6 quý, khi chỉ thấy một phần thông tin.</span><span data-en>Take a Vietnamese brand to 7 fictional markets over 6 quarters while seeing only part of the picture.</span></p>
+        <p class="clo"><span data-vi>Trọng tâm: chọn thị trường, phương thức thâm nhập</span><span data-en>Focus: market selection, entry mode</span></p>
+        <p class="nut"><a href="../brand-passport.html"><span data-vi>Chơi</span><span data-en>Play</span></a><a href="../Ho%20Chieu%20Thuong%20Hieu%203D.html">3D</a></p>
+      </section>
+      <section class="mat" data-i="3" style="--m:#7BC47F" aria-labelledby="t3">
+        <img src="../assets/covers/ho-chieu-sau-rieng-cho-noi.webp" alt="" width="640" height="360" draggable="false" loading="lazy" decoding="async">
+        <p class="bac"><span data-vi>Bậc 3 · Xuất khẩu nông sản</span><span data-en>Level 3 · Agri-food exports</span></p>
+        <h2 id="t3"><span data-vi>Hộ Chiếu Sầu Riêng</span><span data-en>Durian Passport</span></h2>
+        <p class="mo"><span data-vi>Đội 5 vai điều hành chuỗi xuất khẩu sầu riêng từ vườn ra cảng, qua 6 vụ.</span><span data-en>A 5-role team runs a durian export chain from orchard to port over 6 seasons.</span></p>
+        <p class="clo"><span data-vi>Trọng tâm: chuỗi cung ứng, tiêu chuẩn xuất khẩu</span><span data-en>Focus: supply chain, export standards</span></p>
+        <p class="nut"><a href="ho-chieu-sau-rieng.html"><span data-vi>Chơi</span><span data-en>Play</span></a><a href="ho-chieu-sau-rieng-3d.html">3D</a></p>
+      </section>
+      <section class="mat" data-i="4" style="--m:#F39BB3" aria-labelledby="t4">
+        <img src="../assets/covers/ho-chieu-thuong-hieu-3d.webp" alt="" width="640" height="360" draggable="false" loading="lazy" decoding="async">
+        <p class="bac"><span data-vi>Bậc 3 · Bản gọn 30 phút</span><span data-en>Level 3 · 30-minute edition</span></p>
+        <h2 id="t4"><span data-vi>Hộ Chiếu Thương Hiệu Mini</span><span data-en>Brand Passport Mini</span></h2>
+        <p class="mo"><span data-vi>3 thị trường, mỗi quý chỉ 3 quyết định: đầu tư, chính sách, chuyển lợi nhuận về nước.</span><span data-en>3 markets, only 3 decisions per quarter: investment, policy, profit repatriation.</span></p>
+        <p class="clo"><span data-vi>Trọng tâm: sinh viên không chuyên kinh doanh quốc tế</span><span data-en>Focus: students outside international business</span></p>
+        <p class="nut"><a href="../Ho%20Chieu%20Mini.dc.html"><span data-vi>Chơi</span><span data-en>Play</span></a></p>
+      </section>
+      <section class="mat" data-i="5" style="--m:#A89BF2" aria-labelledby="t5">
+        <img src="../assets/dragon/v2/magnifier.webp" alt="" width="640" height="360" draggable="false" loading="lazy" decoding="async" style="object-fit:contain">
+        <p class="bac"><span data-vi>Bậc 3 · Phòng thí nghiệm số liệu</span><span data-en>Level 3 · Data lab</span></p>
+        <h2 id="t5">IE Lab</h2>
+        <p class="mo"><span data-vi>Kéo mức quốc tế hóa, năng lực công nghệ, chuyển đổi số để xem hiệu quả doanh nghiệp đổi ra sao ở 7 thị trường.</span><span data-en>Move internationalisation, tech capability and digital adoption to see firm performance change in 7 markets.</span></p>
+        <p class="clo"><span data-vi>Trọng tâm: đọc dữ liệu, thể chế</span><span data-en>Focus: reading data, institutions</span></p>
+        <p class="nut"><a href="ie-lab.html"><span data-vi>Vào lab</span><span data-en>Open the lab</span></a></p>
+      </section>
+    </div>
+  </div>
+  <div class="chon" id="chon" role="group" aria-label="Chọn trò chơi / Pick a game"></div>
+  <p class="goi"><span data-vi>Kéo khối, vuốt ngang hoặc dùng phím mũi tên để xoay.</span><span data-en>Drag, swipe sideways or use the arrow keys to turn the cube.</span></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement, khoi = document.getElementById('khoi'), chon = document.getElementById('chon');
+  var mat = [].slice.call(khoi.querySelectorAll('.mat'));
+  /* Ngôn ngữ: dùng chung khóa bizon-lang của BizOn */
+  var ngon = 'vi';
+  try { ngon = new URLSearchParams(location.search).get('lang') || localStorage.getItem('bizon-lang') || 'vi'; } catch (e) {}
+  if (ngon !== 'en') ngon = 'vi';
+  function datNgon(l) {
+    ngon = l; root.lang = l;
+    [].forEach.call(document.querySelectorAll('[data-ngon]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ngon') === l)); });
+    try { localStorage.setItem('bizon-lang', l); } catch (e) {}
+    veNut();
+  }
+  [].forEach.call(document.querySelectorAll('[data-ngon]'), function (b) { b.addEventListener('click', function () { datNgon(b.getAttribute('data-ngon')); }); });
+
+  var giam = false; try { giam = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var hien = 0, rx = 0, ry = 0, hen = 0;
+  function ten(m) { var h = m.querySelector('h2'), s = h.querySelector('[data-' + ngon + ']'); return (s || h).textContent.trim(); }
+  function veNut() {
+    if (giam) return;
+    chon.innerHTML = '';
+    mat.forEach(function (m, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = ten(m); b.style.setProperty('--m', m.style.getPropertyValue('--m'));
+      b.setAttribute('aria-current', String(i === hien)); b.addEventListener('click', function () { toi(i); });
+      chon.appendChild(b);
+    });
+  }
+  function goc(i) {   // góc của khối để mặt i quay ra trước; chọn vòng gần nhất để khỏi quay dài
+    if (i === 4) return { x: -90, y: Math.round(ry / 360) * 360 };
+    if (i === 5) return { x: 90, y: Math.round(ry / 360) * 360 };
+    var d = [0, -90, -180, -270][i]; return { x: 0, y: d + Math.round((ry - d) / 360) * 360 };
+  }
+  function ve() { khoi.style.transform = 'translateZ(calc(var(--canh) / -2)) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)'; }
+  function yen(on) {   // khối đứng yên: mặt đang xem phẳng ra trước, các mặt khác ẩn (Tab không lọt sang mặt khuất)
+    if (!on) { khoi.classList.remove('yen'); ve(); return; }
+    clearTimeout(hen); hen = setTimeout(function () { khoi.classList.add('yen'); khoi.style.transform = 'translateZ(calc(var(--canh) / -2))'; }, 720);
+  }
+  function toi(i) {
+    hien = i; var g = goc(i);
+    mat.forEach(function (m, k) { m.classList.toggle('dang', k === i); });
+    [].forEach.call(chon.children, function (b, k) { b.setAttribute('aria-current', String(k === i)); });
+    if (khoi.classList.contains('yen')) { khoi.classList.remove('yen'); ve(); void khoi.offsetWidth; }
+    rx = g.x; ry = g.y; ve(); yen(true);
+  }
+  function ganNhat() {   // mặt gần nhất với góc hiện tại
+    if (rx < -45) return 4; if (rx > 45) return 5;
+    var a = ((-ry % 360) + 360) % 360; return Math.round(a / 90) % 4;
+  }
+  datNgon(ngon);
+  if (giam || !('transformStyle' in document.body.style || 'webkitTransformStyle' in document.body.style)) return;   // lưới phẳng
+  document.body.classList.remove('phang'); veNut();
+  khoi.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  /* Mở trang: khối hiện nghiêng thấy ba mặt, rồi xoay về mặt Bến Phù Sa – để khách thấy đây là một khối */
+  rx = -20; ry = -30; mat.forEach(function (m, k) { m.classList.toggle('dang', k === 0); }); ve();
+  setTimeout(function () { toi(0); }, 1100);
+
+  /* Kéo / vuốt: ngang xoay quanh trục đứng, dọc (chuột) xoay lên mặt trên, mặt dưới; vuốt dọc trên điện thoại vẫn cuộn trang */
+  var keo = null;
+  khoi.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || (e.target.closest && e.target.closest('a'))) return;
+    keo = { x: e.clientX, y: e.clientY, rx: rx, ry: ry, di: false, id: e.pointerId, cham: e.pointerType === 'touch' };
+  });
+  addEventListener('pointermove', function (e) {
+    if (!keo || e.pointerId !== keo.id) return;
+    var dx = e.clientX - keo.x, dy = e.clientY - keo.y;
+    if (!keo.di) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      if (keo.cham && Math.abs(dy) > Math.abs(dx)) { keo = null; return; }   // vuốt dọc trên điện thoại: để trang cuộn
+      keo.di = true; clearTimeout(hen); if (khoi.classList.contains('yen')) { khoi.classList.remove('yen'); }
+      khoi.classList.add('dang-keo'); try { khoi.setPointerCapture(e.pointerId); } catch (er) {}
+    }
+    ry = keo.ry + dx * .45; rx = keo.cham ? keo.rx : Math.max(-90, Math.min(90, keo.rx - dy * .45)); ve();
+  });
+  function tha(e) {
+    if (!keo || (e && e.pointerId !== keo.id)) return;
+    var da = keo.di; keo = null; khoi.classList.remove('dang-keo');
+    if (da) toi(ganNhat());
+  }
+  addEventListener('pointerup', tha); addEventListener('pointercancel', tha);
+  khoi.addEventListener('click', function (e) { if (khoi.classList.contains('dang-keo')) e.preventDefault(); }, true);
+  /* Bàn phím: mũi tên trái/phải sang mặt bên, lên/xuống sang mặt trên/dưới */
+  addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    var vong = [0, 1, 2, 3], k = vong.indexOf(hien);
+    if (e.key === 'ArrowRight') { toi(k < 0 ? 1 : vong[(k + 1) % 4]); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { toi(k < 0 ? 3 : vong[(k + 3) % 4]); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { toi(hien === 5 ? 0 : 4); e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { toi(hien === 4 ? 0 : 5); e.preventDefault(); }
+  });
+  /* Tab vào một liên kết ở mặt khuất (khi đang xoay) thì khối quay mặt ấy ra */
+  khoi.addEventListener('focusin', function (e) { var m = e.target.closest('.mat'); if (m) { var i = +m.getAttribute('data-i'); if (i !== hien) toi(i); } });
+  window.__khoi6 = { toi: toi, hien: function () { return hien; } };   // cho test
+})();
+</script>
+</body>
+</html>
