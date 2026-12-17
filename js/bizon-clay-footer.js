@@ -116,14 +116,21 @@
      17/12/2026 (chị: «canh đều nhưng cần linh động các nội dung canh giữa»): đoạn vốn canh giữa giữ nguyên canh giữa; đoạn có
      một chuỗi dài liền mạch (địa chỉ thư, đường dẫn) không canh đều, vì dòng đứng trước chuỗi ấy bị giãn khoảng trắng rất rộng. Giữ nguyên: chữ một dòng, tiêu đề, nút, menu, chân trang, ô nhập, khối có ảnh hay khối con,
      chữ có xuống dòng tay (<br>). Canh đều không đổi chỗ ngắt dòng nên trang không xô lệch (CLS không đổi).
+     17/12/2026 (chị: «các chỗ chữ canh giữa bị canh đều cần chỉnh»): mỗi lần quét gỡ lớp cũ rồi đo lại, để đoạn canh giữa do thừa
+     hưởng (bố cục điện thoại) không bị lớp cũ đè lên; bỏ qua chữ cỡ lớn từ 22px và cột quá hẹp.
      Chừa một đoạn: thêm data-khong-deu. Tắt cả trang: <html data-khong-deu>. */
   (function(){
     var goc = document.documentElement;
     if(goc.hasAttribute('data-khong-deu') || !window.getComputedStyle) return;
     var kieu = document.createElement('style'); kieu.id = 'bz-canh-deu';
-    kieu.textContent = '.bz-deu{text-align:justify;text-justify:inter-word;hyphens:manual}.bz-deu-giua{text-align:justify;text-justify:inter-word;text-align-last:center;hyphens:manual}';
+    kieu.textContent = '.bz-deu{text-align:justify;text-justify:inter-word;hyphens:manual}';
     document.head.appendChild(kieu);
     function canhDeu(){
+      /* Gỡ lớp cũ trước khi đo: .bz-deu đặt trên chính đoạn văn nên đè lên kiểu canh giữa THỪA HƯỞNG từ khối cha. Không gỡ thì đoạn
+         được canh đều lúc bố cục còn canh trái (máy tính) vẫn canh đều khi bố cục chuyển sang canh giữa (xoay máy, thu cửa sổ), vì lần
+         quét sau chỉ đọc thấy 'justify'. Canh đều không đổi chỗ ngắt dòng nên gỡ rồi gắn lại không làm trang xô. */
+      var cu = document.body.querySelectorAll('.bz-deu, .bz-deu-giua');
+      for(var j = 0; j < cu.length; j++) cu[j].classList.remove('bz-deu', 'bz-deu-giua');
       var ds = document.body.querySelectorAll('p, li, figcaption, dd, blockquote'), viec = [];
       for(var i = 0; i < ds.length; i++){
         var el = ds[i];
@@ -134,14 +141,16 @@
         if(cs.display !== 'block' && cs.display !== 'list-item') continue;
         var dong = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
         var cao = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-        var ta = cs.textAlign;
-        el.classList.remove('bz-deu-giua');
-        var da = el.classList.contains('bz-deu');
-        if(!da && !(ta === 'start' || ta === 'left')) continue;   // canh giữa, canh phải: để nguyên
-        if(/\S{22,}/.test(el.textContent || '')){ el.classList.remove('bz-deu'); continue; }   // chuỗi dài liền mạch (thư, đường dẫn): không canh đều
-        viec.push([el, cao > dong * 1.6, false]);
+        var ta = cs.textAlign, co = parseFloat(cs.fontSize) || 16;
+        if(!(ta === 'start' || ta === 'left')) continue;   // canh giữa, canh phải: để nguyên
+        if(/\S{22,}/.test(el.textContent || '')) continue;   // chuỗi dài liền mạch (thư, đường dẫn): không canh đều
+        if(co >= 22) continue;   // chữ cỡ lớn (khẩu hiệu, lời chào): canh đều giãn khoảng trắng rất rộng
+        if(el.clientWidth / co < 16) continue;   // cột quá hẹp (dưới khoảng 32 ký tự một dòng): canh đều ra lỗ hổng
+        if(cao > dong * 1.6) viec.push(el);
       }
-      viec.forEach(function(v){ v[0].classList.toggle('bz-deu', v[1] && !v[2]); v[0].classList.toggle('bz-deu-giua', v[1] && v[2]); });
+      /* Đoạn đang ẩn lúc quét (khối gập, lớp phủ chưa mở) thì không đo được: trả lại lớp cũ, khỏi lúc hiện ra bị canh trái. */
+      for(var k = 0; k < cu.length; k++) if(!cu[k].getClientRects().length) viec.push(cu[k]);
+      viec.forEach(function(el){ el.classList.add('bz-deu'); });
     }
     var hen = 0, lai = function(){ clearTimeout(hen); hen = setTimeout(canhDeu, 180); };
     window.bzCanhDeu = canhDeu;
