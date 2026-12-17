@@ -145,7 +145,9 @@
   // và lựa chọn ẩn của khách. Không nạp ở trang game và cảnh 3D (đã có hiệu ứng, điều khiển riêng). Tuyết đọng trên
   // nút ⋯ của dock tiện ích; nút «Ẩn tuyết» ngay trên nút ⋯ ở góc dưới phải.
   (function () {
-    if (/(game|3d|universe)[^/]*\.html$/i.test(location.pathname) || document.querySelector('script[src*="tuyet-roi.js"]')) return;
+    // 17/12/2026: games.html là trang danh sách trò chơi, không phải trang game, nên vẫn có tuyết (trước đây bị loại nhầm vì tên có chữ «game»)
+    var trangGame = /(game|3d|universe)[^/]*\.html$/i.test(location.pathname) && !/(^|\/)games\.html$/i.test(location.pathname);
+    if (trangGame || document.querySelector('script[src*="tuyet-roi.js"]')) return;
     var t = document.createElement('script');
     t.src = base('js/tuyet-roi.js');
     t.defer = true;
