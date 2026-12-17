@@ -295,7 +295,23 @@ export function khoiDong(stage) {
   }
   /* thân hai cố vấn (tranh động, không nhận chuột) tính như ảnh che khi tìm điểm thử */
   tt.diem = id => { const r = stage.getBoundingClientRect(), d = canh.diemThu(id, (x, y) => trenNguoi(r.left + x, r.top + y) ? stage.querySelector(':scope > img') : document.elementFromPoint(r.left + x, r.top + y)); return d && { x: r.left + d.x, y: r.top + d.y }; };
-  function viTriNhan() { if (!canh) return; for (const k in nhan) { const v = canh.viTri(k); nhan[k].style.transform = 'translate(' + Math.round(v.x) + 'px,' + Math.round(v.y) + 'px) translate(-50%,-100%)'; } }
+  /* 17/12/2026 (chị: «chữ Bến Phù Sa và Vườn sầu riêng đang bị đè lên nhau»): nhãn bám theo điểm 3D, nên khi sa bàn nhỏ
+     (màn 1 024–1 100 px) hai nhãn gần nhau chạm vào nhau. Sau khi tính chỗ, cặp nào chồng ngang mà khe dọc dưới KHE_NHAN
+     thì đẩy nhãn trên lên, nhãn dưới xuống mỗi bên một nửa cho đủ khe. (v.x, v.y) là giữa mép dưới của nhãn. */
+  const KHE_NHAN = 10;
+  function viTriNhan() {
+    if (!canh) return;
+    const ds = [];
+    for (const k in nhan) { const v = canh.viTri(k); ds.push({ k, x: Math.round(v.x), y: Math.round(v.y), w: nhan[k].offsetWidth, h: nhan[k].offsetHeight }); }
+    ds.sort((m, n) => m.y - n.y);
+    for (let i = 0; i < ds.length; i++) for (let j = i + 1; j < ds.length; j++) {
+      const tren = ds[i], duoi = ds[j];
+      if (Math.abs(tren.x - duoi.x) >= (tren.w + duoi.w) / 2 + 4) continue;   // không chồng ngang
+      const thieu = KHE_NHAN - ((duoi.y - duoi.h) - tren.y);
+      if (thieu > 0) { const nua = Math.ceil(thieu / 2); tren.y -= nua; duoi.y += nua; }
+    }
+    for (const d of ds) nhan[d.k].style.transform = 'translate(' + d.x + 'px,' + d.y + 'px) translate(-50%,-100%)';
+  }
   if (coChuot) {
     stage.addEventListener('pointermove', e => {
       if (!canh) return;
