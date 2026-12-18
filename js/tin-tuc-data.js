@@ -12,6 +12,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'trien-lam-khcn-can-tho-2026', ngay:'2026-12-17', loai:'bao-chi', href:'index.html',
+      vi:{ t:'BizOn đăng ký trưng bày ở Triển lãm KH&CN, ĐMST và Chuyển đổi số TP Cần Thơ 2026',
+           s:'Nhóm tác giả BizOn (NCS. Đỗ Thùy Hương và PGS.TS. Phan Anh Tú, Trường Kinh tế, Đại học Cần Thơ) đã gửi phiếu đăng ký tham gia gian trưng bày ảo của Triển lãm Khoa học công nghệ, Đổi mới sáng tạo và Chuyển đổi số thành phố Cần Thơ năm 2026, diễn ra ngày 22–23/12/2026 tại Khách sạn Mường Thanh Cần Thơ. Sản phẩm trưng bày: trang mô phỏng kinh doanh bizonland.com (chơi trên máy tính và điện thoại), video giới thiệu và ảnh kèm mã QR. Gian ảo chờ Ban Tổ chức báo quy cách tệp và hạn gửi.' },
+      en:{ t:'BizOn registers for the 2026 Can Tho Science, Technology, Innovation and Digital Transformation Exhibition',
+           s:'The BizOn authors (PhD candidate Đỗ Thùy Hương and Assoc. Prof. Phan Anh Tú, School of Economics, Can Tho University) have registered for a virtual booth at the 2026 Can Tho City Science and Technology, Innovation and Digital Transformation Exhibition, held on 22–23 December 2026 at the Muong Thanh Hotel, Can Tho. On show: the bizonland.com business simulation (playable on computers and phones), an introduction video, and a poster with a QR code. The booth awaits the organisers\' file specifications and deadline.' } },
     { id:'hop-tac-xa-phu-nu', ngay:'2026-12-13', loai:'lop-hoc', href:'hop-tac-xa.html',
       vi:{ t:'Đề xuất: tập huấn qua trò chơi cho hợp tác xã do phụ nữ quản lý',
            s:'Trang mới ghép sáu nhu cầu kinh doanh với các trò chơi BizOn sẵn có và phác một buổi tập huấn khoảng ba giờ cho hợp tác xã, tổ hợp tác ở Cần Thơ. Đây là đề xuất thử nghiệm, chưa triển khai với hợp tác xã nào; trang ghi rõ phần BizOn chưa có.' },
