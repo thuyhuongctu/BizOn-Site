@@ -12,6 +12,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'bo-khcn-4-huong-can-tho', ngay:'2026-12-18', loai:'bao-chi', href:'khoi-nghiep-4-buoi.html#vi-sao',
+      vi:{ t:'Bộ KH&CN gợi mở 4 hướng đột phá khoa học công nghệ cho Cần Thơ',
+           s:'Tại buổi làm việc với thành phố ngày 16/12/2026, Bộ Khoa học và Công nghệ gợi mở bốn hướng đột phá, trong đó có thúc đẩy khởi nghiệp sáng tạo trong các trường đại học để khai thác sức sáng tạo của sinh viên (Sức khỏe & Đời sống, 16/12/2026). Gói «Khởi nghiệp 4 buổi bằng BizOn» được thiết kế cho đúng khuôn khổ khóa tập huấn ngắn ấy.' },
+      en:{ t:'The Ministry of Science and Technology outlines four breakthrough directions for Cần Thơ',
+           s:'At a working session with the city on 16 December 2026, the Ministry of Science and Technology outlined four breakthrough directions, including fostering innovative start-ups in universities to draw on students\' creativity (Sức khỏe & Đời sống, 16 December 2026). The «4-session start-up course with BizOn» package is built for exactly that kind of short course.' } },
     { id:'khoi-nghiep-4-buoi', ngay:'2026-12-18', loai:'lop-hoc', href:'khoi-nghiep-4-buoi.html',
       vi:{ t:'Gói mới: Khởi nghiệp 4 buổi bằng BizOn',
            s:'Khóa tập huấn ngắn cho sinh viên: khởi sự với Bến Phù Sa, kiểm định ý tưởng và điều hành với Tình huống khởi nghiệp và Bật Nghiệp, ra thị trường với Hộ Chiếu Thương Hiệu, gọi vốn ở phòng pitch. Gói gồm giáo án, rubric, sổ điểm, mẫu chứng nhận (đang hoàn thiện) và mã lớp một học kỳ; trường tự dạy với giá 3.000.000₫/lớp/học kỳ hoặc tác giả BizOn trực tiếp tập huấn. Gói mới, chưa có lớp nào chạy trọn 4 buổi.' },
