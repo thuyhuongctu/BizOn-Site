@@ -145,7 +145,7 @@
 /* Điền sẵn theo ý định từ trang Giải pháp (?y=…, đặc tả specs/001-giai-phap-cta): chỉ nhận 5 giá trị (thêm hop-tac-xa từ 13/12/2026), chọn chủ đề
    «Hợp tác giảng dạy», điền lời nhắn theo ngôn ngữ đang xem và chỉ khi ô còn trống. Chạy trong trình duyệt, không gửi gì. */
 (function(){
-  var y = (location.search.match(/[?&]y=([a-z-]+)(?:&|$)/) || [])[1];
+  var y = (location.search.match(/[?&]y=([a-z0-9-]+)(?:&|$)/) || [])[1];
   var M = {
     'dung-thu': ['Tôi muốn xin mã dùng thử BizOn (một học kỳ) cho lớp của mình.\nTrường, email giảng viên: \nHọc phần: \nGame dự kiến dùng: \nSố sinh viên dự kiến: \nHọc kỳ: ',
                  'I would like to request a one-semester BizOn trial code for my class.\nInstitution, instructor e-mail: \nCourse: \nGames I plan to use: \nExpected students: \nSemester: '],
@@ -155,6 +155,8 @@
                        'I am interested in the Instructor Pro package (per instructor, per year).\nCourses I teach: \nClasses per year: '],
     'institution': ['Tôi muốn đặt lịch demo gói Institution Pass cho đơn vị.\nKhoa / trường: \nThời gian thuận tiện: ',
                     'I would like to book an Institution Pass demo for our unit.\nFaculty / university: \nConvenient times: '],
+    'khoi-nghiep-4-buoi': ['Tôi quan tâm gói Khởi nghiệp 4 buổi bằng BizOn.\nĐơn vị (trường, khoa, trung tâm, cơ quan): \nCách tổ chức (trường tự dạy / tác giả BizOn trực tiếp tập huấn): \nSố sinh viên dự kiến: \nThời gian dự kiến: ',
+                           'I am interested in the 4-session start-up course with BizOn.\nUnit (university, faculty, centre, agency): \nFormat (our lecturers teach / in-person training by the BizOn authors): \nExpected students: \nPlanned dates: '],
     'hop-tac-xa': ['Tôi muốn đề xuất một buổi tập huấn thử cho hợp tác xã, tổ hợp tác do phụ nữ quản lý.\nĐơn vị: \nĐịa bàn: \nSố người dự kiến: \nNhu cầu chính (định giá, thị trường, liên kết chuỗi, xin vốn): \nThời gian thuận tiện: ',
                    'I would like to propose a trial workshop for cooperatives or producer groups managed by women.\nOrganisation: \nLocation: \nExpected participants: \nMain needs (pricing, market, value chain, funding): \nConvenient times: ']
   };

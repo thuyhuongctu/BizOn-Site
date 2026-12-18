@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Gói «Khởi nghiệp 4 buổi bằng BizOn» (đặc tả specs/024-khoi-nghiep-4-buoi, PR 3 – 18/12/2026). Trang công khai chỉ có mục
+     tiêu, lịch 4 buổi, chuẩn đầu ra, điều kiện, giá và cách đặt hàng (làm rõ 4A); giáo án chi tiết, rubric, sổ điểm, mẫu chứng
+     nhận sẽ nằm trong docs/khoi-nghiep-4-buoi/ (PR 1–2 của đặc tả, chưa làm) và không phát hành; trang ghi «đang hoàn thiện». Giá chép đúng thẻ Pilot Classroom của giai-phap.html (1A, 2A).
+     Mã chuẩn đầu ra lấy từ docs/chuan-dau-ra-va-rubric.md. Test: test/khoi-nghiep-4-buoi-trang-goi.test.js. -->
+<link rel="canonical" href="https://bizonland.com/khoi-nghiep-4-buoi.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/khoi-nghiep-4-buoi.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/khoi-nghiep-4-buoi.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/khoi-nghiep-4-buoi.html">
+<meta property="og:url" content="https://bizonland.com/khoi-nghiep-4-buoi.html">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="4-session start-up course with BizOn · for universities and city agencies">Khởi nghiệp 4 buổi bằng BizOn · cho nhà trường và Sở KH&amp;CN</title>
+<meta name="description" data-en-content="A short four-session start-up course for students: starting a business, testing an idea and running a company, going to market, pitching for funds – learned by playing BizOn games in teams. Lesson plan, rubric, gradebook, certificate template and a one-semester class code." content="Khóa tập huấn ngắn 4 buổi cho sinh viên: khởi sự kinh doanh, kiểm định ý tưởng và điều hành doanh nghiệp, ra thị trường, gọi vốn – học bằng cách chơi các trò chơi BizOn theo đội. Kèm giáo án, rubric, sổ điểm, mẫu chứng nhận và mã lớp một học kỳ.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<style>
+  .kn-sec{margin-bottom:56px}
+  .kn-sec h2{margin:0 0 10px;font-size:var(--clay-fs-h2)}
+  .kn-lead{margin:0 0 22px;max-width:46em;font-size:var(--clay-fs-lead);line-height:1.6;color:var(--clay-sub)}
+  .kn-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .clay a.kn-btn2{background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -5px 0 rgba(110,70,30,.12),inset 0 3px 0 #fff)}
+  .kn-moi{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:16px;background:var(--clay-card);color:var(--clay-ink);font-size:14px;font-weight:700;line-height:1.45;box-shadow:inset 0 -3px 0 rgba(0,0,0,.07)}
+  .kn-ly{margin:0;padding:20px 22px;border-radius:26px;background:var(--clay-tray);font-size:15px;line-height:1.6;color:var(--clay-ink-2);box-shadow:inset 0 5px 10px rgba(110,70,30,.12);max-width:56em}
+  .kn-ly p{margin:0}.kn-ly p+p{margin-top:10px}
+  .kn-lich{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+  .kn-buoi{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:28px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -8px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 22px 30px -22px rgba(110,70,30,.55))}
+  .kn-buoi .so{font-family:var(--clay-head);font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--clay-teal)}
+  .kn-buoi h3{margin:0;font-size:21px;line-height:1.2}
+  .kn-buoi .cc{font-size:15px;font-weight:800;color:var(--clay-ink)}
+  .kn-buoi p{margin:0;flex:1;font-size:14px;line-height:1.6;color:var(--clay-ink-2)}
+  .kn-buoi .ma{font-size:13px;font-weight:700;color:var(--clay-sub)}
+  .kn-the{align-self:flex-start;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.4}
+  .kn-the.mp{background:#CFEBD8;color:#0B4A2A}
+  .kn-the.ma{background:#FFE3A8;color:#6A3B06}
+  .kn-buoi .di{display:flex;flex-wrap:wrap;gap:8px}
+  .kn-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--clay-tray);color:var(--clay-ink);font-size:14px;font-weight:800;box-shadow:inset 0 -3px 0 rgba(110,70,30,.15)}
+  .kn-link:hover{background:var(--clay-teal);color:#fff}
+  .kn-bang{overflow-x:auto;border-radius:24px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -6px 0 rgba(110,70,30,.08),inset 0 4px 0 #fff)}
+  .kn-bang table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}
+  .kn-bang th,.kn-bang td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(110,70,30,.12)}
+  .kn-bang th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--clay-sub)}
+  .kn-bang td:first-child{font-weight:800;white-space:nowrap}
+  .kn-bang tr:last-child td{border-bottom:0}
+  .kn-ds{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:15px;line-height:1.6;color:var(--clay-ink-2);max-width:52em}
+  .kn-ds a{font-weight:800}
+  .kn-gia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+  .kn-goi{display:flex;flex-direction:column;padding:26px;border-radius:32px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 rgba(255,255,255,.8),0 26px 34px -24px rgba(110,70,30,.55))}
+  .kn-goi.dam{background:var(--clay-cream-deep);border:3px solid var(--clay-gold)}
+  .kn-goi .ten{font-family:var(--clay-head);font-size:24px;font-weight:800;line-height:1.2}
+  .kn-goi .tien{margin-top:10px;font-family:var(--clay-head);font-size:30px;font-weight:800;line-height:1.14;color:var(--clay-teal)}
+  .kn-goi .don{margin-top:4px;font-size:13px;font-weight:700;color:var(--clay-sub)}
+  .kn-goi ul{margin:16px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:14px;line-height:1.55;color:var(--clay-ink-2)}
+  .kn-cta{padding:38px 28px;border-radius:36px;background:var(--clay-teal);color:#fff;text-align:center;margin-bottom:64px;box-shadow:inset 0 -12px 0 rgba(0,0,0,.18),inset 0 6px 0 rgba(255,255,255,.18),0 30px 40px -26px rgba(0,60,80,.8)}
+  .kn-cta h2{margin:0;font-size:var(--clay-fs-h2);color:#fff}
+  .kn-cta p{margin:12px auto 0;max-width:38em;font-size:var(--clay-fs-lead);line-height:1.6;color:#D6EEF2}
+  .kn-cta .kn-btns{justify-content:center}
+  .kn-cta a{display:inline-flex;align-items:center;min-height:48px;font-family:var(--clay-head);font-size:17px;font-weight:800;padding:12px 22px;border-radius:20px}
+  .kn-dau{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:6px}
+  .kn-dau .kn-lead{margin-bottom:16px}
+  .kn-nv{display:block;width:auto;height:150px;object-fit:contain}
+  .kn-cta{position:relative}
+  .kn-nv-cta{height:120px;margin:-90px auto 10px}
+  @media (max-width:560px){ .kn-nv{height:104px} .kn-nv-cta{height:96px;margin-top:-72px} }
+  @media screen{
+    html[data-theme="dark"] .kn-link:hover{color:var(--clay-on-teal)}
+    html[data-theme="dark"] .kn-cta{background:#0F4F5A}
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Khởi nghiệp 4 buổi bằng BizOn">
+<meta property="og:description" content="Khóa tập huấn ngắn 4 buổi cho sinh viên về khởi sự, điều hành, ra thị trường và gọi vốn, học bằng cách chơi các trò chơi BizOn theo đội.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="js/capture-guard.js"></script>
+</head>
+<body class="clay">
+
+<main class="clay-main" style="max-width:1120px">
+  <section class="clay-hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="grid">
+      <div class="htext">
+        <span class="clay-eyebrow" data-en="Solutions · short course package">Giải pháp · gói khóa ngắn</span>
+        <h1 data-en="A 4-session start-up course with BizOn">Khởi nghiệp 4 buổi bằng BizOn</h1>
+        <p class="lead" style="max-width:38em" data-en="A short course for students on management, setting up a business and developing a business idea. In four sessions, teams start a business, test an idea and run a company, take a brand abroad and pitch for funds – by playing BizOn games, not by listening to slides. For universities, faculties, start-up centres and city agencies that commission training.">Khóa tập huấn ngắn cho sinh viên về quản trị, thành lập doanh nghiệp và phát triển ý tưởng kinh doanh. Trong bốn buổi, các đội khởi sự một việc kinh doanh, kiểm định ý tưởng và điều hành doanh nghiệp, đưa thương hiệu ra nước ngoài rồi gọi vốn – bằng cách chơi các trò chơi BizOn chứ không ngồi nghe trình chiếu. Dành cho trường, khoa, trung tâm khởi nghiệp và cơ quan đặt hàng tập huấn.</p>
+        <p class="kn-moi" id="kn-moi" data-en="A new package: the four games have been used in classes, but no class has yet run all 4 sessions as one course. The lesson plan, rubric and certificate template are being finalised.">Gói mới: bốn trò chơi đã dùng trong lớp học, nhưng chưa có lớp nào chạy trọn 4 buổi thành một khóa. Giáo án, rubric và mẫu chứng nhận đang hoàn thiện.</p>
+        <div class="kn-btns">
+          <a class="clay-btn" href="lien-he.html?y=khoi-nghiep-4-buoi" data-en="Order or ask about the course →">Đặt hàng hoặc hỏi về khóa →</a>
+          <a class="clay-btn kn-btn2" href="ben-phu-sa.html" data-en="Try session 1: Bến Phù Sa – free">Thử buổi 1: Bến Phù Sa – miễn phí</a>
+        </div>
+      </div>
+      <div class="art" style="width:min(22vw,190px);aspect-ratio:486/1046"><img src="assets/character/anh-tu-ao-dai-point-cut.webp" data-tranh-dong="assets/character/tranh-dong/tu-aodai-chi" alt="" width="486" height="1046"></div>
+    </div>
+    <div class="wave" aria-hidden="true"></div>
+  </section>
+
+  <section class="kn-sec" id="vi-sao">
+    <div class="kn-dau"><div>    <h2 data-en="Why a 3–4 session course">Vì sao là khóa 3–4 buổi</h2>
+    </div><img class="kn-nv" src="assets/character/anh-tu-ao-dai-explain-cut.webp" data-tranh-dong="assets/character/tranh-dong/tu-aodai-giang" alt="" width="439" height="1046" loading="lazy"></div>
+    <div class="kn-ly">
+      <p data-en="At a working session in Cần Thơ on 16 December 2026, the Ministry of Science and Technology proposed that the city use its support funds to commission universities to run short training courses of 3–4 sessions, giving students knowledge and skills in management, setting up a business and developing business ideas (Doanh Nghiệp Việt Nam, 17 December 2026).">Tại buổi làm việc ở Cần Thơ ngày 16/12/2026, Bộ Khoa học và Công nghệ đề xuất thành phố dùng nguồn lực các quỹ hỗ trợ để đặt hàng các trường đại học tổ chức khóa tập huấn ngắn hạn 3–4 buổi, trang bị cho sinh viên kiến thức và kỹ năng về quản trị, thành lập doanh nghiệp, phát triển ý tưởng kinh doanh (Doanh Nghiệp Việt Nam, 17/12/2026).</p>
+      <p data-en="This package is BizOn's answer to that format: four sessions, each built around a game that already runs in the browser, with a lesson plan the host university can teach on its own.">Gói này là cách BizOn đáp ứng đúng khuôn khổ ấy: bốn buổi, mỗi buổi xoay quanh một trò chơi đã chạy sẵn trên trình duyệt, kèm giáo án để trường tự dạy được.</p>
+    </div>
+  </section>
+
+  <section class="kn-sec" id="lich">
+    <div class="kn-dau"><div>    <h2 data-en="Four sessions">Bốn buổi học</h2>
+    <p class="kn-lead" data-en="Each session lasts about 150 minutes (one morning or afternoon with a break) and can be shortened to 120 minutes. Teams of five play on phones or computers. «Free» means anyone can open it today; «Class code» means the course comes with a one-semester code.">Mỗi buổi khoảng 150 phút (một buổi sáng hoặc chiều, có giải lao), rút được còn 120 phút. Sinh viên chơi theo đội năm người trên điện thoại hoặc máy tính. «Miễn phí» là ai cũng mở được ngay hôm nay; «Cần mã lớp» là khóa học kèm mã lớp một học kỳ.</p>
+    </div><img class="kn-nv" src="assets/character/lumina-ao-dai-present-cut.webp" data-tranh-dong="assets/character/tranh-dong/lumina-aodai-gioi-thieu" alt="" width="374" height="805" loading="lazy"></div>
+    <ol class="kn-lich">
+      <li class="kn-buoi" id="buoi-1">
+        <span class="so" data-en="Session 1">Buổi 1</span>
+        <h3 data-en="Starting from a single stall">Khởi sự từ một gánh hàng</h3>
+        <span class="cc">Bến Phù Sa</span>
+        <span class="kn-the mp" data-en="Free">Miễn phí</span>
+        <p data-en="Five weeks of selling in a riverside market town against three rivals: try small before betting big, read hidden demand from sales data, avoid or accept competition.">Năm tuần bán hàng ở phố chợ ven sông cùng ba đối thủ: thử nhỏ trước khi đặt cược lớn, đọc nhu cầu ẩn từ số bán, tránh hay chấp nhận cạnh tranh.</p>
+        <span class="ma">BPS-1 · BPS-2 · BPS-3 · BPS-4 · BPS-5</span>
+        <span class="di"><a class="kn-link" href="ben-phu-sa.html" data-en="Open Bến Phù Sa →">Mở Bến Phù Sa →</a></span>
+      </li>
+      <li class="kn-buoi" id="buoi-2">
+        <span class="so" data-en="Session 2">Buổi 2</span>
+        <h3 data-en="Testing the idea and running the company">Kiểm định ý tưởng và điều hành</h3>
+        <span class="cc" data-en="Start-up cases + Bật Nghiệp">Tình huống khởi nghiệp + Bật Nghiệp</span>
+        <span class="kn-the ma" data-en="Class code">Cần mã lớp</span>
+        <p data-en="First test an idea before putting money in; then each team runs a company for six rounds in five C-suite roles: price and marketing, cash flow, operations.">Đầu buổi kiểm định ý tưởng trước khi bỏ vốn; sau đó mỗi đội điều hành một doanh nghiệp qua sáu vòng với năm vai lãnh đạo: giá và tiếp thị, dòng tiền, vận hành.</p>
+        <span class="ma">CLO-A · CLO-B · CLO-C · CLO-E</span>
+        <span class="di"><a class="kn-link" href="lab/khoi-nghiep-tinh-huong.html" data-en="Start-up cases →">Tình huống khởi nghiệp →</a><a class="kn-link" href="game.html" data-en="Bật Nghiệp →">Bật Nghiệp →</a></span>
+      </li>
+      <li class="kn-buoi" id="buoi-3">
+        <span class="so" data-en="Session 3">Buổi 3</span>
+        <h3 data-en="Going to market abroad">Ra thị trường</h3>
+        <span class="cc" data-en="Brand Passport">Hộ Chiếu Thương Hiệu</span>
+        <span class="kn-the ma" data-en="Class code">Cần mã lớp</span>
+        <p data-en="Six quarters taking a Vietnamese brand to foreign markets: choose the market and the entry mode, and balance five goals instead of chasing one number.">Sáu quý đưa một thương hiệu Việt ra nước ngoài: chọn thị trường, chọn phương thức thâm nhập, cân bằng năm mục tiêu thay vì chạy theo một con số.</p>
+        <span class="ma">BP-1 · BP-2 · BP-6</span>
+        <span class="di"><a class="kn-link" href="ho-chieu-thuong-hieu.html" data-en="Open Brand Passport →">Mở Hộ Chiếu Thương Hiệu →</a></span>
+      </li>
+      <li class="kn-buoi" id="buoi-4">
+        <span class="so" data-en="Session 4">Buổi 4</span>
+        <h3 data-en="Pitching for funds">Gọi vốn</h3>
+        <span class="cc" data-en="Funding pitch practice room">Phòng luyện pitch gọi vốn</span>
+        <span class="kn-the ma" data-en="Class code">Cần mã lớp</span>
+        <p data-en="Each team pitches to the room against a 7-minute clock; the other teams invest from a virtual fund and score blind on six criteria. No AI, no recording.">Mỗi đội trình bày trước lớp theo đồng hồ 7 phút; các đội khác rót vốn từ một quỹ ảo và chấm mù theo sáu tiêu chí. Không dùng AI, không ghi âm.</p>
+        <span class="ma" data-en="Six-criterion pitch rubric">Rubric pitch 6 tiêu chí</span>
+        <span class="di"><a class="kn-link" href="lab/pitch-goi-von.html" data-en="Open the pitch room →">Mở phòng pitch →</a></span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="kn-sec" id="chuan-dau-ra">
+    <div class="kn-dau"><div>    <h2 data-en="Learning outcomes">Chuẩn đầu ra</h2>
+    <p class="kn-lead" data-en="Each code comes from BizOn's published learning-outcome matrix; the lesson plan will tie every session to these codes.">Mỗi mã lấy từ ma trận chuẩn đầu ra BizOn đã công bố; giáo án sẽ nối từng buổi với các mã này.</p>
+    </div><img class="kn-nv" src="assets/character/anh-tu-ao-dai-work-cut.webp" data-tranh-dong="assets/character/tranh-dong/tu-aodai-lam-viec" alt="" width="791" height="1018" loading="lazy"></div>
+    <section class="kn-bang" tabindex="0" aria-label="Bảng chuẩn đầu ra (cuộn ngang)" data-en-aria="Learning-outcome table (scrolls sideways)">
+      <table>
+        <thead><tr><th scope="col" data-en="Code">Mã</th><th scope="col" data-en="After the session, students can…">Sau buổi học, sinh viên có thể…</th></tr></thead>
+        <tbody>
+          <tr><td>BPS-1</td><td data-en="tell exploration from exploitation and explain when to switch">phân biệt quyết định thăm dò với khai thác và giải thích khi nào nên đổi</td></tr>
+          <tr><td>BPS-2</td><td data-en="infer hidden demand from a few weeks of sales data instead of guessing">suy ra nhu cầu ẩn từ số bán vài tuần thay vì đoán theo cảm tính</td></tr>
+          <tr><td>BPS-5</td><td data-en="turn last week's result into a lesson that can be tested next week">rút từ kết quả tuần trước một bài học kiểm chứng được ở tuần sau</td></tr>
+          <tr><td>CLO-A</td><td data-en="analyse how price elasticity, marketing spend and total demand relate">phân tích quan hệ giữa độ co giãn giá, chi phí tiếp thị và tổng cầu</td></tr>
+          <tr><td>CLO-B</td><td data-en="manage working capital, leverage and short-term liquidity">quản trị vốn lưu động, đòn bẩy tài chính và thanh khoản ngắn hạn</td></tr>
+          <tr><td>CLO-E</td><td data-en="decide across functions as a team under time pressure">phối hợp liên chức năng và ra quyết định theo đội dưới áp lực thời gian</td></tr>
+          <tr><td>BP-1</td><td data-en="compare and choose a foreign market by demand, institutions and competition">so sánh và chọn thị trường nước ngoài theo cầu, thể chế và cạnh tranh</td></tr>
+          <tr><td>BP-6</td><td data-en="decide against several goals instead of maximising a single number">ra quyết định theo nhiều mục tiêu thay vì tối đa hóa một chỉ số</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <p style="margin:14px 0 0"><a class="kn-link" href="truong-hoc-thuat.html" data-en="Full learning-outcome matrix →">Ma trận chuẩn đầu ra đầy đủ →</a></p>
+  </section>
+
+  <section class="kn-sec" id="goi-gom">
+    <h2 data-en="What the package includes">Gói gồm những gì</h2>
+    <ul class="kn-ds">
+      <li data-en="A lesson plan for the 4 sessions, in Vietnamese and English, printable on A4.">Giáo án 4 buổi, tiếng Việt và tiếng Anh, in được khổ A4.</li>
+      <li data-en="A course rubric and a gradebook template (CSV, opens in any spreadsheet).">Rubric chấm cả khóa và sổ điểm mẫu (tệp CSV, mở bằng bảng tính nào cũng được).</li>
+      <li data-en="A completion certificate template issued in the name of the university or unit that hosts the course, with «Học liệu: BizOn» (Course materials: BizOn) at the foot and printed signatory names only.">Mẫu giấy chứng nhận hoàn thành đứng tên trường tổ chức khóa, chân giấy ghi «Học liệu: BizOn», chỉ in tên người ký.</li>
+      <li data-en="A class code for one semester, covering the games of sessions 2–4 and the classroom screen.">Mã lớp một học kỳ, mở các trò chơi của buổi 2–4 và Màn hình lớp học.</li>
+      <li data-en="The lesson plan, rubric, gradebook and certificate template are being finalised (December 2026) and will be sent only to units that have ordered the course; this page shows the overview.">Giáo án chi tiết, rubric, sổ điểm và mẫu chứng nhận đang hoàn thiện (tháng 12/2026) và chỉ gửi cho đơn vị đã đặt hàng; trang này chỉ giới thiệu khung khóa học.</li>
+    </ul>
+  </section>
+
+  <section class="kn-sec" id="gia">
+    <div class="kn-dau"><div>    <h2 data-en="Two ways to run it, and the price">Hai cách tổ chức và giá</h2>
+    </div><img class="kn-nv" src="assets/character/lumina-ao-dai-thumbsup-v2.webp" data-tranh-dong="assets/character/tranh-dong/lumina-aodai-ngon-cai" alt="" width="452" height="1297" loading="lazy"></div>
+    <div class="kn-gia">
+      <div class="kn-goi">
+        <div class="ten" data-en="The university teaches it">Trường tự dạy</div>
+        <div class="tien">3.000.000₫</div>
+        <div class="don" data-en="/class/semester">/lớp/học kỳ</div>
+        <ul>
+          <li data-en="Same price as the Pilot Classroom package: 1 class up to 60 students">Bằng giá gói Pilot Classroom: 1 lớp tối đa 60 sinh viên</li>
+          <li data-en="The university's own lecturers teach from the lesson plan">Giảng viên của trường dạy theo giáo án</li>
+          <li data-en="Online support during the sessions">Hỗ trợ trực tuyến trong các buổi học</li>
+        </ul>
+      </div>
+      <div class="kn-goi dam">
+        <div class="ten" data-en="In-person training by the BizOn authors">Tác giả BizOn trực tiếp tập huấn</div>
+        <div class="tien" data-en="By agreement">Theo thỏa thuận</div>
+        <div class="don" data-en="/course">/khóa</div>
+        <ul>
+          <li data-en="Taught by PhD candidate Đỗ Thùy Hương and Assoc. Prof. Phan Anh Tú (School of Economics, Can Tho University)">NCS. Đỗ Thùy Hương và PGS.TS. Phan Anh Tú (Trường Kinh tế, Đại học Cần Thơ) đứng lớp</li>
+          <li data-en="Suited to courses commissioned by a city agency or a fund">Hợp với khóa do cơ quan hoặc quỹ hỗ trợ đặt hàng</li>
+          <li data-en="Dates, class size and venue agreed with the ordering unit">Lịch, sĩ số và địa điểm thống nhất với đơn vị đặt hàng</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--clay-sub)"><span data-en="Pilot-stage indicative prices, as on the">Giá dự kiến giai đoạn pilot, như ở trang</span> <a href="giai-phap.html" style="font-weight:800" data-en="For institutions &amp; partners">Cho trường &amp; đối tác</a>.</p>
+  </section>
+
+  <section class="kn-sec" id="dieu-kien">
+    <h2 data-en="What you need">Cần chuẩn bị gì</h2>
+    <ul class="kn-ds">
+      <li data-en="Devices: one phone or computer per team, with a browser; nothing to install. A projector for the classroom screen.">Thiết bị: mỗi đội một điện thoại hoặc máy tính có trình duyệt, không cần cài đặt; một máy chiếu cho Màn hình lớp học.</li>
+      <li data-en="Network: Bến Phù Sa works offline; the pitch room in class mode needs the network, or runs on a single computer as a fallback.">Mạng: Bến Phù Sa chạy được khi mất mạng; phòng pitch ở chế độ lớp cần mạng, hoặc chạy trên một máy làm phương án dự phòng.</li>
+      <li data-en="All four sessions fit in one semester, inside the validity of the class code.">Bốn buổi nằm gọn trong một học kỳ, trong thời hạn của mã lớp.</li>
+      <li data-en="The in-game advisor Lumina and the pitch room follow fixed rules and do not use AI.">Cố vấn Lumina trong game và phòng pitch chạy theo luật cố định, không dùng AI.</li>
+      <li><span data-en="Learner data: scores stay with the university; BizOn does not sell or transfer learner data. See">Dữ liệu người học: sổ điểm do trường giữ; BizOn không bán hay chuyển giao dữ liệu người học. Xem</span> <a href="chinh-sach.html" data-en="Licence &amp; privacy">Giấy phép &amp; quyền riêng tư</a>.</li>
+    </ul>
+  </section>
+
+  <section class="kn-cta">
+    <img class="kn-nv kn-nv-cta" src="assets/character/lumina-cheer-cut-v3.webp" data-tranh-dong="assets/character/tranh-dong/lumina-aodai-reo-mung-v2" alt="" width="632" height="1373" loading="lazy">
+    <h2 data-en="Planning a short start-up course?">Đang lên kế hoạch một khóa khởi nghiệp ngắn?</h2>
+    <p data-en="Write to the team with the unit, the expected number of students and the dates. We will reply with a plan and a quote.">Hãy viết cho nhóm: đơn vị, số sinh viên dự kiến và thời gian. Nhóm sẽ gửi lại kế hoạch và báo giá.</p>
+    <div class="kn-btns">
+      <a style="background:var(--clay-gold);color:var(--clay-ink);box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),inset 0 3px 0 rgba(255,255,255,.4)" href="lien-he.html?y=khoi-nghiep-4-buoi" data-en="Order or ask about the course">Đặt hàng hoặc hỏi về khóa</a>
+      <a class="kn-btn2" href="giai-phap.html" data-en="All packages">Mọi gói triển khai</a>
+    </div>
+  </section>
+</main>
+
+<script src="js/site-vnmap.js" defer></script>
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+<script src="js/tranh-dong-2d.js" defer></script>
+</body>
+</html>

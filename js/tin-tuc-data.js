@@ -12,6 +12,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'khoi-nghiep-4-buoi', ngay:'2026-12-18', loai:'lop-hoc', href:'khoi-nghiep-4-buoi.html',
+      vi:{ t:'Gói mới: Khởi nghiệp 4 buổi bằng BizOn',
+           s:'Khóa tập huấn ngắn cho sinh viên: khởi sự với Bến Phù Sa, kiểm định ý tưởng và điều hành với Tình huống khởi nghiệp và Bật Nghiệp, ra thị trường với Hộ Chiếu Thương Hiệu, gọi vốn ở phòng pitch. Gói gồm giáo án, rubric, sổ điểm, mẫu chứng nhận (đang hoàn thiện) và mã lớp một học kỳ; trường tự dạy với giá 3.000.000₫/lớp/học kỳ hoặc tác giả BizOn trực tiếp tập huấn. Gói mới, chưa có lớp nào chạy trọn 4 buổi.' },
+      en:{ t:'New package: a 4-session start-up course with BizOn',
+           s:'A short course for students: start up with Bến Phù Sa, test an idea and run a company with the start-up cases and Bật Nghiệp, go to market with Brand Passport, then pitch in the pitch room. Includes a lesson plan, rubric, gradebook and certificate template (being finalised) and a one-semester class code; taught by the university at 3,000,000₫/class/semester or in person by the BizOn authors. A new package: no class has run all four sessions yet.' } },
     { id:'trien-lam-khcn-can-tho-2026', ngay:'2026-12-17', loai:'bao-chi', href:'index.html',
       vi:{ t:'BizOn đăng ký trưng bày ở Triển lãm KH&CN, ĐMST và Chuyển đổi số TP Cần Thơ 2026',
            s:'Nhóm tác giả BizOn (NCS. Đỗ Thùy Hương và PGS.TS. Phan Anh Tú, Trường Kinh tế, Đại học Cần Thơ) đã gửi phiếu đăng ký tham gia gian trưng bày ảo của Triển lãm Khoa học công nghệ, Đổi mới sáng tạo và Chuyển đổi số thành phố Cần Thơ năm 2026, diễn ra ngày 22–23/12/2026 tại Khách sạn Mường Thanh Cần Thơ. Sản phẩm trưng bày: trang mô phỏng kinh doanh bizonland.com (chơi trên máy tính và điện thoại), video giới thiệu và ảnh kèm mã QR. Gian ảo chờ Ban Tổ chức báo quy cách tệp và hạn gửi.' },
