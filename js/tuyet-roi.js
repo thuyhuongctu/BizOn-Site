@@ -128,6 +128,13 @@
     function ve(now) {
       raf = 0;
       if (!chay) return;
+      // 17/12/2026: trang có thể tự ẩn tuyết bằng CSS (display:none cho canvas.tuyet-roi). Khi ấy đừng vẽ mỗi khung vào
+      // canvas vô hình cho tốn pin: mỗi giây xem lại một lần.
+      if (!cv.getClientRects().length) {
+        tTruoc = 0;
+        setTimeout(function () { if (chay && !raf && !document.hidden) raf = requestAnimationFrame(ve); }, 1000);
+        return;
+      }
       var dt = tTruoc ? Math.min(3, (now - tTruoc) / 16.7) : 1; tTruoc = now;
       if (demKhung % 60 === 0) doNen();
       if (demKhung++ % 15 === 0) doMuc();
