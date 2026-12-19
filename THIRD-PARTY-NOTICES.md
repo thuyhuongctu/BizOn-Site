@@ -52,6 +52,7 @@ Tất cả theo **SIL Open Font License 1.1** (bản sao: `assets/fonts/OFL.txt`
 | Thành phần | Giấy phép | Tệp | Ghi chú |
 |---|---|---|---|
 | **Bản đồ thế giới 1:110m** (`world-atlas`, topojson) · Mike Bostock | ISC; dữ liệu gốc **Natural Earth** thuộc phạm vi công cộng | `js/vendor/countries-110m.json` | Bản đồ trong Hộ Chiếu Thương Hiệu |
+| **Đường viền Việt Nam 1:10m** · Natural Earth, giản lược thành điểm | Phạm vi công cộng (public domain) | `js/vn-shape.js` | Rải hạt ở chặng cuối mục «Dòng phù sa đất nặn» trên trang chủ (đặc tả 026). Hai quần đảo Hoàng Sa và Trường Sa vẽ bằng cụm điểm cùng hệ toạ độ. Chép từ `assets/js/vn-shape.js` của kho Je-mappelle-Huong (cùng tác giả) |
 | **Đường bờ cù lao Tân Lộc và sông Hậu** · © OpenStreetMap contributors | ODbL 1.0 (ghi nguồn bắt buộc) | `assets/geo/tan-loc-clay.svg` | Giản lược để minh họa; dòng ghi nguồn đặt ngay dưới bản đồ trên `cham-homestay.html` và `cham/website.html` |
 | **Mô hình nhà kho và container** · Kenney.nl, City Kit: Industrial v2.0 | CC0 1.0 (không bắt buộc ghi công; ghi để minh bạch) | `assets/models/tan-cang-warehouse.glb`, `assets/models/crate.glb`, `assets/models/Textures/colormap.png` | Chi tiết: `assets/models/SOURCES.md` |
 | **Thuyền, nhà nổi, cây, bụi, đá, hoa, lục bình** · Kenney.nl, Watercraft Kit 2.1 và Nature Kit 2.1 | CC0 1.0 (không bắt buộc ghi công; ghi để minh bạch) | `assets/models/kenney-thuyen/` (3 mô hình + `Textures/colormap.png`), `assets/models/kenney-cay/` (16 mô hình); giấy phép gốc kèm trong từng thư mục | Trang Ra Khơi Cùng Lớp 3D (`ra-khoi-3d.html`) |

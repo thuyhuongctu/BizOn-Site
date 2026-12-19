@@ -1,0 +1,72 @@
+/* BizOn – «Dòng phù sa đất nặn» trên trang chủ (đặc tả 026, 19/12/2026), đi cùng js/dong-phu-sa.js.
+   Sân khấu là bãi bồi đất sét: nền --clay-tray theo giao diện sáng/tối, thẻ chữ là thẻ đất sét --clay-card.
+   Khung (sân dính, overflow:clip, các chặng cho bấm xuyên) phỏng theo song-ngan-so.css của kho Je-mappelle-Huong. */
+/* overflow:clip giữ sân dính trong mục: hết mục thì sân không đè lên phần sau */
+.dps{position:relative;overflow:clip;color:var(--clay-ink);background:var(--clay-bg)}
+.dps-san{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;
+  background:var(--clay-bg)}
+.dps-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dps-tam{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+/* con số lớn giữa vòng đo (như Atlas): rộng theo bán kính vòng --dps-r do JS đặt */
+.dps-so{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:calc(var(--dps-r,160px) * 1.45);text-align:center;opacity:0;transition:opacity .2s linear}
+.dps-so b{display:block;font:800 calc(var(--dps-r,160px) * .5)/1 var(--clay-head);color:var(--clay-ink);letter-spacing:-.02em}
+.dps-so span{display:block;margin-top:.4em;font-size:clamp(13px,calc(var(--dps-r,160px) * .085),15px);line-height:1.35;font-weight:500;color:var(--clay-ink-2)}
+.dps-buoc{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;
+  padding:12vh max(20px,calc(50vw - 580px));box-sizing:border-box;pointer-events:none}
+/* thẻ chữ kiểu Atlas: vạch màu bên trái theo sắc của chặng, nhãn viết hoa cùng sắc (bản «mực» đủ tương phản) */
+.dps-buoc{--dps-mau:#B57846;--dps-muc:#8A4F22}
+.dps-buoc[data-mau="cam"]{--dps-mau:#E8762D;--dps-muc:#A8501A}
+.dps-buoc[data-mau="xanh"]{--dps-mau:#1E7E8C;--dps-muc:#006687}
+.dps-buoc[data-mau="nau"]{--dps-mau:#B04F17;--dps-muc:#9A3F10}
+html[data-theme="dark"] .dps-buoc{--dps-muc:#E0A577}
+html[data-theme="dark"] .dps-buoc[data-mau="cam"]{--dps-muc:#F08A45}
+html[data-theme="dark"] .dps-buoc[data-mau="xanh"]{--dps-muc:#5EC4D6}
+html[data-theme="dark"] .dps-buoc[data-mau="nau"]{--dps-muc:#F29A62}
+.dps-the{max-width:min(440px,38vw);padding:22px 26px 22px 24px;border-radius:6px var(--clay-r-sm) var(--clay-r-sm) 6px;background:var(--clay-card);
+  border-left:8px solid var(--dps-mau);box-shadow:var(--clay-shadow-sm);opacity:.9;transition:opacity .35s ease;pointer-events:auto}
+.dps-buoc.dang .dps-the{opacity:1}
+.dps-k{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dps-muc);margin-bottom:8px}
+.dps-the h2,.dps-the h3{margin:0 0 10px;font:800 clamp(22px,2.6vw,28px)/1.2 var(--clay-head);color:var(--clay-ink)}
+.dps-the p{margin:0;font-size:16px;line-height:1.6;color:var(--clay-ink-2);text-align:left;hyphens:manual}
+.dps-the p+p{margin-top:10px}
+.dps-the a{color:var(--clay-teal)}
+.dps-di{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:14px;padding:0 20px;border-radius:var(--clay-r-pill);
+  background:var(--clay-teal);color:var(--clay-on-teal) !important;font-weight:800;text-decoration:none;box-shadow:var(--clay-btn-shadow)}
+.dps-di:hover,.dps-di:focus-visible{filter:brightness(1.08)}
+.dps-nguon{position:relative;padding:0 max(20px,calc(50vw - 580px)) 40px;color:var(--clay-sub)}
+.dps-nguon summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:700;color:var(--clay-ink)}
+.dps-nguon ol{margin:4px 0 0;padding-left:1.3em;font-size:14px;line-height:1.55}
+.dps-nguon a{color:var(--clay-teal);word-break:break-all}
+/* nút dừng chuyển động (WCAG 2.2.2), góc trên phải sân, dưới thanh đầu trang */
+.dps-dung{position:absolute;right:16px;top:76px;z-index:2;min-height:44px;min-width:44px;padding:0 16px;border-radius:var(--clay-r-pill);cursor:pointer;
+  border:0;background:var(--clay-card);color:var(--clay-ink);font:700 14px/1 var(--clay-sans);box-shadow:var(--clay-shadow-sm)}
+.dps-dung[aria-pressed="true"]{outline:2px solid var(--clay-teal);outline-offset:2px}
+.dps-dung:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+/* điện thoại: hình ở nửa trên, thẻ ở nửa dưới, nút dừng chỉ còn biểu tượng */
+@media (max-width:860px){
+  .dps-buoc{align-items:flex-end;padding:0 14px calc(64px + env(safe-area-inset-bottom,0px))}
+  .dps-the{max-width:none;width:100%;padding:16px 18px}
+  .dps-the p{font-size:15px;line-height:1.55}
+  .dps-dung{top:70px;right:10px;padding:0 12px}
+  .dps-dung .dps-nhan{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+/* không vẽ được (tiết kiệm dữ liệu, không có canvas): bỏ sân, thẻ đứng như đoạn văn */
+.dps.dps-tinh .dps-san{display:none}
+.dps.dps-tinh .dps-buoc{min-height:0;padding-top:16px;padding-bottom:16px}
+.dps.dps-tinh .dps-the{opacity:1;max-width:680px}
+.dps.dps-tinh{padding-top:28px}
+@media (prefers-reduced-motion:reduce){.dps-so,.dps-the{transition:none}}
+/* biểu tượng nút dừng vẽ bằng CSS (ký tự ⏸ thiếu trong phông, hiện ra ô vuông): hai vạch khi đang chạy, tam giác khi đã dừng */
+.dps-ic{display:inline-block;vertical-align:-1px;width:11px;height:12px;box-sizing:border-box;border-left:4px solid currentColor;border-right:4px solid currentColor;margin-right:4px}
+.dps-dung[aria-pressed="true"] .dps-ic{width:0;height:0;border-right:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid currentColor}
+@media (max-width:860px){.dps-ic{margin-right:0}}
+/* hai giao diện: mới (có mục dòng phù sa, mặc định) ⇄ cổ điển (html[data-bo-cuc=co-dien], ẩn hẳn mục) */
+.dps-chon{display:flex;justify-content:center;padding:18px 16px 14px;background:var(--clay-tray)}
+.dps-bo-cuc{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:0;border-radius:var(--clay-r-pill);cursor:pointer;
+  background:var(--clay-card);color:var(--clay-ink);font:700 14px/1 var(--clay-sans);box-shadow:var(--clay-shadow-sm)}
+.dps-bo-cuc:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+.dps-bo-cuc .dps-bc-cu{display:none}
+html[data-bo-cuc="co-dien"] .dps-bo-cuc .dps-bc-moi{display:none}
+html[data-bo-cuc="co-dien"] .dps-bo-cuc .dps-bc-cu{display:inline}
+html[data-bo-cuc="co-dien"] .dps{display:none}
+html[data-bo-cuc="co-dien"] .dps-chon{background:none;padding:6px 16px}

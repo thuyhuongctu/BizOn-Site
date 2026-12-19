@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="css/bizon-clay-fonts.css">
 <link rel="stylesheet" href="css/bizon-clay.css">
 <link rel="stylesheet" href="css/tin-tuc.css">
+<link rel="stylesheet" href="css/dong-phu-sa.css">
 <style>
   /* Trang chủ — cảnh hero đất sét động */
   .hp-hero{position:relative;overflow:hidden;padding:56px 0 0}
@@ -581,6 +582,59 @@
     </a>
     <p class="hp-tools-link"><a href="games.html#sa-ban"><span data-en="3D dioramas &amp; logistics: Cái Mép port, cold chain, 3D rooms">Sa bàn 3D &amp; logistics: cảng Cái Mép, chuỗi lạnh, phòng 3D</span> →</a> <span aria-hidden="true">·</span> <a href="games.html#cong-cu"><span data-en="Support tools: IE Lab, AIBIS, practice Labs, case library">Công cụ bổ trợ: IE Lab, AIBIS, Lab thực hành, Thư viện tình huống</span> →</a></p>
   </section>
+  <!-- Đặc tả 026 (19/12/2026): «Dòng phù sa đất nặn» – mục cuộn kể chuyện bằng hạt đất sét, ý từ Atlas of Global
+       Development 2026 (World Bank). Con số đọc từ js/dong-phu-sa-so.js; hình vẽ ở js/dong-phu-sa.js; test/dong-phu-sa.test.js. -->
+  <!-- Hai giao diện (chị dặn 19/12/2026, như nút «Giao diện cổ điển» của jemappellehuong.com): mới có dòng phù sa (mặc định)
+       ⇄ cổ điển (trang chủ như trước, không có mục này). Nhớ ở localStorage 'bizon-bo-cuc'; đọc lại ngay đây, trước khi vẽ mục. -->
+  <div class="dps-chon"><button type="button" class="dps-bo-cuc" id="dps-bo-cuc" aria-controls="dong-phu-sa"><span class="dps-bc-moi"><span aria-hidden="true">◱</span> <span data-en="Classic layout">Giao diện cổ điển</span></span><span class="dps-bc-cu"><span aria-hidden="true">✦</span> <span data-en="New layout · Mekong silt">Giao diện mới · dòng phù sa</span></span></button></div>
+  <script>try{if(localStorage.getItem('bizon-bo-cuc')==='co-dien')document.documentElement.setAttribute('data-bo-cuc','co-dien');}catch(e){}</script>
+  <section id="dong-phu-sa" class="dps" aria-labelledby="dps-h">
+    <div class="dps-san">
+      <canvas class="dps-cv" aria-hidden="true"></canvas>
+      <div class="dps-tam" aria-hidden="true">
+        <div class="dps-so" data-buoc="1"><b data-so="game">4</b><span data-en="games · 3 levels">game · 3 bậc</span></div>
+        <div class="dps-so" data-buoc="2"><b data-so="vai">5</b><span data-en="roles in one team · 6 rounds">vai trong một đội · 6 vòng</span></div>
+        <div class="dps-so" data-buoc="3"><b data-so="thiTruong">7</b><span data-en="fictional host markets · 6 quarters, from Viet Nam as home country">thị trường mục tiêu giả tưởng · 6 quý, xuất phát từ Việt Nam là home country</span></div>
+      </div>
+      <button type="button" class="dps-dung" aria-pressed="false"><span class="dps-ic" aria-hidden="true"></span> <span class="dps-nhan" data-en="Pause motion">Tạm dừng chuyển động</span></button>
+    </div>
+    <div class="dps-buoc" data-buoc="0" data-mau="song"><div class="dps-the">
+      <span class="dps-k" data-en="Mekong silt">Phù sa Mê Kông</span>
+      <h2 id="dps-h" data-en="Every decision is a grain of silt">Mỗi quyết định là một hạt phù sa</h2>
+      <p data-en="The Mekong builds its delta grain by grain. Learning in BizOn builds the same way: each decision leaves a result that feeds the next. Serious games and simulations have shown positive effects on learners' cognitive outcomes (Lamb et al., 2018).">Dòng Mê Kông bồi đất từng hạt. Việc học ở BizOn cũng bồi dần như thế: mỗi quyết định để lại một kết quả, làm chất liệu cho quyết định sau. Trò chơi nghiêm túc và mô phỏng đã cho thấy tác động tích cực đến kết quả nhận thức của người học (Lamb và cộng sự, 2018).</p>
+    </div></div>
+    <div class="dps-buoc" data-buoc="1" data-mau="cam"><div class="dps-the">
+      <span class="dps-k" data-en="Three levels · four games">Ba bậc · bốn game</span>
+      <h3 data-en="From a river stall to a brand across borders">Từ ghe hàng trên sông tới thương hiệu xuyên biên giới</h3>
+      <p data-en="Level 1, venture start-up: Bến Phù Sa, 5 weeks. Level 2, running a business: Bật Nghiệp, 6 rounds. Level 3, internationalisation: Brand Passport and Durian Passport.">Bậc 1, khởi nghiệp: Bến Phù Sa, 5 tuần. Bậc 2, vận hành doanh nghiệp: Bật Nghiệp, 6 vòng. Bậc 3, quốc tế hoá: Hộ Chiếu Thương Hiệu và Hộ Chiếu Sầu Riêng.</p>
+    </div></div>
+    <div class="dps-buoc" data-buoc="2" data-mau="xanh"><div class="dps-the">
+      <span class="dps-k" data-en="One team, five roles">Một đội, năm vai</span>
+      <h3 data-en="Compete between firms, cooperate within the team">Cạnh tranh giữa các doanh nghiệp, hợp tác trong đội</h3>
+      <p data-en="In Bật Nghiệp each team runs one firm with five roles over 6 rounds. Teams compete; roles cooperate. Combining competition with collaboration was more effective for behavioural learning outcomes than competition alone (Sailer &amp; Homner, 2020).">Trong Bật Nghiệp, mỗi đội điều hành một doanh nghiệp với năm vai qua 6 vòng. Các đội cạnh tranh, các vai hợp tác. Kết hợp cạnh tranh với hợp tác hiệu quả hơn chỉ cạnh tranh đối với kết quả học tập hành vi (Sailer &amp; Homner, 2020).</p>
+    </div></div>
+    <div class="dps-buoc" data-buoc="3" data-mau="nau"><div class="dps-the">
+      <span class="dps-k">Home country → host country</span>
+      <h3 data-en="From Viet Nam to seven target markets">Từ Việt Nam ra bảy thị trường mục tiêu</h3>
+      <p data-en="In Brand Passport, Viet Nam is the brand's home country. Teams pick host countries among 7 fictional markets with hidden profiles of demand, institutions and competition, then enter and adapt over 6 quarters.">Trong Hộ Chiếu Thương Hiệu, Việt Nam là home country của thương hiệu. Đội chọn host country trong 7 thị trường giả tưởng có hồ sơ ẩn về cầu, thể chế và cạnh tranh, rồi thâm nhập và thích ứng qua 6 quý.</p>
+    </div></div>
+    <div class="dps-buoc" data-buoc="4" data-mau="song"><div class="dps-the">
+      <span class="dps-k" data-en="Bến Phù Sa · Cần Thơ">Bến Phù Sa · Cần Thơ</span>
+      <h3 data-en="Every journey starts from the home wharf">Mọi hành trình bắt đầu từ bến nhà</h3>
+      <p data-en="The game starts in Cần Thơ, in the heart of the Mekong Delta. Bến Phù Sa is the first level: free to play, no class code needed.">Ván chơi bắt đầu ở Cần Thơ, giữa Đồng bằng sông Cửu Long. Bến Phù Sa là bậc đầu tiên: chơi miễn phí, không cần mã lớp.</p>
+      <a class="dps-di" href="ben-phu-sa.html" data-en="Enter Bến Phù Sa →">Vào Bến Phù Sa →</a>
+    </div></div>
+    <details class="dps-nguon">
+      <summary data-en="References (APA 7)">Tài liệu tham khảo (APA 7)</summary>
+      <ol>
+        <li>Lamb, R. L., Annetta, L., Firestone, J., &amp; Etopio, E. (2018). A meta-analysis with examination of moderators of student cognition, affect, and learning outcomes while using serious educational games, serious games, and simulations. <i>Computers in Human Behavior, 80</i>, 158–167. <a href="https://doi.org/10.1016/j.chb.2017.10.040">https://doi.org/10.1016/j.chb.2017.10.040</a></li>
+        <li>Natural Earth. (n.d.). <i>Admin 0 – Countries</i> [Data set]. <a href="https://www.naturalearthdata.com/">https://www.naturalearthdata.com/</a></li>
+        <li>Sailer, M., &amp; Homner, L. (2020). The gamification of learning: A meta-analysis. <i>Educational Psychology Review, 32</i>(1), 77–112. <a href="https://doi.org/10.1007/s10648-019-09498-w">https://doi.org/10.1007/s10648-019-09498-w</a></li>
+        <li>World Bank. (2026). <i>Atlas of global development 2026</i>. <a href="https://data360.worldbank.org/en/atlas/">https://data360.worldbank.org/en/atlas/</a></li>
+      </ol>
+    </details>
+  </section>
+  <!-- /dong-phu-sa -->
 
   <!-- TRAILERS -->
   <section style="position:relative;background:var(--clay-ink);color:#E1F2F5">
@@ -736,6 +790,9 @@
 <script src="js/tin-tuc.js" defer></script>
 <script src="js/thu-30-giay.js" defer></script>
 <script src="js/trang-chu-nen.js" defer></script>
+<script src="js/dong-phu-sa-so.js" defer></script>
+<script src="js/vn-shape.js" defer></script>
+<script src="js/dong-phu-sa.js" defer></script>
 <script>
 /* Nút "làm mới trang" — chỉ trang chủ, bơm vào thanh nav đất sét chung sau khi nav.js dựng xong */
 document.addEventListener('DOMContentLoaded', function(){
