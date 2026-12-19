@@ -352,6 +352,11 @@ html.cn-on body.clay::before{content:none}
 
 @keyframes clayFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @media (prefers-reduced-motion:reduce){.clay *{animation:none!important}}
+/* 19/12/2026: thầy Tu Phan ở các trang con dùng ảnh gốc, chỉ đung đưa rất nhẹ quanh gót chân, không tờ tranh động (tờ cũ thấp 384 px,
+   tay chạm mép ô bị cắt, miệng mấp máy). Giống trang chủ ngày 17/12. */
+@keyframes bzTuNhe{0%,100%{rotate:-.6deg;scale:1 1}50%{rotate:.6deg;scale:1 1.006}}
+.clay-hero .art img.tu-dung-nhe,img.tu-dung-nhe{transform-origin:50% 100%;animation:bzTuNhe 6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.clay-hero .art img.tu-dung-nhe,img.tu-dung-nhe{animation:none}}
 
 /* Tạm ẩn CHỮ trong lúc bizon-clay-i18n.js đổi chữ gốc VI sang EN (class do
    js/bizon-boot.js gắn, tự gỡ sau khi dịch hoặc sau 1,5 giây) – tránh nháy VI→EN.
