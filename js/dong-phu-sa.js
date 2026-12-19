@@ -40,6 +40,7 @@
   var tam = khoi.querySelector('.dps-tam');
   var so = [].slice.call(khoi.querySelectorAll('.dps-so'));
   var nut = khoi.querySelector('.dps-dung');
+  var tuong = [].slice.call(khoi.querySelectorAll('.dps-tuong img'));   // tượng đất sét Lumina, thầy Tú (loading=lazy)
   var S = buoc.length;
 
   /* bảng màu đất sét (khớp --clay-* của css/bizon-clay.css). Như Atlas: mỗi chặng một sắc, hạt còn lại là bụi xám đất. */
@@ -130,10 +131,12 @@
     taoHat();
   }
   /* chiều cao thẻ của từng chặng: đo lại khi đổi cỡ và khi đổi ngôn ngữ (bản EN dài hơn bản VI) */
-  var caoThe = [], dem = 0;
+  var caoThe = [], dem = 0, phaiThe = 0;
   function doThe() {
     caoThe = buoc.map(function (el) { var t = el.querySelector('.dps-the'); return t ? t.offsetHeight : 0; });
     dem = parseFloat(getComputedStyle(buoc[0]).paddingBottom) || 0;
+    var t0 = buoc[0].querySelector('.dps-the');
+    phaiThe = t0 ? t0.getBoundingClientRect().right : 0;   // máy tính: mép phải thẻ, tượng không đứng lấn vào
   }
   // con số lớn nằm giữa vòng đo, như Atlas
   function datTam(k) {
@@ -146,17 +149,17 @@
      thanh đầu trang; nếu không thẻ che mất miền Nam và Trường Sa. Chiều cao thẻ nội suy theo P giữa hai chặng kề nhau,
      nên hình co giãn êm khi cuộn. Không đặt cỡ tối thiểu: màn thấp thì hình nhỏ đi, chứ không chui xuống dưới thẻ. */
   function hinh() {
-    var dt = W <= 860, cx, cy, R, mh, oy, tren = dt ? 72 : 80;
+    var dt = W <= 860, cx, cy, R, mh, oy, tren = dt ? 72 : 80, day = H;
     if (dt) {
       var k0 = Math.floor(P), k1 = Math.min(S - 1, k0 + 1), f = P - k0;
       var the = caoThe.length ? caoThe[k0] + ((caoThe[k1] || 0) - caoThe[k0]) * f : H * 0.4;
-      var day = H - dem - the - 10, cao = Math.max(1, day - tren);
+      day = H - dem - the - 10; var cao = Math.max(1, day - tren);
       R = Math.max(6, Math.min(W * 0.27, cao / 2.7)); cx = W * 0.5; cy = tren + cao / 2;
       mh = Math.max(20, Math.min(day - tren - 6, (W - 12) / tlVN)); oy = tren + 2;
     } else {
-      cx = W * 0.68; cy = H * 0.54; R = Math.min(H * 0.27, W * 0.17); mh = H * 0.82; oy = H * 0.1;
+      cx = W * 0.64; cy = H * 0.54; R = Math.min(H * 0.27, W * 0.17); mh = H * 0.82; oy = H * 0.1;
     }
-    return { dt: dt, cx: cx, cy: cy, R: R, mh: mh, ox: cx - tlVN * mh / 2, oy: oy };
+    return { dt: dt, cx: cx, cy: cy, R: R, mh: mh, ox: cx - tlVN * mh / 2, oy: oy, tren: tren, day: day };
   }
 
   /* các khúc của vòng đo ở chặng b: số khúc và nhãn */
@@ -165,6 +168,37 @@
     if (b === 2) return D.vai.slice();
     return D.thiTruong.slice();
   }
+  /* tượng của chặng j: đứng góc dưới phải (bến đầu, vòng đo) hoặc phía tây đồng bằng (bản đồ), không đè nhãn vòng */
+  function choTuong(j, im, k) {
+    var tl = (+im.getAttribute('width') || 1) / (+im.getAttribute('height') || 2), h, x, y;
+    if (k.dt) {   // điện thoại: nhỏ, sát mép phải ngay trên thẻ, dưới các nhãn vòng; bản đồ đã kín bề ngang nên không đặt tượng
+      h = j === S - 1 ? 0 : Math.max(0, Math.min((k.day - k.tren) * 0.3, 120, k.day - (k.cy + k.R * 1.05)));   // đầu tượng dưới hàng nhãn thấp nhất
+      x = W - h * tl - 4; y = k.day - 4;
+    } else if (j === S - 1 && diemVN.length) {   // giữa thẻ chữ và nhãn «Cần Thơ» (nhãn vẽ ở bên trái quầng, ~70 px); chật quá thì thu nhỏ
+      var gx = k.ox + canTho[0] * k.mh, chuCT = gx - 12 - 70 - 10, rong = chuCT - (phaiThe + 16);
+      h = Math.min(H * 0.34, rong / tl); if (h < 90) h = 0;
+      x = chuCT - h * tl; y = k.oy + canTho[1] * k.mh + h * 0.5;
+    } else if (j === 0) {
+      h = H * 0.5; x = W - h * tl - 24; y = H - 12;
+    } else {   // góc dưới phải: đầu tượng nằm dưới nhãn thấp nhất ở nửa phải vòng đo
+      var n = khuc(j, 'en').length, thap = k.cy;
+      for (var q = 0; q < n; q++) { var am = -Math.PI / 2 + 6.2832 * (q + 0.5) / n; if (Math.cos(am) > 0.3) thap = Math.max(thap, k.cy + Math.sin(am) * (k.R * 1.16 + 14) + 14); }
+      h = Math.min(H * 0.34, H - 12 - thap); if (h < 90) h = 0;
+      x = W - h * tl - 24; y = H - 12;
+    }
+    return { x: x, y: Math.min(H - 4, y), h: Math.max(0, h) };
+  }
+  function veTuong(k) {
+    tuong.forEach(function (im) {
+      var j = +im.getAttribute('data-buoc'), c = choTuong(j, im, k);
+      var op = giam ? (j === Math.round(P) ? 1 : 0) : Math.max(0, 1 - Math.abs(P - j) * 2.2);
+      im.style.height = Math.round(c.h) + 'px';
+      im.style.transform = 'translate(' + Math.round(c.x) + 'px,' + Math.round(c.y - c.h + (1 - op) * 18) + 'px)';
+      im.style.opacity = op.toFixed(2);
+      im.style.visibility = op > 0.01 ? 'visible' : 'hidden';
+    });
+  }
+
   // vòng đo tô dần khi cuộn tới chặng (giảm chuyển động: tô đủ ngay)
   function to(b) { return giam ? 1 : tron(b - 0.6, b - 0.08, P); }
 
@@ -217,17 +251,18 @@
     var w = g.measureText(txt).width, x0 = neo === 'left' ? x : neo === 'right' ? x - w : x - w / 2;
     x0 = Math.max(4, Math.min(W - 4 - w, x0));
     g.textAlign = 'left';
+    nhanVe.push([x0, y - co / 2 - 2, x0 + w, y + co / 2 + 2]);
     g.lineWidth = 4; g.strokeStyle = mau[1]; g.strokeText(txt, x0, y);
     g.fillStyle = mau[0]; g.fillText(txt, x0, y);
   }
 
-  var A = {}, B = {};
+  var A = {}, B = {}, nhanVe = [];   // khung các nhãn vẽ trong khung hình vừa rồi (cho test: tượng không đè nhãn)
   function ve(t) {
-    g.clearRect(0, 0, W, H);
+    g.clearRect(0, 0, W, H); nhanVe = [];
     var k0 = Math.floor(P), f = P - k0, k1 = Math.min(S - 1, k0 + 1);
     if (giam) { k0 = Math.round(P); k1 = k0; f = 0; }
     var k = hinh(), cs = getComputedStyle(document.documentElement);
-    datTam(k);
+    datTam(k); veTuong(k);
     var mauChu = [cs.getPropertyValue('--clay-ink').trim() || '#033337', cs.getPropertyValue('--clay-bg').trim() || '#FBF4E8'];
     var ng = ngonNgu(), co = k.dt ? 11 : 13;
     g.textBaseline = 'middle'; g.lineJoin = 'round';
@@ -354,9 +389,17 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(doiChu);
   if (window.ResizeObserver) { var roHen = 0, ro = new ResizeObserver(function () { clearTimeout(roHen); roHen = setTimeout(doiChu, 60); }); khoi.querySelectorAll('.dps-the').forEach(function (el) { ro.observe(el); }); }
   if (window.MutationObserver) new MutationObserver(doiChu).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
+  // nút «Ẩn tuyết» (js/tuyet-roi.js) gắn vào body muộn, rồi đổi thành nút ❄: đo lại khoảng đệm đáy của thẻ
+  if (window.MutationObserver) new MutationObserver(function (ds) {
+    for (var i = 0; i < ds.length; i++) {
+      var ns = [].slice.call(ds[i].addedNodes).concat([].slice.call(ds[i].removedNodes));
+      for (var j = 0; j < ns.length; j++) if (ns[j].classList && (ns[j].classList.contains('tuyet-an') || ns[j].classList.contains('tuyet-bat'))) { doiChu(); return; }
+    }
+  }).observe(document.body, { childList: true });
 
   // cho test: đếm điểm hai quần đảo, nhãn đang vẽ, độ tản của hạt
   window.__dps = {
+    nhan: function () { return nhanVe.slice(); },
     banDo: function () {
       var hs = {}, ts = {};
       diemVN.forEach(function (d, i) { if (i < N && d[2] === 2) hs[d[3]] = 1; if (i < N && d[2] === 3) ts[d[3]] = 1; });
@@ -370,4 +413,24 @@
       return Math.sqrt(v / N);
     }
   };
+})();
+
+/* Vòng đo nhỏ kiểu Atlas trong thẻ game của giao diện cũ (19/12/2026): nhãn «5 tuần», «6 vòng», «7 thị trường», «Đội 5 vai»
+ * có thêm một vòng chia đúng số khúc bằng con số, tự tô khi thẻ cuộn vào màn hình. Không đổi bố cục thẻ. Vòng vẽ bằng
+ * ::before của chính thẻ <li>, vì bizon-clay-i18n.js thay textContent khi đổi ngôn ngữ (thẻ con sẽ mất). */
+(function () {
+  'use strict';
+  var ds = [].slice.call(document.querySelectorAll('#cong .hp-game-meta li'));
+  ds.forEach(function (li) {
+    var m = /(\d+)/.exec(li.textContent || ''), n = m ? +m[1] : 0;
+    if (n < 2 || n > 12) return;   // «Một mình hoặc nhóm» không có số: để nguyên
+    li.classList.add('wb-vong'); li.style.setProperty('--wb-n', n);
+  });
+  var giam = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function to(el) { el.classList.add('wb-day'); }
+  if (giam || !('IntersectionObserver' in window)) { ds.forEach(to); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { to(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  ds.forEach(function (li) { if (li.classList.contains('wb-vong')) io.observe(li); });
 })();
