@@ -1,5 +1,7 @@
 /* Hành Trình Một Trái Sầu Riêng – giao diện cuộn. © 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền.
    Dựng 7 thẻ chặng từ hanh-trinh-sau-rieng-data.js, ghi tiến độ cuộn vào window.__htTien cho cảnh 3D,
+   tuyến ga ở đáy màn hình (đặc tả 025, câu chuyện 1): bấm ga thì cuộn mượt tới chặng ấy, máy quay đi theo cuộn nên tự
+   «bay» theo, và cuộn với tuyến ga không thể lệch nhau; phím ←/→, nút ga trước/sau.
    ô «Dữ kiện có nguồn» đọc DurianData (Hộ Chiếu, chỉ đọc), 🔊 đọc bằng js/durian-voice.js. */
 (function () {
   'use strict';
@@ -30,7 +32,11 @@
 
   function veChang() {
     const box = $('#ht-chang'); box.innerHTML = '';
-    const ray = $('#ht-ray'); ray.innerHTML = '';
+    const ds = $('#ht-tuyen .ht-ga-ds'); ds.innerHTML = '';
+    $('#ht-tuyen').setAttribute('aria-label', L('Tuyến ga: bảy chặng', 'Stations: seven stages'));
+    const truoc = $('#ht-tuyen .ht-truoc'), sau = $('#ht-tuyen .ht-sau');
+    truoc.setAttribute('aria-label', L('Ga trước', 'Previous station')); truoc.title = truoc.getAttribute('aria-label');
+    sau.setAttribute('aria-label', L('Ga sau', 'Next station')); sau.title = sau.getAttribute('aria-label');
     H.CHANG.forEach((c, i) => {
       const t = H.tl(c, lang());
       const nghe = (window.DurianVoice && window.DurianVoice.canSpeak)
@@ -43,13 +49,14 @@
           el('p', null, t.loi),
           veDk(c.dk),
           c.lienKet ? el('a', { class: 'clay-btn clay-btn-orange ht-nut', href: c.lienKet }, t.nut) : null)));
-      ray.append(el('li', null, el('a', { href: '#chang-' + (i + 1), 'aria-label': (i + 1) + '. ' + t.ten, title: t.ten }, String(i + 1))));
+      ds.append(el('button', { type: 'button', class: 'ht-ga', 'data-i': String(i), 'aria-label': (i + 1) + '. ' + t.ten, title: t.ten, onclick: () => toiGa(i) },
+        el('span', { class: 'ht-ga-so', 'aria-hidden': 'true' }, String(i + 1)), el('span', { class: 'ht-ga-ten', 'aria-hidden': 'true' }, H.tl(c.ngan, lang()))));
     });
     capNhat();
   }
 
   // Tiến độ: chặng có tâm gần giữa màn hình nhất; nội suy giữa hai chặng kề nhau để máy quay trôi mượt.
-  let hen = 0;
+  let hen = 0, ngoai = 0;
   function capNhat() {
     hen = 0;
     const ds = [...document.querySelectorAll('.ht-buoc')]; if (!ds.length) return;
@@ -59,13 +66,80 @@
     else if (giua >= tam[tam.length - 1]) t = tam.length - 1;
     else for (let i = 0; i < tam.length - 1; i++) if (giua >= tam[i] && giua <= tam[i + 1]) { t = i + (giua - tam[i]) / (tam[i + 1] - tam[i]); break; }
     window.__htTien = t;
+    // Máy quay vẫn kẹp ở chặng đầu/cuối, nhưng tuyến ga thì biết khách đang ở màn mở đầu (trước ga 1) hay ở phần
+    // «Đến lượt bạn» (sau ga 7): khi ấy không ga nào là «đang xem», và «Ga sau» từ màn mở đầu là ga 1 chứ không phải ga 2.
+    const n = ds.length, r0 = ds[0].getBoundingClientRect(), rN = ds[n - 1].getBoundingClientRect();
+    ngoai = giua < r0.top ? -1 : giua > rN.bottom ? 1 : 0;
     const dang = Math.round(t);
-    document.querySelectorAll('#ht-ray a').forEach((a, i) => a.toggleAttribute('aria-current', i === dang));
-    ds.forEach((s, i) => s.classList.toggle('dang', i === dang));
+    const cu = gaDang; gaDang = dang;
+    document.querySelectorAll('#ht-tuyen .ht-ga').forEach((a, i) => {
+      if (i === dang && !ngoai) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+      a.classList.toggle('qua', ngoai > 0 || (!ngoai && i < dang));
+    });
+    ds.forEach((s, i) => s.classList.toggle('dang', i === dang && !ngoai));
+    const tr = $('#ht-tuyen .ht-truoc'), sa = $('#ht-tuyen .ht-sau');
+    if (tr) tr.disabled = ngoai < 0 || (!ngoai && dang <= 0);
+    if (sa) sa.disabled = ngoai > 0 || (!ngoai && dang >= n - 1);
+    if (cu !== dang) hienGa(dang);
   }
+
+  // Ga đang xem luôn nằm trong phần nhìn thấy của tuyến (ở 360 px tuyến cuộn ngang bên trong, không đẩy cả trang)
+  function hienGa(i) {
+    const hop = $('#ht-tuyen .ht-ga-ds'), a = hop && hop.children[i]; if (!a) return;
+    // đo bằng toạ độ màn hình, không phụ thuộc phần tử nào là offsetParent
+    const trai = a.getBoundingClientRect().left - hop.getBoundingClientRect().left + hop.scrollLeft, phai = trai + a.offsetWidth;
+    if (trai < hop.scrollLeft) hop.scrollLeft = trai - 8;
+    else if (phai > hop.scrollLeft + hop.clientWidth) hop.scrollLeft = phai - hop.clientWidth + 8;
+  }
+
+  // Tới ga i: cuộn sao cho tâm chặng nằm giữa màn hình (đúng điều capNhat dùng để chọn chặng), nhưng thẻ không lọt
+  // xuống dưới tuyến ga. Giảm chuyển động thì nhảy thẳng.
+  let gaDang = -1;
+  const giam = matchMedia('(prefers-reduced-motion: reduce)');
+  function toiGa(i) {
+    const ds = document.querySelectorAll('.ht-buoc'); if (!ds.length) return;
+    i = Math.max(0, Math.min(ds.length - 1, i));
+    const s = ds[i], r = s.getBoundingClientRect(), the = s.querySelector('.ht-the');
+    let y = scrollY + r.top + r.height / 2 - innerHeight / 2;
+    if (the) {
+      const rt = the.getBoundingClientRect(), tuyen = $('#ht-tuyen').getBoundingClientRect();
+      const day = scrollY + rt.bottom - (tuyen.top - 8);   // cuộn ít nhất tới đây thì đáy thẻ ở trên tuyến
+      const dinh = scrollY + rt.top - 8;                     // cuộn nhiều nhất tới đây thì đầu thẻ còn trong khung
+      if (y < day) y = Math.min(day, dinh);
+      if (y > dinh) y = dinh;
+    }
+    dich = i; clearTimeout(boDich); boDich = setTimeout(() => { dich = null; }, 1500);
+    scrollTo({ top: Math.max(0, y), behavior: giam.matches ? 'instant' : 'smooth' });
+  }
+  // Bấm › hai lần liền: lần hai bước tiếp từ ĐÍCH của lần một, không từ chỗ trang đang trôi qua (chưa tới nửa đường).
+  let dich = null, boDich = 0;
+  addEventListener('scrollend', () => { dich = null; });
+  function buoc(d) {
+    const n = document.querySelectorAll('.ht-buoc').length;
+    if (dich !== null) return toiGa(dich + d);
+    if (ngoai < 0) return d > 0 ? toiGa(0) : undefined;
+    if (ngoai > 0) return d < 0 ? toiGa(n - 1) : undefined;
+    toiGa((gaDang < 0 ? 0 : gaDang) + d);
+  }
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if (e.defaultPrevented) return;
+    // e.target bị đổi thành host khi phím gõ trong shadow DOM (ô mã giấy phép của cong-giay-phep.js): lấy đích thật
+    const t = (e.composedPath && e.composedPath()[0]) || e.target;
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable], details, .ht-dk')) return;
+    const cong = document.getElementById('bizon-cong-giay-phep');
+    if (cong && cong.shadowRoot && cong.shadowRoot.querySelector('.phu')) return;   // cổng đang mở: trang sau nó đứng yên
+    e.preventDefault();
+    buoc(e.key === 'ArrowRight' ? 1 : -1);
+  });
+  document.addEventListener('click', e => {
+    const n = e.target.closest && e.target.closest('#ht-tuyen .ht-truoc, #ht-tuyen .ht-sau'); if (!n) return;
+    buoc(n.classList.contains('ht-sau') ? 1 : -1);
+  });
   addEventListener('scroll', () => { if (!hen) hen = requestAnimationFrame(capNhat); }, { passive: true });
   addEventListener('resize', capNhat);
   window.addEventListener('bizon:langchange', veChang);
   veChang();
-  window.HanhTrinh = { tien: () => window.__htTien };
+  window.HanhTrinh = { tien: () => window.__htTien, toiGa };
 })();

@@ -36,6 +36,7 @@
   #ht-stage canvas{display:block;width:100%;height:100%}
   .ht main{position:relative;z-index:1}
   #clay-nav,#clay-footer{position:relative;z-index:3}
+  #clay-nav{z-index:5}   /* trên tuyến ga (z-index 4): bảng menu điện thoại dài, đáy nó không được nằm dưới tuyến */
   .ht-mo{min-height:88vh;display:flex;align-items:center;padding:24px 0}
   .ht-mo .ht-the{max-width:560px}
   .ht-mo h1{font-size:clamp(32px,5.4vw,56px);margin:12px 0 10px;text-wrap:balance}
@@ -61,16 +62,38 @@
   .ht-hang .clay-btn{font-size:15px;padding:12px 16px}
   .ht .ht-phu,.clay.ht a.clay-btn.ht-phu,.clay.ht a.clay-btn.ht-phu:hover{background:var(--clay-tray);color:var(--clay-ink);box-shadow:var(--clay-tray-shadow)}
   .ht .ht-ghi{font-size:13px;color:var(--clay-sub);margin-top:14px !important}
-  #ht-ray{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:2;list-style:none;margin:0;padding:6px;display:flex;flex-direction:column;gap:6px;background:color-mix(in srgb,var(--clay-card) 85%,transparent);border-radius:999px;box-shadow:var(--clay-shadow-sm)}
-  #ht-ray a{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font:800 13px var(--clay-head);color:var(--clay-ink);background:var(--clay-tray);text-decoration:none}
-  #ht-ray a[aria-current]{background:var(--clay-orange);color:var(--clay-on-orange)}
+  /* Tuyến ga ở đáy màn hình (đặc tả 025, câu chuyện 1): bảy ga nối bằng một vạch như tuyến tàu. Bấm ga thì cuộn tới
+     chặng ấy; ở 360 px tuyến cuộn ngang bên trong, trang không tràn. --ht-tuyen-h giữ chỗ cho thẻ chặng và cuối trang. */
+  .ht{--ht-tuyen-h:76px;padding-bottom:var(--ht-tuyen-h)}
+  #ht-tuyen{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:4px;height:var(--ht-tuyen-h);
+    padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));
+    background:color-mix(in srgb,var(--clay-card) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:0 -6px 18px rgba(60,40,20,.10);border-radius:22px 22px 0 0}
+  #ht-tuyen>button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--clay-tray);color:var(--clay-ink);
+    font:800 24px/1 var(--clay-head);cursor:pointer;box-shadow:var(--clay-tray-shadow)}
+  #ht-tuyen>button:disabled{opacity:.4;cursor:default}
+  .ht-ga-ds{position:relative;flex:1;min-width:0;display:flex;justify-content:space-between;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+  .ht-ga-ds::-webkit-scrollbar{display:none}
+  .ht-ga-ds::before{content:"";position:absolute;left:30px;right:30px;top:19px;height:4px;border-radius:2px;background:var(--clay-tray)}
+  .ht-ga{position:relative;flex:1 0 auto;min-width:56px;min-height:60px;padding:4px 4px 2px;border:0;background:none;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--clay-sub);font:700 12px/1.15 var(--clay-head)}
+  .ht-ga-so{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--clay-card);
+    color:var(--clay-ink);border:3px solid var(--clay-tray);font:800 13px var(--clay-head);box-shadow:var(--clay-shadow-sm)}
+  .ht-ga-ten{white-space:nowrap}
+  .ht-ga.qua .ht-ga-so{border-color:var(--clay-teal)}
+  .ht-ga[aria-current] .ht-ga-so{background:var(--clay-orange);border-color:var(--clay-orange);color:var(--clay-on-orange)}
+  .ht-ga[aria-current] .ht-ga-ten{color:var(--clay-ink)}
+  .ht-ga:focus-visible,#ht-tuyen>button:focus-visible{outline:3px solid var(--clay-teal);outline-offset:2px;border-radius:12px}
+  .ht-buoc{padding-bottom:calc(var(--ht-tuyen-h) + 18px)}
+  /* nút lồng tiếng (js/durian-voice.js, cố định góc phải dưới, z-index 800) đè lên nút «Ga sau»: đẩy lên trên tuyến */
+  body.ht #durian-voice-btn{bottom:calc(var(--ht-tuyen-h) + 10px + env(safe-area-inset-bottom))}
+  /* máy ngang thấp: chỉ còn số ga, tên ga nằm trong aria-label */
+  @media (max-height:480px){.ht{--ht-tuyen-h:56px}.ht-ga{min-height:44px}.ht-ga-ten{display:none}.ht-ga-ds::before{top:21px}}
   @media (max-width:760px){
-    .ht-buoc{align-items:flex-end;padding-bottom:18px}
+    .ht-buoc{align-items:flex-end;padding-bottom:calc(var(--ht-tuyen-h) + 14px)}
     .ht-the{max-width:none}
     .ht-buoc .ht-anh{display:none}
-    #ht-ray{right:6px;padding:4px;gap:4px}
-    #ht-ray a{width:28px;height:28px;font-size:12px}
-    .ht .clay-main{padding-right:44px}
+    .ht-ga{min-width:48px}
   }
   /* Không có WebGL: không có sa bàn, thẻ hiện ảnh 3D có sẵn và xếp liền nhau */
   .ht-no3d #ht-stage{display:none}
@@ -82,7 +105,11 @@
 </head>
 <body class="clay ht">
 <div id="ht-stage" aria-hidden="true"></div>
-<ol id="ht-ray" aria-label="Các chặng · Stages"></ol>
+<nav id="ht-tuyen" aria-label="Tuyến ga · Stations">
+  <button type="button" class="ht-truoc" aria-label="Ga trước · Previous station"><span aria-hidden="true">‹</span></button>
+  <div class="ht-ga-ds"></div>
+  <button type="button" class="ht-sau" aria-label="Ga sau · Next station"><span aria-hidden="true">›</span></button>
+</nav>
 <main class="clay-main">
   <section class="ht-mo" aria-labelledby="ht-h1">
     <div class="ht-the">
