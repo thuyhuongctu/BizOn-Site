@@ -76,6 +76,7 @@ html[data-theme="dark"] .dps-buoc[data-mau="nau"]{--dps-muc:#F29A62}
 .dps-bo-cuc .dps-bc-cu{display:none}
 html[data-bo-cuc="co-dien"] .dps-bo-cuc .dps-bc-moi{display:none}
 html[data-bo-cuc="co-dien"] .dps-bo-cuc .dps-bc-cu{display:inline}
+.dps-bo-cuc .dps-song{vertical-align:-1px;flex:none}
 html[data-bo-cuc="co-dien"] .dps{display:none}
 html[data-bo-cuc="co-dien"] .dps-chon{background:none;padding:6px 16px}
 /* vòng đo nhỏ kiểu Atlas trong nhãn thẻ game (giao diện cũ): n khúc, tô dần khi cuộn tới (js/dong-phu-sa.js cuối tệp) */
