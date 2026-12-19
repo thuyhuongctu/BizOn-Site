@@ -175,10 +175,6 @@
         + '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9h4.2v-5.2h3.6V19H18v-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
       + groupsHtml() + '</div>'
     + '<div class="cn-right">'
-      + '<div class="cn-lang" role="group" aria-label="Ngôn ngữ / Language">'
-        + '<button type="button" data-lang="vi" aria-pressed="true">VI</button>'
-        + '<button type="button" data-lang="en" aria-pressed="false">EN</button>'
-      + '</div>'
       + (hasTheme ? '<button type="button" class="cn-theme" aria-pressed="false" aria-label="'+esc(THEME_ARIA.vi)+'" data-en-aria="'+esc(THEME_ARIA.en)+'">🌙</button>' : '')
       + '<div class="cn-dlwrap">'
         + '<button type="button" class="cn-dl" aria-haspopup="true" aria-expanded="false" aria-label="'+esc(DL_ARIA.vi)+'" data-en-aria="'+esc(DL_ARIA.en)+'">⬇</button>'
@@ -186,6 +182,11 @@
       + '</div>'
       /* Màn hẹp (≤ 640 px) hiện bản ngắn «Chơi thử» để thanh không tràn ngang; bản đủ ẩn bằng CSS */
       + '<a class="cn-cta" href="'+u(CTA.href)+'"><span class="cn-cta-l" data-en="'+esc(CTA.en)+'">'+esc(CTA.vi)+'</span><span class="cn-cta-s" data-en="'+esc(CTA.sen)+'">'+esc(CTA.svi)+'</span></a>'
+      /* 19/12/2026: VI/EN đứng sau «Chơi thử», sát nút ☰ (góp ý của thầy Tú: chọn ngôn ngữ là việc phụ, không đứng đầu cụm nút) */
+      + '<div class="cn-lang" role="group" aria-label="Ngôn ngữ / Language">'
+        + '<button type="button" data-lang="vi" aria-pressed="true">VI</button>'
+        + '<button type="button" data-lang="en" aria-pressed="false">EN</button>'
+      + '</div>'
       + '<button type="button" class="cn-menu" aria-expanded="false" aria-controls="cn-panel" aria-label="'+esc(MENU_ARIA.vi)+'" data-en-aria="'+esc(MENU_ARIA.en)+'"><span aria-hidden="true">☰</span></button>'
     + '</div>'
     + '</div>'
