@@ -34,6 +34,9 @@
   #bb-links ul { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; margin-top:10px; }
   #bb-links a { display:flex; align-items:center; min-height:44px; padding:8px 14px; border-radius:14px; background:#f4faff; color:#005a78; font-weight:800; font-size:13.5px; }
   #bb-links a:hover { background:#e0f4fb; }
+  /* Nhãn giá đứng riêng dưới tên game (không bắt đầu dòng bằng dấu «·») */
+  #bb-links li > span[data-gia] { display:block; margin:3px 0 0 14px; font-size:12.5px; font-weight:700; color:#4a6670; }
+  html[data-theme="dark"] #bb-links li > span[data-gia] { color:#9fc9d3; }
 
   /* cảnh 3D: chỉ hiện khi đã chọn vai, chiếm toàn màn hình */
   #bb-stage { display:none; }
@@ -221,12 +224,12 @@
   <nav id="bb-links" class="clay-card p-4 mt-4" aria-labelledby="bb-links-h">
     <h2 id="bb-links-h" class="font-display font-extrabold text-base" data-en="Go straight to a game">Đi thẳng tới game</h2>
     <ul>
-      <li><a href="ben-phu-sa-3d.html">🛶 Bến Phù Sa 3D</a> <span data-gia="mien-phi" data-en="· Free">· Miễn phí</span></li>
-      <li><a href="BizOn Game 3D.html">🏢 Bật Nghiệp 3D</a> <span data-gia="ma-lop" data-en="· Class code">· Cần mã lớp</span></li>
-      <li><a href="Ho Chieu Thuong Hieu 3D.html" data-en="🚢 Brand Passport 3D">🚢 Hộ Chiếu Thương Hiệu 3D</a> <span data-gia="ma-lop" data-en="· Class code">· Cần mã lớp</span></li>
-      <li><a href="lab/ho-chieu-sau-rieng-3d.html" data-en="🌳 Durian Passport 3D">🌳 Hộ Chiếu Sầu Riêng 3D</a> <span data-gia="ma-lop" data-en="· Class code">· Cần mã lớp</span></li>
-      <li><a href="games.html">🏮 BizOn Arcade</a> <span data-gia="mien-phi" data-en="· Free">· Miễn phí</span></li>
-      <li><a href="hanh-trinh.html" data-en="🧭 The 3-tier journey">🧭 Hành trình 3 bậc</a> <span data-gia="ma-lop" data-en="· Class code">· Cần mã lớp</span></li>
+      <li><a href="ben-phu-sa-3d.html">🛶 Bến Phù Sa 3D</a> <span data-gia="mien-phi" data-en="Free">Miễn phí</span></li>
+      <li><a href="BizOn Game 3D.html">🏢 Bật Nghiệp 3D</a> <span data-gia="ma-lop" data-en="Class code">Cần mã lớp</span></li>
+      <li><a href="Ho Chieu Thuong Hieu 3D.html" data-en="🚢 Brand Passport 3D">🚢 Hộ Chiếu Thương Hiệu 3D</a> <span data-gia="ma-lop" data-en="Class code">Cần mã lớp</span></li>
+      <li><a href="lab/ho-chieu-sau-rieng-3d.html" data-en="🌳 Durian Passport 3D">🌳 Hộ Chiếu Sầu Riêng 3D</a> <span data-gia="ma-lop" data-en="Class code">Cần mã lớp</span></li>
+      <li><a href="games.html">🏮 BizOn Arcade</a> <span data-gia="mien-phi" data-en="Free">Miễn phí</span></li>
+      <li><a href="hanh-trinh.html" data-en="🧭 The 3-tier journey">🧭 Hành trình 3 bậc</a> <span data-gia="ma-lop" data-en="Class code">Cần mã lớp</span></li>
     </ul>
   </nav>
 
