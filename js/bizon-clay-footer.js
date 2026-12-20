@@ -118,39 +118,83 @@
      chữ có xuống dòng tay (<br>). Canh đều không đổi chỗ ngắt dòng nên trang không xô lệch (CLS không đổi).
      17/12/2026 (chị: «các chỗ chữ canh giữa bị canh đều cần chỉnh»): mỗi lần quét gỡ lớp cũ rồi đo lại, để đoạn canh giữa do thừa
      hưởng (bố cục điện thoại) không bị lớp cũ đè lên; bỏ qua chữ cỡ lớn từ 22px và cột quá hẹp.
+     20/12/2026 (chị: «trang bizonland cũng rà canh đều, canh giữa như vậy»): bỏ luật «chuỗi liền 22 ký tự», thay bằng đo thật:
+     canh đều xong, dòng nào giãn quá 0,75 lần cỡ chữ thì đoạn về canh trái (kể cả đoạn trang tự canh đều, lớp .bz-trai). Đoạn và
+     tiêu đề canh giữa nhiều dòng được chia dòng cân nhau (.bz-can, text-wrap: balance). Dấu « · », « / » bám vào chữ đứng trước.
      Chừa một đoạn: thêm data-khong-deu. Tắt cả trang: <html data-khong-deu>. */
   (function(){
     var goc = document.documentElement;
     if(goc.hasAttribute('data-khong-deu') || !window.getComputedStyle) return;
     var kieu = document.createElement('style'); kieu.id = 'bz-canh-deu';
-    kieu.textContent = '.bz-deu{text-align:justify;text-justify:inter-word;hyphens:manual}';
+    kieu.textContent = '.bz-deu{text-align:justify;text-justify:inter-word;hyphens:manual}.bz-trai{text-align:start!important}.bz-can{text-wrap:balance}';
     document.head.appendChild(kieu);
+    var LOP = ['bz-deu', 'bz-deu-giua', 'bz-trai', 'bz-can'];
+    /* Khoảng trắng lớn nhất giữa hai chữ liền nhau trên cùng một dòng, tính theo cỡ chữ. Chỉ đọc chữ đang hiện. */
+    function kheLon(el, co){
+      var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, r = document.createRange(), truoc = null, max = 0;
+      while((n = tw.nextNode())){
+        if(!n.parentElement || !n.parentElement.getClientRects().length) continue;
+        var re = /\S+/g, m;
+        while((m = re.exec(n.data))){
+          r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+          var rs = r.getClientRects(); if(!rs.length) continue;
+          var a = rs[0], z = rs[rs.length - 1];
+          if(truoc && Math.abs(a.top - truoc.top) < a.height / 2 && a.left - truoc.right > max) max = a.left - truoc.right;
+          truoc = { top: z.top, right: z.right };
+        }
+      }
+      return max / co;
+    }
+    /* Dấu ngăn cách có cách hai bên (« · », « / », « – », « | ») bám vào chữ đứng trước bằng khoảng trắng không ngắt, để dấu
+       không rơi xuống đầu dòng mới. Chỉ đổi chữ trong đoạn văn và tiêu đề; đổi ngôn ngữ thì bộ dịch ghi lại chữ, lần quét sau bám lại. */
+    function giuDau(ds){
+      for(var i = 0; i < ds.length; i++){
+        var tw = document.createTreeWalker(ds[i], NodeFilter.SHOW_TEXT), n;
+        while((n = tw.nextNode())) if(/ [·•|–—\/] /.test(n.data)) n.data = n.data.replace(/ ([·•|–—\/]) /g, '\u00a0$1 ');
+      }
+    }
     function canhDeu(){
       /* Gỡ lớp cũ trước khi đo: .bz-deu đặt trên chính đoạn văn nên đè lên kiểu canh giữa THỪA HƯỞNG từ khối cha. Không gỡ thì đoạn
          được canh đều lúc bố cục còn canh trái (máy tính) vẫn canh đều khi bố cục chuyển sang canh giữa (xoay máy, thu cửa sổ), vì lần
          quét sau chỉ đọc thấy 'justify'. Canh đều không đổi chỗ ngắt dòng nên gỡ rồi gắn lại không làm trang xô. */
-      var cu = document.body.querySelectorAll('.bz-deu, .bz-deu-giua');
-      for(var j = 0; j < cu.length; j++) cu[j].classList.remove('bz-deu', 'bz-deu-giua');
-      var ds = document.body.querySelectorAll('p, li, figcaption, dd, blockquote'), viec = [];
+      var cu = [], cuEl = document.body.querySelectorAll('.bz-deu, .bz-deu-giua, .bz-trai, .bz-can');
+      for(var j = 0; j < cuEl.length; j++){
+        cu.push([cuEl[j], LOP.filter(function(l){ return cuEl[j].classList.contains(l); })]);
+        cuEl[j].classList.remove.apply(cuEl[j].classList, LOP);
+      }
+      var ds = [].filter.call(document.body.querySelectorAll('p, li, figcaption, dd, blockquote, h1, h2, h3'), function(el){
+        return !el.closest('nav, dialog, pre, form, [hidden], [data-khong-deu], [contenteditable]');
+      });
+      giuDau(ds);
+      var viec = [], giua = [], soi = [];
       for(var i = 0; i < ds.length; i++){
-        var el = ds[i];
-        if(el.closest('nav, header, footer, dialog, pre, form, [hidden], [data-khong-deu], [contenteditable]')) continue;
-        if(el.querySelector('br, p, ul, ol, div, table, figure, img, video, audio, canvas, svg, button, input, select, textarea, h1, h2, h3, h4, pre')) continue;
-        if((el.textContent || '').replace(/\s+/g, ' ').trim().length < 60) continue;
+        var el = ds[i], tieuDe = /^H[1-3]$/.test(el.tagName);
+        if(!el.getClientRects().length) continue;
+        if(!tieuDe && el.querySelector('br, p, ul, ol, div, table, figure, img, video, audio, canvas, svg, button, input, select, textarea, h1, h2, h3, h4, pre')) continue;
         var cs = getComputedStyle(el);
         if(cs.display !== 'block' && cs.display !== 'list-item') continue;
         var dong = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
         var cao = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
         var ta = cs.textAlign, co = parseFloat(cs.fontSize) || 16;
-        if(!(ta === 'start' || ta === 'left')) continue;   // canh giữa, canh phải: để nguyên
-        if(/\S{22,}/.test(el.textContent || '')) continue;   // chuỗi dài liền mạch (thư, đường dẫn): không canh đều
+        if(cao <= dong * 1.6) continue;   // chữ một dòng: để nguyên
+        if(ta === 'center'){ if(!el.querySelector('br')) giua.push(el); continue; }   // canh giữa nhiều dòng: chia dòng cân nhau
+        if(tieuDe || el.closest('header, footer')) continue;   // tiêu đề, đầu trang, chân trang: không canh đều
+        if(ta === 'justify'){ soi.push([el, co]); continue; }   // trang tự canh đều: vẫn đo khe bên dưới
+        if(!(ta === 'start' || ta === 'left')) continue;   // canh phải, canh riêng: để nguyên
+        if((el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().length < 60) continue;
         if(co >= 22) continue;   // chữ cỡ lớn (khẩu hiệu, lời chào): canh đều giãn khoảng trắng rất rộng
         if(el.clientWidth / co < 16) continue;   // cột quá hẹp (dưới khoảng 32 ký tự một dòng): canh đều ra lỗ hổng
-        if(cao > dong * 1.6) viec.push(el);
+        viec.push(el); soi.push([el, co]);
       }
-      /* Đoạn đang ẩn lúc quét (khối gập, lớp phủ chưa mở) thì không đo được: trả lại lớp cũ, khỏi lúc hiện ra bị canh trái. */
-      for(var k = 0; k < cu.length; k++) if(!cu[k].getClientRects().length) viec.push(cu[k]);
       viec.forEach(function(el){ el.classList.add('bz-deu'); });
+      giua.forEach(function(el){ el.classList.add('bz-can'); });
+      /* Đo lại sau khi canh đều: dòng nào giãn quá 0,75 lần cỡ chữ (từ dài, địa chỉ thư, đường dẫn, cột hẹp) thì cả đoạn về canh
+         trái. Đọc hết rồi mới ghi để trình duyệt chỉ dàn trang một lần. */
+      soi.filter(function(x){ return kheLon(x[0], x[1]) > 0.75; }).forEach(function(x){
+        if(x[0].classList.contains('bz-deu')) x[0].classList.remove('bz-deu'); else x[0].classList.add('bz-trai');
+      });
+      /* Đoạn đang ẩn lúc quét (khối gập, lớp phủ chưa mở) thì không đo được: trả lại lớp cũ, khỏi lúc hiện ra bị canh trái. */
+      for(var k = 0; k < cu.length; k++) if(!cu[k][0].getClientRects().length) cu[k][0].classList.add.apply(cu[k][0].classList, cu[k][1]);
     }
     var hen = 0, lai = function(){ clearTimeout(hen); hen = setTimeout(canhDeu, 180); };
     window.bzCanhDeu = canhDeu;
@@ -158,6 +202,7 @@
     window.addEventListener('load', lai);
     window.addEventListener('resize', lai);
     window.addEventListener('bizon:langchange', lai);
+    document.addEventListener('toggle', lai, true);   // mở khối gập (details): đo lại đoạn vừa hiện
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(lai);
   })();
 })();
