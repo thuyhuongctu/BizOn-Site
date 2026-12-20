@@ -214,8 +214,8 @@
     <p class="vu-arrow" data-en="Four inputs → core engine → one live class">Bốn đầu vào → engine lõi → một buổi học trên lớp</p>
 
     <div class="vu-reel">
-      <video id="vu-intro" controls playsinline preload="metadata" poster="assets/video/bizon-intro-en-v3-poster.webp" data-vi-src="assets/video/bizon-intro-vi-v5.mp4" data-vi-poster="assets/video/bizon-intro-vi-v5-poster.webp" aria-label="Video giới thiệu BizOn" data-en-aria="BizOn intro video">
-        <source src="assets/video/bizon-intro-en-v5.mp4" type="video/mp4">
+      <video id="vu-intro" controls playsinline preload="metadata" poster="assets/video/bizon-intro-en-v6-poster.webp" data-vi-src="assets/video/bizon-intro-vi-v5.mp4" data-vi-poster="assets/video/bizon-intro-vi-v5-poster.webp" aria-label="Video giới thiệu BizOn" data-en-aria="BizOn intro video">
+        <source src="assets/video/bizon-intro-en-v6.mp4" type="video/mp4">
         <p data-en="Your browser cannot play this video.">Trình duyệt của bạn không phát được video này.</p>
       </video>
       <script src="js/video-subs.js"></script>
@@ -223,7 +223,7 @@
       (function(){ var v=document.getElementById('vu-intro'), l=''; try{ l=localStorage.getItem('bizon-lang')||''; }catch(e){}
         if(!v) return;
         if(l==='vi'){ v.poster=v.dataset.viPoster; v.innerHTML=''; var m=v.dataset.viSrc; [[m,'video/mp4']].forEach(function(p){ var s=document.createElement('source'); s.src=p[0]; s.type=p[1]; v.appendChild(s); }); }
-        if(window.BizOnSubs) BizOnSubs.attach(v, l==='vi' ? m : 'assets/video/bizon-intro-en-v5.mp4', l==='vi' ? 'vi' : 'en');
+        if(window.BizOnSubs) BizOnSubs.attach(v, l==='vi' ? m : 'assets/video/bizon-intro-en-v6.mp4', l==='vi' ? 'vi' : 'en');
         if(l==='vi') v.load(); })();</script>
     </div>
   </section>
