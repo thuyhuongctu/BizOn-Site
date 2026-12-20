@@ -150,7 +150,9 @@
     function giuDau(ds){
       for(var i = 0; i < ds.length; i++){
         var tw = document.createTreeWalker(ds[i], NodeFilter.SHOW_TEXT), n;
-        while((n = tw.nextNode())) if(/ [·•|–—\/] /.test(n.data)) n.data = n.data.replace(/ ([·•|–—\/]) /g, '\u00a0$1 ');
+        /* Chỉ đoạn chữ dài từ 40 ký tự: ô số ngắn do game tự ghi («375 / 400», «Tuần 2 · 4/5») để nguyên, kẻo đổi chữ mà game
+           hay test so khớp (20/12/2026: Dây chuyền sầu riêng đọc lại «375 / 400» sau khi tải lại trang). */
+        while((n = tw.nextNode())) if(n.data.length >= 40 && / [·•|–—\/] /.test(n.data)) n.data = n.data.replace(/ ([·•|–—\/]) /g, '\u00a0$1 ');
       }
     }
     function canhDeu(){

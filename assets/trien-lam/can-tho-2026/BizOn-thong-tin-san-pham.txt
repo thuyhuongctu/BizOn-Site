@@ -1,0 +1,53 @@
+BIZON – HỌC KINH DOANH QUA MÔ PHỎNG (bizonland.com)
+Tư liệu gian trưng bày trực tuyến · Triển lãm Khoa học công nghệ, Đổi mới sáng tạo và Chuyển đổi số thành phố Cần Thơ năm 2026
+Trang tư liệu: https://bizonland.com/trien-lam-truc-tuyen.html
+
+TÊN SẢN PHẨM
+BizOn – bộ trò chơi mô phỏng kinh doanh 3D trên web (bizonland.com)
+
+ĐƠN VỊ / NHÓM TÁC GIẢ
+NCS. Đỗ Thùy Hương và PGS.TS. Phan Anh Tú, Trường Kinh tế, Đại học Cần Thơ
+
+MÔ TẢ NGẮN
+BizOn là bộ trò chơi mô phỏng kinh doanh 3D trên web: sinh viên lập đội, ra quyết định như một doanh nghiệp và thấy ngay hệ quả. Chơi tại bizonland.com, không cần cài đặt.
+
+MÔ TẢ ĐẦY ĐỦ
+BizOn là hệ sinh thái trò chơi mô phỏng ra quyết định kinh doanh do nhóm tác giả Trường Kinh tế, Đại học Cần Thơ phát triển. Sinh viên lập đội, nhận vai trong doanh nghiệp (CEO, CFO, CMO, COO, Thư ký), ra quyết định qua từng vòng và thấy ngay hệ quả lên doanh thu, chi phí và thị trường. Kết quả tính bằng engine tất định nên giải thích được: cùng quyết định thì cùng kết quả, giảng viên xem lại được từng bước. Nội dung đi từ khởi nghiệp ở bến phù sa Mekong Delta đến xây dựng thương hiệu và xuất khẩu nông sản ra thị trường quốc tế. Sản phẩm chạy trên trình duyệt, có bản 3D và 2D, song ngữ Việt – Anh, có ứng dụng Android trên Google Play.
+
+BỐN GAME CHÍNH (cả bốn đều có bản 3D và 2D)
+- Bến Phù Sa (Bậc 1, miễn phí): khởi nghiệp hàng rong 5 tuần ở thị trấn sông nước; mỗi tuần chọn phương thức, món hàng, địa điểm.
+- Bật Nghiệp 3D (Bậc 2): điều hành xưởng linh vật đất sét ở Cần Thơ qua 6 vòng: định giá, marketing, sản xuất, R&D, nhân sự, tài chính.
+- Hộ Chiếu Thương Hiệu (Bậc 3): đưa thương hiệu Việt vượt biên giới qua 6 quý, chọn trong 7 thị trường.
+- Hộ Chiếu Sầu Riêng (Bậc 3): đưa sầu riêng Việt Nam ra thế giới qua 6 vụ: mã số vùng trồng, nghị định thư kiểm dịch, chính ngạch – tiểu ngạch, chuỗi lạnh.
+
+SA BÀN 3D VÀ LOGISTICS
+Cảng Cái Mép – Thị Vải, kho lạnh nông sản, cửa khẩu quốc tế (trong Hộ Chiếu Sầu Riêng 3D); cảng nước sâu trong Bật Nghiệp 3D; Phố Thị Trường 3D; trụ sở diorama.
+
+ĐIỂM NỔI BẬT
+- Chạy trên trình duyệt, không cài đặt; vẫn chơi được khi mạng lớp học chập chờn
+- Song ngữ Việt – Anh
+- Thế giới đất sét 3D và nhạc gốc do nhóm tự sản xuất
+- Cố vấn Lumina giải thích «Vì sao?» sau mỗi kết quả; màn hình lớp học xếp hạng các nhóm
+- Gói Khám phá miễn phí; giảng viên xin mã dùng thử một học kỳ
+
+ĐỐI TƯỢNG SỬ DỤNG
+Sinh viên, giảng viên các học phần kinh doanh và kinh doanh quốc tế; hợp tác xã và doanh nghiệp nhỏ muốn tập huấn bằng tình huống.
+
+ĐƯỜNG DẪN
+Trang web: https://bizonland.com
+Ứng dụng Android: https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon
+
+LIÊN HỆ
+PGS.TS. Phan Anh Tú, Phó Hiệu trưởng Trường Kinh tế, Đại học Cần Thơ
+Email: patu@ctu.edu.vn · Trang liên hệ: https://bizonland.com/lien-he.html
+
+SHORT DESCRIPTION (English)
+BizOn is a family of web-based 3D business simulation games from the School of Economics, Can Tho University. Student teams run a company, make decisions round by round and see the consequences at once. Results come from a deterministic engine, so every outcome can be explained and replayed. Play at bizonland.com, in Vietnamese or English, in 3D or 2D.
+
+TỆP TRONG BỘ NÀY
+- BizOn-brochure-A4.pdf: brochure A4, 2 trang, in màu
+- anh/: 14 ảnh JPG (ảnh giới thiệu 16:9, cảnh game 3D, sa bàn, màn hình lớp học, giao diện điện thoại)
+- BizOn-logo.png, BizOn-QR-bizonland.com.png / .svg
+- Video giới thiệu (tải riêng trên trang tư liệu): tiếng Việt 1 phút 17 giây, tiếng Anh 1 phút 3 giây, 1920×1080
+- Video game 3D và sa bàn (tải riêng trên trang tư liệu): trailer Bật Nghiệp 3D, Bến Phù Sa, Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng; sa bàn Cảng Cái Mép; hoạt cảnh phòng pitch 3D (MP4 1280×720, khoảng 1 phút 30 giây mỗi video)
+© 2026 Đỗ Thùy Hương & Phan Anh Tú · BizOn™
