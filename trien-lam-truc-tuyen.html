@@ -25,12 +25,12 @@
 <link rel="stylesheet" href="css/bizon-clay-fonts.css">
 <link rel="stylesheet" href="css/bizon-clay.css">
 <style>
-  .tl-hero{position:relative;overflow:hidden;margin:24px 0 28px;border-radius:36px;min-height:clamp(380px,46vw,540px);display:flex;align-items:flex-end;background:#0B4F6C;box-shadow:0 30px 44px -30px rgba(10,60,80,.7)}
-  .tl-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .tl-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,40,50,.35) 0%,rgba(3,40,50,0) 35%,rgba(3,40,50,.82) 100%)}
-  .tl-hero .chu{position:relative;z-index:1;padding:clamp(22px,4vw,44px);color:#fff;max-width:760px}
+  .tl-hero{position:relative;overflow:hidden;margin:24px 0 28px;border-radius:36px;background:linear-gradient(135deg,#0B4F6C,#006687 55%,#0E9F8F);box-shadow:0 30px 44px -30px rgba(10,60,80,.7)}
+  .tl-hero>img{display:block;width:100%;height:auto}
+  
+  .tl-hero .chu{padding:clamp(20px,4vw,40px);color:#fff;max-width:860px}
   .tl-nhan{display:inline-block;padding:7px 14px;border-radius:999px;background:#FDA127;color:#3B2400;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-  .tl-hero h1{margin:14px 0 0;color:#fff;font-size:clamp(30px,4.6vw,56px);line-height:1.08;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .tl-hero h1{margin:14px 0 0;color:#fff;font-size:clamp(28px,4.4vw,52px);line-height:1.1;text-wrap:balance}
   .tl-hero h1 em{font-style:normal;color:#FDC66B}
   .tl-hero p{margin:12px 0 0;font-size:clamp(15px,1.6vw,18px);line-height:1.6;color:#F1FBFB}
   .tl-nut{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
@@ -43,7 +43,7 @@
   .tl-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
   .tl-anh{margin:0;border-radius:24px;overflow:hidden;background:var(--clay-card);box-shadow:var(--clay-shadow)}
   .tl-anh a{display:block;color:inherit;text-decoration:none}
-  .tl-anh img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .tl-anh img{display:block;width:100%;height:auto}
   .tl-anh figcaption{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 16px 14px;border-top:6px solid var(--mau,#0E9F8F)}
   .tl-anh figcaption b{font-size:15px;color:var(--clay-ink)}
   .tl-anh figcaption span{font-size:12px;font-weight:800;color:var(--clay-accent);white-space:nowrap}
@@ -99,8 +99,8 @@
   <section aria-labelledby="tl-tai-h">
     <div class="tl-muc"><h2 id="tl-tai-h" data-en="Downloads">Tải về</h2></div>
     <div class="tl-tai">
-      <a href="assets/trien-lam/can-tho-2026/BizOn-tu-lieu-trien-lam-2026.zip" download><span data-en="Full kit (ZIP)">Trọn bộ (ZIP)</span><small data-en="14 images, brochure, info, logo, QR · 5.6 MB">14 ảnh, brochure, thông tin, logo, QR · 5,6 MB</small></a>
-      <a href="assets/trien-lam/can-tho-2026/BizOn-brochure-A4.pdf"><span>Brochure A4 (PDF)</span><small data-en="2 pages, full colour · 2.6 MB">2 trang, in màu · 2,6 MB</small></a>
+      <a href="assets/trien-lam/can-tho-2026/BizOn-tu-lieu-trien-lam-2026.zip" download><span data-en="Full kit (ZIP)">Trọn bộ (ZIP)</span><small data-en="14 images, brochure, info, logo, QR · 5.9 MB">14 ảnh, brochure, thông tin, logo, QR · 5,9 MB</small></a>
+      <a href="assets/trien-lam/can-tho-2026/BizOn-brochure-A4.pdf"><span>Brochure A4 (PDF)</span><small data-en="2 pages, full colour · 2.9 MB">2 trang, in màu · 2,9 MB</small></a>
       <a href="assets/trien-lam/can-tho-2026/BizOn-thong-tin-san-pham.txt"><span data-en="Product information (text)">Thông tin sản phẩm (văn bản)</span><small data-en="Short and full descriptions, contacts">Mô tả ngắn, đầy đủ, liên hệ</small></a>
       <a href="assets/video/bizon-intro-vi-v4.mp4" download><span data-en="Intro video (Vietnamese)">Video giới thiệu (tiếng Việt)</span><small>MP4 1920×1080 · 1:17 · 16 MB</small></a>
       <a href="#tl-vg-h"><span data-en="6 game & diorama videos">6 video game 3D &amp; sa bàn</span><small data-en="Trailers, Cái Mép port, pitch room · MP4">Trailer, Cảng Cái Mép, phòng pitch · MP4</small></a>
