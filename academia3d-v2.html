@@ -73,7 +73,8 @@
   .hp-intro-dot{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--clay-orange,#E8762D);color:#fff;font-size:14px;padding-left:2px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.3)}
   .hp-intro:hover .hp-intro-dot{transform:scale(1.08)}
   /* bài hát chính: nút ở phần đầu trang + thanh nổi khi đã bật (js/bai-hat-chinh.js) */
-  .hp-song{margin-left:10px;border:0;cursor:pointer}
+  .hp-song{border:0;cursor:pointer}
+  .hp-intro{margin-right:10px}
   .hp-song .hp-intro-dot{background:var(--clay-teal,#006687);font-size:15px;padding-left:0}
   .hp-song[aria-pressed=true] .hp-intro-dot{animation:bzSongPulse 1.6s ease-in-out infinite}
   @keyframes bzSongPulse{50%{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 0 7px rgba(0,102,135,.18)}}
@@ -449,6 +450,7 @@
         </div>
         <a class="hp-intro" href="assets/video/bizon-intro-en-v6.mp4" data-trailer="assets/video/bizon-intro-en-v6.mp4" data-trailer-vi="assets/video/bizon-intro-vi-v5.mp4" data-poster="assets/video/bizon-intro-en-v6-poster.webp" data-poster-vi="assets/video/bizon-intro-vi-v5-poster.webp" data-title="BizOn – video giới thiệu" data-title-en="BizOn in one minute"><span class="hp-intro-dot" aria-hidden="true">▶</span><span data-en="Watch the 1-minute intro">Xem video giới thiệu</span></a>
         <button type="button" class="hp-intro hp-song" id="bz-song" aria-pressed="false"><span class="hp-intro-dot" aria-hidden="true">♪</span><span data-en="Play the BizOn song">Nghe bài hát BizOn</span></button>
+        <a class="hp-intro hp-lyric" id="bz-lyric" href="assets/video/lyric-lesprit-du-mekong-v2-720p.mp4" data-trailer="assets/video/lyric-lesprit-du-mekong-v2-720p.mp4" data-poster="assets/video/lyric-lesprit-du-mekong-v2-poster.webp" data-title="BizOn – L’Esprit du Mékong · lyric video" data-title-en="BizOn – L’Esprit du Mékong · lyric video"><span class="hp-intro-dot" aria-hidden="true">▶</span><span data-en="Watch the song’s lyric video">Xem lyric video bài hát</span></a>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px">
           <span class="hp-pill" style="background:var(--clay-c5);color:#03474F" data-en="Same decisions, same results">Cùng quyết định, cùng kết quả</span>
           <span class="hp-pill" style="background:var(--clay-c2);color:#7A4A0E" data-en="7 markets · 6 quarters">7 thị trường · 6 quý</span>
