@@ -58,8 +58,8 @@
     // Đợt mở tự do, không cần mã (22/12/2026: chị mở Bật Nghiệp và mọi game 3D trong CASTID 2026, vì poster đã in «không cần
     // đăng nhập»). `trang`: chỉ mở trang có tên khớp mẫu; bỏ trống là mọi trang. Hết đợt thì cổng chạy lại như cũ.
     MO_TU_DO: [
-      { games: ['bat-nghiep'], tu: '2026-12-22', den: '2026-12-25', ly_do: 'CASTID 2026' },
-      { games: ['hcth', 'hcsr'], trang: '3d\\.html$', tu: '2026-12-22', den: '2026-12-25', ly_do: 'CASTID 2026 – game 3D' }
+      { games: ['bat-nghiep'], tu: '2026-12-22', den: '2026-12-23', ly_do: 'CASTID 2026' },
+      { games: ['hcth', 'hcsr'], trang: '3d\\.html$', tu: '2026-12-22', den: '2026-12-23', ly_do: 'CASTID 2026 – game 3D' }
     ],
     moTuDo: function (game, homNay, ds, duongDan) {
       var ten = ''; try { ten = decodeURIComponent(duongDan || ''); } catch (e) { ten = duongDan || ''; }
