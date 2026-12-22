@@ -68,6 +68,12 @@
   }
   @media (prefers-reduced-motion:reduce){.hp-door{transition:none}.hp-door:hover{transform:none}}
   .hp-lead{margin:22px 0 0;max-width:33em;font-size:18px;line-height:1.65;color:var(--clay-sub);text-wrap:pretty}
+  /* 22/12/2026: mã QR chơi thử Bật Nghiệp (game.html, để trống Mã lớp là chơi thử) cạnh hai nút chính */
+  .hp-qr{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:22px;background:var(--clay-card);color:var(--clay-ink);text-decoration:none;box-shadow:var(--clay-night-shadow,inset 0 -7px 0 rgba(110,70,30,.12),inset 0 4px 0 rgba(255,255,255,.9),0 16px 24px -14px rgba(110,70,30,.45))}
+  .hp-qr img{display:block;width:92px;height:92px;border-radius:12px;background:#fff}
+  .hp-qr-t{display:flex;flex-direction:column;gap:2px;font-family:var(--clay-head);font-size:17px;font-weight:800;line-height:1.2}
+  .hp-qr-t small{font-family:var(--clay-body,inherit);font-size:13px;font-weight:600;opacity:.8}
+  @media(max-width:600px){.hp-qr img{width:72px;height:72px}.hp-qr-t{font-size:15px}}
   .hp-cta{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 26px;border-radius:22px;font-family:var(--clay-head);font-size:19px;font-weight:700}
   .hp-intro{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:6px 18px 6px 6px;border-radius:999px;font-family:var(--clay-head);font-size:16px;font-weight:800;color:var(--clay-ink);background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -5px 0 rgba(110,70,30,.12),inset 0 3px 0 rgba(255,255,255,.9),0 12px 20px -14px rgba(110,70,30,.5))}
   .hp-intro-dot{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--clay-orange,#E8762D);color:#fff;font-size:14px;padding-left:2px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.3)}
@@ -447,6 +453,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px">
           <a class="hp-cta" style="background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -7px 0 rgba(110,70,30,.12),inset 0 4px 0 rgba(255,255,255,.9),0 16px 24px -14px rgba(110,70,30,.45))" href="#cong" data-en="See all simulations">Xem tất cả trò chơi</a>
           <a class="hp-cta" style="background:var(--clay-ink);color:#FFD58A;font-size:17px;font-weight:800;box-shadow:inset 0 -7px 0 rgba(0,0,0,.3),inset 0 4px 0 rgba(255,255,255,.1),0 16px 24px -14px rgba(3,51,55,.7)" href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon" target="_blank" rel="noopener" data-en="▶ Get it on Google Play">▶ Tải trên Google Play</a>
+          <a class="hp-qr" id="hp-qr-choi-thu" href="game.html"><img src="assets/qr/qr-choi-thu-bat-nghiep.svg" width="92" height="92" alt="Mã QR mở trò chơi Bật Nghiệp: bizonland.com/game.html" data-en-alt="QR code to play Bật Nghiệp: bizonland.com/game.html"><span class="hp-qr-t"><span data-en="Scan to try it">Quét mã để chơi thử</span><small data-en="Bật Nghiệp · no sign-in">Bật Nghiệp · không cần đăng nhập</small></span></a>
         </div>
         <a class="hp-intro" href="assets/video/bizon-intro-en-v6.mp4" data-trailer="assets/video/bizon-intro-en-v6.mp4" data-trailer-vi="assets/video/bizon-intro-vi-v5.mp4" data-poster="assets/video/bizon-intro-en-v6-poster.webp" data-poster-vi="assets/video/bizon-intro-vi-v5-poster.webp" data-title="BizOn – video giới thiệu" data-title-en="BizOn in one minute"><span class="hp-intro-dot" aria-hidden="true">▶</span><span data-en="Watch the 1-minute intro">Xem video giới thiệu</span></a>
         <button type="button" class="hp-intro hp-song" id="bz-song" aria-pressed="false"><span class="hp-intro-dot" aria-hidden="true">♪</span><span data-en="Play the BizOn song">Nghe bài hát BizOn</span></button>
