@@ -91,7 +91,7 @@
         /* Tiện ích (chị gửi 22/12/2026): công cụ kiểm tra văn bản ký số của Trung tâm Chứng thực điện tử quốc gia (NEAC).
            Văn bản ký số của tác giả (quyết định, giấy chứng nhận dạng PDF) ai cũng tự kiểm được ở đây. Chỉ liên kết, không nhúng. */
         + '<div class="cf-legal cf-tien-ich" style="margin-top:6px">'
-          + '<span><span data-en="Utilities:">Tiện ích:</span> <a href="https://neac.gov.vn/vi/kiem-tra-chu-ky-so" target="_blank" rel="noopener" data-en="Verify a digitally signed document (NEAC) ↗">Kiểm tra văn bản ký số (NEAC) ↗</a></span>'
+          + '<span><span data-en="Utilities:">Tiện ích:</span> <a href="https://neac.gov.vn/vi" target="_blank" rel="noopener" data-en="Verify a digitally signed document (NEAC) ↗">Kiểm tra văn bản ký số (NEAC) ↗</a></span>'
         + '</div>'
         + '<div class="cf-dis" data-en="'+esc(disEn)+'">'+esc(disVi)+'</div>'
       + '</div>'

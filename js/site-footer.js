@@ -163,7 +163,7 @@
         '<div class="bzf-tail" id="bzf-tail"></div>' +
         '<div class="bzf-legal">' +
           '<span data-en="© 2026 Bizonland · Do Thuy Huong &amp; Phan Anh Tu · All rights reserved">© 2026 Bizonland · Đỗ Thùy Hương &amp; Phan Anh Tú · Bảo lưu mọi quyền</span>' +
-          '<span><a href="chinh-sach.html" data-en="Privacy policy">Chính sách quyền riêng tư</a> · <a href="reset.html" data-en="Refresh the app">Làm mới ứng dụng</a> · <a href="https://neac.gov.vn/vi/kiem-tra-chu-ky-so" target="_blank" rel="noopener" data-en="Verify a digitally signed document (NEAC) ↗">Kiểm tra văn bản ký số (NEAC) ↗</a></span>' +
+          '<span><a href="chinh-sach.html" data-en="Privacy policy">Chính sách quyền riêng tư</a> · <a href="reset.html" data-en="Refresh the app">Làm mới ứng dụng</a> · <a href="https://neac.gov.vn/vi" target="_blank" rel="noopener" data-en="Verify a digitally signed document (NEAC) ↗">Kiểm tra văn bản ký số (NEAC) ↗</a></span>' +
         '</div>' +
       '</div>';
     document.body.appendChild(f);
