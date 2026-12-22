@@ -55,6 +55,12 @@
       if (!Array.isArray(kq.games) || kq.games.indexOf(game) < 0) return { vao: false, ly_do: 'khong_mo_game' };
       return { vao: true };
     },
+    // Đợt mở tự do (không cần mã lớp), tính cả hai đầu theo giờ máy. 22/12/2026: chị cho mở Bật Nghiệp trong CASTID 2026
+    // (22–25/12/2026), vì poster và thẻ QR ở gian trưng bày đã in «Bật Nghiệp · không cần đăng nhập». Hết đợt thì cổng chạy lại như cũ.
+    MO_TU_DO: [{ games: ['bat-nghiep'], tu: '2026-12-22', den: '2026-12-25', ly_do: 'CASTID 2026' }],
+    moTuDo: function (game, homNay, ds) {
+      return (ds || core.MO_TU_DO).some(function (d) { return d.games.indexOf(game) >= 0 && homNay >= d.tu && homNay <= d.den; });
+    },
     laApp: function (referrer, search) { return /^android-app:\/\//.test(referrer || '') || /[?&]app=android(&|$)/.test(search || ''); },
     TEN: {
       'bat-nghiep': ['Bật Nghiệp', 'Bật Nghiệp'], hcth: ['Hộ Chiếu Thương Hiệu', 'Brand Passport'], hcsr: ['Hộ Chiếu Sầu Riêng', 'Durian Passport'],
@@ -191,6 +197,7 @@
   }
   var daHoiNgay = false;
   function chay() {
+    if (core.moTuDo(game, homNay)) return xong('mo-tu-do');   // đợt mở tự do: vào thẳng, không hỏi máy chủ
     // Ngày bật có thể đã đổi trên máy chủ: cấu hình trên máy chưa có, không có dấu thời gian hoặc cũ hơn CAU_HINH_CU giờ thì hỏi máy chủ
     // TRƯỚC (bằng mã đang có, hoặc mã mẫu DEMO-2026 không ghi nhật ký mã sai), rồi mới xét. 02/12/2026: bản cũ chỉ hỏi khi hôm nay còn trước ngày đã nhớ,
     // nên máy đã nhớ 04/01/2027 không bao giờ khóa, còn máy chưa nhớ gì thì theo ngày mặc định dù máy chủ để ngày khác.
