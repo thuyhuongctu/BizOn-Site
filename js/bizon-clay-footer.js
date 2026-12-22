@@ -88,6 +88,11 @@
           + '<span><span data-en="Authors: Do Thuy Huong">Tác giả: Đỗ Thùy Hương</span> · <a href="mailto:thuyhuongctu@gmail.com">thuyhuongctu@gmail.com</a></span>'
           + '<span><span data-en="Assoc. Prof. Dr. Phan Anh Tu">PGS.TS. Phan Anh Tú</span> · <a href="mailto:patu@ctu.edu.vn">patu@ctu.edu.vn</a></span>'
         + '</div>'
+        /* Tiện ích (chị gửi 22/12/2026): công cụ kiểm tra văn bản ký số của Trung tâm Chứng thực điện tử quốc gia (NEAC).
+           Văn bản ký số của tác giả (quyết định, giấy chứng nhận dạng PDF) ai cũng tự kiểm được ở đây. Chỉ liên kết, không nhúng. */
+        + '<div class="cf-legal cf-tien-ich" style="margin-top:6px">'
+          + '<span><span data-en="Utilities:">Tiện ích:</span> <a href="https://neac.gov.vn/vi/kiem-tra-chu-ky-so" target="_blank" rel="noopener" data-en="Verify a digitally signed document (NEAC) ↗">Kiểm tra văn bản ký số (NEAC) ↗</a></span>'
+        + '</div>'
         + '<div class="cf-dis" data-en="'+esc(disEn)+'">'+esc(disVi)+'</div>'
       + '</div>'
     + '</div>';
