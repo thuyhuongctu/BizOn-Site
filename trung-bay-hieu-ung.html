@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BizOn – Màn hình gian trưng bày CASTID 2026</title>
+<meta name="description" content="Màn hình chạy ở gian BizOn tại CASTID 2026: khẩu hiệu trên tấm lụa bay trong gió và dòng sông để khách gõ tên đội. Dùng HTML-in-Canvas trên Chrome, Edge 157 trở lên.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bizonland.com/trung-bay-hieu-ung.html">
+<link rel="icon" href="assets/brand/bizon-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<style>
+  :root { --dem: #032a2d; --sau: #021b1d; --kem: #fffbf4; --muc: #123b2e; --ngoc: #0e7c86; --vang: #e9b949; --u: min(.5625vw, 1vh); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: radial-gradient(120% 90% at 30% 10%, #0b4a4f 0%, var(--dem) 45%, var(--sau) 100%); color: var(--kem); font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+  #c { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+
+  /* Tấm lụa: khẩu hiệu BizOn. Kích thước tính theo --u để màn TV 1920 × 1080 và máy xách tay đều vừa. */
+  #lua { width: calc(var(--u) * 104); padding: calc(var(--u) * 4.2) calc(var(--u) * 5) calc(var(--u) * 4.6); background: linear-gradient(180deg, #fffdf8, #fbf3e4); color: var(--muc); border-radius: calc(var(--u) * .6); }
+  #lua img { display: block; height: calc(var(--u) * 6); width: auto; }
+  #lua .nhan { display: inline-block; margin: calc(var(--u) * 1.6) 0 0; padding: calc(var(--u) * .5) calc(var(--u) * 1.2); border-radius: 99px; background: #f1e6d1; font-size: calc(var(--u) * 1.7); font-weight: 600; }
+  #lua h1 { margin: calc(var(--u) * 2) 0 0; font-size: calc(var(--u) * 6.4); line-height: 1.04; letter-spacing: -.02em; font-weight: 800; color: #1d2a2c; }
+  #lua h1 b { color: #2d4f8f; }
+  #lua p { margin: calc(var(--u) * 2) 0 0; font-size: calc(var(--u) * 2.3); line-height: 1.5; max-width: 40em; }
+  #lua .en { margin-top: calc(var(--u) * 1.4); font-size: calc(var(--u) * 2); color: #4b6a63; font-style: italic; }
+  #lua .tac-gia { margin-top: calc(var(--u) * 2.4); font-size: calc(var(--u) * 1.6); max-width: none; color: #4b6a63; }
+
+  /* Dòng sông: khách gõ tên đội, mỗi chữ làm gợn sóng. Ô nhập là HTML thật: gõ, xóa, dán, hoàn tác đều được. */
+  #song { width: 100vw; height: calc(var(--u) * 22); padding: calc(var(--u) * 2.6) calc(var(--u) * 7.4); background: linear-gradient(180deg, rgba(14,124,134,.0), rgba(14,124,134,.18)); color: var(--kem); }
+  #song label { display: block; font-size: calc(var(--u) * 2.1); font-weight: 600; color: #bfe6e3; }
+  #song input { display: block; width: 100%; margin-top: calc(var(--u) * .8); border: 0; border-bottom: 2px solid rgba(255,251,244,.35); background: transparent; color: var(--kem); font: 800 calc(var(--u) * 5.6)/1.15 "Be Vietnam Pro", system-ui, sans-serif; caret-color: var(--vang); outline: none; padding: 0 0 calc(var(--u) * .4); }
+  #song input::placeholder { color: rgba(255,251,244,.4); }
+  #song .goi-y { margin-top: calc(var(--u) * 1); font-size: calc(var(--u) * 1.7); color: rgba(255,251,244,.62); }
+
+  /* Thẻ QR: HTML thường, nằm ngoài canvas, không gợn sóng, để điện thoại quét chắc chắn. */
+  #qr { position: fixed; right: calc(var(--u) * 7.4); top: calc(var(--u) * 7); width: calc(var(--u) * 36); padding: calc(var(--u) * 2.4); border-radius: calc(var(--u) * 1.6); background: var(--kem); color: var(--muc); text-align: center; box-shadow: 0 calc(var(--u) * 1.2) calc(var(--u) * 3) rgba(0,0,0,.35); z-index: 2; }
+  #qr img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  #qr b { display: block; margin-top: calc(var(--u) * 1.2); font-size: calc(var(--u) * 3); line-height: 1.2; }
+  #qr span { display: block; margin-top: calc(var(--u) * .6); font-size: calc(var(--u) * 2.2); }
+  #qr small { display: block; margin-top: calc(var(--u) * .5); font-size: calc(var(--u) * 1.6); color: #4b6a63; }
+
+  /* Máy không có HTML-in-Canvas (Safari, Firefox, Chrome cũ) hoặc người dùng giảm chuyển động: trang thường, không hiệu ứng. */
+  body.tinh { overflow: auto; }
+  body.tinh #c { display: none; }
+  body.tinh #tinh { display: block; padding: calc(var(--u) * 5) calc(var(--u) * 4) calc(var(--u) * 4); max-width: calc(100vw - var(--u) * 30); }
+  body.tinh #lua { width: auto; max-width: calc(var(--u) * 62); }
+  body.tinh #song { width: auto; height: auto; margin-top: calc(var(--u) * 3); padding: calc(var(--u) * 2) 0; background: none; }
+  #tinh { display: none; }
+  @media (max-width: 760px) {
+    body.tinh #tinh { max-width: none; padding: 16px; }
+    body.tinh #lua { max-width: none; padding: 20px; border-radius: 12px; } body.tinh #lua .nhan { padding: 4px 10px; margin-top: 12px; } body.tinh #lua h1, body.tinh #lua p { margin-top: 12px; }
+    body.tinh #song { padding: 16px 0; } body.tinh #song input { margin-top: 6px; }
+    body.tinh #qr { position: static; width: auto; max-width: 320px; margin: 16px auto; }
+    body.tinh #lua h1 { font-size: 34px; } body.tinh #lua p { font-size: 16px; } body.tinh #lua .nhan, body.tinh #lua .en, body.tinh #lua .tac-gia, body.tinh #song label, body.tinh #song .goi-y { font-size: 14px; }
+    body.tinh #song input { font-size: 28px; } body.tinh #lua img { height: 40px; } body.tinh #qr b { font-size: 20px; } body.tinh #qr span, body.tinh #qr small { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="c" content="drawable" aria-label="Khẩu hiệu BizOn trên tấm lụa và dòng sông để gõ tên đội">
+  <section id="lua" drawable>
+    <img src="assets/brand/bizon-wordmark-ink.png" alt="BizOn" width="420" height="120">
+    <span class="nhan">Thiết kế tại Mekong Delta, Việt Nam · Vươn ra thế giới</span>
+    <h1>Học kinh doanh qua mô phỏng từ <b>Việt Nam</b> ra thế giới.</h1>
+    <p>Trò chơi mô phỏng kinh doanh: bạn ra quyết định, game cho thấy kết quả và giải thích vì sao. Cùng quyết định luôn cho cùng kết quả, nên thầy cô chấm công bằng và cả lớp so sánh được với nhau.</p>
+    <p class="en">Explainable business simulations, from Vietnam to the world.</p>
+    <p class="tac-gia">Nhóm tác giả: NCS. Đỗ Thùy Hương và PGS.TS. Phan Anh Tú · Trường Kinh tế, Đại học Cần Thơ</p>
+  </section>
+  <section id="song" drawable>
+    <label for="ten">Bến phù sa: gõ tên đội của bạn xuống dòng sông</label>
+    <input id="ten" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Ví dụ: Đội Phù Sa">
+    <p class="goi-y">Mỗi chữ là một gợn sóng. Chữ vẫn là chữ thật: chọn, xóa, dán đều được. · Each letter makes a ripple.</p>
+  </section>
+</canvas>
+<main id="tinh"></main>
+<aside id="qr" aria-label="Mã QR chơi thử">
+  <img src="assets/qr/qr-choi-thu-bat-nghiep.svg" alt="Mã QR mở trò chơi Bật Nghiệp: bizonland.com/game.html" width="290" height="290">
+  <b>Quét mã để chơi thử</b>
+  <span>bizonland.com</span>
+  <small>Bật Nghiệp · không cần đăng nhập</small>
+</aside>
+<script src="js/trung-bay-hieu-ung.js" defer></script>
+</body>
+</html>
