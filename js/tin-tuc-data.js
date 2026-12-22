@@ -14,9 +14,9 @@
   window.BZ_NEWS = [
     { id:'castid-2026-truc-tiep', ngay:'2026-12-22', loai:'bao-chi', href:'trien-lam-truc-tuyen.html', tu:'2026-12-22', den:'2026-12-25',
       vi:{ t:'BizOn trưng bày trực tiếp tại CASTID 2026 ở Cần Thơ',
-           s:'Từ 22 đến 25/12/2026, BizOn có gian trưng bày tại Tuần lễ Khoa học công nghệ, Đổi mới sáng tạo và Chuyển đổi số thành phố Cần Thơ năm 2026 (CASTID 2026). Khách ghé gian quét mã QR là chơi thử Bật Nghiệp ngay trên điện thoại, không cần đăng nhập. Ai chưa đến được thì xem video, hình ảnh và brochure ở trang gian trưng bày trực tuyến.' },
+           s:'Từ 22 đến 25/12/2026, BizOn có gian trưng bày tại Tuần lễ Khoa học công nghệ, Đổi mới sáng tạo và Chuyển đổi số thành phố Cần Thơ năm 2026 (CASTID 2026). Đến hết 23/12, khách ghé gian quét mã QR là chơi thử Bật Nghiệp ngay trên điện thoại, không cần mã lớp. Ai chưa đến được thì xem video, hình ảnh tại triển lãm và brochure ở trang gian trưng bày trực tuyến.' },
       en:{ t:'BizOn exhibits in person at CASTID 2026 in Can Tho',
-           s:'From 22 to 25 December 2026, BizOn has a booth at the 2026 Can Tho City Science and Technology, Innovation and Digital Transformation Week (CASTID 2026). Visitors scan a QR code to try Bật Nghiệp on their phone, with no sign-in. If you cannot come, the online exhibition page has the videos, images and brochure.' } },
+           s:'From 22 to 25 December 2026, BizOn has a booth at the 2026 Can Tho City Science and Technology, Innovation and Digital Transformation Week (CASTID 2026). Until 23 December, visitors scan a QR code to try Bật Nghiệp on their phone, with no class code. If you cannot come, the online exhibition page has the videos, images and brochure.' } },
     { id:'bo-khcn-4-huong-can-tho', ngay:'2026-12-18', loai:'bao-chi', href:'khoi-nghiep-4-buoi.html#vi-sao',
       vi:{ t:'Bộ KH&CN gợi mở 4 hướng đột phá khoa học công nghệ cho Cần Thơ',
            s:'Tại buổi làm việc với thành phố ngày 16/12/2026, Bộ Khoa học và Công nghệ gợi mở bốn hướng đột phá, trong đó có thúc đẩy khởi nghiệp sáng tạo trong các trường đại học để khai thác sức sáng tạo của sinh viên (Sức khỏe & Đời sống, 16/12/2026). Gói «Khởi nghiệp 4 buổi bằng BizOn» được thiết kế cho đúng khuôn khổ khóa tập huấn ngắn ấy.' },
