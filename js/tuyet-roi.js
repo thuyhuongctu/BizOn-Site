@@ -222,8 +222,40 @@
     raf = requestAnimationFrame(ve);
     window.__tuyetRoi = { mua: MUA, an: function () { nut.click(); } };
   }
+  // 23/12/2026 (chị duyệt): trên điện thoại (≤ 600 px) nút tuyết không nổi riêng nữa (nút nổi nào cũng che chữ khi cuộn:
+  // đo trên trang chủ, góc phải che chữ ở 33/121 vị trí cuộn, góc trái 75/121). Nút chuyển vào menu ☰ của thanh đầu trang
+  // (js/bizon-clay-nav.js, #cn-panel .cn-pextra); trang không có menu ấy mà có bảng tiện ích ⋯ (js/site-dock.js) thì vào bảng ⋯.
+  // Nút trong menu chỉ bấm hộ nút nổi (vẫn còn trong trang, chỉ bị giấu), nên cách nhớ theo mùa giữ nguyên. Trang không có
+  // chỗ nào (như jemappellehuong.com) thì vẫn dùng nút nổi.
+  function ganBang() {
+    if (document.getElementById('tuyet-menu') || !document.querySelector('.tuyet-an,.tuyet-bat')) return;
+    var menu = document.querySelector('#cn-panel .cn-pextra'), dock = !menu && document.querySelector('#bz-dock .bz-row');
+    if (!menu && !dock) return;
+    var st = document.createElement('style');
+    st.textContent = '@media (max-width:600px){html.tuyet-trong-menu .tuyet-an,html.tuyet-trong-menu .tuyet-bat{display:none!important}}' +
+      '@media (min-width:601px){#tuyet-menu{display:none!important}}';
+    document.head.appendChild(st);
+    document.documentElement.classList.add('tuyet-trong-menu');
+    var o = document.createElement('button');
+    o.type = 'button'; o.id = 'tuyet-menu'; o.className = menu ? 'cn-ptheme' : 'bz-chip';
+    function dat() {
+      var dang = !!document.querySelector('.tuyet-an'), t = dang ? chuNut() : chuBat();
+      o.setAttribute('aria-pressed', dang ? 'false' : 'true');
+      if (menu) o.textContent = '❄ ' + t; else { o.textContent = '❄'; o.setAttribute('aria-label', t); o.title = t; o.style.opacity = dang ? '' : '.55'; }
+    }
+    o.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var n = document.querySelector('.tuyet-an') || document.querySelector('.tuyet-bat');
+      // bấm hộ nút nổi bằng sự kiện không nổi lên document: menu ☰ coi cú bấm ngoài bảng là lệnh đóng menu
+      if (n) n.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true }));
+    });
+    if (menu) menu.insertBefore(o, menu.firstChild.nextSibling); else dock.appendChild(o);
+    dat();
+    new MutationObserver(dat).observe(document.body, { childList: true });
+    new MutationObserver(dat).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
   // Chỉ bắt đầu sau khi trang tải xong và đứng yên một nhịp: vòng vẽ chạy sớm làm lộ khung hình dở dang của trang
   // (đo trên AIBIS: CLS 0,003 → 0,12 khi tuyết chạy ngay lúc DOMContentLoaded).
-  function hen() { setTimeout(daAn ? nutBat : batDau, 800); }
+  function hen() { setTimeout(function () { (daAn ? nutBat : batDau)(); ganBang(); }, 800); }
   if (document.readyState === 'complete') hen(); else addEventListener('load', hen, { once: true });
 })();
