@@ -12,7 +12,7 @@
   const TIERS = [null, L('Khởi đầu', 'Getting started'), L('Vận hành', 'Operations'), L('Ra thế giới', 'Going global')];
   const TIER_SUBS = [null, L('Một quyết định, ít số liệu. Hợp cho buổi đầu.', 'One decision, few numbers. Good for a first session.'),
     L('Kế hoạch, dòng tiền, đối thủ thật.', 'Plans, cash flow, real competitors.'), L('Thị trường nước ngoài, quy định, chuỗi cung ứng.', 'Foreign markets, regulation, supply chains.')];
-  const DISC_EN = { 'Khởi nghiệp': 'Entrepreneurship', 'Tài chính': 'Finance', 'Marketing': 'Marketing', 'Quốc tế hóa': 'Internationalisation', 'Chuỗi cung ứng': 'Supply chain', 'Vận hành': 'Operations' };
+  const DISC_EN = { 'Khởi nghiệp': 'Entrepreneurship', 'Tài chính': 'Finance', 'Marketing': 'Marketing', 'Quốc tế hóa': 'Internationalisation', 'Chuỗi cung ứng': 'Supply chain', 'Vận hành': 'Operations', 'Thương mại điện tử': 'E-commerce' };
   const REGION_EN = { 'ĐBSCL': 'Mekong Delta', 'Việt Nam': 'Vietnam' };
   const BG = ['river', 'yellow', 'leaf', 'brick', 'lilac', 'pale'];
 
@@ -29,8 +29,8 @@
      Không nằm trong CASES (case thật); luôn hiện cùng case thật; chơi trên trang riêng, không chấm điểm. */
   const GIA_DINH = [
     { id: 'khoi-nghiep', gia: true, t: L('Khởi nghiệp: kiểm định ý tưởng và ra thị trường', 'Startup: validating an idea and going to market'),
-      d: L('Tình huống giả định, hai bộ: đội «Rổ Rau Xanh» kiểm định ý tưởng với khách thật; đội «Lá Mát» chọn khách đầu tiên, kênh, giá ra mắt và thị trường nước ngoài đầu tiên. Chọn, ghi lý do, xem hệ quả và vì sao.', 'Fictional cases, two sets: team «Green Basket» tests its idea with real customers; team «Cool Leaf» chooses its first customers, channel, launch price and first foreign market. Choose, give a reason, see what happens and why.'),
-      disc: ['Khởi nghiệp', 'Marketing'], region: 'ĐBSCL', tier: 1, kind: 'set', bg: 'lilac', sims: 0, soTh: 8, dur: L('2 × 30 phút', '2 × 30 min'), href: 'lab/khoi-nghiep-tinh-huong.html' }
+      d: L('Tình huống giả định, ba bộ: đội «Rổ Rau Xanh» kiểm định ý tưởng với khách thật; đội «Lá Mát» chọn khách đầu tiên, kênh, giá ra mắt và thị trường nước ngoài đầu tiên; đội «Lá Mát» bán online: chọn sàn hay kênh riêng, đo quảng cáo, dùng danh sách khách, phí giao hàng (cho học phần Thương mại điện tử, Digital Marketing). Chọn, ghi lý do, xem hệ quả và vì sao.', 'Fictional cases, three sets: team «Green Basket» tests its idea with real customers; team «Cool Leaf» chooses its first customers, channel, launch price and first foreign market; team «Cool Leaf» sells online: marketplace or own channel, measuring ads, the customer list, delivery fees (for E-commerce and Digital Marketing courses). Choose, give a reason, see what happens and why.'),
+      disc: ['Khởi nghiệp', 'Marketing', 'Thương mại điện tử'], region: 'ĐBSCL', tier: 1, kind: 'set', bg: 'lilac', sims: 0, soTh: 12, dur: L('3 × 30 phút', '3 × 30 min'), href: 'lab/khoi-nghiep-tinh-huong.html' }
   ];
   /* Thẻ minh họa của bản thiết kế (KHÔNG phải case thật): chỉ hiện với ?mau=1 */
   const SAMPLES = [
