@@ -36,9 +36,10 @@
     cauHinhCu: function (c, now) { return !c || !c.ngay_bat_khoa || !c.luc || now - c.luc > CAU_HINH_CU * 3600e3; },
     congNgay: function (ngay, so) { var d = new Date(ngay + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + so); return d.toISOString().slice(0, 10); },
     // Quyền nhớ trên máy còn dùng được cho game này hôm nay?
-    quyenHopLe: function (q, game, homNay, hanNho) {
+    quyenHopLe: function (q, game, homNay, hanNho, la3d) {
       if (!q || !q.ma || !Array.isArray(q.games) || q.games.indexOf(game) < 0 || !q.xac_nhan) return false;
       if (q.het_han && homNay > q.het_han) return false;
+      if (la3d && q.khoa_3d_tu && homNay >= q.khoa_3d_tu) return false;
       return homNay <= core.congNgay(q.xac_nhan, hanNho || HAN_NHO_MAC_DINH);
     },
     // Mã lớp để thử, theo thứ tự: ?lop= rồi các mã lớp cổng đăng nhập game đã lưu (khóa *-class); bỏ trùng, tối đa 3.
@@ -49,12 +50,14 @@
       return out.slice(0, 3);
     },
     // Kết quả bizon_kiem_quyen → được vào hay lý do không được.
-    xet: function (kq, game) {
+    xet: function (kq, game, homNay, la3d) {
       if (!kq) return { vao: false, ly_do: 'mang' };
       if (!kq.hop_le) return { vao: false, ly_do: kq.ly_do || 'khong_co', het_han: kq.het_han };
       if (!Array.isArray(kq.games) || kq.games.indexOf(game) < 0) return { vao: false, ly_do: 'khong_mo_game' };
+      if (la3d && kq.khoa_3d_tu && homNay && homNay >= kq.khoa_3d_tu) return { vao: false, ly_do: 'chi_2d' };
       return { vao: true };
     },
+    la3d: function (d) { try { d = decodeURIComponent(d || ''); } catch (e) {} return /3d\.html$/i.test(d || ''); },
     // Đợt mở tự do, không cần mã (22/12/2026: chị mở Bật Nghiệp và mọi game 3D trong CASTID 2026, vì poster đã in «không cần
     // đăng nhập»). `trang`: chỉ mở trang có tên khớp mẫu; bỏ trống là mọi trang. Hết đợt thì cổng chạy lại như cũ.
     MO_TU_DO: [
@@ -84,6 +87,7 @@
         khong_co: ['Không tìm thấy mã lớp này. Kiểm tra lại chữ và số, hoặc hỏi thầy cô.', 'This class code was not found. Check it again or ask your instructor.'],
         het_han: ['Mã lớp này đã hết hạn giấy phép' + (ngay ? ' ngày ' + ngay : '') + '. Thầy cô cần gia hạn.', 'This class code’s licence expired' + (ngay ? ' on ' + ngay : '') + '. Your instructor needs to renew it.'],
         qua_nhieu_lan: ['Nhập sai quá nhiều lần. Thử lại sau 10 phút.', 'Too many wrong attempts. Try again in 10 minutes.'],
+        chi_2d: ['Mã lớp này chỉ mở bản 2D của ' + ten + '.', 'This class code only unlocks the 2D version of ' + ten + '.'],
         khong_mo_game: ['Mã lớp này không mở ' + ten + '. Hỏi thầy cô game của lớp.', 'This class code does not unlock ' + ten + '. Ask your instructor which game your class uses.'],
         mang: ['Không kết nối được máy chủ. Lần đầu xác nhận mã lớp cần có mạng.', 'Could not reach the server. The first check of a class code needs a connection.'],
         trong: ['Hãy nhập mã lớp.', 'Please enter a class code.'],
@@ -123,7 +127,8 @@
         return j; }); })
       .catch(function () { return null; }).then(function (x) { clearTimeout(t); return x; });
   }
-  function luu(ma, kq) { LS.set(KHOA_QUYEN, { ma: ma, games: kq.games, het_han: kq.het_han || null, xac_nhan: homNay }); }
+  function luu(ma, kq) { LS.set(KHOA_QUYEN, { ma: ma, games: kq.games, het_han: kq.het_han || null, khoa_3d_tu: kq.khoa_3d_tu || null, xac_nhan: homNay }); }
+  var la3d = core.la3d(location.pathname);
 
   // ---------- giao diện (Shadow DOM: không đụng CSS, biến của trang) ----------
   var host, sr, dlg;
@@ -178,7 +183,7 @@
       hoi(ma).then(function (kq) {
         $('n').disabled = false; $('n').textContent = core.cau('nut', E, game);
         if (kq === 'thieu-ham') { xong('vao'); return dong(); }
-        var x = core.xet(kq, game);
+        var x = core.xet(kq, game, homNay, la3d);
         if (x.vao) { luu(ma, kq); xong('vao'); return dong(); }
         $('l').textContent = core.cau(x.ly_do, E, game, x.het_han); if (x.ly_do === 'mang') $('n').textContent = core.cau('thuLai', E, game);
       });
@@ -196,17 +201,16 @@
     if (i >= ds.length) return moCong(lyDoCuoi, het);
     hoi(ds[i]).then(function (kq) {
       if (kq === 'thieu-ham') return xong('vao');
-      var x = core.xet(kq, game);
+      var x = core.xet(kq, game, homNay, la3d);
       if (x.vao) { luu(ds[i], kq); return xong('vao'); }
       thuLan(ds, i + 1, lyDoCuoi && lyDoCuoi !== 'mang' ? lyDoCuoi : x.ly_do, x.het_han || het);
     });
   }
   var daHoiNgay = false;
   function chay() {
-    if (core.moTuDo(game, homNay, null, location.pathname)) return xong('mo-tu-do');   // đợt mở tự do: vào thẳng, không hỏi máy chủ
+    if (core.moTuDo(game, homNay, null, location.pathname)) return xong('mo-tu-do');   // đợt mở tự do: vào thẳng
     // Ngày bật có thể đã đổi trên máy chủ: cấu hình trên máy chưa có, không có dấu thời gian hoặc cũ hơn CAU_HINH_CU giờ thì hỏi máy chủ
-    // TRƯỚC (bằng mã đang có, hoặc mã mẫu DEMO-2026 không ghi nhật ký mã sai), rồi mới xét. 02/12/2026: bản cũ chỉ hỏi khi hôm nay còn trước ngày đã nhớ,
-    // nên máy đã nhớ 04/01/2027 không bao giờ khóa, còn máy chưa nhớ gì thì theo ngày mặc định dù máy chủ để ngày khác.
+    // TRƯỚC (bằng mã đang có, hoặc mã mẫu DEMO-2026 không ghi nhật ký mã sai), rồi mới xét.
     if (!daHoiNgay && core.cauHinhCu(cfg, Date.now())) {
       daHoiNgay = true;
       var q0 = LS.get(KHOA_QUYEN), ds0 = core.maUngVien(location.search, LS.entries());   // có mã thật thì hỏi bằng mã đó (máy chủ trả kèm ngày)
@@ -215,8 +219,8 @@
     }
     if (homNay < ngayBat) { baoSapKhoa(); return; }
     var q = LS.get(KHOA_QUYEN), ds = core.maUngVien(location.search, LS.entries());
-    if (core.quyenHopLe(q, game, homNay, hanNho) && (!ds.length || ds[0] === q.ma)) {
-      xong('vao'); hoi(q.ma).then(function (kq) { if (kq && kq !== 'thieu-ham' && core.xet(kq, game).vao) luu(q.ma, kq); });   // làm mới ngầm
+    if (core.quyenHopLe(q, game, homNay, hanNho, la3d) && (!ds.length || ds[0] === q.ma)) {
+      xong('vao'); hoi(q.ma).then(function (kq) { if (kq && kq !== 'thieu-ham' && kq.hop_le) luu(q.ma, kq); });   // làm mới ngầm
       return;
     }
     if (q && q.ma && ds.indexOf(q.ma) < 0) ds.push(q.ma);
