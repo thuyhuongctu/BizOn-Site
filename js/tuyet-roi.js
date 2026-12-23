@@ -72,10 +72,21 @@
       'display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 10px;border-radius:999px;cursor:pointer;' +
       'font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef3f8;background:rgba(18,24,38,.78);' +
       'border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 18px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)';
-    function veNut() { nut.innerHTML = '<span aria-hidden="true">❄</span><span>' + chuNut() + '</span><span aria-hidden="true" style="opacity:.75;font-size:15px">×</span>'; }
+    // 23/12/2026 (chị duyệt): trên điện thoại (≤ 600 px) nút dài «Ẩn tuyết ×» đè lên chữ của thẻ khi cuộn, nên thu gọn
+    // thành nút tròn «❄×» cao 40 px, cùng cỡ nút ⋯ bên dưới; tên nút vẫn đọc được qua aria-label và title.
+    var gon = window.matchMedia ? matchMedia('(max-width: 600px)') : null;
+    function veNut() {
+      var nho = !!(gon && gon.matches);
+      nut.style.minHeight = nho ? '40px' : '36px'; nut.style.minWidth = nho ? '40px' : '';
+      nut.style.padding = nho ? '0 9px' : '0 12px 0 10px'; nut.style.gap = nho ? '2px' : '6px'; nut.style.justifyContent = 'center';
+      if (nho) { nut.setAttribute('aria-label', chuNut()); nut.title = chuNut(); } else { nut.removeAttribute('aria-label'); nut.removeAttribute('title'); }
+      nut.innerHTML = '<span aria-hidden="true"' + (nho ? ' style="font-size:16px"' : '') + '>❄</span>' + (nho ? '' : '<span>' + chuNut() + '</span>') +
+        '<span aria-hidden="true" style="opacity:.75;font-size:15px">×</span>';
+    }
     veNut();
     document.body.appendChild(nut);
     var moNut = new MutationObserver(veNut); moNut.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    if (gon) { if (gon.addEventListener) gon.addEventListener('change', veNut); else if (gon.addListener) gon.addListener(veNut); }
 
     var W = 0, H = 0, R = 1, BUOC = 3, nen = [], bong = [], muc = [], raf = 0, chay = true, tTruoc = 0, demKhung = 0;
     // nền trang sáng hay tối (đo lại mỗi 60 khung vì khách có thể đổi giao diện): nền sáng thì bông tuyết có viền
