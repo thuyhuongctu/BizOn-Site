@@ -1,7 +1,7 @@
 /* BizOn Bật Nghiệp 2026 – Service Worker (offline app shell)
  * © 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền. */
 
-const CACHE = 'bizon-v1217';
+const CACHE = 'bizon-v1217-840d9cf0066b';
 const SHELL = [
   './',
   './index.html',
@@ -256,6 +256,7 @@ const SHELL = [
   './js/academic-foundation.js',
   './js/bizon-clay-nav.js',
   './js/bizon-clay-footer.js',
+  './js/goi-y-cai-iphone.js',
   './js/so-do-trang.js',
   './css/cong-cu-bo-tro.css',
   './js/tin-tuc-data.js',
@@ -333,19 +334,24 @@ const IMG_MAX = 600;
 // trong cache cũ thì chép sang, chỉ tệp đã đổi mới tải về. Không có manifest (chạy cục bộ) thì
 // tải hết như trước. Tải 6 tệp một lúc để không giành hết băng thông của trang đang mở.
 const MANIFEST = './sw-manifest.json';
+// Mã CACHE trong kho là số trơn (bizon-v1216) và PR không sửa tay nữa (24/12/2026): lúc triển khai,
+// scripts/release/sw-manifest.mjs gắn mã băm nội dung vào sau (bizon-v1216-0123456789ab), nên bản triển khai
+// nào có tệp đổi thì có cache mới. BAN_CU nhận cả hai dạng; trước đây biểu thức bị một lệnh thay số phiên bản
+// sửa nhầm (từ khoảng PR #1217), nên cache cũ không được dọn và tệp chưa đổi không được chép lại.
+const BAN_CU = k => /^bizon-v\d+(?:-[0-9a-f]{12})?$/.test(k) && k !== CACHE;
 async function oldCaches() {
-  const keys = (await caches.keys()).filter(k => /^bizon-v993\d+$/.test(k) && k !== CACHE).sort((x, y) => y.slice(7) - x.slice(7));
+  const keys = (await caches.keys()).filter(k => BAN_CU(k)).sort((x, y) => parseInt(y.slice(7), 10) - parseInt(x.slice(7), 10));
   return Promise.all(keys.map(k => caches.open(k)));
 }
 async function readFiles(res) { try { return (await res.json()).files || {}; } catch (e) { return {}; } }
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE), olds = await oldCaches(), q = SHELL.slice();
-    let man = null, now = {}, before = {};
+    let man = null, now = {}, before = {}, src = null;
     try { const r = await fetch(MANIFEST, { cache: 'no-store' }); if (r.ok) { man = r.clone(); now = await readFiles(r); } } catch (err) { /* không có manifest */ }
-    for (const o of olds) { const r = await o.match(MANIFEST); if (r) { before = await readFiles(r); break; } }
+    for (const o of olds) { const r = await o.match(MANIFEST); if (r) { before = await readFiles(r); src = o; break; } }
     const one = async u => {
-      if (now[u] && now[u] === before[u]) for (const o of olds) { const prev = await o.match(u); if (prev) return c.put(u, prev); }
+      if (src && now[u] && now[u] === before[u]) { const prev = await src.match(u); if (prev) return c.put(u, prev); }
       return c.add(new Request(u, { cache: 'no-cache' }));
     };
     await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) { const u = q.shift(); try { await one(u); } catch (err) { /* một tệp lỗi không chặn cả lần cài */ } } }));
@@ -359,7 +365,7 @@ self.addEventListener('activate', e => {
     caches.keys()
       // Dọn bản cũ của chính sw.js và cache của sw-bizon.js/sw-hochieu.js đã ngừng ('bizon-3d*',
       // 'bizon-hochieu*'); IMG_CACHE và cache của app/sw.js (phạm vi /app/) để nguyên.
-      .then(keys => Promise.all(keys.filter(k => (/^bizon-v993\d+$/.test(k) && k !== CACHE) || /^bizon-(3d|hochieu)-v\d+$/.test(k)).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => BAN_CU(k) || /^bizon-(3d|hochieu)-v\d+$/.test(k)).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

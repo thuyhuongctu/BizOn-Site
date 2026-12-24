@@ -65,6 +65,8 @@
           + '<a class="cf-logo" href="'+u('index.html')+'" aria-label="BizOn">Biz<span class="cf-o" aria-hidden="true"></span>n</a>'
           + '<p data-en="Decision simulations for business education – from the Mekong Delta.">Mô phỏng ra quyết định cho giáo dục kinh doanh – từ Đồng bằng sông Cửu Long.</p>'
           + '<a class="cf-gp" href="'+GP+'" target="_blank" rel="noopener" data-en="▶ Get it on Google Play">▶ Tải trên Google Play</a>'
+          /* iPhone không có bản App Store: cài thẳng từ web, xem mục #iphone của trang hướng dẫn (24/12/2026) */
+          + '<a class="cf-gp cf-ios" href="'+u('huong-dan-cai-dat.html')+'#iphone" data-en="📱 Install on iPhone">📱 Cài trên iPhone</a>'
           /* Hàng mạng xã hội (kênh YouTube BizOnland, chị gửi 22/11/2026: MV, video bài học, video hướng dẫn) */
           + '<div class="cf-social" role="group" aria-label="Mạng xã hội" data-en-aria="Social media">' + social + '</div>'
           + '<div class="cf-lang" role="group" aria-label="Ngôn ngữ / Language">'

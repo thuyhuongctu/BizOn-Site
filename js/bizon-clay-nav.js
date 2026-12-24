@@ -114,7 +114,7 @@
   var DL_OPTIONS = [
     { href:'https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon', ext:true,
       vi:'🤖 Android – Google Play', en:'🤖 Android – Google Play' },
-    { href:'huong-dan-cai-dat.html', ext:false,
+    { href:'huong-dan-cai-dat.html#iphone', ext:false,
       vi:'🍎 iPhone / iPad – Xem hướng dẫn cài', en:'🍎 iPhone / iPad – See install guide' }
   ];
 
