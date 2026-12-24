@@ -27,7 +27,7 @@
       ['dan-may-tre', 'Đan đát mây tre', 'Rattan & bamboo weaving'], ['det-chieu', 'Dệt chiếu', 'Mat weaving'], ['dan-luoi', 'Đan lưới', 'Net mending'], ['be-ca', 'Bè nuôi cá', 'Fish rafts']]),
     G('Món ăn miệt sông', 'River food', [['lau-mam', 'Lẩu mắm', 'Fermented-fish hotpot'], ['canh-chua-bong-lau', 'Canh chua cá bông lau', 'Sour soup with bông lau catfish'], ['ca-loc-nuong-trui', 'Cá lóc nướng trui', 'Straw-roasted snakehead'],
       ['ca-linh-kho', 'Cá linh kho lạt trái bần', 'Mud carp braised with bần fruit'], ['ca-tai-tuong', 'Cá tai tượng chiên xù', 'Crispy elephant-ear fish'], ['vit-nau-chao', 'Vịt xiêm nấu chao', 'Muscovy duck in fermented tofu'],
-      ['ga-hap-ruou-sen', 'Gà hấp rượu sen', 'Chicken steamed in lotus wine'], ['goi-ga-mang-cut', 'Gỏi gà măng cụt', 'Mangosteen chicken salad'], ['oc-buou-nuong', 'Ốc bươu nướng tiêu xanh', 'Grilled apple snails with green pepper'],
+      ['goi-ga-mang-cut', 'Gỏi gà măng cụt', 'Mangosteen chicken salad'], ['oc-buou-nuong', 'Ốc bươu nướng tiêu xanh', 'Grilled apple snails with green pepper'],
       ['oc-lac-luoc', 'Ốc lác luộc', 'Boiled snails'], ['banh-xeo', 'Bánh xèo', 'Crispy bánh xèo'], ['cha-ca', 'Chả cá', 'Fish cakes'], ['banh-tet-la-cam', 'Bánh tét lá cẩm', 'Purple-leaf bánh tét'],
       ['banh-bo-thot-not', 'Bánh bò thốt nốt nướng', 'Baked palm-sugar cake'], ['che-buoi', 'Chè bưởi', 'Pomelo sweet soup']]),
     G('Thức uống', 'Drinks', [['tra-mang-cau', 'Trà mãng cầu', 'Soursop tea'], ['tra-sen', 'Trà sen', 'Lotus tea'], ['nuoc-dua-xiem', 'Nước dừa xiêm', 'Green coconut water'],
