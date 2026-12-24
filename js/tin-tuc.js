@@ -18,11 +18,11 @@
   window.BZ_NEWS_SORTED = list;
 
   function card(n, h){
-    var t = type(n.loai);
+    var t = type(n.loai), ngoai = /^https:\/\//.test(n.href);   // trang ngoài: mở thẻ mới, css/tin-tuc.css thêm mũi tên ↗
     return '<li class="tt-item" id="tin-' + esc(n.id) + '" data-loai="' + esc(n.loai) + '"><article>'
       + '<p class="tt-meta"><time datetime="' + esc(n.ngay) + '" data-en="' + esc(ngayEn(n.ngay)) + '">' + esc(ngayVi(n.ngay)) + '</time>'
       + '<span class="tt-loai tt-' + esc(n.loai) + '" data-en="' + esc(t.en) + '">' + esc(t.vi) + '</span></p>'
-      + '<' + h + ' class="tt-t"><a href="' + esc(n.href) + '" data-en="' + esc(n.en.t) + '">' + esc(n.vi.t) + '</a></' + h + '>'
+      + '<' + h + ' class="tt-t"><a href="' + esc(n.href) + '"' + (ngoai ? ' target="_blank" rel="noopener"' : '') + ' data-en="' + esc(n.en.t) + '">' + esc(n.vi.t) + '</a></' + h + '>'
       + '<p class="tt-s" data-en="' + esc(n.en.s) + '">' + esc(n.vi.s) + '</p>'
       + '</article></li>';
   }

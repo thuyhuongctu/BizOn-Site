@@ -10,6 +10,7 @@
 .tt-t{margin:0;font-size:18px;line-height:1.35}
 .tt-t a{display:inline-block;min-height:24px;padding:10px 0;margin:-10px 0;color:var(--clay-ink,#033337);text-decoration:none}
 .tt-t a:hover,.tt-t a:focus-visible{text-decoration:underline}
+.tt-t a[target="_blank"]::after{content:"\00a0↗"}   /* tin dẫn ra trang ngoài */
 .tt-s{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--clay-sub,#3E5A5C)}
 .tt-loc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .tt-btn{min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:var(--clay-card,#FFFBF4);color:var(--clay-ink,#033337);font:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(110,70,30,.1)}

@@ -2,6 +2,7 @@
    cùng đọc mảng này. Viên tin ở đầu trang chủ (.hp-news) vẫn viết sẵn trong HTML, có khoảng ngày tu/den khớp với
    tin cùng id ở đây (test/tin-tuc-hoi-dap.test.js kiểm).
    Thêm tin: chèn lên ĐẦU mảng (mới nhất trước), ngày dạng YYYY-MM-DD, loai là một trong 5 khóa của BZ_NEWS_TYPES.
+   href là tệp trong kho, hoặc địa chỉ https:// của trang ngoài (js/tin-tuc.js mở ở thẻ mới).
    Câu chữ phải khớp trang đích và mã đang chạy (hiến chương, nguyên tắc II). */
 (function(){
   window.BZ_NEWS_TYPES = [
@@ -12,6 +13,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'microsoft-store', ngay:'2026-12-25', loai:'tinh-nang', href:'https://apps.microsoft.com/detail/9MVDTHNNN8ZK',
+      vi:{ t:'BizOn đã có trên Microsoft Store',
+           s:'Từ sáng 25/12/2026, máy tính Windows (Windows 10 bản 19041 trở lên) tải BizOn: Business Simulation miễn phí từ Microsoft Store. Ứng dụng xếp hạng 3+, có tiếng Việt và tiếng Anh, nặng khoảng 1,1 MB và tự cập nhật theo bizonland.com. Gói Khám phá dùng ngay, không cần tài khoản; các game còn lại mở bằng mã lớp như trên web. Điện thoại Android vẫn tải ở Google Play.' },
+      en:{ t:'BizOn is now on Microsoft Store',
+           s:'As of the morning of 25 December 2026, BizOn: Business Simulation is a free download from Microsoft Store for Windows PCs (Windows 10 version 19041 or later). The app is rated 3+, comes in Vietnamese and English, takes about 1.1 MB and updates itself with bizonland.com. The Discovery Pack works right away with no account; the other games open with a class code, as on the web. Android phones still get it on Google Play.' } },
     { id:'tran-de-khu-kinh-te-dac-biet', ngay:'2026-12-23', loai:'bao-chi', href:'bao-chi.html#bai-bnews-2026-12-23',
       vi:{ t:'Khu kinh tế đặc biệt Trần Đề: thầy Phan Anh Tú bàn về nguồn hàng cho cảng',
            s:'Bnews (TTXVN, 23/12/2026) viết về đề xuất Khu kinh tế đặc biệt ven biển Trần Đề. PGS.TS. Phan Anh Tú cho rằng nên bắt đầu từ thủy sản đông lạnh rồi tới trái cây tươi, sơ chế và đóng container lạnh gần vùng nguyên liệu, với các điểm gom hàng vệ tinh để hợp tác xã và doanh nghiệp nhỏ cùng tham gia chuỗi cung ứng. Chuỗi lạnh và container lạnh từ vườn ra cảng là chuyện người chơi tự điều hành trong Hộ Chiếu Sầu Riêng.' },
