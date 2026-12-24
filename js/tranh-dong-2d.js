@@ -47,6 +47,9 @@
          Tài nguyên, Bằng chứng, Liên hệ…: khung phát đặt đúng phần ảnh hiện ra trong khung (theo object-position), đi theo khi đổi cỡ.
          Tờ sprite loại này có khung cùng tỷ lệ với ảnh gốc. Ảnh không định vị: khung phát đè đúng chỗ ảnh, cũng đi theo khi đổi cỡ. */
       var vua = tuyet && cs.objectFit === 'contain' && !/(^|;)\s*(left|right|top|bottom|inset)\s*:/.test(kieu);
+      /* 24/12/2026: ảnh định vị tuyệt đối bằng lớp CSS của trang (đầu trang Bến Phù Sa) khai data-tranh-dong-theo-anh: khung phát đặt
+         đúng chỗ và cỡ ảnh đang hiện (tờ cùng tỷ lệ với ảnh), đi theo khi đổi cỡ, thay vì tự chép lại các lớp CSS ấy. */
+      if (tuyet && img.hasAttribute('data-tranh-dong-theo-anh')) vua = true;
       function datCho() {
         if (vua) {
           var w = img.offsetWidth, h = img.offsetHeight, a = to.dung.j.rong / to.dung.j.cao, cw = w, ch = h;
@@ -62,7 +65,8 @@
       if (!tuyet) { var cha = img.parentNode; if (window.getComputedStyle(cha).position === 'static') cha.style.position = 'relative'; hop.style.position = 'absolute'; hop.style.width = 'auto'; hop.style.margin = '0'; datCho(); }
       else if (vua) { hop.style.position = 'absolute'; hop.style.margin = '0'; hop.style.inset = 'auto'; hop.style.filter = cs.filter; hop.style.animation = cs.animation; datCho(); }
       else hop.style.position = cs.position;
-      if ((vua || !tuyet) && 'ResizeObserver' in window) new ResizeObserver(datCho).observe(img);   // ảnh định vị bằng CSS của trang (không ghi trong style): khung phát định vị y như vậy
+      if ((vua || !tuyet) && 'ResizeObserver' in window) { var roCho = new ResizeObserver(datCho); roCho.observe(img); if (img.offsetParent) roCho.observe(img.offsetParent); }   // khung chứa cao lên (mở ghi chú, đổi ngôn ngữ, phông tải xong): ảnh bám đáy dời chỗ mà cỡ ảnh không đổi
+      if (vua || !tuyet) window.addEventListener('resize', datCho);   // đầu trang cao lên khi đổi cỡ: ảnh dời chỗ mà cỡ không đổi, ResizeObserver không báo   // ảnh định vị bằng CSS của trang (không ghi trong style): khung phát định vị y như vậy
       if (tuyet && /(^|;)\s*width\s*:/.test(kieu) && !/(^|;)\s*height\s*:/.test(kieu)) hop.style.height = 'auto';
       else if (tuyet && /(^|;)\s*height\s*:/.test(kieu) && !/(^|;)\s*width\s*:/.test(kieu)) hop.style.width = 'auto';
       // tờ sprite có lề và tỷ lệ khác ảnh tĩnh: data-tranh-dong-kieu chỉnh riêng khung phát (ví dụ "left:1%;width:29%")
@@ -77,7 +81,13 @@
     }).catch(function () { api.hong = true; });
     return api;
   }
-  function quet(goc) { var ds = (goc || document).querySelectorAll('img[data-tranh-dong]'); for (var i = 0; i < ds.length; i++) gan(ds[i]); }
+  /* 24/12/2026: ảnh do CSS của chính nó ẩn đi (ví dụ «hidden sm:block» ở đầu trang Bến Phù Sa) thì chưa tải tờ: điện thoại khỏi tải
+     vài trăm KB cho thứ không hiện, và khung phát (display:block) không hiện ra chỗ ảnh đang ẩn. Ảnh hiện ra (đổi cỡ, xoay máy) thì gắn. */
+  function ganKhiHien(img) {
+    if (window.getComputedStyle(img).display !== 'none' || !('ResizeObserver' in window)) return gan(img);
+    var ro = new ResizeObserver(function () { if (img.offsetWidth) { ro.disconnect(); gan(img); } }); ro.observe(img); return null;
+  }
+  function quet(goc) { var ds = (goc || document).querySelectorAll('img[data-tranh-dong]'); for (var i = 0; i < ds.length; i++) ganKhiHien(ds[i]); }
   window.BizOnTranhDong2D = { gan: gan, quet: quet, giam: GIAM };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { quet(); }); else quet();
 })();

@@ -118,10 +118,14 @@
   .hp-base{position:absolute;left:4%;right:4%;bottom:15%;height:20%;pointer-events:none}
   /* Khung .hp-base giữ nguyên chỗ cũ vì sa bàn 3D (js/trang-chu-3d.js) đo khung này để đặt cỡ và độ nghiêng; ảnh sa bàn cho điện thoại
      nằm trong lớp con .hp-sb (toạ độ tính theo khung .hp-base), to 90 % ảnh gốc, hạ xuống để chân hai nhân vật đứng trên bãi cỏ. */
-  .hp-sb{position:absolute;left:4.4%;top:13.5%;width:91.2%;height:171.8%;background:url(assets/scene/sa-ban-trang-chu-sang.webp) center/100% 100% no-repeat}
+  .hp-sb{position:absolute;left:4.4%;top:13.5%;width:91.2%;height:171.8%;background:url(assets/scene/sa-ban-trang-chu-sang.webp) center/100% 100% no-repeat;isolation:isolate} /* 24/12/2026: các lớp xe, tàu, cây, ghe, cẩu xếp chồng (z-index) trong sa bàn, không lên trên hai cố vấn */
   /* js/sa-ban-xe-tau.js: khi chạy được thì đổi sang ảnh nền không xe, không tàu và đặt hai lớp xe, tàu chạy lên trên */
   .hp-sb.co-xe{background-image:url(assets/scene/sa-ban-trang-chu-sang-v2.webp)}
   .hp-sb-vat{position:absolute;display:block;background-repeat:no-repeat;pointer-events:none}
+  /* 24/12/2026 js/sa-ban-dong.js: tải đủ cẩu, ghe, cây thì dùng ảnh nền v3 (không có những vật ấy), cây lay quanh gốc, đốm sáng vẽ trên canvas */
+  .hp-sb.co-dong{background-image:url(assets/scene/sa-ban-trang-chu-sang-v3.webp)}
+  .hp-sb-lap{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  @keyframes hpSbLay{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
   /* 17/12/2026 (chị: «ảnh sa bàn ở trang chủ trả về lúc 2 nhân vật đứng không đè lên dòng sông»): ở màn rộng (sa bàn 3D) chân Lumina
      và thầy Tu Phan rơi đúng trên dải sông. Hai người, bóng dưới chân và mặt trống nhích lên 5 % (biến --hp-chan); sa bàn 3D thu còn
      90 % và hạ xuống (js/trang-chu-3d.js) để hai người đứng trên bãi cỏ phía sau sông, như bản điện thoại. Ảnh sa bàn dự phòng (máy
@@ -317,6 +321,7 @@
     html[data-theme="dark"] .hp-tool-img{background:#F3E6CF} /* ô ảnh sáng: ảnh dùng mix-blend-mode:multiply */
     html[data-theme="dark"] .hp-sb{background-image:url(assets/scene/sa-ban-trang-chu-toi.webp)}
     html[data-theme="dark"] .hp-sb.co-xe{background-image:url(assets/scene/sa-ban-trang-chu-toi-v2.webp)}
+    html[data-theme="dark"] .hp-sb.co-dong{background-image:url(assets/scene/sa-ban-trang-chu-toi-v3.webp)}
     html[data-theme="dark"] .cn-refresh{box-shadow:var(--clay-tray-shadow)}
   }
 .hp-news{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;margin-top:14px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--clay-card);color:var(--clay-ink);font-size:14px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:inset 0 -4px 0 rgba(110,70,30,.1),0 10px 18px -12px rgba(110,70,30,.5)}.hp-news b{flex:none;padding:4px 10px;border-radius:999px;background:#E8762D;color:#033337;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.hp-news span{min-width:0}.hp-news:hover{color:var(--clay-teal)}.hp-news[hidden]{display:none}.hp-news.hp-le b{background:#26777A;color:#fff}.hp-news.hp-song b{display:inline-flex;align-items:center;gap:6px;background:#033337;color:#FFD58A}.hp-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}.hp-eq i{display:block;width:3px;height:4px;border-radius:2px;background:currentColor;animation:hpEq .9s ease-in-out infinite}.hp-eq i:nth-child(2){animation-delay:.18s}.hp-eq i:nth-child(3){animation-delay:.36s}@keyframes hpEq{0%,100%{height:3px}50%{height:12px}}.hp-news.hp-song{animation:hpSong 2.6s ease-in-out infinite}@keyframes hpSong{0%,100%{box-shadow:inset 0 -4px 0 rgba(110,70,30,.1),0 10px 18px -12px rgba(110,70,30,.5)}50%{box-shadow:inset 0 -4px 0 rgba(110,70,30,.1),0 0 0 4px rgba(255,213,138,.55),0 10px 22px -10px rgba(224,162,27,.7)}}@media (prefers-reduced-motion:reduce){.hp-eq i,.hp-news.hp-song{animation:none}.hp-eq i{height:8px}}
@@ -799,6 +804,7 @@
 <script src="js/bizon-clay-footer.js" defer></script>
 <script src="js/tranh-dong-2d.js" defer></script>
 <script src="js/sa-ban-xe-tau.js" defer></script>
+<script src="js/sa-ban-dong.js" defer></script>
 <script src="js/tin-tuc-data.js" defer></script>
 <script src="js/tin-tuc.js" defer></script>
 <script src="js/thu-30-giay.js" defer></script>
