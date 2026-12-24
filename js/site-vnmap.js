@@ -141,7 +141,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 
-  // Tuyết rơi mùa đông (16/12/2026, như Google Stitch, có nút «Ẩn tuyết»): js/tuyet-roi.js tự kiểm mùa (1/12–10/1)
+  // Tuyết rơi mùa đông (16/12/2026, như Google Stitch, có nút «Ẩn tuyết»): js/tuyet-roi.js tự kiểm mùa (1/12–25/12; 26/12–3/1 thì nạp pháo hoa đón năm mới)
   // và lựa chọn ẩn của khách. Không nạp ở trang game và cảnh 3D (đã có hiệu ứng, điều khiển riêng). Tuyết đọng trên
   // nút ⋯ của dock tiện ích; nút «Ẩn tuyết» ngay trên nút ⋯ ở góc dưới phải.
   (function () {

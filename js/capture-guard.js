@@ -77,7 +77,7 @@
     if (document.querySelector(WM.gameSel)) return true;
     var vw = window.innerWidth || 1, vh = window.innerHeight || 1, els = document.querySelectorAll('canvas,iframe');
     for (var i = 0; i < els.length; i++) {
-      if (els[i].classList && (els[i].classList.contains('tuyet-roi') || els[i].classList.contains('qua-noel'))) continue;   // lớp tuyết rơi và quà Noel phủ cả màn hình, không phải game
+      if (els[i].classList && (els[i].classList.contains('tuyet-roi') || els[i].classList.contains('qua-noel') || els[i].classList.contains('phao-hoa'))) continue;   // lớp tuyết rơi, quà Noel và pháo hoa năm mới phủ cả màn hình, không phải game
       var r = els[i].getBoundingClientRect();
       var w = Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)), h = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
       if (w * h >= WM.gameShare * vw * vh) return true;
