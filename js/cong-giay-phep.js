@@ -5,25 +5,26 @@
  *   <script src="js/cong-giay-phep.js" defer data-game="bat-nghiep"></script>
  * data-game: bat-nghiep | hcth | hcsr | hanh-trinh | lab | pitch | lop-hoc.
  *
- * - Trước ngày bật khóa (máy chủ trả ngày_bat_khoa, mặc định 02/12/2026): chỉ hiện một dòng báo ngắn, không chặn,
- *   không bắt chuột (pointer-events: none), tự ẩn sau 8 giây, mỗi máy một lần trong 7 ngày.
- * - Từ ngày bật: có quyền nhớ còn hạn (≤ 10 ngày từ lần xác nhận, ≤ hạn giấy phép, đúng game) thì vào thẳng và làm mới
- *   ngầm; không thì thử mã ở ?lop= và các mã lớp đã lưu (khóa *-class của cổng đăng nhập game), gọi bizon_kiem_quyen;
- *   vẫn không được thì phủ màn «Cần mã lớp» (Shadow DOM, role=dialog, giữ tiêu điểm trong cổng).
- * - Máy chủ chưa có hàm (chưa áp migration): coi như trước ngày bật. Lỗi mạng: báo và cho thử lại, không treo.
- * - Bản app Android (trình duyệt mở từ android-app://, hoặc ?app=android): không hiện giá, không có đường dẫn mua (FR-010).
- * - Trên máy thử (127.0.0.1, localhost) cổng chỉ chạy khi có ?cong_ngay=YYYY-MM-DD, để các bài test khác không phụ thuộc
- *   ngày chạy. Đây là «khóa cửa lịch sự»: bảo vệ thật nằm ở máy chủ (lớp phải có giấy phép mới nhận được bài nộp) và LICENSE.
+ * - Trước ngày bật (máy chủ trả ngày_bat_khoa, mặc định 02/12/2026): một dòng báo không chặn, tự ẩn sau 8 giây, 7 ngày một lần.
+ * - Từ ngày bật: quyền nhớ còn hạn (≤ 10 ngày, ≤ hạn giấy phép, đúng game) thì vào thẳng, làm mới ngầm; không thì thử ?lop= và
+ *   các mã đã lưu (khóa *-class) qua bizon_kiem_quyen; vẫn không được thì phủ màn «Cần mã lớp» (Shadow DOM).
+ * - 24/12/2026: QUAN_TRI đã đăng nhập Trang Giảng viên (máy chủ xác nhận phiên) thì vào thẳng; người khác cần mã lớp (mã chung
+ *   BIZONLAND2026 là lớp của quản trị trên máy chủ, migration 20261224000000; mã lớp riêng vẫn dùng).
+ * - Máy chủ chưa có hàm: coi như trước ngày bật. Lỗi mạng: báo, cho thử lại. App Android: không hiện giá, không đường mua.
+ * - Máy thử (127.0.0.1, localhost): cổng chỉ chạy khi có ?cong_ngay=YYYY-MM-DD. «Khóa cửa lịch sự»: bảo vệ thật ở máy chủ và LICENSE.
  */
 (function (root) {
   'use strict';
   var GAMES = ['bat-nghiep', 'hcth', 'hcsr', 'hanh-trinh', 'lab', 'pitch', 'lop-hoc'];
-  var NGAY_BAT_MAC_DINH = '2026-12-02', HAN_NHO_MAC_DINH = 10, CAU_HINH_CU = 6;   // 02/12/2026: chị cho khóa sớm từ hôm nay (trước là 04/01/2027)
+  var NGAY_BAT_MAC_DINH = '2026-12-02', HAN_NHO_MAC_DINH = 10, CAU_HINH_CU = 6;   // 02/12/2026: khóa sớm (trước là 04/01/2027)
+  var QUAN_TRI = ['thuyhuongctu@gmail.com', 'patu@ctu.edu.vn'];   // = ADMIN_EMAILS (instructor-api.js)
   var KHOA_QUYEN = 'bizon-quyen-v1', KHOA_CAU_HINH = 'bizon-cong-cau-hinh', KHOA_BAO = 'bizon-cong-bao-luc';
 
   // ---------- hàm thuần (test trong Node: require('js/cong-giay-phep.js').core) ----------
   var core = {
-    GAMES: GAMES,
+    GAMES: GAMES, QUAN_TRI: QUAN_TRI,
+    // phiên Trang Giảng viên (Supabase Auth, email + mật khẩu) của tài khoản quản trị?
+    laQuanTri: function (phien) { return !!(phien && phien.access && QUAN_TRI.indexOf(String(phien.email || '').trim().toLowerCase()) >= 0); },
     normCode: function (s) { var c = String(s == null ? '' : s).trim().toUpperCase(); return /^[A-Z0-9_-]{3,40}$/.test(c) ? c : ''; },
     // Ngày dùng để xét: ngày thật theo giờ máy; trên máy thử chỉ có khi ?cong_ngay= hợp lệ (null = cổng không chạy).
     homNay: function (now, search, host) {
@@ -32,7 +33,7 @@
       var d = now || new Date();
       return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
     },
-    // Cấu hình ngày bật đã lưu trên máy có cần hỏi lại máy chủ không (chưa có, không có dấu thời gian, hoặc cũ hơn CAU_HINH_CU giờ)
+    // Cấu hình ngày bật trên máy cần hỏi lại máy chủ? (chưa có, thiếu dấu thời gian, cũ hơn CAU_HINH_CU giờ)
     cauHinhCu: function (c, now) { return !c || !c.ngay_bat_khoa || !c.luc || now - c.luc > CAU_HINH_CU * 3600e3; },
     congNgay: function (ngay, so) { var d = new Date(ngay + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + so); return d.toISOString().slice(0, 10); },
     // Quyền nhớ trên máy còn dùng được cho game này hôm nay?
@@ -42,7 +43,7 @@
       if (la3d && q.khoa_3d_tu && homNay >= q.khoa_3d_tu) return false;
       return homNay <= core.congNgay(q.xac_nhan, hanNho || HAN_NHO_MAC_DINH);
     },
-    // Mã lớp để thử, theo thứ tự: ?lop= rồi các mã lớp cổng đăng nhập game đã lưu (khóa *-class); bỏ trùng, tối đa 3.
+    // Mã để thử: ?lop= rồi các mã đã lưu (khóa *-class); bỏ trùng, tối đa 3.
     maUngVien: function (search, entries) {
       var out = [], add = function (c) { c = core.normCode(c); if (c && out.indexOf(c) < 0) out.push(c); };
       var m = /[?&]lop=([^&#]*)/.exec(search || ''); if (m) { try { add(decodeURIComponent(m[1])); } catch (e) {} }
@@ -58,8 +59,7 @@
       return { vao: true };
     },
     la3d: function (d) { try { d = decodeURIComponent(d || ''); } catch (e) {} return /3d\.html$/i.test(d || ''); },
-    // Đợt mở tự do, không cần mã (22/12/2026: chị mở Bật Nghiệp và mọi game 3D trong CASTID 2026, vì poster đã in «không cần
-    // đăng nhập»). `trang`: chỉ mở trang có tên khớp mẫu; bỏ trống là mọi trang. Hết đợt thì cổng chạy lại như cũ.
+    // Đợt mở tự do, không cần mã (22/12/2026: CASTID 2026, poster in «không cần đăng nhập»). `trang`: mẫu tên trang; trống = mọi trang.
     MO_TU_DO: [
       { games: ['bat-nghiep'], tu: '2026-12-22', den: '2026-12-23', ly_do: 'CASTID 2026' },
       { games: ['hcth', 'hcsr'], trang: '3d\\.html$', tu: '2026-12-22', den: '2026-12-23', ly_do: 'CASTID 2026 – game 3D' }
@@ -206,14 +206,22 @@
       thuLan(ds, i + 1, lyDoCuoi && lyDoCuoi !== 'mang' ? lyDoCuoi : x.ly_do, x.het_han || het);
     });
   }
-  var daHoiNgay = false;
+  var daHoiNgay = false, daXetQT = false, KHOA_GV = 'bizon-instructor-session';
+  // Phiên trên máy chỉ là lời khai: hỏi Supabase Auth phiên ấy của ai, email đã xác nhận chưa. Không tự làm mới phiên (làm mới
+  // đổi refresh token, tab Trang Giảng viên đang mở còn giữ token cũ sẽ bị đăng xuất): hết hạn thì gặp cổng như mọi người.
+  function xacQuanTri(ph) {
+    return fetch(URL_ + '/auth/v1/user', { headers: { apikey: KEY, Authorization: 'Bearer ' + ph.access } })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      .then(function (u) { return !!(u && u.email_confirmed_at && core.laQuanTri({ access: 1, email: u.email })); });
+  }
   function chay() {
     if (core.moTuDo(game, homNay, null, location.pathname)) return xong('mo-tu-do');   // đợt mở tự do: vào thẳng
-    // Ngày bật có thể đã đổi trên máy chủ: cấu hình trên máy chưa có, không có dấu thời gian hoặc cũ hơn CAU_HINH_CU giờ thì hỏi máy chủ
+    if (!daXetQT && core.laQuanTri(LS.get(KHOA_GV))) { daXetQT = true; return xacQuanTri(LS.get(KHOA_GV)).then(function (ok) { ok ? xong('quan-tri') : chay(); }); }
+    // Ngày bật có thể đã đổi trên máy chủ: cấu hình cũ (core.cauHinhCu) thì hỏi máy chủ
     // TRƯỚC (bằng mã đang có, hoặc mã mẫu DEMO-2026 không ghi nhật ký mã sai), rồi mới xét.
     if (!daHoiNgay && core.cauHinhCu(cfg, Date.now())) {
       daHoiNgay = true;
-      var q0 = LS.get(KHOA_QUYEN), ds0 = core.maUngVien(location.search, LS.entries());   // có mã thật thì hỏi bằng mã đó (máy chủ trả kèm ngày)
+      var q0 = LS.get(KHOA_QUYEN), ds0 = core.maUngVien(location.search, LS.entries());   // hỏi bằng mã thật nếu có
       hoi(ds0[0] || (q0 && q0.ma) || 'DEMO-2026').then(function () { ngayBat = cfg.ngay_bat_khoa || ngayBat; hanNho = cfg.han_nho_ngay || hanNho; chay(); });
       return;
     }
