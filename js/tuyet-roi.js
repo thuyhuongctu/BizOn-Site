@@ -11,6 +11,8 @@
    - Không chạy khi khách bật «giảm chuyển động». Canvas không nhận chuột, không đổi bố cục trang; bắt đầu sau khi trang tải xong.
    - Thuộc tính trên thẻ <script>: data-dong="<bộ chọn CSS>" các nút để tuyết đọng lên (nút tròn thì đọng theo vòm),
      data-vi-tri="trai|phai" chỗ đặt nút «Ẩn tuyết» (mặc định trai), data-cach-day="<px>" cách đáy (mặc định 14).
+     data-ban="<đường dẫn ảnh>" (24/12/2026, chị: «2 bé rồng đón giáng sinh… ngồi cạnh nút Hide snow»): ảnh trang trí ngồi
+     sát bên trong nút, đáy ngang đáy nút; chỉ trên máy tính (điện thoại nút đã vào menu ☰), đi theo nút: ẩn tuyết là gỡ.
    - Nền trang sáng: bông tuyết có viền xanh xám để vẫn thấy.
    ============================================================ */
 (function () {
@@ -85,8 +87,32 @@
     }
     veNut();
     document.body.appendChild(nut);
-    var moNut = new MutationObserver(veNut); moNut.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    if (gon) { if (gon.addEventListener) gon.addEventListener('change', veNut); else if (gon.addListener) gon.addListener(veNut); }
+    var ban = null, BAN = sc && sc.getAttribute('data-ban');
+    if (BAN) {
+      ban = document.createElement('img');
+      ban.className = 'tuyet-ban'; ban.alt = ''; ban.setAttribute('aria-hidden', 'true'); ban.decoding = 'async'; ban.src = BAN;
+      ban.style.cssText = 'position:fixed;z-index:66;height:74px;width:auto;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.28));' +
+        'transition:opacity .5s ease;animation:tuyet-ban-nhun 3.2s ease-in-out infinite';
+      var stB = document.createElement('style');
+      stB.textContent = '@keyframes tuyet-ban-nhun{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@media (max-width:600px){.tuyet-ban{display:none!important}}';
+      document.head.appendChild(stB);
+      document.body.appendChild(ban);
+    }
+    // ảnh ngồi sát phía trong nút (nút góc phải thì ảnh bên trái nút và ngược lại), đáy ngang đáy nút; đo lại khi chữ nút đổi
+    function datBan() {
+      if (!ban || !nut.isConnected) return;
+      var r = nut.getBoundingClientRect();
+      // clientWidth/clientHeight chứ không innerWidth/innerHeight: vị trí fixed tính từ mép KHÔNG kể thanh cuộn
+      var g = document.documentElement;
+      if (VI_TRI === 'phai') { ban.style.right = (g.clientWidth - r.left + 2) + 'px'; ban.style.left = ''; }
+      else { ban.style.left = (r.right + 2) + 'px'; ban.style.right = ''; }
+      ban.style.bottom = (g.clientHeight - r.bottom - 2) + 'px';
+    }
+    datBan(); addEventListener('resize', datBan);
+    var moNut = new MutationObserver(function () { veNut(); datBan(); }); moNut.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    // nút đổi cỡ khi qua mốc 600 px (sau sự kiện resize), nên đặt lại ảnh SAU khi vẽ lại nút
+    function doiCo() { veNut(); datBan(); }
+    if (gon) { if (gon.addEventListener) gon.addEventListener('change', doiCo); else if (gon.addListener) gon.addListener(doiCo); }
 
     var W = 0, H = 0, R = 1, BUOC = 3, nen = [], bong = [], muc = [], raf = 0, chay = true, tTruoc = 0, demKhung = 0;
     // nền trang sáng hay tối (đo lại mỗi 60 khung vì khách có thể đổi giao diện): nền sáng thì bông tuyết có viền
@@ -213,6 +239,7 @@
     nut.addEventListener('click', function () {
       chay = false; ghi('tuyet_an', MUA);
       cv.style.opacity = '0'; nut.remove(); moNut.disconnect();
+      if (ban) { ban.style.opacity = '0'; removeEventListener('resize', datBan); setTimeout(function () { ban.remove(); }, 500); }
       removeEventListener('resize', doKhung); document.removeEventListener('visibilitychange', batTat);
       setTimeout(function () { if (raf) cancelAnimationFrame(raf); cv.remove(); nutBat(); }, 700);
     });

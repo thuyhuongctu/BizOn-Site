@@ -154,6 +154,7 @@
     t.setAttribute('data-dong', '#bz-dock-btn');
     t.setAttribute('data-vi-tri', 'phai');
     t.setAttribute('data-cach-day', '74');   // ngay trên nút ⋯ (góc trái dưới có hộp «Xem bằng tiếng Việt?»)
+    t.setAttribute('data-ban', base('assets/noel/rong-noel.webp'));   // 24/12/2026: hai bé rồng đội mũ Noel ngồi cạnh nút «Ẩn tuyết»
     document.head.appendChild(t);
   })();
 })();

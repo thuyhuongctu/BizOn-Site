@@ -58,6 +58,11 @@ html[data-theme="dark"] .dps-buoc[data-mau="nau"]{--dps-muc:#F29A62}
 @media (max-width:860px){
   body:has(> .tuyet-an) .dps-buoc,body:has(> .tuyet-bat) .dps-buoc{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
 }
+/* 24/12/2026: hai bé rồng Noel (js/tuyet-roi.js, .tuyet-ban) ngồi cạnh nút tuyết từ 601 px trở lên, cao tới ~150 px
+   tính từ đáy; chừa thêm cho khỏi che dòng cuối của thẻ (chỉ khi ảnh còn trong trang, ẩn tuyết là ảnh gỡ). */
+@media (min-width:601px) and (max-width:860px){
+  body:has(> .tuyet-ban) .dps-buoc{padding-bottom:calc(158px + env(safe-area-inset-bottom,0px))}
+}
 /* không vẽ được (tiết kiệm dữ liệu, không có canvas): bỏ sân, thẻ đứng như đoạn văn */
 .dps.dps-tinh .dps-san{display:none}
 .dps.dps-tinh .dps-buoc{min-height:0;padding-top:16px;padding-bottom:16px}
