@@ -197,8 +197,8 @@
   body.clay.co-nen #clay-nav{background:transparent}
   .hp-river{position:relative;height:150px;margin-top:-150px;z-index:3;pointer-events:none}
 /* 07/12/2026: điện thoại có ảnh sa bàn to hơn, ghe chợ nổi hạ thấp vào giữa sóng để không che xe, đường phía trước sa bàn */
-.hp-ghe{bottom:34px}
-@media (max-width:1023px){.hp-ghe{bottom:18px}.hp-river::after{content:"";position:absolute;left:0;right:0;top:127px;bottom:0;background:#1E7E8C}} /* 08/12/2026 chị: «Thuyền bị tràn ra? Chỗ mép biển xanh» – dưới hàng sóng trước tô kín nước, thân ghe chìm vào nước */
+.hp-ghe{bottom:34px}.hp-ghe+.bz-tranh-dong{bottom:34px} /* 24/12/2026: ghe cử động (tờ sprite của tranh-dong-2d.js) nằm đúng chỗ ảnh tĩnh */
+@media (max-width:1023px){.hp-ghe{bottom:18px}.hp-river::after{content:"";position:absolute;left:0;right:0;top:127px;bottom:0;background:#1E7E8C}.hp-ghe+.bz-tranh-dong{bottom:18px}} /* 08/12/2026 chị: «Thuyền bị tràn ra? Chỗ mép biển xanh» – dưới hàng sóng trước tô kín nước, thân ghe chìm vào nước */
   .hp-wave{position:absolute;left:0;right:0;bottom:0}
   .hp-sec{max-width:1200px;margin:0 auto;padding:40px 24px}   /* 96 → 48 px (đặc tả 017, PR 3), 48 → 40 px (PR 4: chỗ cho khối «Tin mới») */
   .hp-eyebrow{font-family:var(--clay-head);font-size:16px;font-weight:700;color:var(--clay-accent)}
@@ -483,7 +483,7 @@
     </div>
     <div class="hp-river" aria-hidden="true">
       <div class="hp-wave" style="top:40px;background:radial-gradient(circle at 36px 0, transparent 35px, #5DB8C4 36px) 0 0/72px 36px repeat-x, linear-gradient(#5DB8C4,#5DB8C4) 0 36px/100% 100% no-repeat;animation:bzWaveR 6s linear infinite"></div>
-      <img class="hp-ghe" src="assets/character/phu-sa/huong-tu-ghe-chonoi-v2.webp" alt="" draggable="false" style="position:absolute;left:50%;margin-left:-110px;width:220px;filter:drop-shadow(0 10px 8px rgba(0,50,60,.35));animation:bzDrift 22s ease-in-out infinite">
+      <img class="hp-ghe" src="assets/character/phu-sa/huong-tu-ghe-chonoi-v3.webp" data-tranh-dong="assets/character/tranh-dong/huong-tu-ghe-cheo" alt="" draggable="false" style="position:absolute;left:50%;margin-left:-110px;width:220px;filter:drop-shadow(0 10px 8px rgba(0,50,60,.35));animation:bzDrift 22s ease-in-out infinite">
       <div class="hp-wave" style="top:92px;background:radial-gradient(circle at 36px 0, transparent 35px, #1E7E8C 36px) 0 0/72px 36px repeat-x, linear-gradient(#1E7E8C,#1E7E8C) 0 92px/100% 100% no-repeat;animation:bzWave 4s linear infinite"></div>
     </div>
   </section>

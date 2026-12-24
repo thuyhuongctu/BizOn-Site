@@ -68,6 +68,8 @@
       // tờ sprite có lề và tỷ lệ khác ảnh tĩnh: data-tranh-dong-kieu chỉnh riêng khung phát (ví dụ "left:1%;width:29%")
       var them = img.getAttribute('data-tranh-dong-kieu'); if (them) hop.style.cssText += ';' + them;
       img.parentNode.insertBefore(hop, img.nextSibling); img.style.visibility = 'hidden'; ve();
+      // 24/12/2026: ảnh đang chạy animation (ghe trôi bzDrift 22 s ở trang chủ) thì khung phát chạy tiếp đúng nhịp ấy, không giật về đầu (neo theo startTime: gán currentTime lúc animation mới còn chờ phát thì lệch một khung)
+      try { if (img.getAnimations) { var aCu = img.getAnimations(), aMoi = hop.getAnimations(); for (var n = 0; n < aCu.length && n < aMoi.length; n++) { if (aCu[n].startTime != null) aMoi[n].startTime = aCu[n].startTime; else aMoi[n].currentTime = aCu[n].currentTime; } } } catch (e) {}
       song = true; api.sanSang = true;
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { thay = es[es.length - 1].isIntersecting; if (thay) chay(); else dung(); }).observe(hop);
       document.addEventListener('visibilitychange', function () { if (document.hidden) dung(); else chay(); });
