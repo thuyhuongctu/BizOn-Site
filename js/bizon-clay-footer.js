@@ -128,12 +128,18 @@
      20/12/2026 (chị: «trang bizonland cũng rà canh đều, canh giữa như vậy»): bỏ luật «chuỗi liền 22 ký tự», thay bằng đo thật:
      canh đều xong, dòng nào giãn quá 0,75 lần cỡ chữ thì đoạn về canh trái (kể cả đoạn trang tự canh đều, lớp .bz-trai). Đoạn và
      tiêu đề canh giữa nhiều dòng được chia dòng cân nhau (.bz-can, text-wrap: balance). Dấu « · », « / » bám vào chữ đứng trước.
+     24/12/2026 (chị: «rà soát hiển thị chữ chưa canh đều, canh giữa», toàn bizonland.com): đo 59 trang, hai chỗ sót. (1) Đoạn
+     display:flow-root (mô tả game ở trang chủ) bị bỏ qua dù vẫn là khối: nay nhận như block. (2) Tiếng Anh ở điện thoại: 526 đoạn về
+     canh trái, so với 328 đoạn canh đều, vì từ tiếng Anh dài nên dòng giãn rộng. Tiếng Anh, tiếng Pháp nay cho ngắt âm tiết
+     (hyphens:auto, theo lang của trang) để dòng kín hơn; tiếng Việt vẫn hyphens:manual (từ một âm tiết, không cần ngắt).
+     Ngắt âm tiết nằm ở lớp riêng .bz-ngat, lần quét sau KHÔNG gỡ: gỡ ra gắn lại thì chỗ xuống dòng đổi, trang xô. Đặt qua :where()
+     cho nhẹ hơn CSS của trang, nên khối nào trang tự tắt ngắt (.dps-the p: hyphens:manual) vẫn giữ.
      Chừa một đoạn: thêm data-khong-deu. Tắt cả trang: <html data-khong-deu>. */
   (function(){
     var goc = document.documentElement;
     if(goc.hasAttribute('data-khong-deu') || !window.getComputedStyle) return;
     var kieu = document.createElement('style'); kieu.id = 'bz-canh-deu';
-    kieu.textContent = '.bz-deu{text-align:justify;text-justify:inter-word;hyphens:manual}.bz-trai{text-align:start!important}.bz-can{text-wrap:balance}';
+    kieu.textContent = '.bz-deu{text-align:justify;text-justify:inter-word;hyphens:manual}:where(html[lang|=en],html[lang|=fr]) .bz-ngat{-webkit-hyphens:auto;hyphens:auto}.bz-trai{text-align:start!important}.bz-can{text-wrap:balance}';
     document.head.appendChild(kieu);
     var LOP = ['bz-deu', 'bz-deu-giua', 'bz-trai', 'bz-can'];
     /* Khoảng trắng lớn nhất giữa hai chữ liền nhau trên cùng một dòng, tính theo cỡ chữ. Chỉ đọc chữ đang hiện. */
@@ -181,7 +187,7 @@
         if(!el.getClientRects().length) continue;
         if(!tieuDe && el.querySelector('br, p, ul, ol, div, table, figure, img, video, audio, canvas, svg, button, input, select, textarea, h1, h2, h3, h4, pre')) continue;
         var cs = getComputedStyle(el);
-        if(cs.display !== 'block' && cs.display !== 'list-item') continue;
+        if(cs.display !== 'block' && cs.display !== 'list-item' && cs.display !== 'flow-root') continue;
         var dong = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
         var cao = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
         var ta = cs.textAlign, co = parseFloat(cs.fontSize) || 16;
@@ -195,7 +201,7 @@
         if(el.clientWidth / co < 16) continue;   // cột quá hẹp (dưới khoảng 32 ký tự một dòng): canh đều ra lỗ hổng
         viec.push(el); soi.push([el, co]);
       }
-      viec.forEach(function(el){ el.classList.add('bz-deu'); });
+      viec.forEach(function(el){ el.classList.add('bz-deu', 'bz-ngat'); });
       giua.forEach(function(el){ el.classList.add('bz-can'); });
       /* Đo lại sau khi canh đều: dòng nào giãn quá 0,75 lần cỡ chữ (từ dài, địa chỉ thư, đường dẫn, cột hẹp) thì cả đoạn về canh
          trái. Đọc hết rồi mới ghi để trình duyệt chỉ dàn trang một lần. */
