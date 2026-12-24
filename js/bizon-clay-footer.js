@@ -80,7 +80,7 @@
         + '<nav class="cf-legal cf-legal-links" aria-label="Pháp lý" data-en-aria="Legal">' + legal + '</nav>'
         + '<div class="cf-legal">'
           + '<span data-en="© '+YEAR+' Bizonland · Do Thuy Huong &amp; Phan Anh Tu · All rights reserved">© '+YEAR+' Bizonland · Đỗ Thùy Hương &amp; Phan Anh Tú · Bảo lưu mọi quyền</span>'
-          + '<span><span data-en="Cite as:" data-vi="Trích dẫn:">Trích dẫn:</span> <a href="https://doi.org/10.5281/zenodo.23325489" target="_blank" rel="noopener">doi:10.5281/zenodo.23325489</a></span>'
+          + '<span><span data-en="Cite as:" data-vi="Trích dẫn:">Trích dẫn:</span> <a href="https://doi.org/10.5281/zenodo.25561352" target="_blank" rel="noopener">doi:10.5281/zenodo.25561352</a></span>'
         + '</div>'
         /* Hộp thư chung là kênh chính; email hai tác giả đi kèm cho liên hệ học thuật/cấp phép */
         + '<div class="cf-legal cf-mail" style="margin-top:6px">'

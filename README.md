@@ -14,7 +14,7 @@ They pair deterministic engines with AI-enhanced reflection and open-science pra
 [![Google Play](https://img.shields.io/badge/Google%20Play-Android-E8762D?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21592241-033337?style=for-the-badge)](https://doi.org/10.5281/zenodo.21592241)
 
-![version](https://img.shields.io/badge/version-1.3-1E7E8C)
+![version](https://img.shields.io/badge/version-1.4-1E7E8C)
 ![PWA](https://img.shields.io/badge/PWA-offline%20ready-7FD3DC)
 ![languages](https://img.shields.io/badge/UI-Ti%E1%BA%BFng%20Vi%E1%BB%87t%20%C2%B7%20English-FDA127)
 ![license](https://img.shields.io/badge/license-proprietary-lightgrey)
@@ -158,10 +158,10 @@ test/                      # Node contract tests run in CI
 
 If you use BizOn in teaching or research, please cite:
 
-> Do, T. H., & Phan, A. T. (2026). *BizOn Bật Nghiệp: A 3D claymorphism business-simulation game for entrepreneurship education* (Version v.1.3) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.23325489
+> Do, T. H., & Phan, A. T. (2026). *BizOn Bật Nghiệp: A 3D claymorphism business-simulation game for entrepreneurship education* (Version 1.4) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25561352
 
 - The machine-readable citation is in [`CITATION.cff`](CITATION.cff); GitHub shows a **Cite this repository** button for it.
-- Zenodo version DOI for v1.3: [10.5281/zenodo.23325489](https://doi.org/10.5281/zenodo.23325489).
+- Zenodo version DOI for v1.4: [10.5281/zenodo.25561352](https://doi.org/10.5281/zenodo.25561352).
 - Concept DOI covering all versions: [10.5281/zenodo.21592241](https://doi.org/10.5281/zenodo.21592241). Each GitHub release is archived with its own DOI.
 
 ## ⚖️ Copyright & intellectual property

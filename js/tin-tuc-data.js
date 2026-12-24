@@ -12,6 +12,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'tran-de-khu-kinh-te-dac-biet', ngay:'2026-12-23', loai:'bao-chi', href:'bao-chi.html#bai-bnews-2026-12-23',
+      vi:{ t:'Khu kinh tế đặc biệt Trần Đề: thầy Phan Anh Tú bàn về nguồn hàng cho cảng',
+           s:'Bnews (TTXVN, 23/12/2026) viết về đề xuất Khu kinh tế đặc biệt ven biển Trần Đề. PGS.TS. Phan Anh Tú cho rằng nên bắt đầu từ thủy sản đông lạnh rồi tới trái cây tươi, sơ chế và đóng container lạnh gần vùng nguyên liệu, với các điểm gom hàng vệ tinh để hợp tác xã và doanh nghiệp nhỏ cùng tham gia chuỗi cung ứng. Chuỗi lạnh và container lạnh từ vườn ra cảng là chuyện người chơi tự điều hành trong Hộ Chiếu Sầu Riêng.' },
+      en:{ t:'Trần Đề special economic zone: Assoc. Prof. Phan Anh Tú on cargo for the port',
+           s:'Bnews (Vietnam News Agency, 23 December 2026) covers the proposed Trần Đề coastal special economic zone. Assoc. Prof. Phan Anh Tú argues for starting with frozen seafood, then fresh fruit, with pre-processing and reefer-container stuffing close to the growing areas and satellite collection points so cooperatives and small firms can join the supply chain. The cold chain and reefer containers from orchard to port are what players run themselves in Durian Passport.' } },
     { id:'castid-2026-truc-tiep', ngay:'2026-12-22', loai:'bao-chi', href:'trien-lam-truc-tuyen.html', tu:'2026-12-22', den:'2026-12-25',
       vi:{ t:'BizOn trưng bày trực tiếp tại CASTID 2026 ở Cần Thơ',
            s:'Từ 22 đến 25/12/2026, BizOn có gian trưng bày tại Tuần lễ Khoa học công nghệ, Đổi mới sáng tạo và Chuyển đổi số thành phố Cần Thơ năm 2026 (CASTID 2026). Đến hết 23/12, khách ghé gian quét mã QR là chơi thử Bật Nghiệp ngay trên điện thoại, không cần mã lớp. Ai chưa đến được thì xem video, hình ảnh tại triển lãm và brochure ở trang gian trưng bày trực tuyến.' },
