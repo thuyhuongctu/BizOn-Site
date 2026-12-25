@@ -85,6 +85,7 @@
         <label class="clay-label"><span data-en="Message">Nội dung</span>
           <textarea class="clay-field" id="lh-msg" rows="5" placeholder="Chia sẻ ý tưởng hoặc câu hỏi của bạn..." data-en-ph="Share your idea or question..."></textarea>
         </label>
+        <p id="lh-toi" hidden style="margin:0;font-size:14px;line-height:1.55;color:var(--clay-sub);overflow-wrap:anywhere"><span data-en="Trial code requests go to:">Thư xin mã dùng thử gửi tới:</span> <a style="color:inherit;text-decoration:underline"></a></p>
         <button class="clay-btn" type="submit" data-en="Compose email">Soạn email</button>
       </form>
     </div>
@@ -166,6 +167,12 @@
   var sel = document.getElementById('lh-topic'), msg = document.getElementById('lh-msg');
   if (sel) sel.selectedIndex = 0;
   if (msg && !msg.value.trim()) msg.value = M[y][en ? 1 : 0];
+  // Xin mã dùng thử thì thư tới thẳng email tác giả Đỗ Thùy Hương; các chủ đề khác vẫn về hộp thư chung (25/12/2026)
+  if (y === 'dung-thu') {
+    var f = document.getElementById('lh-form'), toi = document.getElementById('lh-toi'), a = toi.querySelector('a');
+    f.setAttribute('data-toi', 'thuyhuongctu@gmail.com');
+    a.textContent = 'thuyhuongctu@gmail.com'; a.href = 'mailto:thuyhuongctu@gmail.com'; toi.hidden = false;
+  }
 })();
 /* Biểu mẫu → soạn email (mailto), không thu thập dữ liệu */
 (function(){
@@ -178,7 +185,7 @@
     var m = (document.getElementById('lh-msg').value || '').trim();
     var subject = '[BizOn] ' + tp + (n ? ' – ' + n : '');
     var body = m + (n ? '\n\n– ' + n : '');
-    location.href = 'mailto:bricoleur@bizonland.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    location.href = 'mailto:' + (f.getAttribute('data-toi') || 'bricoleur@bizonland.com') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
 })();
 </script>

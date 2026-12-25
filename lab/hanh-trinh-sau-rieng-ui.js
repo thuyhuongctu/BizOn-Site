@@ -108,12 +108,16 @@
       if (y < day) y = Math.min(day, dinh);
       if (y > dinh) y = dinh;
     }
-    dich = i; clearTimeout(boDich); boDich = setTimeout(() => { dich = null; }, 1500);
-    scrollTo({ top: Math.max(0, y), behavior: giam.matches ? 'instant' : 'smooth' });
+    y = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
+    dich = i; dichY = y; clearTimeout(boDich); boDich = setTimeout(() => { dich = null; }, 1500);
+    scrollTo({ top: y, behavior: giam.matches ? 'instant' : 'smooth' });
   }
   // Bấm › hai lần liền: lần hai bước tiếp từ ĐÍCH của lần một, không từ chỗ trang đang trôi qua (chưa tới nửa đường).
-  let dich = null, boDich = 0;
-  addEventListener('scrollend', () => { dich = null; });
+  // `scrollend` của lần cuộn TRƯỚC có thể tới muộn, ngay sau khi vừa bấm phím mới (hoặc bắn sớm giữa đường): chỉ coi là
+  // xong khi trang đã ở đúng đích. Khách tự cuộn bằng tay thì bỏ đích ngay, lần bấm sau tính từ chỗ đang xem.
+  let dich = null, dichY = 0, boDich = 0;
+  addEventListener('scrollend', () => { if (Math.abs(scrollY - dichY) <= 2) dich = null; });
+  ['wheel', 'touchmove'].forEach(k => addEventListener(k, () => { dich = null; }, { passive: true }));
   function buoc(d) {
     const n = document.querySelectorAll('.ht-buoc').length;
     if (dich !== null) return toiGa(dich + d);
