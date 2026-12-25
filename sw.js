@@ -1,7 +1,7 @@
 /* BizOn Bật Nghiệp 2026 – Service Worker (offline app shell)
  * © 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền. */
 
-const CACHE = 'bizon-v1217-a9744ca05c36';
+const CACHE = 'bizon-v1217-b3d2b21e066d';
 const SHELL = [
   './',
   './index.html',
@@ -117,6 +117,7 @@ const SHELL = [
   './van-phong-hc-sau-rieng.html',
   './global.html',
   './giai-phap.html',
+  './bang-gia.html',
   './hop-tac-xa.html',
   './khoi-nghiep-4-buoi.html',
   './lop-hoc.html',

@@ -30,9 +30,9 @@
         { href:'hanh-trinh.html', vi:'Cho sinh viên', en:'For students', dvi:'Hành trình 3 bậc, từ Bến Phù Sa ra thế giới', den:'A 3-level journey from Bến Phù Sa to the world' },
         { href:'giang-vien.html', vi:'Cho giảng viên', en:'For instructors', dvi:'Mở lớp, theo dõi đội, chấm và tổng kết', den:'Set up a class, follow teams, grade and debrief' },
         { href:'giai-phap.html',  vi:'Cho trường & đối tác', en:'For institutions & partners', dvi:'Gói triển khai, Pilot và hợp tác', den:'Deployment packages, pilots and partnerships' },
+        { href:'bang-gia.html',   vi:'Bảng giá', en:'Pricing', dvi:'Năm gói, mã dùng thử và bộ ước tính theo số lớp', den:'Five packs, the trial code and a cost estimator by class' },
         { href:'khoi-nghiep-4-buoi.html', vi:'Khởi nghiệp 4 buổi', en:'4-session start-up course', dvi:'Khóa tập huấn ngắn cho sinh viên, cho trường đặt hàng', den:'A short student course for universities to commission' },
-        { href:'hop-tac-xa.html', vi:'Cho hợp tác xã phụ nữ', en:'For women-led cooperatives', dvi:'Tập huấn qua trò chơi (đề xuất thử nghiệm)', den:'Game-based training (pilot proposal)' },
-        { href:'chinh-sach.html', vi:'Giấy phép & quyền riêng tư', en:'Licence & privacy', dvi:'Gói Khám phá miễn phí, mã lớp, dữ liệu người học', den:'Free Discovery Pack, class codes, learner data' }
+        { href:'hop-tac-xa.html', vi:'Cho hợp tác xã phụ nữ', en:'For women-led cooperatives', dvi:'Tập huấn qua trò chơi (đề xuất thử nghiệm)', den:'Game-based training (pilot proposal)' }
       ]},
       { id:'nghien-cuu', vi:'Nghiên cứu', en:'Research', items: [
         { href:'truong-hoc-thuat.html',    vi:'Nền tảng học thuật', en:'Academic foundation', dvi:'Lý thuyết, chuẩn đầu ra, giới hạn', den:'Theory, learning outcomes, limits' },
@@ -54,6 +54,7 @@
         { href:'doi-ngu.html',    vi:'Đội ngũ & sứ mệnh', en:'Team & mission', dvi:'Ai làm BizOn và vì sao', den:'Who builds BizOn and why' },
         { href:'bao-chi.html',    vi:'Báo chí', en:'Press', dvi:'BizOn và đội ngũ trên báo', den:'BizOn and the team in the press' },
         { href:'tuyen-dung.html', vi:'Tuyển dụng', en:'Careers', dvi:'Cùng làm BizOn', den:'Work with us' },
+        { href:'chinh-sach.html', vi:'Giấy phép & quyền riêng tư', en:'Licence & privacy', dvi:'Gói Khám phá miễn phí, mã lớp, dữ liệu người học', den:'Free Discovery Pack, class codes, learner data' },
         { href:'lien-he.html',    vi:'Liên hệ & hợp tác', en:'Contact & partnerships', dvi:'Đặt lịch, hỏi giấy phép, hợp tác', den:'Book a call, ask about licences, partner' }
       ]}
     ],

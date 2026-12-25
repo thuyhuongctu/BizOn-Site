@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú -->
+<!--
+  Trang Bảng giá (công khai). Thiết kế riêng của BizOn: «tuyến đường thủy» năm bến và bộ ước tính chi phí. Không dùng mã của bên thứ ba.
+  Trang này là NGUỒN DUY NHẤT của các mức giá: trang Giải pháp chỉ giới thiệu ba gói rồi dẫn sang đây. Đổi giá thì đổi ở đây (cả thẻ và
+  hằng số PILOT, PRO của bộ ước tính). Phạm vi miễn phí và giới hạn mã dùng thử theo chinh-sach.html (mục B5).
+  Xuất dữ liệu và chứng nhận: mọi mã lớp đều có (chị quyết 25/12/2026, khớp LICENSE mục 2a), nên không ghi là quyền lợi riêng của Instructor Pro.
+-->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- SEO/PWA: canonical, Open Graph, cài thành ứng dụng -->
+<link rel="canonical" href="https://bizonland.com/bang-gia.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/bang-gia.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/bang-gia.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/bang-gia.html">
+<meta property="og:url" content="https://bizonland.com/bang-gia.html">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover-v2.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="Pricing · BizOn">Bảng giá · BizOn</title>
+<meta name="description" data-en-content="BizOn pricing: a free Discovery Pack, a free one-semester trial code, Pilot Classroom, Instructor Pro and Institution Pass. Indicative prices for the pilot stage." content="Bảng giá BizOn: Gói Khám phá miễn phí, mã dùng thử miễn phí một học kỳ, Pilot Classroom, Instructor Pro và Institution Pass. Giá dự kiến giai đoạn pilot.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<style>
+  /* Bảng giá: thiết kế riêng của BizOn (25/12/2026). Ý chính: «tuyến đường thủy» từ Bến Phù Sa ra cảng biển,
+     mỗi gói là một bến dọc con nước, kèm bộ ước tính chi phí theo số lớp. Chỉ dùng token đất sét của BizOn. */
+  .gia{--gia-nuoc:color-mix(in srgb,var(--clay-teal) 18%,var(--clay-bg));--gia-ke:color-mix(in srgb,var(--clay-ink) 16%,transparent);color:var(--clay-ink)}
+  /* Luật nào cũng đi sau .gia: kiểu chung «.clay p{margin:0}», «.clay h2», «.clay ul» mạnh hơn một lớp đơn và từng xoá hết khoảng cách của trang */
+  .gia *{box-sizing:border-box}
+  .gia .gia-dau{padding:26px 0 8px;max-width:760px}
+  .gia .gia-dau h1{margin:14px 0 12px;font-family:var(--clay-head);font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+  .gia .gia-dau p{margin:0;font-size:18px;line-height:1.55;color:var(--clay-ink-2)}
+  .gia .gia-lo-trinh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:22px 0 0;padding:0;list-style:none;font-weight:800;font-size:14px;color:var(--clay-ink-2)}
+  .gia .gia-lo-trinh li{display:flex;align-items:center;gap:12px}
+  .gia .gia-lo-trinh li + li::before{content:"";width:26px;height:3px;border-radius:3px;background:var(--clay-teal)}
+
+  .gia .gia-h2{margin:0 0 8px;font-family:var(--clay-head);font-size:clamp(26px,4vw,36px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+  .gia .gia-ghi{margin:0;max-width:640px;color:var(--clay-sub);font-size:15px;line-height:1.5}
+  .gia .gia-khoi{margin-top:64px}
+  .gia .gia-ben[id]{scroll-margin-top:96px} /* tới từ trang Giải pháp: thẻ không nằm dưới thanh menu */
+
+  /* Cột hẹp (dòng tính năng trong thẻ, ba bước, ghi chú giá) mang data-khong-deu: bộ canh đều chung của trang bỏ qua, chữ canh trái.
+     Ở 390 px canh đều làm các dòng ngắn này giãn khoảng trắng và ngắt «in-structor». Đoạn văn rộng hơn vẫn canh đều như cả site. */
+  /* Tuyến đường thủy */
+  .gia .gia-tuyen{position:relative;margin:28px 0 0;padding:6px 0 6px 58px;list-style:none;counter-reset:ben}
+  .gia .gia-tuyen::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:16px;border-radius:16px;background:var(--gia-nuoc);box-shadow:inset 0 0 0 2px var(--gia-ke)}
+  .gia .gia-ben{position:relative;counter-increment:ben;margin:0 0 22px}
+  .gia .gia-ben:last-child{margin-bottom:0}
+  .gia .gia-ben::before{content:counter(ben);position:absolute;left:-58px;top:22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    background:var(--clay-teal);color:var(--clay-on-teal);font-family:var(--clay-head);font-weight:800;font-size:18px;box-shadow:0 0 0 5px var(--clay-bg)}
+  .gia .gia-ben::after{content:"";position:absolute;left:-14px;top:42px;width:14px;height:4px;background:var(--gia-ke)}
+  .gia .gia-the{background:var(--clay-card);border-radius:26px;box-shadow:var(--clay-shadow-sm);padding:22px 22px 24px}
+  .gia .gia-the-dau{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+  .gia .gia-ky{margin:0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--clay-accent)}
+  .gia .gia-ky span{display:block;font-weight:700;letter-spacing:0;text-transform:none;color:var(--clay-sub)}
+  .gia .gia-the h3{margin:10px 0 2px;font-family:var(--clay-head);font-size:26px;line-height:1.15}
+  .gia .gia-cho{margin:0 0 16px;color:var(--clay-sub);font-size:15px}
+  .gia .gia-co{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;line-height:1.45;color:var(--clay-ink-2)}
+  .gia .gia-co li{position:relative;padding-left:26px}
+  .gia .gia-co li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:7px;border-left:3px solid var(--clay-teal);border-bottom:3px solid var(--clay-teal);transform:rotate(-45deg)}
+  .gia .gia-tien{margin:0;text-align:right}
+  .gia .gia-so{display:block;font-family:var(--clay-head);font-weight:800;font-size:clamp(26px,5vw,34px);line-height:1.05;letter-spacing:-.01em;color:var(--clay-ink)}
+  .gia .gia-so.chu{font-size:22px}
+  .gia .gia-don{display:block;margin-top:4px;font-size:13px;color:var(--clay-sub)}
+  .clay a.gia-nut{min-height:48px;width:100%;text-align:center}
+  .clay a.gia-nut-phu,.clay a.gia-nut-phu:hover{background:var(--clay-card);color:var(--clay-teal);box-shadow:inset 0 0 0 2px var(--clay-teal),inset 0 -5px 0 rgba(0,0,0,.06)}
+  .gia a.gia-nut:hover{filter:brightness(.95)}
+  .gia a:focus-visible,.gia summary:focus-visible,.gia input:focus-visible{outline:3px solid var(--clay-accent);outline-offset:3px}
+
+  /* Bộ ước tính */
+  .gia .gia-tinh{margin-top:26px;display:grid;gap:22px;background:var(--clay-card);border-radius:30px;box-shadow:var(--clay-shadow);padding:24px 22px}
+  .gia .gia-nhap{display:grid;gap:14px}
+  .gia .gia-o-dau{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800;font-size:15px;color:var(--clay-ink-2)}
+  .gia .gia-o output{font-family:var(--clay-head);font-size:22px;color:var(--clay-ink)}
+  .gia .gia-o input{display:block;width:100%;height:44px;margin:0;accent-color:var(--clay-teal);cursor:pointer}
+  .gia .gia-ra{display:grid;gap:12px;align-content:start}
+  .gia .gia-ra-hang{display:grid;gap:12px}
+  .gia .gia-ra-o{margin:0;padding:16px 18px;border-radius:20px;background:var(--clay-tray);color:var(--clay-ink-2);font-size:14px}
+  .gia .gia-ra-o b{display:block;font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--clay-sub)}
+  .gia .gia-ra-o strong{display:block;margin:4px 0 2px;font-family:var(--clay-head);font-size:26px;line-height:1.1;color:var(--clay-ink)}
+  .gia .gia-ket{margin:0;text-align:left;padding:14px 18px;border-radius:20px;border:2px solid var(--clay-teal);font-weight:800;font-size:16px;line-height:1.4;color:var(--clay-ink)}
+  .gia .gia-ra small{font-size:13px;line-height:1.5;color:var(--clay-sub)}
+  .gia .gia-khac{margin:0;font-size:14px;line-height:1.5;color:var(--clay-ink-2)}
+
+  /* Ba bước mã lớp */
+  .gia .gia-buoc{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:buoc}
+  .gia .gia-buoc li{counter-increment:buoc;background:var(--clay-tray);border-radius:22px;padding:20px}
+  .gia .gia-buoc li::before{content:counter(buoc,decimal-leading-zero);display:block;font-family:var(--clay-head);font-weight:800;font-size:15px;color:var(--clay-accent)}
+  .gia .gia-buoc h3{margin:6px 0 6px;font-family:var(--clay-head);font-size:19px;line-height:1.25}
+  .gia .gia-buoc p{margin:0;font-size:15px;line-height:1.5;color:var(--clay-ink-2)}
+
+  /* Hỏi đáp */
+  .gia .gia-hoi{margin-top:24px;display:grid;gap:10px;max-width:820px}
+  .gia .gia-hoi details{background:var(--clay-card);border-radius:20px;box-shadow:var(--clay-shadow-sm)}
+  .gia .gia-hoi summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:12px 20px;cursor:pointer;list-style:none;font-weight:800;font-size:16px;line-height:1.35}
+  .gia .gia-hoi summary::-webkit-details-marker{display:none}
+  .gia .gia-hoi summary::after{content:"+";flex:none;font-family:var(--clay-head);font-size:24px;line-height:1;color:var(--clay-teal)}
+  .gia .gia-hoi details[open] summary::after{content:"−"}
+  .gia .gia-hoi details p{margin:0;padding:0 20px 18px;font-size:15px;line-height:1.55;color:var(--clay-ink-2)}
+  .gia a:not(.clay-btn){color:var(--clay-teal);font-weight:700}
+
+  .gia .gia-cuoi{margin:64px 0 30px;padding:34px 22px;border-radius:30px;background:var(--gia-nuoc);text-align:center}
+  .gia .gia-cuoi p{margin:8px auto 20px;max-width:520px;color:var(--clay-ink-2);font-size:16px;line-height:1.5}
+  .clay .gia-cuoi a.gia-nut{width:auto;min-width:220px}
+  .gia .gia-an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+  @media (min-width:700px){
+    .gia .gia-the{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:26px;padding:26px 28px}
+    .gia .gia-the-dau,.gia .gia-the h3,.gia .gia-cho,.gia .gia-co{grid-column:1}
+    .gia .gia-the-dau{display:block}
+    .gia .gia-mua{grid-column:2;grid-row:1 / span 4;align-self:center;width:230px;display:grid;gap:14px}
+    .gia .gia-co{margin-bottom:0}
+    .gia .gia-buoc{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .gia .gia-ra-hang{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:699px){
+    .gia .gia-mua{display:grid;gap:14px;padding-top:16px;border-top:2px dashed var(--gia-ke)}
+    .gia .gia-tien{text-align:left}
+  }
+  @media (min-width:980px){
+    .gia .gia-tinh{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:34px;padding:32px}
+    /* Con nước chạy giữa trang, các bến đậu so le hai bờ */
+    .gia .gia-tuyen{padding:10px 0}
+    .gia .gia-tuyen::before{left:calc(50% - 8px)}
+    .gia .gia-ben{width:calc(50% - 46px);margin-bottom:-34px}
+    .gia .gia-ben:last-child{margin-bottom:0}
+    .gia .gia-ben:nth-child(even){margin-left:auto}
+    .gia .gia-ben:nth-child(odd)::before{left:auto;right:-68px}
+    .gia .gia-ben:nth-child(even)::before{left:-68px}
+    .gia .gia-ben:nth-child(odd)::after{left:auto;right:-24px;width:24px}
+    .gia .gia-ben:nth-child(even)::after{left:-24px;width:24px}
+    .gia .gia-the{display:block}
+    .gia .gia-mua{width:auto;margin-top:18px;padding-top:16px;border-top:2px dashed var(--gia-ke)}
+    .gia .gia-tien{text-align:left}
+  }
+  /* Giá và nút chỉ đứng cạnh nhau khi thẻ đủ rộng; hẹp hơn thì giá trên, nút dưới (ở 980–1105 px chữ số từng bị nút che) */
+  @media (min-width:1180px){ .gia-mua{grid-template-columns:minmax(0,1fr) 190px;align-items:center} }
+  @media (prefers-reduced-motion:no-preference){ .gia a.gia-nut{transition:filter .15s} }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bảng giá · BizOn">
+<meta property="og:description" content="Gói Khám phá miễn phí, mã dùng thử miễn phí một học kỳ, Pilot Classroom, Instructor Pro và Institution Pass. Giá dự kiến giai đoạn pilot.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="js/capture-guard.js"></script>
+</head>
+<body class="clay">
+
+<main class="clay-main gia" id="main" style="max-width:1120px">
+  <section class="gia-dau" aria-labelledby="gia-h1">
+    <span class="clay-eyebrow" data-en="Pricing · pilot stage">Bảng giá · giai đoạn pilot</span>
+    <h1 id="gia-h1" data-en="Play for free first, license when you teach.">Chơi thử miễn phí, cấp phép khi vào lớp.</h1>
+    <p data-en="The Discovery Pack stays free. The other games open with a class code from a licensed instructor, and a free trial code covers one class for one semester.">Gói Khám phá vẫn miễn phí. Các game còn lại mở bằng mã lớp của giảng viên có giấy phép, và có mã dùng thử miễn phí cho một lớp trong một học kỳ.</p>
+    <ul class="gia-lo-trinh" aria-label="Lộ trình" data-en-aria="Route">
+      <li data-en="Play freely">Chơi tự do</li>
+      <li data-en="Try with a class">Thử cùng một lớp</li>
+      <li data-en="Teach regularly">Dạy thường xuyên</li>
+      <li data-en="Whole faculty">Cả khoa, cả trường</li>
+    </ul>
+  </section>
+
+  <section class="gia-khoi" aria-labelledby="gia-tuyen-h">
+    <h2 class="gia-h2" id="gia-tuyen-h" data-en="Five stops, from Bến Phù Sa to the sea port">Năm bến, từ Bến Phù Sa ra cảng biển</h2>
+    <p class="gia-ghi" data-khong-deu data-en="Prices in Vietnamese dong. Indicative prices for the pilot stage; contact us to agree the scope. Tax, the form of contract and invoicing are agreed when you contact us.">Giá tính bằng đồng Việt Nam. Giá dự kiến cho giai đoạn pilot; liên hệ để chốt phạm vi. Thuế, hình thức hợp đồng và hóa đơn chốt khi liên hệ.</p>
+
+    <ol class="gia-tuyen">
+      <li class="gia-ben" id="goi-kham-pha">
+        <article class="gia-the">
+          <p class="gia-ky" data-en="No time limit">Không thời hạn</p>
+          <h3 data-en="Discovery Pack">Gói Khám phá</h3>
+          <p class="gia-cho" data-en="For anyone who wants to try BizOn.">Cho bất kỳ ai muốn thử BizOn.</p>
+          <ul class="gia-co" data-khong-deu>
+            <li data-en="BizOn Arcade and Bến Phù Sa (all versions)">BizOn Arcade và Bến Phù Sa (mọi phiên bản)</li>
+            <li data-en="CVP Lab and the Prerequisite Map">CVP Lab và Bản đồ tiên quyết</li>
+            <li data-en="Videos, trailers, and the Evidence and Academic pages">Video, trailer, các trang Bằng chứng và Học thuật</li>
+            <li data-en="No account needed">Không cần tài khoản</li>
+          </ul>
+          <div class="gia-mua">
+            <p class="gia-tien"><span class="gia-so">0₫</span><span class="gia-don" data-en="free at bizonland.com">miễn phí tại bizonland.com</span></p>
+            <a class="clay-btn clay-btn-pill gia-nut gia-nut-phu" href="ben-phu-sa.html" data-en="Play Bến Phù Sa">Chơi Bến Phù Sa</a>
+          </div>
+        </article>
+      </li>
+
+      <li class="gia-ben" id="goi-dung-thu">
+        <article class="gia-the">
+          <p class="gia-ky" data-en-html="One semester&lt;span&gt;Does not renew&lt;/span&gt;">Một học kỳ<span>Không tự gia hạn</span></p>
+          <h3 data-en="Trial code">Mã dùng thử</h3>
+          <p class="gia-cho" data-en="For an institution trying BizOn in a real class.">Cho cơ sở muốn thử BizOn trong lớp thật.</p>
+          <ul class="gia-co" data-khong-deu>
+            <li data-en="Opens the content that needs a class code for one class, for one semester">Mở các nội dung cần mã lớp cho một lớp, trong một học kỳ</li>
+            <li data-en="Issued by the authors on request, once per institution">Do tác giả cấp theo đề nghị, mỗi cơ sở một lần</li>
+            <li data-en="No live online support during the session and no end-of-pilot report; both come with Pilot Classroom">Không kèm hỗ trợ trực tuyến trong buổi chơi và báo cáo tổng kết; hai phần này thuộc Pilot Classroom</li>
+            <li data-en="After the semester, continued use needs a licence">Hết học kỳ, dùng tiếp thì cần giấy phép</li>
+          </ul>
+          <div class="gia-mua">
+            <p class="gia-tien"><span class="gia-so">0₫</span><span class="gia-don" data-en="one class, one semester">một lớp, một học kỳ</span></p>
+            <a class="clay-btn clay-btn-pill gia-nut" href="lien-he.html?y=dung-thu" data-en="Request a trial code">Xin mã dùng thử</a>
+          </div>
+        </article>
+      </li>
+
+      <li class="gia-ben" id="goi-pilot">
+        <article class="gia-the">
+          <p class="gia-ky" data-en="Per semester">Theo học kỳ</p>
+          <h3>Pilot Classroom</h3>
+          <p class="gia-cho" data-en="For one class running a supported pilot.">Cho một lớp chạy pilot có hỗ trợ.</p>
+          <ul class="gia-co" data-khong-deu>
+            <li data-en="1 class up to 60 students">1 lớp tối đa 60 sinh viên</li>
+            <li data-en="Deployment script, rubric and leaderboard">Kịch bản triển khai, rubric và bảng tổng sắp</li>
+            <li data-en="Online support during the session, up to 2 sessions">Hỗ trợ trực tuyến trong buổi chơi, tối đa 2 buổi</li>
+            <li data-en="End-of-pilot summary report">Báo cáo tổng kết cuối pilot</li>
+          </ul>
+          <div class="gia-mua">
+            <p class="gia-tien"><span class="gia-so">3.000.000₫</span><span class="gia-don" data-en="per class, per semester">mỗi lớp, mỗi học kỳ</span></p>
+            <a class="clay-btn clay-btn-pill gia-nut gia-nut-phu" href="lien-he.html?y=pilot" data-en="Register a pilot">Đăng ký pilot</a>
+          </div>
+        </article>
+      </li>
+
+      <li class="gia-ben" id="goi-instructor-pro">
+        <article class="gia-the">
+          <p class="gia-ky" data-en="Per year">Theo năm</p>
+          <h3>Instructor Pro</h3>
+          <p class="gia-cho" data-en="For one instructor, all year.">Cho một giảng viên, trọn năm.</p>
+          <ul class="gia-co" data-khong-deu>
+            <li data-en="Unlimited classes">Không giới hạn lớp học</li>
+            <li data-en="Full teaching toolkit">Bộ công cụ giảng dạy đầy đủ</li>
+            <li data-en="Scenarios tailored to your course">Kịch bản tùy biến theo học phần</li>
+            <li data-en="Lesson-plan library">Thư viện giáo án</li>
+          </ul>
+          <div class="gia-mua">
+            <p class="gia-tien"><span class="gia-so">12.000.000₫</span><span class="gia-don" data-en="per instructor, per year">mỗi giảng viên, mỗi năm</span></p>
+            <a class="clay-btn clay-btn-pill gia-nut" href="lien-he.html?y=instructor-pro" data-en="Contact us">Liên hệ</a>
+          </div>
+        </article>
+      </li>
+
+      <li class="gia-ben" id="goi-institution">
+        <article class="gia-the">
+          <p class="gia-ky" data-en="By agreement">Theo thỏa thuận</p>
+          <h3>Institution Pass</h3>
+          <p class="gia-cho" data-en="For a whole faculty or university.">Cho cả khoa hoặc trường.</p>
+          <ul class="gia-co" data-khong-deu>
+            <li data-en="Every instructor in the unit">Tất cả giảng viên trong đơn vị</li>
+            <li data-en="Your institution's own branding">Thương hiệu riêng của đơn vị</li>
+            <li data-en="Instructor training and deployment support">Đào tạo giảng viên và đồng hành triển khai</li>
+            <li data-en="Research Edition: research-design support, export of the unit's own class data, and a research-ethics workflow">Gói Nghiên cứu: hỗ trợ thiết kế nghiên cứu, xuất dữ liệu của chính đơn vị, quy trình đạo đức nghiên cứu</li>
+          </ul>
+          <div class="gia-mua">
+            <p class="gia-tien"><span class="gia-so chu" data-en="By agreement">Theo thỏa thuận</span><span class="gia-don" data-en="per faculty or university">mỗi khoa hoặc trường</span></p>
+            <a class="clay-btn clay-btn-pill gia-nut gia-nut-phu" href="lien-he.html?y=institution" data-en="Book a demo">Đặt lịch demo</a>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <section class="gia-khoi" aria-labelledby="gia-tinh-h">
+    <h2 class="gia-h2" id="gia-tinh-h" data-en="Which pack fits your classes?">Lớp của mình hợp gói nào?</h2>
+    <p class="gia-ghi" data-en="Move the three sliders to compare Pilot Classroom and Instructor Pro over one year.">Kéo ba thanh trượt để so Pilot Classroom với Instructor Pro trong một năm.</p>
+    <div class="gia-tinh">
+      <div class="gia-nhap">
+        <div class="gia-o"><p class="gia-o-dau"><label for="gia-lop" data-en="Classes per semester">Số lớp mỗi học kỳ</label><output id="gia-lop-o" for="gia-lop">1</output></p><input type="range" id="gia-lop" min="1" max="10" step="1" value="1"></div>
+        <div class="gia-o"><p class="gia-o-dau"><label for="gia-hk" data-en="Semesters used per year">Số học kỳ dùng trong năm</label><output id="gia-hk-o" for="gia-hk">2</output></p><input type="range" id="gia-hk" min="1" max="3" step="1" value="2"></div>
+        <div class="gia-o"><p class="gia-o-dau"><label for="gia-sv" data-en="Students per class">Sinh viên mỗi lớp</label><output id="gia-sv-o" for="gia-sv">40</output></p><input type="range" id="gia-sv" min="10" max="60" step="5" value="40"></div>
+      </div>
+      <div class="gia-ra">
+        <div class="gia-ra-hang">
+          <p class="gia-ra-o"><b>Pilot Classroom</b><strong id="gia-pilot">6.000.000₫</strong><span id="gia-pilot-sv">75.000₫ mỗi sinh viên mỗi học kỳ</span></p>
+          <p class="gia-ra-o"><b>Instructor Pro</b><strong id="gia-pro">12.000.000₫</strong><span id="gia-pro-sv">150.000₫ mỗi sinh viên mỗi học kỳ</span></p>
+        </div>
+        <p class="gia-ket" id="gia-ket" aria-live="polite">Với số lớp này, Pilot Classroom thấp hơn 6.000.000₫ mỗi năm.</p>
+        <p class="gia-khac" id="gia-khac" data-en="The two packs include different things. Pilot Classroom covers one class and comes with live online support for up to 2 sessions and an end-of-pilot summary report. Instructor Pro has no limit on classes and comes with scenarios tailored to your course and the lesson-plan library.">Hai gói khác nhau về quyền lợi. Pilot Classroom dành cho một lớp, kèm hỗ trợ trực tuyến tối đa 2 buổi chơi và báo cáo tổng kết cuối pilot. Instructor Pro không giới hạn số lớp, kèm kịch bản tùy biến theo học phần và thư viện giáo án.</p>
+        <small data-en="An estimate for one instructor, from the indicative pilot-stage prices. For several instructors, see Institution Pass.">Ước tính cho một giảng viên, theo giá dự kiến giai đoạn pilot. Nhiều giảng viên cùng dùng thì xem Institution Pass.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="gia-khoi" aria-labelledby="gia-ma-h">
+    <h2 class="gia-h2" id="gia-ma-h" data-en="How a class code works">Mã lớp hoạt động thế nào</h2>
+    <ol class="gia-buoc" data-khong-deu>
+      <li><h3 data-en="The institution gets a licence or a trial code">Cơ sở có giấy phép hoặc mã dùng thử</h3><p data-en="A licence is granted to an institution (by e-mail domain) or to an individual instructor. A trial code is free and covers one class for one semester.">Giấy phép cấp cho trường (theo tên miền email) hoặc cấp riêng cho từng giảng viên. Mã dùng thử miễn phí, cho một lớp trong một học kỳ.</p></li>
+      <li><h3 data-en="The instructor creates a class code">Giảng viên tạo mã lớp</h3><p data-en="A licensed instructor creates the class code and shares it with the class. Every class code comes with the instructor tools, including the class screen, data export and certificates.">Giảng viên có giấy phép tạo mã lớp rồi gửi cho lớp. Mã lớp nào cũng kèm công cụ giảng viên, gồm màn hình lớp học, xuất dữ liệu và chứng nhận.</p></li>
+      <li><h3 data-en="Students enter the class code">Sinh viên nhập mã lớp</h3><p data-en="The code opens Bật Nghiệp, Brand Passport, Durian Passport, the 3-Level Journey, the other Labs and the Pitch Room.">Mã mở Bật Nghiệp, Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng, Hành trình 3 bậc, các Lab còn lại và Phòng luyện pitch.</p></li>
+    </ol>
+  </section>
+
+  <section class="gia-khoi" aria-labelledby="gia-hoi-h">
+    <h2 class="gia-h2" id="gia-hoi-h" data-en="Questions before you decide">Câu hỏi trước khi quyết định</h2>
+    <div class="gia-hoi">
+      <details>
+        <summary data-en="Is there a charge for the trial code?">Mã dùng thử có mất phí không?</summary>
+        <p data-en="No. The trial code is free. It covers one class for one semester and is issued once per institution. It does not include live online support during the session or the end-of-pilot report; both come with Pilot Classroom.">Không. Mã dùng thử miễn phí, cấp cho một lớp trong một học kỳ, mỗi cơ sở một lần. Mã không kèm hỗ trợ trực tuyến trong buổi chơi và báo cáo tổng kết; hai phần này thuộc Pilot Classroom.</p>
+      </details>
+      <details>
+        <summary data-en="Does the trial code renew on its own?">Mã dùng thử có tự gia hạn không?</summary>
+        <p data-en="No. A trial code lasts one semester. After that, the content that needs a class code requires a licence; the Discovery Pack stays free.">Không. Mã dùng thử có hạn một học kỳ. Sau đó, các nội dung cần mã lớp đòi hỏi giấy phép; Gói Khám phá vẫn miễn phí.</p>
+      </details>
+      <details>
+        <summary data-en="Are these prices final?">Các mức giá này đã chốt chưa?</summary>
+        <p data-en-html="They are indicative prices for the pilot stage. &lt;a href=&quot;lien-he.html&quot;&gt;Contact the team&lt;/a&gt; to agree the scope for your course or unit. Tax, the form of contract and invoicing are agreed at the same time.">Đây là giá dự kiến cho giai đoạn pilot. <a href="lien-he.html">Liên hệ nhóm</a> để chốt phạm vi cho học phần hoặc đơn vị của mình. Thuế, hình thức hợp đồng và hóa đơn cũng chốt ở bước này.</p>
+      </details>
+      <details>
+        <summary data-en="What about classes that are already running?">Lớp đang dùng thì sao?</summary>
+        <p data-en="Every class code created before 2 December 2026 keeps working under a transitional licence until 30 June 2027.">Mọi mã lớp tạo trước 02/12/2026 vẫn dùng được theo giấy phép chuyển tiếp đến hết 30/6/2027.</p>
+      </details>
+      <details>
+        <summary data-en="What happens to student data?">Dữ liệu của sinh viên được xử lý ra sao?</summary>
+        <p data-en-html="BizOn displays no advertising and does not sell or transfer learner data to third parties. Details are on the &lt;a href=&quot;chinh-sach.html&quot;&gt;Policy page&lt;/a&gt;.">BizOn không hiển thị quảng cáo và không bán hoặc chuyển giao dữ liệu người học cho bên thứ ba. Chi tiết ở <a href="chinh-sach.html">trang Chính sách</a>.</p>
+      </details>
+      <details>
+        <summary data-en="Do we need to install anything?">Có cần cài đặt gì không?</summary>
+        <p data-en="No. BizOn runs entirely in the browser, with nothing to install.">Không. BizOn chạy hoàn toàn trên trình duyệt, không cần cài đặt.</p>
+      </details>
+      <details>
+        <summary data-en="Is there a short course?">Có khóa ngắn không?</summary>
+        <p data-en-html="Yes: &lt;a href=&quot;khoi-nghiep-4-buoi.html&quot;&gt;a 4-session start-up course with BizOn&lt;/a&gt;, with lesson plan, rubric and certificate template. Price by agreement.">Có: <a href="khoi-nghiep-4-buoi.html">Khởi nghiệp 4 buổi bằng BizOn</a>, kèm giáo án, rubric và mẫu chứng nhận. Giá theo thỏa thuận.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="gia-cuoi" aria-labelledby="gia-cuoi-h">
+    <h2 class="gia-h2" id="gia-cuoi-h" data-en="Start with a trial code">Bắt đầu bằng một mã dùng thử</h2>
+    <p data-en="Tell us your institution, the course, the game you plan to use and the expected number of students. Use BizOn in your class, then decide on a licence.">Hãy cho biết trường, học phần, game dự kiến dùng và số sinh viên dự kiến. Dùng BizOn trong lớp, rồi mới quyết định về giấy phép.</p>
+    <a class="clay-btn clay-btn-pill gia-nut" href="lien-he.html?y=dung-thu" data-en="Request a trial code">Xin mã dùng thử</a>
+  </section>
+</main>
+
+<script>
+/* Bộ ước tính: chỉ làm phép nhân chia trên giá đã công bố (Pilot 3.000.000₫ mỗi lớp mỗi học kỳ; Instructor Pro 12.000.000₫ mỗi năm). */
+(function(){
+  var PILOT = 3000000, PRO = 12000000, $ = function(i){ return document.getElementById(i); };
+  var lop = $('gia-lop'), hk = $('gia-hk'), sv = $('gia-sv');
+  if(!lop || !hk || !sv) return;
+  var tien = function(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '₫'; };
+  function ve(){
+    var en = window.clayCurrentLang && window.clayCurrentLang() === 'en';
+    var l = +lop.value, h = +hk.value, s = +sv.value, pilot = PILOT * l * h, moi = en ? ' per student per semester' : ' mỗi sinh viên mỗi học kỳ';
+    $('gia-lop-o').textContent = l; $('gia-hk-o').textContent = h; $('gia-sv-o').textContent = s;
+    $('gia-pilot').textContent = tien(pilot); $('gia-pro').textContent = tien(PRO);
+    $('gia-pilot-sv').textContent = tien(PILOT / s) + moi;
+    $('gia-pro-sv').textContent = tien(PRO / (l * h * s)) + moi;
+    $('gia-ket').textContent = pilot < PRO
+      ? (en ? 'With these classes, Pilot Classroom costs ' + tien(PRO - pilot) + ' less per year.' : 'Với số lớp này, Pilot Classroom thấp hơn ' + tien(PRO - pilot) + ' mỗi năm.')
+      : pilot === PRO
+        ? (en ? 'The two cost the same; Instructor Pro has no limit on classes.' : 'Hai gói bằng giá; Instructor Pro không giới hạn số lớp.')
+        : (en ? 'Instructor Pro costs ' + tien(pilot - PRO) + ' less per year and has no limit on classes.' : 'Instructor Pro thấp hơn ' + tien(pilot - PRO) + ' mỗi năm và không giới hạn số lớp.');
+  }
+  [lop, hk, sv].forEach(function(e){ e.addEventListener('input', ve); });
+  window.addEventListener('bizon:langchange', ve);
+  document.addEventListener('DOMContentLoaded', ve);
+  window.addEventListener('pageshow', ve);   /* bấm Quay lại: trình duyệt khôi phục thanh trượt mà không phát «input» */
+})();
+</script>
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>

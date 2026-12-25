@@ -41,8 +41,7 @@
   .gp-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;align-items:stretch}
   .gp-kn{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px;padding:20px 24px;min-height:44px;border-radius:28px;background:var(--clay-cream-deep);color:var(--clay-ink);text-decoration:none;border:3px dashed var(--clay-teal);box-shadow:var(--clay-night-shadow,inset 0 -6px 0 rgba(110,70,30,.08),inset 0 4px 0 rgba(255,255,255,.7))}.gp-kn b{flex:none;padding:4px 12px;border-radius:999px;background:#0F4F5A;color:#fff;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.gp-kn>span{flex:1 1 260px;display:flex;flex-direction:column;gap:4px;min-width:0}.gp-kn strong{font-family:var(--clay-head);font-size:20px;line-height:1.25}.gp-kn span span{font-size:14px;line-height:1.55;color:var(--clay-ink-2)}.gp-kn:hover strong{color:var(--clay-teal)}
   .gp-plan{display:flex;flex-direction:column;padding:26px;border-radius:32px;box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 rgba(255,255,255,.8),0 26px 34px -24px rgba(110,70,30,.55))}
-  .gp-li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:var(--clay-ink-2)}
-  .gp-li .dot{flex:none;width:10px;height:10px;margin-top:5px;border-radius:50%;background:var(--clay-gold);box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+  .gp-xem{display:inline-flex;align-items:center;min-height:44px;margin:8px 0 10px;font-size:14px;font-weight:800}
   .gp-cta{padding:40px 30px;border-radius:36px;background:var(--clay-teal);color:#fff;text-align:center;margin-bottom:64px;box-shadow:inset 0 -12px 0 rgba(0,0,0,.18),inset 0 6px 0 rgba(255,255,255,.18),0 30px 40px -26px rgba(0,60,80,.8)}
   .gp-cta a{font-family:var(--clay-head);font-size:18px;font-weight:800;padding:14px 22px;border-radius:20px}
   @media (max-width:560px){ .gp-sol{grid-template-columns:1fr} .gp-sol .thumb{min-height:170px} }
@@ -139,45 +138,27 @@
 
   <section style="margin-bottom:64px">
     <h2 style="font-size:var(--clay-fs-h2)" data-en="Deployment packages for institutions & partners">Gói triển khai cho tổ chức &amp; đối tác</h2>
-    <p style="margin:10px 0 22px;max-width:46em;font-size:var(--clay-fs-lead);line-height:1.6;color:var(--clay-sub)" data-en="The Discovery Pack (Arcade, Bến Phù Sa, CVP Lab…) stays free; the other games need a class code from a licensed instructor, and a one-semester trial code is available (see the Policy page). The packages below are for supported deployment in a faculty, university or entrepreneurship centre (pilot stage – indicative prices, contact us to agree scope).">Gói Khám phá (Arcade, Bến Phù Sa, CVP Lab…) vẫn miễn phí; các game khác cần mã lớp của giảng viên có giấy phép, có mã dùng thử một học kỳ (xem trang Chính sách). Các gói dưới đây dành cho triển khai có hỗ trợ trong khoa/trường/trung tâm đào tạo khởi nghiệp (giai đoạn pilot – giá dự kiến, liên hệ để chốt phạm vi).</p>
+    <p style="margin:10px 0 22px;max-width:46em;font-size:var(--clay-fs-lead);line-height:1.6;color:var(--clay-sub)" data-en="The Discovery Pack (Arcade, Bến Phù Sa, CVP Lab…) stays free; the other games need a class code from a licensed instructor, and a one-semester trial code is available (see the Policy page). The packages below are for supported deployment in a faculty, university or entrepreneurship centre. Prices and what each package includes are on the Pricing page.">Gói Khám phá (Arcade, Bến Phù Sa, CVP Lab…) vẫn miễn phí; các game khác cần mã lớp của giảng viên có giấy phép, có mã dùng thử một học kỳ (xem trang Chính sách). Các gói dưới đây dành cho triển khai có hỗ trợ trong khoa/trường/trung tâm đào tạo khởi nghiệp. Giá và quyền lợi từng gói xem ở trang Bảng giá.</p>
     <div style="position:relative;height:clamp(220px,24vw,300px);border-radius:32px;overflow:hidden;margin-bottom:22px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.08)">
       <img src="assets/illustrations/game/team-table.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%" loading="lazy">
     </div>
     <div class="gp-plans">
       <div class="gp-plan" style="background:var(--clay-card);border:3px solid transparent">
         <div style="font-family:var(--clay-head);font-size:26px;font-weight:800;line-height:1.14">Pilot Classroom</div>
-        <div style="margin-top:10px;font-family:var(--clay-head);font-size:30px;font-weight:800;line-height:1.14;color:var(--clay-teal)">3.000.000₫</div>
-        <div style="margin-top:4px;font-size:13px;font-weight:700;color:var(--clay-sub)" data-en="/class/semester">/lớp/học kỳ</div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin:18px 0 22px;flex:1">
-          <div class="gp-li"><span class="dot"></span><span data-en="1 class up to 60 students">1 lớp tối đa 60 sinh viên</span></div>
-          <div class="gp-li"><span class="dot"></span><span data-en="Deployment script + rubric + leaderboard">Kịch bản triển khai + Rubric + bảng tổng sắp</span></div>
-          <div class="gp-li"><span class="dot"></span><span data-en="Online support during the session">Hỗ trợ trực tuyến trong buổi chơi</span></div>
-          <div class="gp-li"><span class="dot"></span><span data-en="End-of-pilot summary report">Báo cáo tổng kết cuối pilot</span></div>
-        </div>
+        <p style="margin:10px 0 0;flex:1;font-size:15px;line-height:1.55;color:var(--clay-ink-2)" data-en="For one class running a pilot for one semester, with a deployment script, online support for up to 2 sessions and an end-of-pilot report.">Cho một lớp chạy pilot trong một học kỳ, có kịch bản triển khai, hỗ trợ trực tuyến tối đa 2 buổi chơi và báo cáo tổng kết.</p>
+        <a class="gp-xem" href="bang-gia.html#goi-pilot" data-en="Pilot Classroom: price and what is included →">Pilot Classroom: giá và quyền lợi →</a>
         <a href="lien-he.html?y=pilot" style="text-align:center;padding:13px 18px;border-radius:18px;background:var(--clay-teal);color:#fff;font-family:var(--clay-head);font-size:17px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.3)" data-en="Register a pilot →">Đăng ký pilot →</a>
       </div>
       <div class="gp-plan" style="background:var(--clay-cream-deep);border:3px solid var(--clay-gold)">
         <div style="font-family:var(--clay-head);font-size:26px;font-weight:800;line-height:1.14">Instructor Pro</div>
-        <div style="margin-top:10px;font-family:var(--clay-head);font-size:30px;font-weight:800;line-height:1.14;color:var(--clay-teal)">12.000.000₫</div>
-        <div style="margin-top:4px;font-size:13px;font-weight:700;color:var(--clay-sub)" data-en="/instructor/year">/giảng viên/năm</div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin:18px 0 22px;flex:1">
-          <div class="gp-li"><span class="dot"></span><span data-en="Unlimited classes">Không giới hạn lớp học</span></div>
-          <div class="gp-li"><span class="dot"></span><span data-en="Full teaching toolkit + data export">Bộ công cụ giảng dạy đầy đủ + xuất dữ liệu</span></div>
-          <div class="gp-li"><span class="dot"></span><span data-en="Scenarios tailored to your course">Kịch bản tùy biến theo học phần</span></div>
-          <div class="gp-li"><span class="dot"></span><span data-en="Lesson-plan library & team certificates">Thư viện giáo án &amp; chứng nhận đội</span></div>
-        </div>
+        <p style="margin:10px 0 0;flex:1;font-size:15px;line-height:1.55;color:var(--clay-ink-2)" data-en="For one instructor teaching several classes a year, with scenarios tailored to the course and the lesson-plan library.">Cho một giảng viên dạy nhiều lớp trong năm, với kịch bản tùy biến theo học phần và thư viện giáo án.</p>
+        <a class="gp-xem" href="bang-gia.html#goi-instructor-pro" data-en="Instructor Pro: price and what is included →">Instructor Pro: giá và quyền lợi →</a>
         <a href="lien-he.html?y=instructor-pro" style="text-align:center;padding:13px 18px;border-radius:18px;background:var(--clay-gold);color:var(--clay-ink);font-family:var(--clay-head);font-size:17px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.3)" data-en="Contact us →">Liên hệ →</a>
       </div>
       <div class="gp-plan" style="background:var(--clay-card);border:3px solid transparent">
         <div style="font-family:var(--clay-head);font-size:26px;font-weight:800;line-height:1.14">Institution Pass</div>
-        <div style="margin-top:10px;font-family:var(--clay-head);font-size:30px;font-weight:800;line-height:1.14;color:var(--clay-teal)" data-en="By agreement">Theo thỏa thuận</div>
-        <div style="margin-top:4px;font-size:13px;font-weight:700;color:var(--clay-sub)" data-en="/faculty/university">/khoa/trường</div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin:18px 0 22px;flex:1">
-          <div class="gp-li"><span class="dot"></span><span data-en="Every instructor in the unit">Tất cả giảng viên trong đơn vị</span></div>
-          <div class="gp-li"><span class="dot"></span><span data-en="Your institution's own branding">Thương hiệu riêng của đơn vị</span></div>
-          <div class="gp-li"><span class="dot"></span><span data-en="Instructor training & deployment support">Đào tạo giảng viên &amp; đồng hành triển khai</span></div>
-          <div class="gp-li"><span class="dot"></span><span data-en="Research Edition: support for research design, export tools for the institution&#39;s own class data, and a research-ethics workflow (consent forms, anonymisation before analysis). BizOn does not sell or transfer learner data to third parties.">Gói Nghiên cứu (Research Edition): hỗ trợ thiết kế nghiên cứu, công cụ xuất dữ liệu của chính lớp học/đơn vị, quy trình đạo đức nghiên cứu (phiếu đồng thuận, ẩn danh hóa trước khi phân tích). BizOn không bán hoặc chuyển giao dữ liệu người học cho bên thứ ba.</span></div>
-        </div>
+        <p style="margin:10px 0 0;flex:1;font-size:15px;line-height:1.55;color:var(--clay-ink-2)" data-en="For a whole faculty or university: every instructor in the unit, instructor training and the Research Edition.">Cho cả khoa hoặc trường: mọi giảng viên trong đơn vị, đào tạo giảng viên và gói Nghiên cứu.</p>
+        <a class="gp-xem" href="bang-gia.html#goi-institution" data-en="Institution Pass: price and what is included →">Institution Pass: giá và quyền lợi →</a>
         <a href="lien-he.html?y=institution" style="text-align:center;padding:13px 18px;border-radius:18px;background:var(--clay-card);color:var(--clay-ink);font-family:var(--clay-head);font-size:17px;font-weight:800;box-shadow:var(--clay-night-shadow,inset 0 -5px 0 rgba(110,70,30,.14),inset 0 3px 0 #fff)" data-en="Book a demo →">Đặt lịch demo →</a>
       </div>
     </div>
