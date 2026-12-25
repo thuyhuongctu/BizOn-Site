@@ -99,3 +99,13 @@ html[data-bo-cuc="co-dien"] .dps-chon{background:none;padding:6px 16px}
 .hp-game.lv2 .hp-game-meta li.wb-vong::before{background:conic-gradient(var(--clay-orange,#E8762D) var(--wb-p),rgba(127,127,127,.35) 0)}
 .hp-game.lv3 .hp-game-meta li.wb-vong::before{background:conic-gradient(#B04F17 var(--wb-p),rgba(127,127,127,.35) 0)}
 @media (prefers-reduced-motion:reduce){.hp-game-meta li.wb-vong::before{transition:none}}
+/* 25/12/2026: vòng đo làm nhãn rộng thêm 23 px, nên ở thẻ hẹp (máy tính 4 thẻ một hàng, điện thoại 320 px) hai nhãn rớt thành
+   hai dòng. Thẻ hẹp thì nhãn và vòng gọn lại; nhãn tiếng Anh dài hơn, ở thẻ hẹp nhất thì bỏ vòng. Kiểm ở test/the-game-dong-bo.test.js */
+.hp-game-body{container:the-game/inline-size}
+@container the-game (max-width:290px){
+  .hp-game .hp-game-meta{gap:5px}
+  .hp-game .hp-game-meta li,.hp-game .hp-game-body .hp-gia{padding-left:8px;padding-right:8px}
+  .hp-game-meta li.wb-vong{gap:5px}
+  .hp-game-meta li.wb-vong::before{width:13px;height:13px}
+}
+@container the-game (max-width:260px){html[lang="en"] .hp-game-meta li.wb-vong::before{display:none}}

@@ -12,6 +12,7 @@ They pair deterministic engines with AI-enhanced reflection and open-science pra
 
 [![Website](https://img.shields.io/badge/website-bizonland.com-006687?style=for-the-badge)](https://bizonland.com/)
 [![Google Play](https://img.shields.io/badge/Google%20Play-Android-E8762D?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon)
+[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Windows-006687?style=for-the-badge)](https://apps.microsoft.com/detail/9MVDTHNNN8ZK)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21592241-033337?style=for-the-badge)](https://doi.org/10.5281/zenodo.21592241)
 
 ![version](https://img.shields.io/badge/version-1.4-1E7E8C)
@@ -127,6 +128,7 @@ python3 -m http.server 8000   # open http://localhost:8000
 | **Web** | [`deploy-pages.yml`](.github/workflows/deploy-pages.yml) deploys to GitHub Pages ([bizonland.com](https://bizonland.com/)) on every push to `main`. |
 | **PWA** | Open the site on a phone and tap *Add to Home Screen*. It runs full-screen and works offline through the service worker ([`sw.js`](sw.js)). |
 | **Android** | [Google Play](https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon): a Trusted Web Activity that opens this web app, so it always runs the latest version. |
+| **Windows** | [Microsoft Store](https://apps.microsoft.com/detail/9MVDTHNNN8ZK): a free download for Windows 10 version 19041 or later that opens this web app. |
 
 Game progress is saved in each device's `localStorage`. Every page supports light and dark mode and a Vietnamese/English interface.
 

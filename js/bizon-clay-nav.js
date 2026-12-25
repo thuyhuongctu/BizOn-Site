@@ -114,6 +114,9 @@
   var DL_OPTIONS = [
     { href:'https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon', ext:true,
       vi:'🤖 Android – Google Play', en:'🤖 Android – Google Play' },
+    /* 25/12/2026: BizOn đã phát hành trên Microsoft Store (docs/microsoft-store.md) */
+    { href:'https://apps.microsoft.com/detail/9MVDTHNNN8ZK', ext:true,
+      vi:'💻 Windows – Microsoft Store', en:'💻 Windows – Microsoft Store' },
     { href:'huong-dan-cai-dat.html#iphone', ext:false,
       vi:'🍎 iPhone / iPad – Xem hướng dẫn cài', en:'🍎 iPhone / iPad – See install guide' }
   ];
