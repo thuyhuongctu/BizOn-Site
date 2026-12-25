@@ -395,6 +395,8 @@
   .hp-tin-list .tt-s{display:none}
   @media (max-width:640px){ #hp-su-viet img{display:none} .hp-pt{gap:18px} .hp-tin-list{gap:8px} .hp-tin-list .tt-item article{padding:10px 16px}
     .hp-people-links{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;font-size:14px;margin-top:10px} }
+  /* 25/12/2026: hai thẻ có thêm đơn vị công tác (Trường Kinh tế, Đại học Cần Thơ); điện thoại thu lề và cỡ chữ phụ để trang không dài quá mức đã duyệt */
+  @media (max-width:480px){ .hp-people{gap:10px} .hp-people li{padding:12px 16px;gap:2px} .hp-people b{font-size:20px} .hp-people span{font-size:13.5px;line-height:1.45} }
   .hp-people-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
 
   /* Gọn thêm (đặc tả 017, PR 3): mô tả game 3 dòng; điện thoại: ảnh thẻ game thấp hơn, trailer 2 cột */
@@ -768,8 +770,8 @@
     <h2 class="hp-h2" style="max-width:30em" data-en="Research-led, locally grounded, globally oriented.">Dẫn dắt bởi nghiên cứu, bắt nguồn từ Việt Nam, hướng đến toàn cầu.</h2>
     <!-- Nghiên cứu & đội ngũ, bản ngắn (đặc tả 017, PR 3): tiểu sử đầy đủ ở doi-ngu.html, tầm nhìn ở dinh-huong.html, nhạc ở am-nhac.html -->
     <ul class="hp-people">
-      <li><b data-en="Do Thuy Huong">Đỗ Thùy Hương</b><span data-en="Founder &amp; project lead · PhD candidate in Business Administration, Can Tho University">Sáng lập &amp; Chủ nhiệm dự án · Nghiên cứu sinh Quản trị Kinh doanh, Đại học Cần Thơ</span></li>
-      <li><b data-en="Assoc. Prof. Dr. Phan Anh Tu">PGS.TS. Phan Anh Tú</b><span data-en="Co-founder &amp; academic advisor">Đồng sáng lập &amp; Cố vấn học thuật</span></li>
+      <li><b data-en="Do Thuy Huong">Đỗ Thùy Hương</b><span data-en="Founder &amp; project lead · PhD candidate in Business Administration, School of Economics, Can Tho University">Sáng lập &amp; Chủ nhiệm dự án · Nghiên cứu sinh Quản trị Kinh doanh, Trường Kinh tế, Đại học Cần Thơ</span></li>
+      <li><b data-en="Assoc. Prof. Dr. Phan Anh Tu">PGS.TS. Phan Anh Tú</b><span data-en="Co-founder &amp; academic advisor">Đồng sáng lập &amp; Cố vấn học thuật</span><span data-en="Vice Rector, School of Economics, Can Tho University">Phó Hiệu trưởng Trường Kinh tế, Đại học Cần Thơ</span></li>
     </ul>
     <p class="hp-people-links"><a href="doi-ngu.html" data-en="Team &amp; mission →">Đội ngũ &amp; sứ mệnh →</a><a href="dinh-huong.html" data-en="Vision · regional impact 2030 →">Tầm nhìn · tác động vùng 2030 →</a><a href="bang-chung.html" data-en="Classroom evidence →">Bằng chứng lớp học →</a><a href="am-nhac.html" data-en="Music library →">Kho Âm nhạc →</a></p>
     </div>
