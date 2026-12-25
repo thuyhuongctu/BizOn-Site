@@ -364,6 +364,10 @@ html.cn-on body.clay::before{content:none}
 @keyframes bzTuNhe{0%,100%{rotate:-.6deg;scale:1 1}50%{rotate:.6deg;scale:1 1.006}}
 .clay-hero .art img.tu-dung-nhe,img.tu-dung-nhe{transform-origin:50% 100%;animation:bzTuNhe 6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.clay-hero .art img.tu-dung-nhe,img.tu-dung-nhe{animation:none}}
+/* 25/12/2026 (chị gửi ảnh chụp điện thoại: Lumina ở trang Universe răng cưa): tờ tranh động cao 384 px bị phóng 3 lần trong thẻ lớn.
+   Thẻ ấy dùng ảnh gốc nét (cao 805 px), đung đưa nhẹ như thầy Tu Phan ở thẻ bên cạnh; lệch nhịp 2 giây để hai người không lắc cùng lúc. */
+img.nv-dung-nhe{transform-origin:50% 100%;animation:bzTuNhe 6s ease-in-out -2s infinite}
+@media (prefers-reduced-motion:reduce){img.nv-dung-nhe{animation:none}}
 
 /* Tạm ẩn CHỮ trong lúc bizon-clay-i18n.js đổi chữ gốc VI sang EN (class do
    js/bizon-boot.js gắn, tự gỡ sau khi dịch hoặc sau 1,5 giây) – tránh nháy VI→EN.

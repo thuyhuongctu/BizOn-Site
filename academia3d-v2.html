@@ -351,8 +351,16 @@
   .hp-more-ver summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
   .hp-more-ver summary:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px;border-radius:8px}
   .hp-more-ver .hp-alt{margin-top:4px}
-  .hp-tools-link{margin:22px 0 0;font-size:15px;font-weight:800}
-  .hp-tools-link a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
+  /* 25/12/2026 (chị: «các dòng gạch chân này hơi xấu»): ba lối tắt thành ba thẻ nhỏ – tên in đậm, một dòng mô tả, viên mũi tên bên phải;
+     bỏ gạch chân và dấu «·» rơi riêng một dòng trên điện thoại. Thẻ a mang lớp hp-tl để luật gạch chân liên kết trong đoạn văn (css/bizon-clay.css, a:not([class])) không áp vào. Máy tính xếp ba cột, điện thoại xếp dọc. */
+  .hp-tools-link{margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .hp-tools-link a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:9px 12px 9px 16px;border-radius:18px;background:var(--clay-card);box-shadow:var(--clay-shadow-sm);color:var(--clay-ink);text-decoration:none;text-align:left}
+  .hp-tl-c{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .hp-tools-link b{font-family:var(--clay-head);font-size:16px;font-weight:800;line-height:1.25;color:var(--clay-teal)}
+  .hp-tl-c span{font-size:13.5px;font-weight:400;line-height:1.35;color:var(--clay-sub)}
+  .hp-tools-link .clay-go{margin-left:0;font-size:17px}
+  .hp-tools-link a:hover b,.hp-tools-link a:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:820px){ .hp-tools-link{grid-template-columns:1fr;gap:6px} .hp-tools-link a{padding:7px 12px 7px 14px} .hp-tl-c span{font-size:13px} }
 
   /* Dải số có nguồn và khối «Nghiên cứu & đội ngũ» bản ngắn (đặc tả 017, PR 3) */
   .hp-stats{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
@@ -616,7 +624,7 @@
       <span class="hp-gia" data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</span>
       <span class="hp-journey-cta"><span data-en="Start the journey">Bắt đầu hành trình</span><span aria-hidden="true">→</span></span>
     </a>
-    <p class="hp-tools-link"><a href="games.html#sa-ban"><span data-en="3D dioramas &amp; logistics: Cái Mép port, cold chain, 3D rooms">Sa bàn 3D &amp; logistics: cảng Cái Mép, chuỗi lạnh, phòng 3D</span> →</a> <span aria-hidden="true">·</span> <a href="thu-vien-tinh-huong.html"><span data-en="Case library: Mekong Delta cases and case sets, with instructor notes">Thư viện tình huống: case ĐBSCL và bộ tình huống, có ghi chú giảng viên</span> →</a> <span aria-hidden="true">·</span> <a href="games.html#cong-cu"><span data-en="Support tools: IE Lab, AIBIS, practice Labs">Công cụ bổ trợ: IE Lab, AIBIS, Lab thực hành</span> →</a></p>
+    <p class="hp-tools-link"><a class="hp-tl" href="games.html#sa-ban"><span class="hp-tl-c"><b data-en="3D dioramas &amp; logistics">Sa bàn 3D &amp; logistics</b><span data-en="Cái Mép port, cold chain, 3D rooms">Cảng Cái Mép, chuỗi lạnh, phòng 3D</span></span> →</a><a class="hp-tl" href="thu-vien-tinh-huong.html"><span class="hp-tl-c"><b data-en="Case library">Thư viện tình huống</b><span data-en="Mekong Delta cases, with instructor notes">Tình huống ĐBSCL, có ghi chú giảng viên</span></span> →</a><a class="hp-tl" href="games.html#cong-cu"><span class="hp-tl-c"><b data-en="Support tools">Công cụ bổ trợ</b><span data-en="IE Lab, AIBIS, practice Labs">IE Lab, AIBIS, Lab thực hành</span></span> →</a></p>
   </section>
   <!-- Đặc tả 026 (19/12/2026): «Dòng phù sa đất nặn» – mục cuộn kể chuyện bằng hạt đất sét, ý từ Atlas of Global
        Development 2026 (World Bank). Con số đọc từ js/dong-phu-sa-so.js; hình vẽ ở js/dong-phu-sa.js; test/dong-phu-sa.test.js. -->
