@@ -184,11 +184,11 @@ window.BZ_FAQ = [
     "id": "giay-phep-4",
     "vi": {
      "q": "Trường muốn dùng thử thì làm thế nào?",
-     "a": "Cơ sở muốn dùng thử xin tác giả cấp mã dùng thử có hạn một học kỳ. Liên hệ cấp phép: bricoleur@bizonland.com."
+     "a": "Cơ sở muốn dùng thử xin tác giả cấp mã dùng thử: miễn phí, cho một lớp trong một học kỳ, mỗi cơ sở được cấp một lần. Mã dùng thử không kèm hỗ trợ trực tuyến trong buổi chơi và báo cáo tổng kết; hai phần này thuộc gói Pilot Classroom. Mã không tự gia hạn; hết học kỳ, dùng tiếp thì cần giấy phép. Liên hệ cấp phép: bricoleur@bizonland.com."
     },
     "en": {
      "q": "How can an institution try BizOn?",
-     "a": "Institutions trying BizOn can request a one-semester trial code from the authors. Licensing contact: bricoleur@bizonland.com."
+     "a": "Institutions trying BizOn can request a trial code from the authors: free of charge, for one class for one semester, issued once per institution. A trial code does not include live online support during the session or the end-of-pilot report; both come with Pilot Classroom. It does not renew; after the semester, continued use needs a licence. Licensing contact: bricoleur@bizonland.com."
     },
     "nguon": "chinh-sach.html#shtt"
    },
