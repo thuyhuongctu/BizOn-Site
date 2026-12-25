@@ -29,18 +29,22 @@
   .rk-bar { position:fixed; left:0; right:0; top:0; display:flex; align-items:center; gap:10px; padding:calc(10px + env(safe-area-inset-top)) 14px 10px; z-index:3; pointer-events:none; }
   .rk-bar > * { pointer-events:auto; }
   .rk-back { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; font-weight:800; font-size:13px; text-decoration:none; color:#033337; min-height:40px; box-sizing:border-box; white-space:nowrap; }
-  .rk-title { padding:8px 16px; min-width:0; }
-  .rk-title b { display:block; font-size:14px; font-weight:800; white-space:nowrap; }
+  /* 25/12/2026: ở 390 px tiêu đề dài tràn ra ngoài ô và chui xuống dưới nút phòng, nút phòng gãy hai dòng. Nay ô tiêu đề cắt gọn trong ô
+     (màn hẹp dùng tên ngắn .rk-t-ngan), nút phòng luôn một dòng, mã phòng quá dài thì thu bằng dấu ba chấm. */
+  .rk-title { padding:8px 16px; min-width:0; overflow:hidden; }
+  .rk-title b { display:block; font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rk-t-ngan { display:none; }
   .rk-title small { display:block; font-size:11px; font-weight:700; opacity:.65; white-space:nowrap; }
-  #rk-room { margin-left:auto; border:0; cursor:pointer; padding:9px 14px; font:800 13px Manrope,sans-serif; color:#033337; min-height:40px; display:flex; gap:8px; align-items:center; }
-  #rk-room i { font-style:normal; width:9px; height:9px; border-radius:50%; background:#bbb; }
+  #rk-room { margin-left:auto; border:0; cursor:pointer; padding:9px 14px; font:800 13px Manrope,sans-serif; color:#033337; min-height:40px; display:flex; gap:8px; align-items:center; flex:0 0 auto; max-width:46vw; box-sizing:border-box; white-space:nowrap; }
+  #rk-room-t { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  #rk-room i { font-style:normal; width:9px; height:9px; border-radius:50%; background:#bbb; flex:0 0 auto; }
   #rk-room.on i { background:#2bb673; box-shadow:0 0 0 3px rgba(43,182,115,.25); }
   #rk-list { position:fixed; right:14px; top:calc(64px + env(safe-area-inset-top)); width:min(280px, calc(100vw - 28px)); max-height:50vh; overflow:auto; z-index:3; padding:12px 14px; border-radius:18px; box-sizing:border-box; }
   #rk-list h3 { margin:0 0 8px; font-size:13px; }
   #rk-list ul { list-style:none; margin:0; padding:0; font-size:13px; font-weight:700; }
   #rk-list li { display:flex; align-items:center; gap:8px; padding:5px 0; border-top:1px solid rgba(0,60,80,.08); }
   #rk-list li span.c { width:12px; height:12px; border-radius:4px; flex:0 0 auto; }
-  #rk-list li em { margin-left:auto; font-style:normal; font-size:12px; opacity:.7; }
+  #rk-list li em { margin-left:auto; font-style:normal; font-size:12px; opacity:.7; white-space:nowrap; flex:0 0 auto; }   /* 25/12/2026: «✦ 0/7» không còn gãy hai dòng cạnh tên dài */
   .rk-dock { position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:10px; align-items:flex-end; z-index:3; }
   .rk-btn { border:0; cursor:pointer; font:800 14px Manrope,sans-serif; color:#033337; min-height:48px; padding:0 18px; border-radius:999px; background:rgba(255,255,255,.95); box-shadow:0 8px 22px -10px rgba(0,60,80,.5), inset 0 -3px 0 rgba(0,0,0,.06); }
   .rk-btn:focus-visible, .rk-firm:focus-visible, #rk-room:focus-visible { outline:3px solid #fda127; outline-offset:2px; }
@@ -48,8 +52,10 @@
   .rk-emo .rk-btn { width:52px; padding:0; font-size:22px; }
   #rk-port { background:#006687; color:#fff; font-size:15px; }
   #rk-hint { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); padding:9px 16px; font-size:12px; font-weight:700; z-index:2; white-space:nowrap; }
-  #rk-toast { position:fixed; left:50%; top:calc(70px + env(safe-area-inset-top)); transform:translateX(-50%); display:flex; flex-direction:column; gap:6px; align-items:center; z-index:4; pointer-events:none; }
-  #rk-toast div { padding:8px 16px; font-size:13px; font-weight:800; animation:rkT 4s ease forwards; }
+  /* 25/12/2026: trước đây khung thông báo neo left:50% nên chỉ rộng tối đa nửa màn hình – ở 390 px câu «… vừa đóng dấu …» gãy ba dòng.
+     Nay khung trải hết bề ngang (không chặn chạm), từng thông báo tự canh giữa và rộng tới 92% màn hình. */
+  #rk-toast { position:fixed; left:0; right:0; top:calc(70px + env(safe-area-inset-top)); display:flex; flex-direction:column; gap:6px; align-items:center; z-index:4; pointer-events:none; }
+  #rk-toast div { padding:8px 16px; font-size:13px; font-weight:800; animation:rkT 4s ease forwards; max-width:92vw; box-sizing:border-box; text-align:center; }
   @keyframes rkT { 0% { opacity:0; transform:translateY(-6px); } 8%, 80% { opacity:1; transform:none; } 100% { opacity:0; } }
   #rk-joy { position:fixed; left:18px; bottom:calc(18px + env(safe-area-inset-bottom)); width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.35); border:2px solid rgba(255,255,255,.7); z-index:3; touch-action:none; }
   #rk-joy b { position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px 0 0 -26px; border-radius:50%; background:rgba(255,255,255,.95); box-shadow:0 6px 16px -6px rgba(0,60,80,.5); }
@@ -67,9 +73,19 @@
   .rk-firm[aria-pressed="true"] { border-color:#006687; background:#e6f4f6; }
   .rk-go { margin-top:18px; width:100%; background:#006687; color:#fff; font-size:16px; min-height:52px; }
   .rk-note { font-size:12px !important; opacity:.7; }
-  .rk-mkt img { width:100%; height:auto; border-radius:16px; display:block; aspect-ratio:16/9; object-fit:cover; background:#e6f0f0; }
+  /* 25/12/2026: tranh thị trường là ảnh vuông 800×800 (cảnh vẽ trong khung tròn); trước đây ép vào khung 16:9 kiểu cover nên mất gần nửa
+     tranh (cắt đỉnh và đáy vòng tròn). Nay hiện trọn tranh, cao tối đa 38% màn hình. */
+  .rk-mkt img { width:auto; max-width:100%; height:auto; max-height:38vh; margin:0 auto; border-radius:16px; display:block; aspect-ratio:1/1; object-fit:contain; }
   .rk-mkt .dau { display:inline-block; margin-top:10px; padding:6px 12px; border-radius:999px; background:#fde7c2; font-weight:800; font-size:13px; }
-  @media (max-width:520px) { .rk-title small, .rk-back span { display:none; } .rk-firm img { height:64px; } #rk-hint { display:none; } }
+  .rk-mkt [hidden] { display:none; }   /* 25/12/2026: hai luật display ở trên đè mất thuộc tính hidden – ghé đảo nhà vẫn hiện ảnh cảng Tân Cảng và một nhãn dấu rỗng */
+  @media (max-width:520px) { .rk-title small, .rk-back span, .rk-t-dai { display:none; } .rk-t-ngan { display:inline; } .rk-title { padding:8px 12px; } .rk-bar { gap:8px; } .rk-firm img { height:64px; } #rk-hint { display:none; } }
+  /* 25/12/2026: điện thoại xoay ngang (màn thấp) – tranh nép sang trái, chữ và nút bên phải, hộp cập cảng nằm gọn không phải cuộn. */
+  @media (max-height:480px) and (orientation:landscape) {
+    .rk-mkt { padding:16px 18px; }
+    .rk-mkt img { float:left; width:132px; max-height:none; margin:0 16px 0 0; }
+    .rk-mkt h2 { margin-top:0 !important; }
+    .rk-mkt .rk-go { clear:both; margin-top:12px; min-height:48px; }
+  }
   @media (hover:hover) and (pointer:fine) { #rk-joy { display:none; } }
   @media (prefers-reduced-motion: reduce) { #rk-toast div { animation:none; } }
 </style>
@@ -79,7 +95,7 @@
 
 <div class="rk-bar">
   <a class="rk-back rk-pill" href="ho-chieu-thuong-hieu.html">← <span data-en="Brand Passport">Hộ Chiếu Thương Hiệu</span></a>
-  <div class="rk-title rk-pill"><b data-en="⛵ Set Sail Together 3D">⛵ Ra Khơi Cùng Lớp 3D</b><small data-en="One room, the whole class">Một phòng, cả lớp cùng đi</small></div>
+  <div class="rk-title rk-pill"><b><span class="rk-t-dai" data-en="⛵ Set Sail Together 3D">⛵ Ra Khơi Cùng Lớp 3D</span><span class="rk-t-ngan" data-en="⛵ Set Sail 3D">⛵ Ra Khơi 3D</span></b><small data-en="One room, the whole class">Một phòng, cả lớp cùng đi</small></div>
   <button id="rk-room" class="rk-pill" type="button" aria-expanded="false" aria-controls="rk-list"><i></i><span id="rk-room-t">…</span></button>
 </div>
 <div id="rk-list" class="rk-pill" hidden><h3 id="rk-list-h">Phòng</h3><ul id="rk-list-ul"></ul></div>
@@ -112,7 +128,7 @@
 
 <div id="rk-mkt" class="rk-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rk-mkt-h">
   <div class="rk-card rk-mkt">
-    <img id="rk-mkt-img" src="assets/illustrations/game/mkt-tan-cang.webp" alt="" width="640" height="360">
+    <img id="rk-mkt-img" src="assets/illustrations/game/mkt-tan-cang.webp" alt="" width="800" height="800">
     <h2 id="rk-mkt-h" style="margin-top:14px">Thị trường</h2>
     <p id="rk-mkt-p"></p>
     <span class="dau" id="rk-mkt-dau"></span>

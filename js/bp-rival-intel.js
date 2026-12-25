@@ -33,6 +33,8 @@
     function () { return T('Khoảng cách đang nới rộng – đã đến lúc tăng tốc hoặc đổi hướng.', 'The gap is widening – time to speed up or change direction.'); },
   ];
 
+  // 25/12/2026: các lớp w-4, h-4, my-4, opacity-45 và hai lớp cỡ chữ tuỳ ý 12,5px, 9,5px không có trong css/tw.css (trang không có bước build):
+  // ảnh đối thủ cạnh chữ «Đối thủ» từng hiện nguyên cỡ 64×96px, chữ rơi về 16px. Nay đặt cỡ bằng style trực tiếp hoặc lớp đã có.
   function barsHtml(mine, theirs) {
     var max = Math.max(mine, theirs, 1);
     return '<div class="flex items-center gap-2 text-[11px] font-bold mt-2">' +
@@ -40,7 +42,7 @@
       '<div class="flex-1 h-2.5 rounded-full bg-deep-teal/10 overflow-hidden"><div class="h-full bg-primary" style="width:' + Math.max(4, mine / max * 100) + '%"></div></div>' +
       '<span class="w-16 text-right shrink-0">' + f1(mine) + TY() + '</span></div>' +
       '<div class="flex items-center gap-2 text-[11px] font-bold mt-1">' +
-      '<span class="w-16 shrink-0"><img src="' + RIVAL.img + '" class="w-4 h-4 rounded-full inline-block object-cover align-middle">' + ' ' + T('Đối thủ', 'Rival') + '</span>' +
+      '<span class="w-16 shrink-0"><img src="' + RIVAL.img + '" alt="" class="rounded-full inline-block object-cover align-middle" style="width:16px;height:16px;object-position:50% 0">' + ' ' + T('Đối thủ', 'Rival') + '</span>' +
       '<div class="flex-1 h-2.5 rounded-full bg-deep-teal/10 overflow-hidden"><div class="h-full" style="width:' + Math.max(4, theirs / max * 100) + '%;background:' + RIVAL.accent + '"></div></div>' +
       '<span class="w-16 text-right shrink-0">' + f1(theirs) + TY() + '</span></div>';
   }
@@ -54,9 +56,9 @@
       '<div class="flex-1 min-w-0">' +
       '<p class="text-[10px] font-extrabold uppercase tracking-wide opacity-50">🆚 ' + T('Cuộc đua với ', 'The race with ') + RIVAL.name + '</p>' +
       '<p class="text-[13px] font-extrabold">' + statusLine + '</p></div>' +
-      '<p class="text-[10px] font-bold opacity-45 shrink-0">' + T('Hồ sơ ›', 'Intel ›') + '</p></button>' +
+      '<p class="text-[11px] font-bold opacity-50 shrink-0">' + T('Hồ sơ ›', 'Intel ›') + '</p></button>' +
       barsHtml(mine, theirs) +
-      '<p class="text-[9.5px] opacity-40 mt-1.5">' + T('Ước tính minh họa – không tính vào điểm số. Chạm ảnh để xem hồ sơ tình báo.', "Illustrative estimate – not part of your score. Tap the photo for intel.") + '</p>';
+      '<p class="text-[11px] opacity-40 mt-1.5">' + T('Ước tính minh họa – không tính vào điểm số. Chạm ảnh để xem hồ sơ tình báo.', "Illustrative estimate – not part of your score. Tap the photo for intel.") + '</p>';
   }
 
   function closeOverlay(id) { var ov = $(id); if (ov) ov.remove(); }
@@ -78,9 +80,9 @@
         '<p class="text-[11px] font-extrabold uppercase tracking-wide opacity-50 mb-1">💬 ' + T('Động cơ', 'Motto') + '</p>' +
         '<p class="text-[13px] italic mb-3">«' + RIVAL.motto() + '»</p>' +
         '<p class="text-[11px] font-extrabold uppercase tracking-wide opacity-50 mb-1">⚠️ ' + T('Điểm yếu', 'Weakness') + '</p>' +
-        '<p class="text-[12.5px] mb-3">' + RIVAL.weakness() + '</p>' +
+        '<p class="mb-3" style="font-size:12.5px">' + RIVAL.weakness() + '</p>' +
         '<p class="text-[11px] font-extrabold uppercase tracking-wide opacity-50 mb-1">🧭 ' + T('Cách đối phó', 'Counter-strategy') + '</p>' +
-        '<p class="text-[12.5px] mb-4">' + RIVAL.counter() + '</p>' +
+        '<p class="mb-4" style="font-size:12.5px">' + RIVAL.counter() + '</p>' +
         (mine != null ? barsHtml(mine, theirs) : '') +
         '<button type="button" onclick="BPRivalIntel.closeDetail()" class="clay-btn w-full bg-primary text-white font-display font-extrabold py-3 mt-4">' + T('Đóng', 'Close') + '</button>' +
         '</div>';
@@ -104,7 +106,7 @@
       ov.style.cssText = 'position:fixed;inset:0;z-index:96;background:rgba(2,25,28,.82);display:flex;align-items:center;justify-content:center;padding:16px';
       ov.innerHTML = '<div class="clay-card p-6" style="max-width:380px;width:100%;text-align:center">' +
         '<p class="text-[11px] font-extrabold uppercase tracking-wide opacity-50 mb-2">🏁 ' + T('Sau quý ' + q, 'After quarter ' + q) + '</p>' +
-        '<div class="flex items-end justify-center gap-6 my-4">' +
+        '<div class="flex items-end justify-center gap-6" style="margin:1rem 0">' +
         '<div><div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-3xl" style="background:rgba(0,102,135,.12)">🏢</div>' +
         '<p class="text-[11px] font-extrabold mt-1">' + T('Bạn', 'You') + '</p><p class="text-xs font-bold">' + f1(mine) + TY() + '</p></div>' +
         '<p class="text-2xl" style="margin-bottom:28px">' + (ahead ? '🏆' : '⚔️') + '</p>' +
@@ -113,7 +115,7 @@
         '<div class="h-2.5 rounded-full bg-deep-teal/10 overflow-hidden flex mb-3">' +
         '<div style="width:' + Math.max(4, mine / max * 100) + '%;background:#006687"></div>' +
         '<div style="width:' + Math.max(4, theirs / max * 100) + '%;background:' + RIVAL.accent + '"></div></div>' +
-        '<p class="text-[12.5px] font-bold mb-4">' + taunt + '</p>' +
+        '<p class="font-bold mb-4" style="font-size:12.5px">' + taunt + '</p>' +
         '<button type="button" onclick="BPRivalIntel.closeArena()" class="clay-btn w-full bg-primary text-white font-display font-extrabold py-3">' + T('Tiếp tục →', 'Continue →') + '</button>' +
         '</div>';
       ov.addEventListener('click', function (e) { if (e.target === ov) closeOverlay('bp-rival-arena'); });

@@ -52,7 +52,7 @@
   .btn.primary{background:#2f8a8c;border-color:#23706f;color:#fff;box-shadow:0 4px 0 #1b5a5a}
   .kpis{display:flex;gap:6px;flex-wrap:wrap}
   .kpi{background:#fbf6ee;border:3px solid #e6d6bf;border-radius:16px;padding:4px 10px;box-shadow:0 4px 0 #d9c5a8;text-align:center;min-width:62px}
-  .kpi small{display:block;font:800 10px/1.2 "Baloo 2",sans-serif;letter-spacing:.06em;color:#6b6f7a}
+  .kpi small{display:block;font:800 11px/1.2 "Baloo 2",sans-serif;letter-spacing:.04em;color:#6b6f7a}
   .kpi b{font:800 18px/1.15 "Baloo 2",sans-serif;color:#2c3552;white-space:nowrap}
   .ev{display:inline-flex;gap:4px;align-items:center;font-weight:600}
   .ev.bad{color:#c0443a}.ev.warn{color:#b8741a}.ev.good{color:#3f8a44}
@@ -71,7 +71,7 @@
   #cta .btn{font-size:18px;padding:10px 22px;border-radius:20px}
   /* Ô «Việc tiếp theo»: 3 việc của một vòng (đọc biến cố → chốt quyết định → xem kết quả); việc đang làm tô cam, việc xong gạch bỏ. */
   #next{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;justify-content:center;background:rgba(251,246,238,.94);border:3px solid #e6d6bf;border-radius:16px;padding:4px 12px;box-shadow:0 4px 0 #d9c5a8;font:700 12px "Be Vietnam Pro",sans-serif;color:#6b6f7a;max-width:calc(100vw - 28px)}
-  #next b{font:800 10px "Baloo 2",sans-serif;letter-spacing:.08em;color:#1f6f8a}
+  #next b{font:800 11px "Baloo 2",sans-serif;letter-spacing:.06em;color:#1f6f8a}
   #next .st{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:default} #next .st.done{color:#3f8a44;text-decoration:line-through} #next .st.now{color:#c8641c} #next .st.link{cursor:pointer;text-decoration:underline dotted}
   body.night #next{background:rgba(35,44,77,.94);border-color:#35406a;color:#b9bfd6} body.night #next b{color:#8fd0ee}
   #cta small{font-size:12px;background:rgba(251,246,238,.92);border-radius:10px;padding:2px 10px;color:#4a4f5c}
@@ -148,7 +148,7 @@
   #arena .ah b{display:block;font:800 30px/1.2 "Baloo 2",sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.25)}
   #arena .ah span{display:block;font-size:14px;color:#d4ecef;text-shadow:0 1px 3px rgba(0,0,0,.6)}
   #arena .ah em{display:block;font:800 13px "Baloo 2",sans-serif;font-style:normal;color:#ffc56a;margin-top:2px}
-  #arena .ah .asov{display:block;margin-top:3px;font-size:10.5px;color:rgba(255,255,255,.72);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+  #arena .ah .asov{display:block;margin-top:3px;font-size:11px;color:rgba(255,255,255,.72);text-shadow:0 1px 2px rgba(0,0,0,.45)}
   #arena .lab{position:absolute;transform:translateX(-50%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;width:max-content;max-width:var(--lw,190px);transition:opacity .25s}
   #arena .lab b{font:800 13px/1.25 "Baloo 2",sans-serif;color:#fff;background:var(--c);border-radius:10px;padding:2px 9px;max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;box-shadow:0 3px 0 rgba(0,0,0,.25)}
   #arena .lab i{font:800 26px/1 "Baloo 2",sans-serif;font-style:normal;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4)}
@@ -157,6 +157,14 @@
   #arena .af.on{opacity:1}
   #arena .verdict{font:800 18px/1.3 "Baloo 2",sans-serif;color:#fff;background:rgba(8,38,46,.85);border:3px solid #2f8a95;border-radius:16px;padding:8px 16px;text-align:center;text-wrap:balance}
   #arena .btn{font-size:17px;padding:10px 22px}
+  /* 25/12/2026 – điện thoại xoay ngang (màn thấp): tiêu đề đấu trường gom về một hàng, khung kết luận và nút nằm cạnh nhau, để cảnh 3D ở giữa còn chỗ (trước đây máy quay phải lùi tít ra xa, bốn bục co lại còn vài chục px) */
+  @media (max-height:480px){
+    #arena .ah{top:6px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 10px}
+    #arena .ah b{font-size:18px} #arena .ah span{font-size:12px} #arena .ah em{font-size:12px;margin-top:0} #arena .ah .asov{flex-basis:100%;margin-top:0}
+    #arena .af{flex-direction:row;justify-content:center;gap:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));width:min(780px,96vw)}
+    #arena .verdict{font-size:14px;padding:4px 12px;border-width:2px;border-radius:14px} #arena .btn{flex:none;font-size:14px;padding:6px 14px;min-height:40px}
+    #arena .lab i{font-size:18px} #arena .lab b{font-size:11px}
+  }
   #evc{position:fixed;z-index:25;left:14px;top:96px;bottom:84px;width:min(430px,calc(100vw - 28px));display:none;flex-direction:column;gap:10px;overflow-y:auto;background:#f6efe2;border:4px solid #e6d6bf;border-radius:26px;box-shadow:0 6px 0 #d9c5a8,0 20px 50px rgba(20,28,56,.25);padding:16px;box-sizing:border-box}
   body.evt #evc{display:flex} body.evt #rail,body.evt #cta{display:none}
   #evc .tag{align-self:flex-start;font:800 12px "Baloo 2",sans-serif;letter-spacing:.06em;border-radius:999px;padding:3px 12px;background:#e3f1ef;color:#1f6f8a}
@@ -165,7 +173,7 @@
   #evc p.d{margin:0;font-size:14px;color:#4a4f5c;text-wrap:pretty}
   #evc .imps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   #evc .imp{background:#fffaf2;border:3px solid #eadcc5;border-radius:18px;padding:8px;text-align:center}
-  #evc .imp small{display:block;font:700 10px/1.3 "Baloo 2",sans-serif;letter-spacing:.05em;color:#6b6f7a;text-transform:uppercase}
+  #evc .imp small{display:block;font:700 11px/1.3 "Baloo 2",sans-serif;letter-spacing:.03em;color:#6b6f7a;text-transform:uppercase}
   #evc .imp b{font:800 19px/1.3 "Baloo 2",sans-serif}
   #evc .say{background:#fff;border:3px solid #cfe2e0;border-radius:18px 18px 18px 4px;padding:10px 12px;font-size:14px;font-style:italic;color:#2c3552;text-wrap:pretty}
   #evc .say small{display:block;font:800 11px "Baloo 2",sans-serif;font-style:normal;color:#2f8a8c;letter-spacing:.05em;margin-bottom:2px}
@@ -189,7 +197,7 @@
   #evc .big small{font-size:24px}
   #evc .ach{align-self:center;font:800 13px "Baloo 2",sans-serif;background:#2c3552;color:#ffd28a;border-radius:999px;padding:4px 14px}
   #evc .who{display:flex;gap:10px;align-items:center}
-  #evc .who img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #e6d6bf;background:#fff}
+  #evc .who img{width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #e6d6bf;background:#fff}
   #evc .who b{display:block;font:800 17px "Baloo 2",sans-serif;color:#2c3552}
   #evc .who span{font-size:12px;color:#6b6f7a}
   #evc .dots{display:flex;gap:6px;justify-content:center}
@@ -225,8 +233,19 @@
   #room .lab.dim b{color:#8a8f99}
   #room .lab.sel b{background:#2c3552;border-color:#1c2340;color:#fff}
   #room .lab.hot b{background:#2f8a8c;border-color:#23706f;color:#fff}
-  #rmCard{position:absolute;right:14px;bottom:14px;width:min(380px,calc(100vw - 28px));pointer-events:auto;background:#f6efe2;border:4px solid #e6d6bf;border-radius:24px;box-shadow:0 6px 0 #d9c5a8,0 20px 50px rgba(20,28,56,.25);padding:14px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
+  #rmCard{position:absolute;right:14px;bottom:14px;width:min(380px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;pointer-events:auto;background:#f6efe2;border:4px solid #e6d6bf;border-radius:24px;box-shadow:0 6px 0 #d9c5a8,0 20px 50px rgba(20,28,56,.25);padding:14px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
   #rmCard:empty{display:none}
+  /* 25/12/2026 – điện thoại xoay ngang (màn thấp): thẻ cao gần hết màn nên tiêu đề phòng và hai nút lùi sang trái thẻ, không chui xuống dưới thẻ.
+     Áp theo hướng màn chứ không theo bề ngang ≥ 761px: máy có cạnh dài ≤ 760px (667×375, 640×360) trước đây vẫn nhận thẻ nằm đáy cao 40vh, cảnh 3D chỉ còn một dải ~130px.
+     Thẻ rộng tối đa 46% bề ngang để cảnh còn chỗ; --rm-lab = nửa khoảng trống cạnh thẻ, hai nhãn lời thoại Đối đầu không rộng quá mức ấy (khỏi đè nhau).
+     Hai nút giữ cao ≥ 40px để dễ chạm (trước bị thu còn ~28–33px, xếp chồng cách nhau 4px). «#room #rmCard» để thắng luật thẻ nằm đáy của max-width:760px ở dưới. */
+  @media (max-height:520px) and (orientation:landscape){
+    #room{--rm-lab:calc((100vw - min(380px,46vw) - 44px)/2)}
+    #room .rh{top:8px;left:8px;right:calc(min(380px,46vw) + 24px);flex-wrap:nowrap;gap:6px}
+    #room .rt{padding:5px 10px;min-width:0} #room .rh .rt b{font-size:16px} #room .rt span{font-size:12px} #rmScene{display:none!important}
+    #room .rb{flex:none;flex-direction:column;flex-wrap:nowrap;gap:4px} #room .rb .btn{font-size:12px;padding:4px 9px;min-height:40px;justify-content:center}
+    #room #rmCard{left:auto;right:8px;bottom:8px;width:min(380px,46vw);border-radius:24px;border-width:4px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+  }
   #room .rh{z-index:2;position:absolute} #rmLabs{position:absolute;inset:0;z-index:1;pointer-events:none} #rmCard{z-index:3}  /* nhãn núm 3D không đè lên tiêu đề phòng và thẻ thông tin */
   /* Thông báo của game (iframe thường bị ẩn) chuyển lên khung 3D: toast, đồng hồ thi, cảnh báo chưa gửi được */
   #toast3d{position:fixed;z-index:120;left:50%;top:14px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(560px,calc(100vw - 24px))}
@@ -245,7 +264,7 @@
   #rmCard .tgt i{font-style:normal;font-size:52px;line-height:1}
   #rmCard .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
   #rmCard .stats div{background:#fffaf2;border:3px solid #eadcc5;border-radius:14px;padding:4px}
-  #rmCard .stats small{display:block;font:800 10px "Baloo 2",sans-serif;color:#6b6f7a;letter-spacing:.05em}
+  #rmCard .stats small{display:block;font:800 11px "Baloo 2",sans-serif;color:#6b6f7a;letter-spacing:.01em}
   #rmCard .stats b{font:800 20px "Baloo 2",sans-serif;color:#2c3552}
   @media (max-width:760px){#examPill3d{bottom:auto;top:62px} #evc>img:first-child{width:52px!important} #rmCard{left:0;right:0;bottom:0;width:auto;border-radius:24px 24px 0 0;border-width:4px 0 0;max-height:40vh;overflow:auto}#room .rt b{font-size:18px}}
   #zones{bottom:14px;left:14px;right:14px;flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;padding-bottom:6px;scrollbar-width:none}
@@ -261,8 +280,11 @@
   .rs{background:#2f8a95;border-radius:34px;padding:18px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15),0 20px 60px rgba(0,0,0,.35);width:min(1040px,100%);max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box}
   .rs-in{background:#f6efe2;border-radius:26px;box-shadow:inset 0 -6px 0 #e3d3b8,inset 0 3px 0 #fffaf1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;padding:16px;position:relative}
   @media (max-width:760px){.rs-in{grid-template-columns:1fr}}
-  .map{background:#4b9fcf;border-radius:22px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.25);overflow:hidden;min-height:300px;display:flex}
-  .map svg{width:100%;height:100%;display:block}
+  .map{background:#4b9fcf;border-radius:22px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.25);overflow:hidden;min-height:300px;display:flex;flex-direction:column}
+  .map svg{width:100%;height:auto;flex:1 1 auto;min-height:0;display:block}
+  /* 25/12/2026 – ghi chú chủ quyền và nguồn đường bờ là chữ HTML 11px dưới bản đồ (trước là chữ SVG 7,5 đơn vị: trên điện thoại còn ~5 px và bị cắt ở mép phải) */
+  /* 25/12/2026 – dải nền sẫm dưới dòng ghi chú: chữ #eaf6ff trên nền biển #4b9fcf chỉ đạt tương phản ~2,7:1, có dải nền thì ~6,6:1 */
+  .map-note{flex:none;margin:0;padding:5px 12px 10px;font:500 11px/1.4 "Be Vietnam Pro",sans-serif;color:#eaf6ff;background:rgba(8,38,46,.55);text-wrap:pretty}
   .pill{align-self:flex-start;font:800 13px "Baloo 2",sans-serif;letter-spacing:.04em;color:#1f6f8a;background:#e8f2f1;border:3px solid #cfe2e0;border-radius:14px;padding:3px 12px;text-transform:uppercase;line-height:1.4}
   .side{display:flex;flex-direction:column;gap:12px;min-width:0}
   .side h2{margin:0;font:800 28px/1.3 "Baloo 2",sans-serif;color:#d86a24;display:flex;gap:10px;align-items:center;text-wrap:balance}
@@ -276,7 +298,9 @@
   .bar{display:grid;grid-template-columns:20px minmax(0,1fr) 56px;align-items:center;gap:6px;margin:7px 0}
   .bar .trk{height:30px;border-radius:999px;background:#fbf6ee;border:3px solid var(--c);box-sizing:border-box;position:relative;overflow:hidden}
   .bar .fill{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:999px;transition:width 1s cubic-bezier(.3,1.3,.5,1);box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.3)}
-  .bar .nm{position:relative;font:700 14px/24px "Baloo 2",sans-serif;color:#fff;padding-left:12px;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+  /* 25/12/2026 – tên đội hai lớp: lớp chữ sẫm đọc được trên nền kem của thanh, lớp chữ trắng chỉ hiện trong đoạn đã tô màu (trước đây cả tên màu trắng, phần vượt ra ngoài đoạn tô gần như mất); tên quá dài thì «…» */
+  .bar .nm{position:relative;font:700 14px/24px "Baloo 2",sans-serif;color:#2c3552;padding:0 8px 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .nm.in{position:absolute;inset:0;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25);clip-path:inset(0 calc(100% - var(--w,0%)) 0 0);transition:clip-path 1s cubic-bezier(.3,1.3,.5,1)}
   .bar .v{font:800 15px "Baloo 2",sans-serif;text-align:right}
   .bar .st{font-size:16px;color:#e8a92c;text-align:center}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -296,6 +320,7 @@
   @media (max-width:760px){
     .btn{min-height:40px;min-width:40px} #rail .btn{justify-content:center} .x{width:40px;height:40px}
     body.room #rail,body.room #more{display:none!important}
+    #evc,#rmCard{padding-bottom:26px}   /* 25/12/2026 – dấu «© Bizonland» nằm góc phải dưới màn: chừa 26px để nó không đè lên dòng cuối của thẻ */
   }
 </style>
 <script src="js/capture-guard.js"></script>
@@ -613,6 +638,11 @@ function veMoHinh(a) {
   o.traverse(m => { if (m.isMesh) m.castShadow = true; }); o.position.copy(a.o.position); o.rotation.y = a.o.rotation.y; Object.assign(o.userData, { cid: id, label: a.o.userData.label, role: a.o.userData.role });
   world.remove(a.o); world.add(o); if (tipObj === a.o) tipObj = o; a.o = o; a.tranh = null;
 }
+// 25/12/2026 – móc kiểm thử: hộp của từng nhân vật trên màn hình (px): x giữa, hw nửa bề ngang, dau = mép trên, chan = mép dưới
+window.__bn3dChieu = () => { const b3 = new THREE.Box3(), v = new THREE.Vector3(), W = innerWidth, H = innerHeight; camera.updateMatrixWorld();
+  return actors.map(a => { b3.setFromObject(a.o); const p = a.o.position, r = 0.34; let l = 1e9, rr = -1e9, t = 1e9, b = -1e9;
+    for (const dx of [-r, r]) for (const dz of [-r, r]) for (const y of [0, b3.max.y]) { v.set(p.x + dx, y, p.z + dz).project(camera); const x = (v.x + 1) / 2 * W, yy = (1 - v.y) / 2 * H; l = Math.min(l, x); rr = Math.max(rr, x); t = Math.min(t, yy); b = Math.max(b, yy); }
+    return { id: a.o.userData.cid, x: (l + rr) / 2, hw: (rr - l) / 2, dau: t, chan: b }; }); };
 window.__bn3dNhanVat = () => actors.map(a => ({ id: a.o.userData.cid, tranh: a.tranh ? Object.assign({ sanSang: a.tranh.sanSang, hong: a.tranh.hong }, a.tranh.thongSo()) : null, x: a.o.position.x, z: a.o.position.z }));
 actor('ceo', -0.75, -0.55, Math.PI / 2, 'talk', { duo: 'c', turn: 0 });
 actor('lumina', 0.15, -0.55, -Math.PI / 2, 'talk', { duo: 'c', turn: 1 });
@@ -810,9 +840,8 @@ function renderResults() {
     <path d="${vnPath}" fill="url(#grain)" stroke="#4a8a35" stroke-width="2.2" stroke-linejoin="round" filter="url(#clay)"/>
     ${[[0, 0], [9, 5], [-6, 8], [14, -4], [4, 12]].map(([dx, dy]) => `<circle cx="${hoang[0] + dx}" cy="${hoang[1] + dy}" r="2.6" fill="#8cc46a" stroke="#4a8a35"/>`).join('')}
     ${[[0, 0], [10, 8], [-8, 14], [18, -6], [4, 22], [-14, -4], [22, 16], [-20, 36], [-57, 44], [-32, 30], [10, 38]].map(([dx, dy]) => `<circle cx="${truong[0] + dx}" cy="${truong[1] + dy}" r="2.3" fill="#8cc46a" stroke="#4a8a35"/>`).join('')}
-    <text x="${hoang[0] - 30}" y="${hoang[1] - 10}" font-size="10" font-family="Be Vietnam Pro, sans-serif" fill="#eaf6ff">${T('QĐ. Hoàng Sa', 'Hoàng Sa Is.')}</text>
-    <text x="${truong[0] - 34}" y="${truong[1] - 12}" font-size="10" font-family="Be Vietnam Pro, sans-serif" fill="#eaf6ff">${T('QĐ. Trường Sa', 'Trường Sa Is.')}</text>
-    <text x="4" y="468" font-size="7.5" font-family="Be Vietnam Pro, sans-serif" fill="#eaf6ff" opacity=".85">${T('QĐ. Hoàng Sa, Trường Sa thuộc chủ quyền Việt Nam · Đường bờ: Natural Earth (dữ liệu công cộng) · minh họa, không theo tỉ lệ', 'Hoàng Sa & Trường Sa archipelagos are part of Viet Nam · Coastline: Natural Earth (public domain) · illustrative, not to scale')}</text>
+    <text x="${hoang[0] - 30}" y="${hoang[1] - 12}" font-size="15" font-family="Be Vietnam Pro, sans-serif" fill="#eaf6ff">${T('QĐ. Hoàng Sa', 'Hoàng Sa Is.')}</text>
+    <text x="${truong[0] + 40}" y="${truong[1] - 14}" text-anchor="end" font-size="15" font-family="Be Vietnam Pro, sans-serif" fill="#eaf6ff">${T('QĐ. Trường Sa', 'Trường Sa Is.')}</text>
     <path d="${routeD(sea)}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>
     ${pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${owners[i] ? 6 : 5}" fill="${owners[i] ? TEAMS[owners[i]].color : '#fff'}" stroke="#fff" stroke-width="2.5"/>`).join('')}
     <circle class="ping" cx="${pts[empty ? 0 : Math.min(5, RR.length)][0]}" cy="${pts[empty ? 0 : Math.min(5, RR.length)][1]}" r="8" fill="none" stroke="#3ff0e0" stroke-width="3"/>
@@ -822,7 +851,7 @@ function renderResults() {
     <g font-family="Baloo 2" font-weight="700" font-size="13" fill="#fff" stroke="#2a5a2a" stroke-width="3" paint-order="stroke">
       <text x="${pts[5][0] - 30}" y="${pts[5][1] - 8}">${T('Hà Nội', 'Hanoi')}</text><text x="${pts[0][0] - 58}" y="${pts[0][1] + 20}">${round === 0 ? T('Cần Thơ', 'Can Tho') : ''}</text>
       ${round > 0 && round < 5 ? `<text x="${pts[round][0] - 70}" y="${pts[round][1] + 4}">${SN(stop)}</text>` : ''}${round === 5 ? '' : ''}
-    </g></svg>`;
+    </g></svg><p class="map-note">${T('QĐ. Hoàng Sa, Trường Sa thuộc chủ quyền Việt Nam · Đường bờ: Natural Earth (dữ liệu công cộng) · minh họa, không theo tỉ lệ', 'Hoàng Sa &amp; Trường Sa archipelagos are part of Viet Nam · Coastline: Natural Earth (public domain) · illustrative, not to scale')}</p>`;
   document.getElementById('rPill').textContent = empty ? T('Bản đồ chinh phục · 0/6', 'Conquest map · 0/6') : `${T('Vòng', 'Round')} ${round + 1}/6 · ${TL(stop.zone)}`;
   const lead = R.sh.indexOf(Math.max(...R.sh)), myName = (GS && GS.profile && GS.profile.teamName) || TEAMS.star.name;
   const head = document.getElementById('rHead'); head.className = me || empty ? '' : 'lost';
@@ -832,8 +861,8 @@ function renderResults() {
     : lead === 0 ? T('Đội bạn dẫn thị phần nhưng lỗ vòng này, nên cờ thuộc về đối thủ có thị phần cao nhất.', 'Your team led market share but made a loss this round, so the flag goes to the rival with the highest share.') : T(`${nm(win)} có thị phần cao nhất vòng này, cờ tỉnh thuộc về họ.`, `${nm(win)} had the highest market share this round, so the province flag is theirs.`);
   const rows = ORDER.map((k, i) => ({ k, v: R.sh[i] })).sort((a, b) => b.v - a.v);
   const bars = document.getElementById('bars');
-  bars.innerHTML = rows.map(({ k, v }) => `<div class="bar" style="--c:${TEAMS[k].color}"><span class="st">${k === win ? '★' : ''}</span><div class="trk"><div class="fill" style="width:0"></div><div class="nm">${esc(nm(k))}</div></div><span class="v" style="color:${TEAMS[k].color}">${v.toFixed(1)}%</span></div>`).join('');
-  requestAnimationFrame(() => requestAnimationFrame(() => bars.querySelectorAll('.fill').forEach((f, i) => f.style.width = Math.min(100, rows[i].v / 40 * 100) + '%')));
+  bars.innerHTML = rows.map(({ k, v }) => `<div class="bar" style="--c:${TEAMS[k].color}"><span class="st">${k === win ? '★' : ''}</span><div class="trk"><div class="fill" style="width:0"></div><div class="nm">${esc(nm(k))}</div><div class="nm in" aria-hidden="true">${esc(nm(k))}</div></div><span class="v" style="color:${TEAMS[k].color}">${v.toFixed(1)}%</span></div>`).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => bars.querySelectorAll('.fill').forEach((f, i) => { const w = Math.min(100, rows[i].v / 40 * 100) + '%'; f.style.width = w; f.parentElement.style.setProperty('--w', w); })));
   const pf = document.getElementById('rProfit'); pf.textContent = empty ? '–' : (R.p >= 0 ? '↑ +' : '↓ −') + fmt(Math.abs(R.p)); /* cùng đơn vị money() của game (tr₫/tỷ₫), không viết tay 'trđ' */ pf.style.color = R.p >= 0 ? '#3f8a44' : '#c0443a'; pf.parentElement.style.borderColor = R.p >= 0 ? '#4f9a52' : '#d6453a';
   document.getElementById('rFlags').textContent = `${myFlags}/6`;
   document.getElementById('legend').innerHTML = ORDER.map(k => `<span style="--c:${TEAMS[k].color}"><i></i>${esc(nm(k))}<b>${owners.filter(w => w === k).length}</b></span>`).join('');
@@ -1107,7 +1136,7 @@ function mgModel(e) {
 const rmLabs = document.getElementById('rmLabs'), rmCard = document.getElementById('rmCard');
 function lab(obj, html, dy = 1.2, cls = '') { const el = document.createElement('div'); el.className = 'lab ' + cls; el.innerHTML = html; rmLabs.appendChild(el); RM.labs.push({ obj, el, dy }); return el; }
 function disposeOwn(root) { root.traverse(o => { if (!o.isMesh || !o.userData.own) return; o.geometry.dispose(); const m = o.material; if (m && !m.userData.shared) { if (m.map) m.map.dispose(); m.dispose(); } }); }
-function clearRoom() { RM.scene.background.set(0xefe4d2); RM.tick = null; if (RM.g) { RM.scene.remove(RM.g); disposeOwn(RM.g); } RM.g = new THREE.Group(); RM.scene.add(RM.g); RM.picks = []; RM.labs = []; RM.spin = []; RM.belt = []; RM.knobs = []; RM.ticker = null; rmLabs.innerHTML = ''; }
+function clearRoom() { RM.scene.background.set(0xefe4d2); RM.tick = null; if (RM.g) { RM.scene.remove(RM.g); disposeOwn(RM.g); } RM.g = new THREE.Group(); RM.scene.add(RM.g); RM.picks = []; RM.labs = []; RM.spin = []; RM.belt = []; RM.knobs = []; RM.ticker = null; RM.fit = null; rmLabs.innerHTML = ''; }
 function pedestal(x, z, col, h = 0.9) { const g = new THREE.Group(); g.position.set(x, 0, z); RM.g.add(g);
   mk(g, new THREE.CylinderGeometry(0.55, 0.62, h, 36), cm(col), 0, h / 2, 0); mk(g, new THREE.CylinderGeometry(0.6, 0.6, 0.07, 36), cm(new THREE.Color(col).offsetHSL(0, -0.05, 0.14)), 0, h + 0.035, 0); return g; }
 function setRoomCam(pos, look) { RM.cp = pos; RM.cl = look; }
@@ -1217,8 +1246,8 @@ function confettiRoom() { const c = RM.cp ? RM.cl : new THREE.Vector3(); for (le
 const BUILD = { shop: buildShop, skills: buildSkills, achievements: buildAch, leaderboard: buildLB, minigame: buildMG };
 // Bàn quyết định không dùng ảnh minh họa: ảnh làm thẻ tiêu đề cao lên và che hàng núm trên cùng.
 const ROOM_SCENE = { reports: 'ceo-cfo-revenue-targets', journal: 'sec-compliance-checklist', market: 'ceo-sec-market-checkpoint-hstss', missions: 'goo-coo-production-planning', profile: 'team-holo-meeting', achievements: 'rong-bay-doi-bizon-v6', leaderboard: 'team-victory-celebration-v2' };
-function room3D(mode) { closeEvent(); if (RM.mode !== mode) RM.sel = null; RM.mode = mode; mgRes = null; BUILD[mode]();
-  { const im = document.getElementById('rmScene'), k = ROOM_SCENE[mode]; if (k && innerWidth >= 760) { im.onerror = () => { im.style.display = 'none'; }; im.src = 'assets/illustrations/' + k + '.webp'; im.style.display = 'block'; } else im.style.display = 'none'; } RM.on = true; controls.enabled = false; document.body.classList.add('room'); resizeRoom(); }
+function room3D(mode) { closeEvent(); if (RM.mode !== mode) RM.sel = null; RM.mode = mode; mgRes = null; RM.sm = RM.tren = null; /* 25/12/2026: phòng vừa mở thì máy quay đặt thẳng, không trượt từ vị trí của lần mở trước */ BUILD[mode]();
+  { const im = document.getElementById('rmScene'), k = ROOM_SCENE[mode]; if (k && innerWidth >= 760) { im.onerror = () => { im.style.display = 'none'; }; im.src = 'assets/illustrations/' + k + '.webp'; im.style.display = 'block'; } else im.style.display = 'none'; } RM.on = true; controls.enabled = false; document.body.classList.add('room'); resizeRoom(); rmCard.scrollTop = 0; /* 25/12/2026: phòng mới mở thì thẻ ở đầu, không giữ vị trí cuộn của phòng trước (đặt sau khi phòng đã hiện, lúc còn ẩn thì lệnh này không có tác dụng) */ }
 function closeRoom() { if (mgRun) { ev('endMinigame()'); mgRun = false; } RM.on = false; controls.enabled = true; document.body.classList.remove('room'); }
 function openList() { const m = RM.mode; closeRoom(); force2D = true; W.showTab(m); force2D = false; }
 document.getElementById('rmClose').onclick = () => { closeRoom(); ev('showTab("home")'); };
@@ -1237,16 +1266,70 @@ window.__roomPick = e => {
 const rv = new THREE.Vector3();
 // Né nhãn phòng/đấu trường chồng lên nhau: nhãn gần camera giữ vị trí, nhãn xa hơn
 // bị đẩy xuống nếu lấn vùng ngang một nhãn đã đặt trước đó (cùng cơ chế với js/bps3d.js).
-function declutterLabs(list) {
-  const ordered = list.slice().sort((a, b) => a._z - b._z), minGap = 46;
+function declutterLabs(list, minGap = 46) {
+  const ordered = list.slice().sort((a, b) => a._z - b._z);
   for (let pass = 0; pass < 5; pass++) for (let i = 0; i < ordered.length; i++) { const a = ordered[i];
     for (let j = 0; j < i; j++) { const b = ordered[j], dx = Math.abs(a._x - b._x), minDx = (a.el.offsetWidth + b.el.offsetWidth) / 2 + 8;
       if (dx < minDx && Math.abs(a._y - b._y) < minGap) a._y = b._y + minGap; } }
   ordered.forEach(L => { L.el.style.left = L._x.toFixed(1) + 'px'; L.el.style.top = L._y.toFixed(1) + 'px'; });
 }
+// 25/12/2026 – màn dọc (điện thoại, máy tính bảng) hoặc điện thoại xoay ngang (màn thấp): phòng nào khai RM.fit (những điểm phải thấy) thì máy quay tự chọn khoảng cách
+// rồi dịch khung hình để các điểm ấy cùng nhãn của chúng nằm gọn giữa tiêu đề phòng và thẻ (thẻ ở đáy khi màn dọc, bên phải khi màn ngang).
+// Trước đây góc máy cố định: bàn quyết định rộng hơn màn dọc, hàng núm cuối và nhãn chui dưới thẻ. Màn rộng (máy tính) giữ nguyên góc cũ.
+const rmHeadEl = document.querySelector('#room .rh'), fitV = new THREE.Vector3(), fitDir = new THREE.Vector3(), rmCham = matchMedia('(prefers-reduced-motion: reduce)');
+// roomFree(tren): khoảng trống cho cảnh. Thẻ chiếm hết bề ngang (điện thoại dọc) thì khoảng trống ở phía trên thẻ. Thẻ nổi ở góc phải dưới thì có hai cách:
+// cột bên trái thẻ (mặc định) hoặc dải phía trên thẻ (tren = true); F.noi báo thẻ đang nổi để roomFit chọn.
+function roomFree(tren) { const W = innerWidth, H = innerHeight, hb = rmHeadEl.getBoundingClientRect(), cb = rmCard.firstChild ? rmCard.getBoundingClientRect() : null;
+  const F = { l: 6, t: hb.bottom + 6, r: W - 6, b: H - 8 }; if (cb && cb.width >= W - 2) F.b = cb.top - 6; else if (cb) { F.noi = true; if (tren) F.b = cb.top - 6; else F.r = cb.left - 6; } return F; }
+function roomFit(dt) {
+  const f = RM.fit, W = innerWidth, H = innerHeight, cam = RM.cam;
+  if (!f || !(W < 760 || H < 520 || W < H)) { if (cam.view) cam.clearViewOffset(); RM.free = null; return false; }
+  const labs = RM.labs.map(L => L.el), lh = Math.max(0, ...labs.map(e => e.offsetHeight)), lw = f.wide ? Math.max(0, ...labs.map(e => e.offsetWidth)) / 2 + 4 : 0;
+  const px = p => { fitV.copy(p).project(cam); return [(fitV.x + 1) / 2 * W, (1 - fitV.y) / 2 * H]; };
+  const bb = d => { cam.position.copy(RM.cl).addScaledVector(fitDir, d); cam.lookAt(RM.cl); cam.updateMatrixWorld(); let l = 1e9, r = -1e9, t = 1e9, b = -1e9;
+    const put = (p, up, hw) => { const [x, y] = px(p); l = Math.min(l, x - hw); r = Math.max(r, x + hw); t = Math.min(t, y - up); b = Math.max(b, y); };
+    f.pts.forEach(p => put(p, 0, 0)); (f.labs || []).forEach(p => put(p, lh + 2, lw)); return { l, r, t, b }; };
+  // om(F): ôm cảnh vào khoảng trống F – trả về khoảng lùi d, hướng nhìn dv và độ dịch khung hình (ox, oy); khoảng trống quá nhỏ thì null
+  const om = F => { const fw = F.r - F.l, fh = F.b - F.t; if (!(fw > 60 && fh > 60)) return null; cam.clearViewOffset(); let kq = null;
+    // f.dirs: thử lần lượt các hướng nhìn dốc dần, dừng ở hướng đầu tiên mà hai hàng nhãn liền nhau (f.rows) cách nhau đủ một nhãn
+    for (const dv of f.dirs || [null]) {
+      if (dv) fitDir.copy(dv).normalize(); else fitDir.copy(RM.cp).sub(RM.cl).normalize();
+      let lo = RM.cp.distanceTo(RM.cl) * 0.45, hi = 70; for (let n = 0; n < 18; n++) { const mid = (lo + hi) / 2, m = bb(mid); if (m.r - m.l <= fw && m.b - m.t <= fh) hi = mid; else lo = mid; }
+      const m = bb(hi); kq = { d: hi, dv: fitDir.clone(), ox: (m.l + m.r) / 2 - (F.l + F.r) / 2, oy: (m.t + m.b) / 2 - (F.t + F.b) / 2 };
+      if (!f.rows) break; const ys = f.rows.map(p => px(p)[1]); if (ys.every((y, i) => !i || y - ys[i - 1] >= lh + 1)) break;
+    }
+    return kq; };
+  // 25/12/2026 – màn dọc rộng (máy tính bảng 768×1024): thẻ chỉ nổi ở góc phải dưới chứ không phải một cột cao hết màn. Trước đây cảnh luôn bị dồn vào cột ~362px bên trái thẻ,
+  // vùng phía trên thẻ bỏ trống. Nay ôm thử cả hai khoảng trống (cột bên trái, dải phía trên thẻ) rồi lấy cách cho cảnh lớn hơn (khoảng lùi nhỏ hơn). Chọn một lần cho mỗi
+  // phòng và cỡ màn (RM.tren), để thẻ đổi chiều cao giữa chừng không làm cảnh đổi chỗ. Màn ngang giữ nguyên: cảnh nằm bên trái thẻ.
+  let F = roomFree(false);
+  if (F.noi && W < H) { const tk = RM.mode + '|' + W + '|' + H;
+    if (!RM.tren || RM.tren.k !== tk) { const A = om(roomFree(true)), B = om(F); RM.tren = { k: tk, v: !!A && (!B || A.d < B.d) }; f.key = null; }
+    if (RM.tren.v) F = roomFree(true); }
+  RM.free = F;
+  const key = [W, H, F.l, F.t, F.r, F.b, lh, lw].map(Math.round).join('|');
+  if (f.key !== key) { const kq = om(F); if (kq) { f.key = key; Object.assign(f, kq); } }
+  if (f.d == null) { RM.free = null; return false; }
+  // 25/12/2026 – khoảng trống đổi khi phòng đang mở (chạm một tờ giấy nhiệm vụ làm thẻ cao lên, ảnh trong nhãn tải xong): máy quay trượt tới vị trí mới trong ~0,3 giây
+  // thay vì nhảy tức thì vài chục px ngay dưới ngón tay. Phòng vừa mở, đổi cỡ màn, đổi hướng nhìn hay «giảm chuyển động» thì đặt thẳng. Trạng thái trượt để ở RM.sm
+  // vì RM.fit bị tạo lại mỗi lần phòng dựng lại.
+  const sk = RM.mode + '|' + W + '|' + H + '|' + f.dv.toArray().map(v => v.toFixed(3)).join(','), sm = RM.sm && RM.sm.k === sk ? RM.sm : (RM.sm = { k: sk, d: f.d, ox: f.ox, oy: f.oy });
+  const a = rmCham.matches ? 1 : 1 - Math.exp(-Math.min(dt || 0, 0.05) * 10);
+  sm.d += (f.d - sm.d) * a; sm.ox += (f.ox - sm.ox) * a; sm.oy += (f.oy - sm.oy) * a;
+  if (Math.abs(f.d - sm.d) < 0.002 && Math.abs(f.ox - sm.ox) < 0.3 && Math.abs(f.oy - sm.oy) < 0.3) { sm.d = f.d; sm.ox = f.ox; sm.oy = f.oy; }
+  cam.position.copy(RM.cl).addScaledVector(f.dv, sm.d); cam.lookAt(RM.cl); cam.setViewOffset(W, H, sm.ox, sm.oy, W, H);
+  return true;
+}
+// móc kiểm thử: hộp các nhãn đang hiện của phòng (px) và độ cao điểm neo của từng nhãn trước khi né nhau (ay);
+// khung (25/12/2026) = hộp trên màn (px) của các điểm phải thấy (RM.fit.pts) theo máy quay đang dùng, để đo cảnh lớn hay nhỏ và nằm ở đâu
+window.__roomState = () => ({ mode: RM.mode, fit: RM.fit && RM.free ? { d: RM.fit.d, ox: RM.fit.ox, oy: RM.fit.oy } : null,
+  khung: RM.fit ? (() => { let l = 1e9, r = -1e9, t = 1e9, b = -1e9; RM.cam.updateMatrixWorld(); RM.fit.pts.forEach(p => { fitV.copy(p).project(RM.cam); const x = (fitV.x + 1) / 2 * innerWidth, y = (1 - fitV.y) / 2 * innerHeight; l = Math.min(l, x); r = Math.max(r, x); t = Math.min(t, y); b = Math.max(b, y); }); return { l: Math.round(l), t: Math.round(t), r: Math.round(r), b: Math.round(b) }; })() : null,
+  labs: RM.labs.filter(L => L.el.style.display !== 'none').map(L => { const b = L.el.getBoundingClientRect(); return { l: Math.round(b.left), t: Math.round(b.top), r: Math.round(b.right), b: Math.round(b.bottom), w: Math.round(b.width), ay: Math.round(L._ay) }; }) });
 function roomTick(dt, t) {
-  const sway = Math.sin(t * 0.25) * 0.5, shx = innerWidth > 760 && rmCard.firstChild ? Math.min(2.2, innerWidth / 900) : 0; /* chỉ dịch cảnh sang trái khi có thẻ bên phải (bảng xếp hạng không có thẻ) */ RM.cam.position.copy(RM.cp).add(rv.set(sway + shx, 0, 0)); RM.cam.lookAt(rv.copy(RM.cl).setX(RM.cl.x + shx));
+  if (!roomFit(dt)) {
+  const sway = Math.sin(t * 0.25) * 0.5, shx = rmCard.firstChild && rmCard.offsetWidth < innerWidth - 2 ? Math.min(2.2, innerWidth / 900) : 0; /* chỉ dịch cảnh sang trái khi có thẻ bên phải (bảng xếp hạng không có thẻ); 25/12/2026: xét theo chỗ thẻ đang nằm, vì điện thoại xoay ngang hẹp ≤ 760px nay cũng có thẻ bên phải */ RM.cam.position.copy(RM.cp).add(rv.set(sway + shx, 0, 0)); RM.cam.lookAt(rv.copy(RM.cl).setX(RM.cl.x + shx));
   if (innerWidth < innerHeight) { RM.cam.position.z += 3.5; RM.cam.position.y += 1.5; }
+  }
   if (RM.mode === 'market' && RM.ticker) RM.ticker.offset.x += dt * 0.03;
   RM.spin.forEach((o, i) => { if (o.userData.pulse) o.scale.setScalar(1 + Math.sin(t * 4 + i) * 0.08); else if (o.userData.ch) chars.animate(o.userData.ch, t, o.userData.rank === 0 ? 'talk' : 'idle', i); else if (RM.mode === 'achievements') o.rotation.y = Math.sin(t * 1.5 + i) * 0.35; else o.rotation.y += dt * 0.8; });
   if (RM.mode === 'minigame') {
@@ -1262,8 +1345,8 @@ function roomTick(dt, t) {
   if (RM.conf) for (let i = RM.conf.length - 1; i >= 0; i--) { const c = RM.conf[i]; c.v.y -= dt * 2; c.m.position.addScaledVector(c.v, dt); c.m.rotation.x += c.r * dt; c.life -= dt; if (c.life <= 0 || c.m.position.y < 0) { RM.scene.remove(c.m); RM.conf.splice(i, 1); } }
   if (RM.tick) RM.tick(dt, t);
   RM.labs.forEach(L => { L.obj.getWorldPosition(rv); rv.y += L.dy; rv.project(RM.cam); const vis = rv.z < 1; L.el.style.display = vis ? '' : 'none';
-    if (vis) { const hw = L.el.offsetWidth / 2 + 4; L._x = Math.max(hw, Math.min(innerWidth - hw, (rv.x + 1) / 2 * innerWidth)); L._y = (1 - rv.y) / 2 * innerHeight; L._z = rv.z; } });
-  declutterLabs(RM.labs.filter(L => L.el.style.display !== 'none'));
+    if (vis) { const hw = L.el.offsetWidth / 2 + 4; L._x = Math.max(hw, Math.min((RM.free ? RM.free.r + 2 : innerWidth) - hw, (rv.x + 1) / 2 * innerWidth)); L._y = L._ay = (1 - rv.y) / 2 * innerHeight; L._z = rv.z; } });
+  declutterLabs(RM.labs.filter(L => L.el.style.display !== 'none'), RM.free && RM.fit.gap != null ? RM.fit.gap : 46);
   renderer.render(RM.scene, RM.cam);
   return true;
 }
@@ -1338,7 +1421,34 @@ function maybeTour3D() { if (tourSeen()) return; let n = 0;
     clearInterval(iv); tour3D(0); }, 1000); }
 
 // ================= KẾT QUẢ VÒNG 3D =================
-function flyTable(wide) { const mob = innerWidth < 760; flyTo(new THREE.Vector3(mob ? 0 : -1.6, mob ? -1.2 : 0.6, -2.4), new THREE.Vector3(0.62, 0.62, 0.75).multiplyScalar((wide ? 9.5 : 7.5) * (mob ? 1.35 : 1))); }
+// 25/12/2026 – bàn họp và thẻ kết quả: sau khi đặt góc nhìn cũ, máy quay lùi thêm và dịch vừa đủ để những nhân vật của cảnh
+// (họp: cả 7 người quanh bàn; kết quả: CEO, Lumina, thầy Tu) nằm trọn trong khoảng trống giữa HUD, thẻ và mép màn. Đã vừa thì giữ nguyên góc cũ.
+const hudTop = document.getElementById('top'), ftCam = new THREE.PerspectiveCamera(), ftV = new THREE.Vector3(), ftR = new THREE.Vector3(), ftU = new THREE.Vector3(), ftBox = new THREE.Box3();
+function khungTrong() {   // khoảng trống của cảnh trụ sở cạnh thẻ #evc: điện thoại dọc thẻ trượt từ đáy (chưa mở thì ước lượng cao tối đa 60vh, máy ≤ 380px là 66vh); màn rộng thẻ nằm bên trái
+  const W = innerWidth, H = innerHeight, tb = hudTop.getBoundingClientRect().bottom, eb = document.body.classList.contains('evt') ? evc.getBoundingClientRect() : null, co = eb && eb.height > 0;
+  if (W < 760) return { l: 10, r: W - 10, t: tb + 6, b: (co ? eb.top : H * (W <= 380 ? 0.34 : 0.4)) - 8 };
+  const zt = zb.getBoundingClientRect().top; return { l: (co ? eb.right : Math.min(430, W - 28) + 14) + 12, r: W - 12, t: tb + 6, b: (zt > H / 2 ? zt : H) - 8 };
+}
+function hopNhanVat(ids) { const pts = [], r = 0.34;   // hộp bao của từng nhân vật ở chỗ họ sẽ đứng (ghế họp nếu có)
+  actors.forEach(a => { if (!ids.includes(a.o.userData.cid)) return; const x = a.seat ? a.seat[0] : a.o.position.x, z = a.seat ? a.seat[1] : a.o.position.z, h = Math.max(CH * 1.2, ftBox.setFromObject(a.o).max.y);
+    for (const dx of [-r, r]) for (const dz of [-r, r]) pts.push(new THREE.Vector3(x + dx, 0, z + dz), new THREE.Vector3(x + dx, h, z + dz)); });
+  return pts; }
+function flyFit(tgt, off, ids) {
+  const F = khungTrong(), W = innerWidth, H = innerHeight, pts = hopNhanVat(ids), fw = F.r - F.l, fh = F.b - F.t;
+  if (!pts.length || fw < 60 || fh < 50) return flyTo(tgt, off);
+  ftCam.fov = camera.fov; ftCam.aspect = camera.aspect; ftCam.updateProjectionMatrix();
+  const t = tgt.clone(), d0 = off.length();
+  const bb = s => { ftCam.position.copy(t).addScaledVector(off, s); ftCam.lookAt(t); ftCam.updateMatrixWorld(); let l = 1e9, r = -1e9, tp = 1e9, b = -1e9;
+    for (const p of pts) { ftV.copy(p).project(ftCam); const x = (ftV.x + 1) / 2 * W, y = (1 - ftV.y) / 2 * H; l = Math.min(l, x); r = Math.max(r, x); tp = Math.min(tp, y); b = Math.max(b, y); } return { l, r, t: tp, b }; };
+  const tran = m => m.r - m.l > fw || m.b - m.t > fh;
+  let s = 1; if (tran(bb(1))) { let lo = 1, hi = Math.min(3, (controls.maxDistance - 1) / d0); for (let n = 0; n < 12; n++) { const mid = (lo + hi) / 2; if (tran(bb(mid))) lo = mid; else hi = mid; } s = hi; }
+  for (let n = 0; n < 6; n++) { const m = bb(s), dx = m.l < F.l ? F.l - m.l : m.r > F.r ? F.r - m.r : 0, dy = m.t < F.t ? F.t - m.t : m.b > F.b ? F.b - m.b : 0; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) break;
+    const upp = 2 * d0 * s * Math.tan(ftCam.fov * Math.PI / 360) / H;   // đơn vị cảnh ứng với 1 px ở khoảng cách tới đích
+    ftR.setFromMatrixColumn(ftCam.matrixWorld, 0); ftU.setFromMatrixColumn(ftCam.matrixWorld, 1); t.addScaledVector(ftR, -dx * upp).addScaledVector(ftU, dy * upp); }
+  flyTo(t, off.clone().multiplyScalar(s));
+}
+function flyTable(wide) { const mob = innerWidth < 760, go = () => flyFit(new THREE.Vector3(mob ? 0 : -1.6, mob ? -1.2 : 0.6, -2.4), new THREE.Vector3(0.62, 0.62, 0.75).multiplyScalar((wide ? 9.5 : 7.5) * (mob ? 1.35 : 1)), wide ? ['ceo', 'lumina', 'tu'] : ['ceo', 'cfo', 'cmo', 'coo', 'sec', 'lumina', 'tu']);
+  go(); requestAnimationFrame(go); /* lần hai: khi thẻ vừa mở xong thì ôm theo đúng khung thẻ thật */ }
 function showPanel(html) { evc.innerHTML = html; evc.scrollTop = 0; document.body.classList.add('evt'); sheetTab = null; setMode(); }
 function resultLine(r) {
   const S0 = ev('S') || {}, cq = (S0.conquest || [])[r.round - 1] || {}, city = cityName(r.round - 1), np = fmt(r.netProfit), npAbs = fmt(Math.abs(+r.netProfit || 0)), sh = (+r.share || 0).toFixed(1); // npAbs: số tiền lỗ không kèm dấu trừ (tránh «lỗ -78trđ»)
@@ -1371,7 +1481,7 @@ function result3D(r) {
     </div>
     <div class="say"><small>${T('💡 VÌ SAO?', '💡 WHY?')}</small>${why}</div>
     <p class="d" style="color:#2f8a8c;font-weight:700">+${r.xpGain} XP</p>${cqLine}
-    ${fresh.map(a => `<span class="ach">${T(`🎖️ Thành tựu mới: ${a}. Ghi vào nhật ký đội nhé.`, `🎖️ New achievement: ${a}. Note it in the team journal.`)}</span>`).join('')}
+    ${fresh.map(a => `<span class="ach">${T(`🎖️ Thành tựu mới: ${a}${/[.!?…]$/.test(a) ? '' : '.'} Ghi vào nhật ký đội nhé.`, `🎖️ New achievement: ${a}${/[.!?…]$/.test(a) ? '' : '.'} Note it in the team journal.`)}</span>`).join('')}
     <button class="btn primary" id="rsGo">${T('Xác nhận & tiếp tục 🚩', 'Confirm & continue 🚩')}</button>`);
   evc.querySelector('#rsGo').onclick = () => { closeEvent(); MOOD.until = 0; fly(9); zb.children[9].click();
     window.__afterMap = () => { ev('renderAll()'); flushLevelUp(); if (ev('S.finished')) finale3D();
@@ -1456,7 +1566,7 @@ function endMeeting() { MEET.on = false; MEET.speaker = null; bub.style.display 
   actors.forEach(a => { if (a.seat) { a.seat = null; a.o.position.set(a.home[0], 0, a.home[1]); a.o.rotation.y = a.home[2]; } }); }
 const bv = new THREE.Vector3();
 function bubTick() { if (MEET.on && MEET.speaker) { const a = actors.find(x => x.o.userData.cid === MEET.speaker); a.o.getWorldPosition(bv); bv.y += CH * 1.55; bv.project(camera);
-  bub.style.display = 'block'; bub.textContent = '💬 ' + (meetSug[meetI] ? meetSug[meetI].name.split('·')[1].trim() : ''); const bhw = bub.offsetWidth / 2 + 4; bub.style.left = Math.max(bhw, Math.min(innerWidth - bhw, (bv.x + 1) / 2 * innerWidth)).toFixed(1) + 'px'; bub.style.top = (1 - bv.y) / 2 * innerHeight + 'px'; } requestAnimationFrame(bubTick); }
+  bub.style.display = 'block'; bub.textContent = '💬 ' + (meetSug[meetI] ? meetSug[meetI].name.split('·')[1].trim() : ''); const bhw = bub.offsetWidth / 2 + 4; bub.style.left = Math.max(bhw, Math.min(innerWidth - bhw, (bv.x + 1) / 2 * innerWidth)).toFixed(1) + 'px'; /* 25/12/2026: bong bóng không chui dưới HUD, không thò khỏi mép trên/dưới màn */ const bt = hudTop.getBoundingClientRect().bottom + bub.offsetHeight + 4; bub.style.top = Math.max(bt, Math.min(innerHeight - 12, (1 - bv.y) / 2 * innerHeight)).toFixed(1) + 'px'; } requestAnimationFrame(bubTick); }
 bubTick();
 
 // ================= BIẾN CỐ 3D (Lumina trong trụ sở) =================
@@ -1628,7 +1738,7 @@ function resizeArena() {
     const H = heads.map(px), Pl = plates.map(px), Fp = feet.map(px), ft = px(flagTop), pb = px(pinBase);
     const okX = Pl[0][0] >= lw / 2 + 6 && Pl[3][0] <= vw - lw / 2 - 6 && Fp.every(([x]) => x >= vw * side && x <= vw * (1 - side));
     const top = Math.min(...H.map(h => h[1] - 24), ft[1] - 8), bot = Math.max(...Pl.map(f => f[1] + labH), pb[1] + 8);
-    return { top, bot, ok: okX && bot - top <= bot0 - top0 };
+    return { top, bot, okX, ok: okX && bot - top <= bot0 - top0 };
   };
   // điểm q bị che nếu nằm trong khung (thân bục hoặc nhân vật) của một bục phía trước
   const hidden = q => AR.pods.some((p, i) => {
@@ -1639,8 +1749,9 @@ function resizeArena() {
   let best = null;
   for (let el = port ? 0.8 : 0.6; el <= 1.16; el += 0.06) {
     const dir = arenaDir(el, 0).clone();
-    let lo = 8, hi = 90;
-    if (!measure(dir, hi).ok) lo = hi; else for (let n = 0; n < 22; n++) { const mid = (lo + hi) / 2; if (measure(dir, mid).ok) hi = mid; else lo = mid; }
+    let lo = 8, hi = 90, vua = 'ok';
+    if (!measure(dir, hi).ok) vua = 'okX';   // 25/12/2026: dải giữa tiêu đề và khung kết luận quá thấp so với biển tên → chỉ ôm theo bề ngang rồi canh giữa, không lùi máy quay ra tít xa
+    if (!measure(dir, hi)[vua]) lo = hi; else for (let n = 0; n < 22; n++) { const mid = (lo + hi) / 2; if (measure(dir, mid)[vua]) hi = mid; else lo = mid; }
     const d = Math.max(lo, hi), m = measure(dir, d);
     best = { el, d, m };
     if (!hidden(px(pinBase)) && !hidden(px(cloth))) break;
@@ -1753,7 +1864,13 @@ function buildDecisions() {
     const K = { sl, knob, fill, col, L, min, max }; RM.knobs.push(K); placeKnob(K, v);
   });
   { const zc = 0.1 * (list.length - 1) + 0.2;   // tâm các hàng núm – camera lùi theo số thanh để hàng cuối không tràn khỏi màn
-    setRoomCam(new THREE.Vector3(0, 6.0 + list.length * 0.25, zc + 5.6 + list.length * 0.45), new THREE.Vector3(0, TY, zc)); }
+    setRoomCam(new THREE.Vector3(0, 6.0 + list.length * 0.25, zc + 5.6 + list.length * 0.45), new THREE.Vector3(0, TY, zc));
+    // 25/12/2026 – màn dọc / màn thấp: mặt bàn, CEO và nhãn của cả 6 hàng núm (ở hai đầu rãnh) phải nằm giữa tiêu đề và thẻ; nhìn dốc dần tới khi hai hàng liền nhau cách nhau đủ một nhãn.
+    // gap 0: nhãn luôn đứng đúng núm của nó, không bị đẩy xuống hàng khác (trước đây khoảng né 46px lớn hơn khoảng cách hai hàng nên nhãn dồn lệch cả dãy).
+    const hd = (1.05 * list.length + 0.9) / 2, V = (x, y, z) => new THREE.Vector3(x, y, z), cb = new THREE.Box3().setFromObject(ceo), cy = cb.max.y - cb.min.y, cz = ceo.position.z;   // chiều cao CEO = cả hộp bao (lúc mới dựng, thân chưa được nâng lên nên không lấy max.y)
+    RM.fit = { pts: [V(-3.8, TY, 0.2 - hd), V(3.8, TY, 0.2 - hd), V(-3.8, TY, 0.2 + hd), V(3.8, TY, 0.2 + hd), V(-0.6, cy, cz), V(0.6, cy, cz)],
+      labs: RM.knobs.flatMap(K => [V(TX0, TY + 0.6, K.knob.position.z), V(TX1, TY + 0.6, K.knob.position.z)]), rows: RM.knobs.map(K => V(0, TY + 0.6, K.knob.position.z)),
+      dirs: [V(0, 0.78, 0.63), V(0, 0.89, 0.45), V(0, 0.97, 0.24)], gap: 0 }; }
   decCard();
 }
 function placeKnob(K, v) {
@@ -1894,7 +2011,8 @@ function buildMissions() {
   list.forEach((m, i) => {
     const PAP = { ready: '#ffe08a', claimed: '#cfe8c8', pending: '#f6efe2' }[m.st];
     const tex = ctex(360, 300, (x, w, h) => { x.fillStyle = PAP; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(0,0,0,.06)'; x.fillRect(0, h - 14, w, 14);
-      x.font = '64px sans-serif'; x.textAlign = 'center'; x.fillText(m.icon, w / 2, 86); x.fillStyle = '#2c3552'; x.font = '800 34px "Baloo 2",sans-serif'; x.fillText(m.name, w / 2, 150);
+      // 25/12/2026 – đổi màu vẽ về màu đặc TRƯỚC khi vẽ biểu tượng (trước đó còn màu đen 6 % của dải bóng nên biểu tượng gần như vô hình); tên dài co lại cho vừa tờ giấy
+      x.fillStyle = '#2c3552'; x.font = '64px sans-serif'; x.textAlign = 'center'; x.fillText(m.icon, w / 2, 86); x.font = '800 34px "Baloo 2",sans-serif'; x.fillText(m.name, w / 2, 150, w - 24);
       x.font = '600 26px "Be Vietnam Pro",sans-serif'; x.fillStyle = '#1f6f8a'; x.fillText(`🎁 ${fmt(m.rm)} + ${m.rx} XP`, w / 2, 200);
       x.font = '800 30px "Baloo 2",sans-serif'; x.fillStyle = m.st === 'ready' ? '#c8641c' : m.st === 'claimed' ? '#3f8a44' : '#8a8f99'; x.fillText(m.st === 'ready' ? T('SẴN SÀNG NHẬN', 'READY TO CLAIM') : m.st === 'claimed' ? T('✓ ĐÃ NHẬN', '✓ CLAIMED') : T('🔒 CHƯA ĐẠT', '🔒 NOT YET'), w / 2, 262); });
     const note = new THREE.Group(); note.position.set(-2.3 + (i % 3) * 2.3, 4.05 - Math.floor(i / 3) * 1.4, -2.4); note.rotation.z = ((i * 37) % 7 - 3) * 0.02; g.add(note);
@@ -1903,6 +2021,7 @@ function buildMissions() {
     note.userData.pick = m; note.userData.pulse = m.st === 'ready'; RM.picks.push(note); if (note.userData.pulse) RM.spin.push(note);
   });
   setRoomCam(new THREE.Vector3(0, 2.8, 7.6), new THREE.Vector3(0, 2.6, -2.5));
+  RM.fit = { pts: [[-3.8, 0.3], [3.8, 0.3], [-3.8, 5.1], [3.8, 5.1]].map(([x, y]) => new THREE.Vector3(x, y, -2.5)) };   // 25/12/2026 – điện thoại: bảng ghim chiếm trọn bề ngang khoảng trống (trước chỉ là một khối nhỏ ở nửa dưới màn)
   const m = list.find(x => x.id === RM.sel);
   rmCard.innerHTML = m ? `<p class="k">${m.st === 'ready' ? T('Sẵn sàng nhận', 'Ready to claim') : m.st === 'claimed' ? T('Đã nhận', 'Claimed') : T('Chưa đạt', 'Not yet')}</p><h3>${m.icon} ${m.name}</h3><p>${m.desc}</p><p><b>🎁 ${fmt(m.rm)} + ${m.rx} XP</b></p>${m.st === 'ready' ? '<button class="btn primary" id="msGo">' + T('Nhận thưởng', 'Claim reward') + '</button>' : ''}`
     : T('<p class="k">Chạm một tờ giấy ghim</p><p>Giấy vàng là nhiệm vụ đã đạt, bấm để nhận tiền và XP. Giấy xanh là đã nhận.</p>', '<p class="k">Tap a pinned note</p><p>Yellow notes are completed missions – tap one to claim money and XP. Green notes are already claimed.</p>');
@@ -2019,11 +2138,15 @@ function buildFaceoff() {
   const fl = []; { const f = hq.teamFlag('star'); f.scale.setScalar(1.3); f.position.set(-2.7, 0, -1.2); g.add(f); fl.push(f); } if (rflag) { const f = hq.teamFlag(rflag); f.scale.setScalar(1.3); f.position.set(2.7, 0, -1.2); g.add(f); fl.push(f); }
   RM.scene.background.set(0x1b2240);
   RM.tick = (dt, t) => { chars.animate(A, t, 'talk', 0); chars.animate(B2, t, 'talk', 1.3); fl.forEach((f, i) => hq.waveFlag(f, t + i)); RM.coins.forEach(c => { c.rotation.z += dt * 2; c.position.y = 1.5 + Math.sin(t * 1.6 + c.userData.ph) * 0.18 + (c.userData.ph % 3) * 0.2; }); vn.material.opacity = 0.45 + Math.sin(t * 2) * 0.12; };
-  const mimg = k => `<img src="assets/dragon/${k}.png" alt="" style="width:34px;vertical-align:middle;margin-right:4px">`;
+  const mimg = k => `<img src="assets/dragon/${k}.png" alt="" width="327" height="430" style="width:34px;height:auto;vertical-align:middle;margin-right:4px">`;   // 25/12/2026 – khai sẵn tỉ lệ ảnh: nhãn giữ nguyên chiều cao khi ảnh tải xong, cảnh không phải ôm lại (nhảy một nhịp)
   lab(A, `${mimg('wave')}<i>🚩</i><b>${mr.label || me.toUpperCase()}: “${TL((FO_ROUND[(s.round - 1) % 6] || [])[0]) || TL(FO_LINES[me])}”</b>`, 2.35, 'hot');
   lab(B2, `<i>⚡</i><b>${rr.label || rv}: “${foRival(s)}”</b>`, 2.35);
-  RM.labs.slice(-2).forEach(L => { Object.assign(L.el.style, { whiteSpace: 'normal', maxWidth: '210px', textAlign: 'center' }); const b = L.el.querySelector('b'); if (b) Object.assign(b.style, { whiteSpace: 'normal', display: 'block', lineHeight: '1.25' }); });
+  // 25/12/2026 – nhãn có bề rộng theo chữ, tối đa 210px hoặc 44% bề ngang màn (trước đây nhãn sát mép phải bị bóp còn ~75px, mỗi dòng một từ);
+  // điện thoại xoay ngang: thêm trần --rm-lab (nửa khoảng trống cạnh thẻ, khai trong CSS) để hai nhãn đứng cạnh nhau được, không nhãn nào bị đẩy xuống đè nhãn kia
+  RM.labs.slice(-2).forEach(L => { Object.assign(L.el.style, { whiteSpace: 'normal', width: 'max-content', maxWidth: 'min(210px, 44vw, var(--rm-lab, 210px))', textAlign: 'center' }); const b = L.el.querySelector('b'); if (b) Object.assign(b.style, { whiteSpace: 'normal', display: 'block', lineHeight: '1.25' }); });
   { const W0 = innerWidth, w = W0 >= 760 ? 1.05 : 0; setRoomCam(new THREE.Vector3(w, 2.7, W0 < 760 ? 12.5 : 11.2), new THREE.Vector3(w, 1.4, 0)); }
+  { const V = (x, y, z) => new THREE.Vector3(x, y, z);   // 25/12/2026 – điện thoại: hai nhân vật, hai lá cờ và hai nhãn lời thoại nằm trọn trong khoảng trống cạnh thẻ
+    RM.fit = { pts: [V(-3.3, 0, 0.7), V(3.3, 0, 0.7), V(-3.3, 3.2, -1.2), V(3.3, 3.2, -1.2)], labs: [V(-1.85, 2.35, 0.7), V(1.85, 2.35, 0.7)], wide: true }; }
   const bad = e.tone === 'bad';
   const dirIcon = d => ({ up: '📈', 'up-bad': '📈', down: '📉', 'down-good': '📉', flat: '➖' }[d] || '➖'), dirCol = d => d === 'up' || d === 'down-good' ? '#3f8a44' : d === 'flat' ? '#2c3552' : '#c0443a';
   // Thẻ biến cố ở trụ sở chỉ hiện ~1,4 giây trước khi chuyển sang phòng này – nhắc lại các ô tác động ở đây.

@@ -26,6 +26,18 @@
     '.sg-ink{position:absolute;inset:-20px;border-radius:50%;background:currentColor;animation:sgInk .8s ease-out .35s both;pointer-events:none}',
     '.sg-q{margin:6px 0 0;font-size:14px;line-height:1.55;animation:sgRise .4s ease .6s both}',
     '.sg-btn{margin-top:16px;width:100%;padding:12px;border:0;border-radius:12px;background:#fda127;color:#033337;font:800 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}',
+    // 25/12/2026: ảnh dấu mộc (assets/hc/stamp/*.png) là ảnh nền trắng đục, nằm xoay nghiêng thành một ô vuông trắng trên giấy kem
+    // → hoà kiểu «nhân» (multiply) như mực đóng lên giấy: phần trắng nhận màu giấy, không phải sửa tệp ảnh.
+    '.sg-stamp{mix-blend-mode:multiply}',
+    // 25/12/2026: màn thấp (điện thoại xoay ngang 844×390) – trang hộ chiếu cao 555px không cuộn được, dấu mộc, lời thoại và nút «Tiếp tục»
+    // nằm ngoài màn. Nay trang tự cuộn bên trong, ảnh cảnh và dấu mộc thu nhỏ, nút «Tiếp tục» dính đáy trang. Màn cao giữ nguyên như cũ.
+    '@media (max-height:620px){.sg-page{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overflow-x:hidden;padding-bottom:0}' +
+      '.sg-btn{position:sticky;bottom:0;margin-bottom:14px;box-shadow:0 14px 0 #fbf5e6,0 -10px 12px -4px #fbf5e6}}',
+    // 25/12/2026 (soát lại): phần THU NHỎ dấu mộc và ảnh cảnh tách khỏi ngưỡng 620px ở trên. Trang hộ chiếu rộng đủ 520px cao 555px, cộng 32px lề
+    // là 587px, nên cửa sổ rộng cao 587–620px (máy tính xách tay 1280×720, 1366×768) vẫn vừa mà trước bị thu dấu 190 → 140px, ảnh cảnh 150 → 90px.
+    // Nay chỉ thu khi màn cao ≤ 586px, hoặc ≤ 620px mà hẹp dưới 566px (trang hẹp hơn 520px, lời thoại xuống thêm dòng nên cao hơn 555px).
+    '@media (max-height:586px),(max-height:620px) and (max-width:565px){' +
+      '#sg-scene{max-height:90px}#sg-scene:not(:empty)~#sg-prod{top:58px!important}.sg-stamp{width:140px;height:140px;margin:10px auto 8px}.sg-stamp .f{font-size:32px}}',
     '.sg-kl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}',
     '.sg-kl div{background:#fff;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.sg-kl b{font:800 20px "Plus Jakarta Sans",sans-serif}',
     '#sg-voice{position:fixed;right:14px;bottom:14px;z-index:800;width:46px;height:46px;border-radius:50%;border:0;background:#033337;color:#fff;font-size:20px;cursor:pointer;position:fixed;box-shadow:0 8px 24px rgba(0,0,0,.25)}',

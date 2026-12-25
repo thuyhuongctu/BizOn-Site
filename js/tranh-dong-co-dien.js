@@ -27,7 +27,7 @@
   // ---------- hàm thuần (test trong Node: require('js/tranh-dong-co-dien.js').core) ----------
   var core = {
     VAI: VAI, CAO_TRANH: CAO_TRANH, TEN: TEN, TOC_DI: TOC_DI,
-    tep: function (id, t, goc) { return (goc || '') + THU_MUC + id + '-' + t + '-v2'; },
+    tep: function (id, t, goc) { return (goc || '') + THU_MUC + id + '-' + t + '-v3'; },   // 25/12/2026: bản -v3 đã xoá vệt bóng sót dưới chân
     anhTinh: function (id, goc) { return (goc || '') + 'assets/character/solid/' + id + '.webp'; },
     /* huong: hướng nhân vật nhìn; veMay: hướng từ nhân vật về máy quay. lech = 0 khi quay lưng, ±π khi nhìn về máy quay. */
     chonTo: function (huong, veMay) {

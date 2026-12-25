@@ -28,6 +28,9 @@
 body{margin:0;background:#eef4f5;font-family:"Manrope",system-ui,sans-serif;color:#033337}
 a{color:#006687}a:hover{color:#e8762d}
 button{font:inherit}
+/* 25/12/2026 (soát lại): chiều cao tối đa của hộp «Hướng dẫn» đặt ở đây chứ không ở style nội tuyến, để viết được cặp 100vh rồi 100dvh:
+   trình duyệt chưa hiểu dvh (Safari iOS < 15.4, Chrome/WebView Android < 108) bỏ dòng sau và dùng dòng 100vh; style nội tuyến chỉ giữ được một dòng. */
+.tut-hop{max-height:calc(100vh - 32px - 2 * clamp(20px,4vw,32px));max-height:calc(100dvh - 32px - 2 * clamp(20px,4vw,32px))}
 </style>
 </helmet>
 <div style="min-height:100vh;display:flex;flex-direction:column">
@@ -303,8 +306,9 @@ button{font:inherit}
 </main>
 
 <sc-if value="{{ isTut }}" hint-placeholder-val="{{ false }}">
+  <!-- 25/12/2026: hộp hướng dẫn có max-height + tự cuộn – ở màn thấp (điện thoại xoay ngang 844×390) hộp từng cao hơn màn, tiêu đề và nút «Tiếp» nằm ngoài màn, không cuộn tới được. max-height trừ sẵn hai lần padding vì trang 2D tính theo content-box (bản 3D là border-box, hộp thấp hơn một chút, vẫn cuộn được). max-height nằm ở lớp .tut-hop trong <style> phía trên. -->
   <div style="position:fixed;inset:0;background:rgba(3,51,55,.72);display:grid;place-items:center;padding:16px;z-index:50">
-    <div style="background:#fff;border-radius:20px;max-width:560px;width:100%;padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:14px">
+    <div class="tut-hop" style="background:#fff;border-radius:20px;max-width:560px;width:100%;overflow-y:auto;padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:700 11px 'Plus Jakarta Sans';letter-spacing:.12em;text-transform:uppercase;color:#e8762d">{{ t.tutT }} · {{ tut.idx }}</span>
         <button type="button" onClick="{{ tut.close }}" style="border:0;background:transparent;font-size:13px;color:#4d6d71;cursor:pointer;text-decoration:underline;min-height:40px;padding:0 8px">{{ t.skip }}</button></div>
       <div style="font-size:44px;line-height:1">{{ tut.icon }}</div>

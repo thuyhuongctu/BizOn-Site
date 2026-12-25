@@ -39,6 +39,11 @@
     if (!play || play.classList.contains('hidden') || !vis(wrap)) return null;
     var r = wrap.getBoundingClientRect();
     var R = { top: Math.max(0, r.top), bottom: Math.min(innerHeight, r.bottom), left: Math.max(0, r.left), right: Math.min(innerWidth, r.right) };
+    // 25/12/2026: thanh điều hướng nổi phía trên cảnh (bản 3D: khung bắt đầu ở 52px, thanh cao 86–92px) → tính từ đáy thanh,
+    // để bong bóng và nút ✕ không chồng lên thanh. Bản v8 che thanh khi chơi nên không đổi.
+    var nav = document.getElementById('clay-nav');
+    if (vis(nav)) { var nb = nav.getBoundingClientRect(), tn = document.elementFromPoint(nb.left + nb.width / 2, nb.top + nb.height / 2);
+      if (tn && nav.contains(tn) && nb.bottom > R.top && nb.bottom < R.bottom - 120) R.top = nb.bottom; }
     // bản 3D: #ft-play chính là bảng; bản v8: cảnh nằm trong #ft-play, bảng là #hud-panel
     var panel = document.getElementById('hud-panel') || (play.contains(wrap) ? null : play);
     if (vis(panel)) {
@@ -55,6 +60,19 @@
     });
     return R;
   }
+  // 25/12/2026: bong bóng nổi (z-index 900) từng đè lên thẻ hướng dẫn, hộp «Sau tuần», hộp hồ sơ đối thủ và hộp mẹo cảnh 3D.
+  // Hộp nào đang mở mà chạm vào bong bóng thì bong bóng tạm lánh (ẩn, ngừng đếm giờ); hộp đóng thì hiện lại, đếm giờ lại từ đầu.
+  function cham(a, e) { if (!vis(e)) return false; var b = e.getBoundingClientRect(); return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; }
+  function hopChe(el) {
+    var a = el.getBoundingClientRect(), tour = document.getElementById('bps-tour-skip'), tut = document.getElementById('bps-tut-text');
+    return cham(a, document.getElementById('bps-rival-arena')) || cham(a, document.getElementById('bps-rival-detail')) || cham(a, document.getElementById('bps3d-tips-box')) ||
+      cham(a, tour && tour.closest('.clay-card')) || cham(a, tut && tut.parentElement);
+  }
+  function lanh(el) {
+    var an = hopChe(el), dang = el.style.visibility === 'hidden'; if (an === dang) return;
+    el.style.visibility = an ? 'hidden' : '';
+    if (an) clearTimeout(hideT); else if (el._ms) { clearTimeout(hideT); hideT = setTimeout(el._xong, el._ms); }
+  }
   function place() {
     var hub = document.getElementById('chub'), R = sceneRect(), m = mb.style;
     if (hub) { m.left = 'auto'; m.right = '16px'; m.bottom = 'auto'; m.top = '64px'; }           // hub đất sét: né dòng hướng dẫn góc phải dưới
@@ -69,6 +87,7 @@
       st.right = 'auto'; st.left = (R.left + 12) + 'px'; st.bottom = 'auto';
       st.top = (R.top + 10) + 'px'; st.width = Math.max(200, R.right - R.left - 24 - 52) + 'px';
     } else { st.left = 'auto'; st.right = '16px'; st.top = 'auto'; st.bottom = '16px'; st.width = ''; }
+    lanh(el);
   }
   window.addEventListener('resize', place);
 
@@ -82,14 +101,14 @@
       '<div class="b"><b>' + name + '</b>' + text + '</div><button class="x" type="button" aria-label="' + (EN() ? 'Close' : 'Đóng') + '">✕</button>';
     var end = document.getElementById('ft-end'), card = end && !end.classList.contains('hidden') ? end.querySelector('.clay-card') : null;
     if (card) { el.classList.add('inline'); card.insertBefore(el, card.firstChild); } else document.body.appendChild(el);
-    place();
     var done = function () { if (!el.isConnected) return; clearTimeout(hideT); el.remove(); if (cur) { cur.pause(); cur = null; } setTimeout(next, 250); };
     el.querySelector('.x').onclick = done;
     if (card) busy = false; // màn kết thúc: lời tổng kết ở lại trong thẻ kết quả tới khi bấm ✕
-    else hideT = setTimeout(done, Math.max(3500, text.length * 65));
+    else { el._ms = Math.max(3500, text.length * 65); el._xong = done; hideT = setTimeout(done, el._ms); }
+    place();
     if (!muted && l[1] !== 'HG' && !it.opt.noAudio && hasAudio()) {   // giọng Lumina (HG) đã tắt; vẫn hiện lời thoại
       cur = new Audio(V.base + (EN() ? 'en' : 'vi') + '/' + l[0] + '-v2.mp3');
-      cur.onended = function () { if (card) return; clearTimeout(hideT); hideT = setTimeout(done, 900); };
+      cur.onended = function () { if (card || el.style.visibility === 'hidden') return; clearTimeout(hideT); hideT = setTimeout(done, 900); };
       cur.play().catch(function () {});
     }
   }

@@ -66,10 +66,13 @@
   // Điện thoại đang bật «Trang web dành cho máy tính» (Chrome nhớ theo từng site): trang dựng
   // ở bề rộng ~980px rồi thu nhỏ, chữ li ti, phải phóng to mới đọc được và mọi thanh nút bị che.
   // Nhận ra khi màn cảm ứng hẹp (< 600px) mà khung trang rộng gấp rưỡi → nhắc cách tắt.
+  // 25/12/2026: máy XOAY NGANG thì khung vốn rộng bằng cạnh dài của màn hình, nên phải so với cạnh dài (trước đây so với
+  // cạnh ngắn: khung 844 px trên máy 390×844 luôn bị nhắc nhầm, băng phóng 2,16 lần che hơn nửa màn hình game 3D).
   function deskHint() {
-    var sw = Math.min(screen.width || 0, screen.height || 0), coarse = false;
+    var ngan = Math.min(screen.width || 0, screen.height || 0), dai = Math.max(screen.width || 0, screen.height || 0), coarse = false;
+    var sw = window.innerWidth > window.innerHeight ? dai : ngan;
     try { coarse = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0; } catch (e) {}
-    if (window.top !== window || !coarse || !sw || sw >= 600 || window.innerWidth < sw * 1.5) return;
+    if (window.top !== window || !coarse || !ngan || ngan >= 600 || window.innerWidth < sw * 1.5) return;
     try { if (ls.getItem('bizon-desk-hint-off') === '1') return; } catch (e) {}
     if (document.getElementById('bz-desk-hint')) return;
     var en = ls.getItem(K) === 'en', k = Math.max(1, window.innerWidth / sw);

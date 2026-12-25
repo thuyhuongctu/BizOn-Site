@@ -64,7 +64,7 @@ header.top .sub{font-size:13px;color:var(--muted);font-weight:700;margin:2px 0 0
 .dai .o .day{position:absolute;inset:0 auto 0 0;background:rgba(62,92,138,.25);width:0}
 .dai .o span{position:relative}
 .dai .o i,.dai .o em{font-style:normal}
-.dai .o i{display:none}
+.dai .o i,.dai .o abbr{display:none}
 .dai .o.xong{background:#DDE5D8}
 .dai .o.dang{outline:2px solid var(--blue)}
 .bao{min-height:28px;font-weight:800;margin:6px 0}
@@ -89,8 +89,11 @@ header.top .sub{font-size:13px;color:var(--muted);font-weight:700;margin:2px 0 0
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--field);vertical-align:top}
 .chan{font-size:12px;color:var(--muted);line-height:1.5;margin-top:18px}
-@media (max-width:520px){#phong-3d{height:220px}.so-lon{font-size:52px}.vai-ten{font-size:24px}.cau{font-size:18px}.dai .o{font-size:10px}.dai .o.hep i{display:inline}.dai .o.hep em{display:none}.lumina{grid-template-columns:52px 1fr}.lumina img{width:52px;height:52px}}
+/* 25/12/2026: thanh sáu đoạn ở điện thoại: chữ 11 px (trước 10 px), lề ngang 2 px cho vừa; nhãn dài («Secretary») đổi sang mã vai trong thẻ abbr */
+@media (max-width:520px){#phong-3d{height:220px}.so-lon{font-size:52px}.vai-ten{font-size:24px}.cau{font-size:18px}.dai .o{font-size:11px;padding:6px 2px}.dai .o.hep i{display:inline}.dai .o.hep em{display:none}.dai .o.co-ngan em{display:none}.dai .o.co-ngan abbr{display:inline}.lumina{grid-template-columns:52px 1fr}.lumina img{width:52px;height:52px}}
 .lua-chon{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+/* 25/12/2026: ô nhập cùng hàng thẳng đáy dù nhãn bên cạnh dài hai dòng (trước đó ô bị đẩy lệch 18 px) */
+.lua-chon>div{display:flex;flex-direction:column;justify-content:flex-end}
 .lua-chon label{display:block;font-weight:800;font-size:14px;margin-bottom:4px}
 .lua-chon select,.lua-chon input{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--field);padding:8px 12px}
 fieldset{border:0;padding:0;margin:14px 0 0}
@@ -101,6 +104,8 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
 .loi-hd{min-height:24px;margin:0 0 10px}
 .loi-hd p{margin:4px 0;background:#fff;border-radius:14px;padding:8px 12px;font-weight:700;line-height:1.45;box-shadow:0 0 0 2px var(--field)}
 .so-truoc{margin:10px 0;background:var(--field);border-radius:14px;padding:8px 12px}
+/* 25/12/2026: ô nhập trong khối này trùng màu nền khung (--field) nên không thấy ô; cho nền trắng */
+.so-truoc .lua-chon input{background:#fff}
 .so-truoc summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}
 .tv .dt{display:block;font-size:22px;line-height:1;min-height:22px}
 .tv.dt-gat img{animation:pu-gat .8s ease-in-out 2}
@@ -474,7 +479,9 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
     const dai = $('dai'); dai.innerHTML = '';
     D.DOAN.forEach((d, i) => {
       const o = document.createElement('div'); o.className = 'o' + (d.giay <= 30 ? ' hep' : ''); o.style.setProperty('--g', d.giay); o.id = 'o-' + i;
-      o.innerHTML = '<div class="day"></div><span><i></i><em></em></span>'; o.querySelector('i').textContent = D.VAI[d.vai].icon + ' '; o.querySelector('em').textContent = D.VAI[d.vai][lang].replace(/ \(SEC\)$/, '');
+      o.innerHTML = '<div class="day"></div><span><i></i><em></em><abbr></abbr></span>'; o.querySelector('i').textContent = D.VAI[d.vai].icon + ' '; o.querySelector('em').textContent = D.VAI[d.vai][lang].replace(/ \(SEC\)$/, '');
+      // 25/12/2026: bản EN «Secretary» không vừa ô ở điện thoại (bị cắt «Secr…») → ô hẹp hiện mã vai «SEC» (CSS ≤ 520 px); máy tính giữ nhãn đầy đủ
+      const ma = (D.VAI[d.vai][lang].match(/ \((\w+)\)$/) || [])[1]; if (ma && lang === 'en') { o.classList.add('co-ngan'); o.querySelector('abbr').textContent = ma; }
       o.title = D.VAI[d.vai][lang] + ' · ' + d.giay + ' ' + t('giay'); dai.appendChild(o);
     });
   }

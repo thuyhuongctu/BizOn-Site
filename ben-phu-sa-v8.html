@@ -118,6 +118,9 @@ body:has(#ft-intro:not(.hidden)) header{align-items:flex-start}
 body:has(#ft-intro:not(.hidden)) header>img{display:block!important;width:auto!important;max-width:58%!important;height:min(34vh,24rem)!important;object-fit:contain!important;object-position:right bottom!important;right:3%!important;bottom:12px!important;top:auto!important;transform:none!important}
 body:has(#ft-intro:not(.hidden)) main{position:fixed;right:0;top:0;bottom:0;width:clamp(400px,36vw,520px);max-width:none!important;margin:0!important;padding:0!important;overflow-y:auto;background:linear-gradient(180deg,#f7f1e6,#efe6d4);box-shadow:-16px 0 40px -18px rgba(3,51,55,.45);z-index:15}
 body:has(#ft-intro:not(.hidden)) #ft-intro{border-radius:0!important;box-shadow:none!important;background:transparent!important;min-height:100%;padding:28px 24px 0!important;display:flex;flex-direction:column}
+/* 25/12/2026: cột phải chỉ rộng 400–520px nhưng lưới «sm:grid-cols-2» tính theo bề rộng trang nên vẫn chia hai cột:
+   ba ô phương thức bị ép còn ~45px, ảnh thuyền trưởng còn ~25px. Trong cột hẹp này xếp một cột. */
+body:has(#ft-intro:not(.hidden)) #ft-intro>.grid{grid-template-columns:minmax(0,1fr)!important}
 }
 @media (min-width:901px) and (max-height:700px){body:has(#ft-intro:not(.hidden)) header>img{height:26vh!important}body:has(#ft-intro:not(.hidden)) header{padding-top:64px!important}}
 /* Dưới 901px chưa có layout "title screen" riêng như desktop – màn giới
@@ -150,15 +153,19 @@ body:has(#ft-play:not(.hidden)) main{max-width:none;padding:0;margin:0}
 #hud-score .bps3d-chip{font-size:12px}
 #hud-score .me{background:#fda127;color:#033337}
 html[data-theme="dark"] #ft-play:not(.hidden){background:#081a20}
-@media (max-width:900px){
+/* 25/12/2026: ba khối «di động» dưới đây trước dùng (max-width:900px) nên điện thoại xoay ngang (844×390) cũng nhận tấm trượt đáy,
+   cảnh chỉ còn dải 187px và hộp mẹo lần đầu bị che. Nay khung rộng ≥560px mà thấp ≤500px dùng bố cục hai cột của máy tính. */
+@media (max-width:559px),(max-width:900px) and (min-height:501px){
   #ft-play:not(.hidden){grid-template-columns:1fr;grid-template-rows:52vh minmax(0,1fr)}
   #ft-play #bps3d-wrap,#ft-play #bps3d{height:52vh!important}
   #hud-panel{height:auto;min-height:0;border-left:0;border-top:1px solid rgba(0,102,135,.12);border-radius:24px 24px 0 0;margin-top:-20px;position:relative;z-index:3;background:inherit}
 }
-/* Di động: cảnh 3D chiếm toàn khung hình như Bật Nghiệp; bảng HUD/quyết định là tấm trượt dưới đáy (52vh). */
-@media (max-width:900px){
+/* Di động: cảnh 3D ở trên; bảng HUD/quyết định là tấm trượt dưới đáy (52vh).
+   25/12/2026: khung cảnh chỉ cao tới mép tấm (48vh + 24px lấn dưới góc bo) thay vì 100vh: trước đây nửa dưới khung bị tấm che
+   nên nhãn địa điểm và hộp mẹo lần đầu (canh giữa khung) chui xuống dưới tấm, không đọc và không bấm được. */
+@media (max-width:559px),(max-width:900px) and (min-height:501px){
   #ft-play:not(.hidden){grid-template-rows:minmax(0,1fr)}
-  #ft-play #bps3d-wrap,#ft-play #bps3d{height:100vh!important}
+  #ft-play #bps3d-wrap,#ft-play #bps3d{height:calc(48vh + 24px)!important}
   #hud-panel{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;max-height:52vh;margin:0;padding-top:14px;border-radius:24px 24px 0 0;background:rgba(255,250,241,.96);box-shadow:0 -12px 30px -12px rgba(0,60,80,.4);z-index:3}
   html[data-theme="dark"] #hud-panel{background:rgba(8,26,32,.94)}
 }
@@ -211,15 +218,62 @@ body:has(#ft-play:not(.hidden)) [class*="dock"],body:has(#ft-play:not(.hidden)) 
 #bps3d-coach{bottom:116px!important}
 /* Di động: tấm HUD (52vh) che đáy cảnh – đưa thanh chế độ, dòng gợi ý, ô hướng dẫn
    và bảng khám phá lên ngay trên mép tấm; thẻ quyết định «Tuần x/5» lên trước thẻ điểm. */
-@media (max-width:900px){
+@media (max-width:559px),(max-width:900px) and (min-height:501px){
   /* 3 nút chế độ không vừa 1 hàng ở 390px → xuống 2 hàng (cao ~86px) */
   #bps3d-modes{flex-wrap:wrap;right:14px}
-  #bps3d-modes,#bps3d-checklist{bottom:calc(52vh + 10px)!important}
-  #bps3d-hint{bottom:calc(52vh + 104px)!important;left:14px!important;right:14px!important;transform:none!important;max-width:none!important;margin:0 auto!important;width:fit-content!important}
-  #bps3d-wrap #bps3d-coach{bottom:calc(52vh + 158px)!important;max-width:calc(100% - 76px)!important}
+  /* 25/12/2026: khung cảnh nay dừng ở mép tấm nên tính theo đáy khung (34px = 24px khung lấn dưới tấm + 10px), không cộng 52vh nữa */
+  #bps3d-modes,#bps3d-checklist{bottom:34px!important}
+  #bps3d-hint{bottom:128px!important;left:14px!important;right:14px!important;transform:none!important;max-width:none!important;margin:0 auto!important;width:fit-content!important}
+  #bps3d-wrap #bps3d-coach{bottom:182px!important;max-width:calc(100% - 76px)!important}
   #hud-panel>#hud-brand{order:-2}
   #hud-panel>.clay-card:has(#ft-commit){order:-1}
+  /* 25/12/2026: hộp mẹo lần đầu «Cách dùng cảnh 3D» (js/bps3d-v3.js đặt left:50% nên chỉ rộng nửa khung, chữ gãy thành hộp cao 376px):
+     trải ngang khung, neo đỉnh cảnh, nằm trên mọi chip; cao quá thì cuộn trong hộp. */
+  #bps3d-tips-box{left:14px!important;right:14px!important;top:10px!important;transform:none!important;max-width:420px!important;margin:0 auto;max-height:calc(100% - 44px);overflow-y:auto;z-index:6!important}
+  /* 25/12/2026: dòng gợi ý thao tác che nhãn bến trong vùng cảnh hẹp: chạm vào cảnh lần đầu thì ẩn, đổi chế độ thì hiện lại (script cuối trang) */
+  #bps3d-wrap.bps-da-cham #bps3d-hint{display:none!important}
+  /* hộp thông tin khám phá / mưa bão: không cao quá phần cảnh nhìn thấy */
+  /* 25/12/2026: hai thẻ có overflow:hidden viết thẳng trong thẻ nên overflow-y:auto không kèm !important không có hiệu lực: máy thấp
+     (360×640, 320×568) thẻ bị cắt đáy, nút OK không cuộn tới được. Hàng lưới minmax(0,1fr) để max-height:100% tính theo khung thật. */
+  #bps3d-info,#bps3d-storm{padding:8px 0 30px;box-sizing:border-box;grid-template-rows:minmax(0,1fr)}
+  #bps3d-info>div,#bps3d-storm>div{max-height:100%;overflow-y:auto!important}
+  #bps3d-storm img{height:104px!important}
 }
+/* 25/12/2026: điện thoại xoay ngang (hai cột, cảnh thấp ≤500px): hộp mẹo trải ngang cột cảnh, canh giữa theo chiều dọc */
+@media (min-width:560px) and (max-width:900px) and (max-height:500px){
+  #bps3d-tips-box{left:14px!important;right:14px!important;transform:translateY(-50%)!important;max-width:420px!important;margin:0 auto;max-height:calc(100% - 20px);overflow-y:auto;z-index:6!important}
+  #bps3d-storm img{height:104px!important}
+  #bps3d-info,#bps3d-storm{grid-template-rows:minmax(0,1fr)}
+  #bps3d-info>div,#bps3d-storm>div{max-height:100%;overflow-y:auto!important}
+  .bps3d-legend{display:none}
+  /* 25/12/2026: trình duyệt di động tính 100vh theo lúc thanh địa chỉ đã ẩn; trang này khoá cuộn nên thanh không ẩn, đáy cảnh và đáy
+     bảng HUD thò dưới màn hình. Dùng 100dvh (phần đang nhìn thấy); trình duyệt cũ không hiểu dvh thì giữ 100vh ở trên. */
+  #ft-play #bps3d-wrap,#ft-play #bps3d,#hud-panel{height:100dvh!important}
+  /* cột HUD ở đây chỉ rộng 340px: dòng «Lợi nhuận» xuống dưới hàng chấm tuần thay vì bị ép gãy thành bốn dòng */
+  #hud-panel div:has(> #ft-weekdots){flex-wrap:wrap;gap:6px 10px}
+}
+/* 25/12/2026: xoay ngang hẹp (màn rộng dưới 780px thì cột cảnh dưới 440px): ba chip chế độ (~425px) không vừa một hàng, chip thứ ba
+   «🚣 Chèo ghe gặp người» bị mép cảnh cắt → cho xuống hàng, ô hướng dẫn lên trên hai hàng chip và thu hẹp (chừa 149px bên phải)
+   để không chui dưới cột nút «Âm thanh / Hiệu ứng». Dòng gợi ý trải ngang cột cảnh (canh giữa bằng left:50% thì chỉ rộng nửa cột,
+   gãy 3–4 dòng và chạm thanh chế độ). */
+@media (min-width:560px) and (max-width:779px) and (max-height:500px){
+  #bps3d-modes{flex-wrap:wrap;max-width:calc(100% - 28px)}
+  #bps3d-wrap #bps3d-coach{bottom:160px!important;max-width:calc(100% - 149px)!important;font-size:11px!important;padding:8px 12px!important}
+  #bps3d-hint{left:14px!important;right:14px!important;transform:none!important;max-width:none!important;margin:0 auto!important;width:fit-content!important}
+}
+/* 25/12/2026: ảnh đối thủ (ảnh đứng cả người) trong thẻ «Cuộc đua» và hộp hồ sơ: js/bps-rival-intel.js cắt vuông lấy phần giữa
+   nên mất đầu, chỉ còn thân. Lấy từ đỉnh ảnh để thấy khuôn mặt (như hàng điểm và bảng xếp hạng cuối ván). */
+#ft-rival-cards img,#bps-rival-detail img{object-position:top}
+/* 25/12/2026: js/bps-rival-intel.js dùng ba cỡ chữ lẻ không có trong css/tw.css nên chữ rơi về 16px (dòng «Ước tính minh họa»
+   to hơn cả tiêu đề thẻ). Khai tại trang; điện thoại giữ mức sàn 11px, kể cả khi xoay ngang (rộng hơn 640px nhưng thấp ≤500px). */
+.text-\[9\.5px\]{font-size:9.5px}.text-\[10\.5px\]{font-size:10.5px}.text-\[12\.5px\]{font-size:12.5px}
+@media (max-width:640px),(max-height:500px){
+  #ft-rival-cards .text-\[9\.5px\],#ft-rival-cards .text-\[10\.5px\],#ft-rival-cards .text-\[10px\],#bps-rival-arena .text-\[10\.5px\]{font-size:11px}
+  /* 25/12/2026: nhãn phụ trong tấm HUD và màn chọn đội (mô tả phương thức, món, địa điểm, vai) không dưới 11px trên điện thoại */
+  #hud-panel .ft-opt span[style*="font-size"],#hud-panel .ft-row small,#ft-intro .ft-ava,#ft-intro .ft-ava span[style*="font-size"],#ft-teams span[style*="font-size"]{font-size:11px!important}
+}
+/* 25/12/2026: hub đất sét trên điện thoại: ô gợi ý phím (đáy phải) đè lên cần điều khiển (đáy trái): đưa ô sang phải cần */
+@media (max-width:640px){#chub .hint{left:156px!important;max-width:none!important}}
 </style>
 <style>header > img{display:block!important;position:absolute!important;right:2%!important;left:auto!important;bottom:0!important;width:min(17vw,13rem)!important;right:1%!important;max-width:none!important;height:auto!important}
 header > div{padding-right:min(24vw,15rem)}
@@ -244,7 +298,9 @@ header > div{padding-right:min(24vw,15rem)}
 <script>new MutationObserver(function(){var m=document.getElementById('ft-medal');if(m&&m.textContent.trim()){m.setAttribute('data-icon',m.textContent.trim());}}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 document.addEventListener('DOMContentLoaded',function(){var m=document.getElementById('ft-medal');if(m)m.setAttribute('data-icon',m.textContent.trim());});</script>
 <style id="ganh-illus">
-#ft-methods .ft-opt:nth-child(2) .big{font-size:0!important;height:64px;margin:-2px -2px 6px;border-radius:14px;background:url('assets/character/phu-sa/tu-huong-ganh.png') 30% 45%/220% auto no-repeat;box-shadow:inset 0 -3px 6px rgba(0,0,0,.18),0 2px 0 rgba(255,255,255,.7)}
+/* 25/12/2026: thẻ «Gánh hàng rong» trước phóng tranh 220% ở giữa (30% 45%) nên khung 64px rơi ngang ngực, mất đầu hai nhân vật;
+   nay thu còn 150% và neo phía trên (15% 8%) để thấy hai khuôn mặt. */
+#ft-methods .ft-opt:nth-child(2) .big{font-size:0!important;height:64px;margin:-2px -2px 6px;border-radius:14px;background:url('assets/character/phu-sa/tu-huong-ganh.png') 15% 8%/150% auto no-repeat;box-shadow:inset 0 -3px 6px rgba(0,0,0,.18),0 2px 0 rgba(255,255,255,.7)}
 #ft-methods .ft-opt:nth-child(1) .big{font-size:0!important;height:64px;margin:-2px -2px 6px;border-radius:14px;background:#e9f3f6 url('assets/character/phu-sa/huong-tu-ghe-chonoi-v2.webp') 50% 55%/150% auto no-repeat;box-shadow:inset 0 -3px 6px rgba(0,0,0,.12)}
 </style>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#033337"></rect><circle cx="50" cy="50" r="22" fill="#fda127"></circle></svg></template>
@@ -276,7 +332,7 @@ body.bps-net-on .vutru-goc{display:none}
       <p class="text-white/55 text-[11px] mt-2" data-en-html="🌾 Bến Phù Sa is a fictional town inspired by the floating-market culture of Vietnam's Mekong Delta – best known through &lt;b&gt;Cái Răng Floating Market&lt;/b&gt; (Cần Thơ), a national intangible cultural heritage (2016). Reference: Nguyễn Trần Quỳnh Châu &amp; Nguyễn Thị Bé Ba, «Overview of Floating Markets in the Mekong Delta and Cai Rang Floating Market», ICoISSEE-5 (2025), Can Tho University.">🌾 Bến Phù Sa là thị trấn giả tưởng, lấy cảm hứng từ văn hóa chợ nổi miền Tây – tiêu biểu là <b>Chợ nổi Cái Răng</b> (Cần Thơ), di sản văn hóa phi vật thể quốc gia (2016). Tham khảo: Nguyễn Trần Quỳnh Châu &amp; Nguyễn Thị Bé Ba, «Overview of Floating Markets in the Mekong Delta and Cai Rang Floating Market», ICoISSEE-5 (2025), Trường ĐH Cần Thơ.</p>
     </details>
   </div>
-  <img src="assets/character/phu-sa/huong-tu-ghe-chonoi-v3.webp" data-tranh-dong="assets/character/tranh-dong/huong-tu-ghe-cheo" data-tranh-dong-theo-anh alt="Đôi thương hồ miền Tây chở ghe hàng bông đầy trái cây – nhân vật Bến Phù Sa" class="bps-ghe hidden sm:block absolute right-1 bottom-0 w-72 max-w-[42%] pointer-events-none select-none z-0" style="filter:drop-shadow(0 10px 22px rgba(0,0,0,.4))" loading="lazy">
+  <img src="assets/character/phu-sa/huong-tu-ghe-chonoi-v3.webp" data-tranh-dong="assets/character/tranh-dong/huong-tu-ghe-cheo-v2" data-tranh-dong-theo-anh alt="Đôi thương hồ miền Tây chở ghe hàng bông đầy trái cây – nhân vật Bến Phù Sa" class="bps-ghe hidden sm:block absolute right-1 bottom-0 w-72 max-w-[42%] pointer-events-none select-none z-0" style="filter:drop-shadow(0 10px 22px rgba(0,0,0,.4))" loading="lazy">
 </header>
 
 <main class="max-w-2xl mx-auto px-5 py-8">
@@ -565,10 +621,11 @@ body.bps-net-on .vutru-goc{display:none}
   function boatCost() { return PERK('cfo') ? CFO_BOAT_COST : BOAT_COST; }
   function surveyCost() { return PERK('sec') ? 0 : SURVEY_COST; }
   // 3 đối thủ ảo của hệ sinh thái BizOn – mỗi "nhà" một tính cách kinh doanh
+  // 25/12/2026: «short» = tên gọn cho nhãn cột trên bảng xếp hạng 3D (js/bps3d-v3.js); thiếu thì bảng chỉ lấy chữ đầu «Ghe», «Chú», «Cô».
   var RIVALS = [
-    { name: 'Ghe Ba Lẹ', icon: '🐺', img: 'assets/character/rivals/ba-le.png', accent: '#e8762d', style: 'tốc chiến: dò 2 tuần rồi dồn lực', styleEn: 'fast mover: scouts 2 weeks then goes all-in' },
-    { name: 'Chú Sáu Bến Cũ', icon: '🐘', img: 'assets/character/rivals/chu-sau.png', accent: '#00a0c8', style: 'chậm mà chắc: bám trụ một khu', styleEn: 'slow and steady: sticks to one zone' },
-    { name: 'Cô Bảy Sen Hồng', icon: '🦚', img: 'assets/character/rivals/co-bay.png', accent: '#5a32a3', style: 'thương hiệu: luân phiên hai khu', styleEn: 'brand builder: rotates between two zones' },
+    { name: 'Ghe Ba Lẹ', short: 'Ba Lẹ', icon: '🐺', img: 'assets/character/rivals/ba-le.png', accent: '#e8762d', style: 'tốc chiến: dò 2 tuần rồi dồn lực', styleEn: 'fast mover: scouts 2 weeks then goes all-in' },
+    { name: 'Chú Sáu Bến Cũ', short: 'Bến Cũ', icon: '🐘', img: 'assets/character/rivals/chu-sau.png', accent: '#00a0c8', style: 'chậm mà chắc: bám trụ một khu', styleEn: 'slow and steady: sticks to one zone' },
+    { name: 'Cô Bảy Sen Hồng', short: 'Sen Hồng', icon: '🦚', img: 'assets/character/rivals/co-bay.png', accent: '#5a32a3', style: 'thương hiệu: luân phiên hai khu', styleEn: 'brand builder: rotates between two zones' },
   ];
   function rStyle(r) { return T(r.style, r.styleEn); }
 
@@ -1464,7 +1521,7 @@ window.bpsNet = function (on) { var o = document.getElementById('bps-net'), fr =
   function en() { return localStorage.getItem('bizon-lang') === 'en'; }
   function bps() { return window.__bps || null; }
   function f1(v) { return (Math.round(v * 10) / 10 || 0).toLocaleString(en() ? 'en-US' : 'vi-VN', { maximumFractionDigits: 1 }); }
-  var DOCK_IMG = ['assets/character/advisors/an-nhien-aodai-cut.webp', 'assets/character/advisors/minh-khang-cut.webp', 'assets/character/team/aodai-nam-diploma-cut.webp', 'assets/character/advisors/ba-sau-lanh-cut.webp', 'assets/character/firms/phu-sa-foods-cut.webp', 'assets/character/team/aodai-nu-lotus-cut.webp', 'assets/character/firms/lam-viet-cut.webp', 'assets/character/firms/moc-nhien-cut.webp'];
+  var DOCK_IMG = ['assets/character/advisors/an-nhien-aodai-cut.webp', 'assets/character/advisors/minh-khang-cut-v2.webp', 'assets/character/team/aodai-nam-diploma-cut.webp', 'assets/character/advisors/ba-sau-lanh-cut.webp', 'assets/character/firms/phu-sa-foods-cut.webp', 'assets/character/team/aodai-nu-lotus-cut.webp', 'assets/character/firms/lam-viet-cut.webp', 'assets/character/firms/moc-nhien-cut-v2.webp'];
   function npcList() {
     if (!modP) return [];
     var list = [
@@ -1595,7 +1652,7 @@ window.bpsNet = function (on) { var o = document.getElementById('bps-net'), fr =
     // trước đây nằm trong lớp chèo ghe (z-index 1) nên trên di động bị tấm HUD che mất nửa dưới.
     bookModal.id = 'bps3d-book';
     bookModal.style.cssText = 'position:fixed;inset:0;z-index:1000;display:none;background:rgba(3,30,30,.55);align-items:center;justify-content:center;padding:14px';
-    bookModal.innerHTML = '<div style="width:min(640px,100%);max-height:100%;overflow:auto;background:#f5eedf;color:#033337;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b id="bps3d-book-title" style="font:600 17px \'Newsreader\',serif"></b><button type="button" id="bps3d-book-close" style="border:0;background:transparent;font-size:14px;opacity:.6;cursor:pointer;min-width:44px;min-height:44px">✕</button></div><div id="bps3d-book-grid" style="overflow-x:auto"></div></div>';
+    bookModal.innerHTML = '<div style="width:min(640px,100%);max-height:100%;overflow:auto;background:#f5eedf;color:#033337;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b id="bps3d-book-title" style="font:800 17px \'Plus Jakarta Sans\',system-ui,sans-serif"></b><button type="button" id="bps3d-book-close" style="border:0;background:transparent;font-size:14px;opacity:.6;cursor:pointer;min-width:44px;min-height:44px">✕</button></div><div id="bps3d-book-grid" style="overflow-x:auto"></div></div>';
     document.body.appendChild(bookModal);
     bookModal.addEventListener('click', function (e) { if (e.target === bookModal) closeBook(); });
     bookModal.querySelector('#bps3d-book-close').onclick = closeBook;
@@ -1654,6 +1711,15 @@ window.bpsNet = function (on) { var o = document.getElementById('bps-net'), fr =
   var cards=aside.querySelectorAll(':scope>.clay-card'); if(cards[1]) aside.insertBefore(cards[1], cards[0]);
   play.appendChild(aside);
   window.addEventListener('resize',function(){ window.dispatchEvent(new Event('scroll')); });
+})();
+</script>
+<script>
+/* 25/12/2026: màn hẹp – dòng gợi ý thao tác che nhãn bến. Chạm vào cảnh lần đầu thì đánh dấu để CSS ẩn dòng này
+   (chỉ áp cho bố cục tấm trượt đáy); đổi chế độ thì bỏ dấu để người chơi đọc gợi ý của chế độ mới. */
+(function(){
+  var wrap=document.getElementById('bps3d-wrap'), canh=document.getElementById('bps3d'); if(!wrap||!canh) return;
+  canh.addEventListener('pointerdown',function(){ wrap.classList.add('bps-da-cham'); },{passive:true});
+  window.addEventListener('bps-mode',function(){ wrap.classList.remove('bps-da-cham'); });
 })();
 </script>
 <script src="js/bps-extras.js"></script>

@@ -32,10 +32,15 @@
   function size() {
     if (!on || !box || !frame) return;
     var r = box.getBoundingClientRect(), n = narrow();
-    var aw = r.width - 24, ah = n ? Math.min(r.height * 0.48, r.height - 100) - 100 : r.height - 130;
+    // 25/12/2026: màn hẹp – khung cảnh nay chỉ còn phần nhìn thấy (trên tấm quyết định), nên ảnh nằm giữa hàng chip trên
+    // và thanh chế độ; đo vị trí thật của hai bên (thanh chế độ có thể xuống hai hàng). Trước đây tính theo 48% khung cao tới đáy màn hình.
+    var md = document.getElementById('bps3d-modes'), tp = document.getElementById('bps3d-top');
+    var mt = n && md && md.offsetHeight ? md.getBoundingClientRect().top - r.top : r.height - 60;
+    var t0 = (n && tp && tp.offsetHeight ? tp.getBoundingClientRect().bottom - r.top : 84) + 8;
+    var aw = r.width - 24, ah = n ? mt - 8 - t0 : r.height - 130;
     var w = Math.max(200, Math.min(aw, ah * 688 / 384));
     frame.style.width = w + 'px';
-    frame.style.top = n ? '96px' : Math.max(70, (r.height - w * 384 / 688) / 2) + 'px';
+    frame.style.top = n ? (t0 + Math.max(0, (ah - w * 384 / 688) / 2)) + 'px' : Math.max(70, (r.height - w * 384 / 688) / 2) + 'px';
   }
   function render() {
     if (!box || !on) return; var s = S(), g = window.__bps; if (!s || !g) return;

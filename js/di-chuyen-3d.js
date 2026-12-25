@@ -12,7 +12,8 @@
  * BizOnDiChuyen.create({
  *   THREE, camera, canvas, host,          // host: phần tử chứa cảnh (position khác static) để gắn nút, thẻ, cần điều khiển
  *   player,                               // Object3D của nhân vật; mặt quay về +z khi rotation.y = 0
- *   places: [{ id, bieuTuong, ten: {vi, en}, moTa: {vi, en}, nhan: {vi, en} | null, nut: {vi, en} | null, x, z, tam, huong }],
+ *   places: [{ id, bieuTuong, ten: {vi, en}, moTa: {vi, en}, nhan: {vi, en} | null, nut: {vi, en} | null, x, z, tam, huong, huongMay }],
+ *                                         // huongMay (tuỳ chọn): hướng máy quay khi «Đi tới…» điểm này, nếu không muốn máy đứng ngay sau lưng
  *   diDuoc(x, z) → boolean,               // điểm này đứng được không (trong bờ, ngoài vật cản)
  *   cheMay(x, z) → boolean,               // điểm này có vật cao che máy quay không (tuỳ chọn)
  *   lang() → 'vi' | 'en', onEnter(place), nutPhu(place) → { nhan: {vi, en}, fn(place) } | null (nút phụ cạnh «Vào», tùy chọn), giamChuyenDong, batDau: { x, z, yaw }, tocDo (hoặc tocDoDi + tocDoChay, nguongChay, tocQuay), camXa, camCao
@@ -148,6 +149,8 @@
       var p = null; for (var i = 0; i < places.length; i++) if (places[i].id === id) p = places[i];
       if (!p) return false;
       dat(p.x, p.z, p.huong != null ? p.huong : yaw);
+      // 25/12/2026: điểm có «huongMay» (ví dụ một người đứng ngay trước mặt) thì máy quay đứng lệch sang bên, người chơi không che mất người đó
+      if (p.huongMay != null) { camYaw = gocGan(p.huongMay); datMay(true); }
       moDanhSach(false); near = p; anCho = null; veThe();
       try { vao.focus({ preventScroll: true }); } catch (e) { vao.focus(); }
       return true;

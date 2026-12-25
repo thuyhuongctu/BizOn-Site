@@ -94,6 +94,10 @@
     .ht-the{max-width:none}
     .ht-buoc .ht-anh{display:none}
     .ht-ga{min-width:48px}
+    /* 25/12/2026: ở 390 px bảy ga không vừa một hàng nên dải ga cuộn ngang, tên ga ở hai mép bị cắt cụt giữa chữ («khouse», «Ree»)
+       mà không có dấu hiệu còn ga khuất. Hai mép dải mờ dần 12 px để thấy là còn cuộn được; lề 10 px giữ ga đầu, ga cuối
+       và ga đang xem (js chừa 8 px) nằm ngoài vùng mờ. */
+    .ht-ga-ds{padding:0 10px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%)}
   }
   /* Không có WebGL: không có sa bàn, thẻ hiện ảnh 3D có sẵn và xếp liền nhau */
   .ht-no3d #ht-stage{display:none}

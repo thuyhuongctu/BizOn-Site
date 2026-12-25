@@ -20,7 +20,7 @@
   #cap b{display:block;font-size:14px;font-weight:800}
   #cap span{display:block;font-size:11px;color:rgba(3,51,55,.6);margin-top:2px;line-height:1.4}
   #back{position:fixed;left:16px;bottom:16px;z-index:5;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 8px 20px -6px rgba(0,102,135,.25)}
-  #nhan{position:fixed;z-index:4;transform:translate(-50%,-100%);pointer-events:none;background:rgba(255,255,255,.94);border-radius:14px;padding:6px 12px;text-align:center;box-shadow:0 8px 20px -6px rgba(0,102,135,.3);white-space:nowrap}
+  #nhan{position:fixed;z-index:6;transform:translate(-50%,-100%);pointer-events:none;background:rgba(255,255,255,.94);border-radius:14px;padding:6px 12px;text-align:center;box-shadow:0 8px 20px -6px rgba(0,102,135,.3);white-space:nowrap}
   #nhan b{display:block;font-size:14px;font-weight:800}
   #nhan span{display:block;font-size:12px;color:rgba(3,51,55,.7)}
   #nhan[hidden]{display:none}
@@ -38,6 +38,18 @@
 <div id="cap"><b>🪑 Bàn Họp Chiến Lược 3D</b><span>Trứng phục sinh nhỏ, ngoài lề hành trình chính – kéo để xoay, lăn chuột/chụm 2 ngón để phóng to.</span></div>
 <a id="back" href="hub-3d.html">← Về Bến BizOn</a>
 <div id="nhan" role="status" hidden><b></b><span></span></div>
+<script>
+// 25/12/2026: bản tiếng Anh cho ô chú thích, nút về và tiêu đề trang (trước đó chỉ nhãn tên nhân vật đổi theo ngôn ngữ)
+(function () {
+  var l = 'vi'; try { l = (localStorage.getItem('bizon-lang') || 'vi').slice(0, 2); } catch (e) {}
+  if (l !== 'en') return;
+  document.documentElement.lang = 'en';
+  document.title = '🪑 Strategy Table 3D (secret) – BizOn';
+  document.querySelector('#cap b').textContent = '🪑 Strategy Table 3D';
+  document.querySelector('#cap span').textContent = 'A small easter egg outside the main journey – drag to rotate, scroll or pinch with two fingers to zoom.';
+  document.getElementById('back').textContent = '← Back to BizOn Wharf';
+})();
+</script>
 
 <script src="js/vendor/three.min.js"></script>
 <script src="js/three-d-stage.js"></script>
@@ -143,10 +155,8 @@
     needle.geometry.translate(0.03, 0, 0); needle.rotation.z = Math.PI * 0.28;
     add('gauge_pivot', new THREE.SphereGeometry(0.01, 20, 14), M.dark, 0, 0.03, 0.012, gauge);
 
-    hub.children.forEach(function (o) {
-      o.position.y -= TOP;
-      if (o.isMesh && o.geometry.type === 'TubeGeometry') o.geometry.translate(0, -TOP, 0);
-    });
+    // 25/12/2026: chỉ dời vị trí; trước đó ống đường xu hướng còn bị dời hình học xuống TOP thêm lần nữa nên rơi xuống sàn
+    hub.children.forEach(function (o) { o.position.y -= TOP; });
     hub.position.y = TOP; hub.scale.setScalar(1.4);
 
     // ---- Chỗ ngồi: máy tính bảng + tách trà, một bộ mỗi ghế
@@ -230,9 +240,11 @@
       nhan.hidden = false;
     }
     var tia = new THREE.Raycaster(), p2 = new THREE.Vector2(), xuong = null;
-    ctx.canvas.addEventListener('pointerdown', function (e) { xuong = { x: e.clientX, y: e.clientY }; });
+    // 25/12/2026: chỉ ngón chính (chuột, bút, ngón chạm đầu tiên) mới mở một lần bấm; ngón thứ hai chạm xuống là đang chụm
+    // hai ngón nên huỷ lần bấm. Trước đó ngón đặt sau mà đứng yên, lúc nhấc lên bị tính là bấm: bỏ chọn hoặc đổi người đang chọn.
+    ctx.canvas.addEventListener('pointerdown', function (e) { xuong = e.isPrimary ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null; });
     ctx.canvas.addEventListener('pointerup', function (e) {
-      if (!xuong || Math.hypot(e.clientX - xuong.x, e.clientY - xuong.y) > 6) return;   // kéo để xoay thì không tính là bấm
+      if (!xuong || e.pointerId !== xuong.id || Math.hypot(e.clientX - xuong.x, e.clientY - xuong.y) > 6) return;   // kéo để xoay thì không tính là bấm
       var r = ctx.canvas.getBoundingClientRect();
       p2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
       tia.setFromCamera(p2, ctx.camera);
@@ -246,7 +258,10 @@
       if (chon) {   // nhãn nổi trên đầu người được chọn
         var a = doi[chon], r = ctx.canvas.getBoundingClientRect();
         a.root.getWorldPosition(tamNhan); tamNhan.y += a.cao + 0.08; tamNhan.project(cam);
-        nhan.style.left = ((tamNhan.x + 1) / 2 * r.width + r.left) + 'px'; nhan.style.top = ((1 - tamNhan.y) / 2 * r.height + r.top) + 'px';
+        // 25/12/2026: kẹp nhãn trong khung (nhãn canh giữa theo ngang, đáy nhãn ở điểm neo) để mép màn hình không cắt chữ
+        var nx = (tamNhan.x + 1) / 2 * r.width + r.left, ny = (1 - tamNhan.y) / 2 * r.height + r.top, nua = nhan.offsetWidth / 2 + 8;
+        nx = Math.max(r.left + nua, Math.min(r.right - nua, nx)); ny = Math.max(r.top + nhan.offsetHeight + 8, Math.min(r.bottom - 8, ny));
+        nhan.style.left = nx + 'px'; nhan.style.top = ny + 'px';
       }
     });
     window.__banHop = { doi: doi, chonVai: chonVai, boChon: boChon, get chon() { return chon; } };

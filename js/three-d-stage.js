@@ -91,12 +91,32 @@
     this._renderer = renderer;
     this._updateCamera();
 
+    // 25/12/2026: chụm hai ngón để phóng to, thu nhỏ (trước đó chú thích có ghi nhưng khung chỉ nghe lăn chuột).
+    // Theo dõi các ngón đang chạm; đủ hai ngón thì đổi khoảng cách máy quay theo tỉ lệ khoảng cách hai ngón, không xoay.
+    var ngon = {}, chumTruoc = 0;
+    function soNgon() { return Object.keys(ngon).length; }
+    function khoangHaiNgon() { var k = Object.keys(ngon); return Math.hypot(ngon[k[0]].x - ngon[k[1]].x, ngon[k[0]].y - ngon[k[1]].y); }
+    function phong(radius) {   // giới hạn chung cho lăn chuột và chụm hai ngón: 0,4–3 lần khoảng cách vừa khung
+      var base = Math.max(0.25, el._fitRadius || el._radius);
+      el._radius = Math.min(base * 3, Math.max(base * 0.4, radius));
+      el._idle = 0;
+      el._updateCamera();
+    }
     canvas.addEventListener('pointerdown', function (e) {
+      ngon[e.pointerId] = { x: e.clientX, y: e.clientY };
+      chumTruoc = soNgon() === 2 ? khoangHaiNgon() : 0;
       el._dragging = true; el._lastX = e.clientX; el._lastY = e.clientY;
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     });
     canvas.addEventListener('pointermove', function (e) {
       if (!el._dragging) return;
+      if (ngon[e.pointerId]) { ngon[e.pointerId].x = e.clientX; ngon[e.pointerId].y = e.clientY; }
+      if (soNgon() >= 2) {
+        var kc = khoangHaiNgon();
+        if (chumTruoc > 0 && kc > 0) phong(el._radius * chumTruoc / kc);
+        chumTruoc = kc;
+        return;
+      }
       var dx = e.clientX - el._lastX, dy = e.clientY - el._lastY;
       el._lastX = e.clientX; el._lastY = e.clientY;
       el._theta -= dx * 0.008;
@@ -105,14 +125,16 @@
       el._updateCamera();
     });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (type) {
-      canvas.addEventListener(type, function () { el._dragging = false; });
+      canvas.addEventListener(type, function (e) {
+        delete ngon[e.pointerId]; chumTruoc = 0;
+        var con = Object.keys(ngon);
+        if (con.length) { el._lastX = ngon[con[0]].x; el._lastY = ngon[con[0]].y; }   // còn một ngón: xoay tiếp từ chỗ ngón đó, không giật
+        else el._dragging = false;
+      });
     });
     canvas.addEventListener('wheel', function (e) {
       e.preventDefault();
-      var base = Math.max(0.25, el._fitRadius || el._radius);
-      el._radius = Math.min(base * 3, Math.max(base * 0.4, el._radius + e.deltaY * 0.0015 * base));
-      el._idle = 0;
-      el._updateCamera();
+      phong(el._radius + e.deltaY * 0.0015 * Math.max(0.25, el._fitRadius || el._radius));
     }, { passive: false });
 
     function resize() {
@@ -120,6 +142,7 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
+      el._canhKhung(true);
     }
     resize();
     if (typeof ResizeObserver !== 'undefined') {
@@ -159,6 +182,19 @@
   // Gọi fn(dt, camera) trước mỗi lần vẽ (ví dụ cập nhật tranh động js/tranh-dong-co-dien.js). Lỗi trong fn không dừng vòng vẽ.
   ThreeDStage.prototype.moiKhung = function (fn) { if (typeof fn === 'function') this._moiKhung.push(fn); return this; };
 
+  // Khoảng cách máy quay để vật thể vừa khung. 25/12/2026: khung hẹp hơn cao (điện thoại dọc) thì góc nhìn ngang
+  // nhỏ hơn góc nhìn dọc, phải lùi thêm theo tỉ lệ khung, không thì hai mép màn hình cắt mất cảnh. Khung ngang
+  // (tỉ lệ ≥ 1) giữ nguyên như trước. giuTiLe: đổi kích thước khung thì giữ mức phóng người xem đang chọn.
+  ThreeDStage.prototype._canhKhung = function (giuTiLe) {
+    if (!this._maxDim || !this._camera) return;
+    var fov = this._camera.fov * Math.PI / 180;
+    var fit = Math.max(0.35, (this._maxDim / (2 * Math.tan(fov / 2))) * 1.6 / Math.min(1, this._camera.aspect || 1));
+    var tiLe = giuTiLe && this._fitRadius ? this._radius / this._fitRadius : 1;
+    this._fitRadius = fit;
+    this._radius = fit * tiLe;
+    this._updateCamera();
+  };
+
   // Thay vật thể đang hiển thị và tự canh camera vừa khung theo bounding box.
   ThreeDStage.prototype.setObject = function (obj) {
     var el = this;
@@ -172,16 +208,13 @@
     if (box.isEmpty()) return;
     var size = box.getSize(new THREE.Vector3());
     var center = box.getCenter(new THREE.Vector3());
-    var maxDim = Math.max(size.x, size.y, size.z, 0.01);
-    var fov = this._camera.fov * Math.PI / 180;
-    var fitRadius = (maxDim / (2 * Math.tan(fov / 2))) * 1.6;
+    this._maxDim = Math.max(size.x, size.y, size.z, 0.01);
 
     this._target.copy(center);
-    this._radius = this._fitRadius = Math.max(0.35, fitRadius);
     this._theta = Math.PI * 0.22;
     this._phi = Math.PI * 0.38;
     this._idle = 0;
-    this._updateCamera();
+    this._canhKhung(false);
 
     var name = this.getAttribute('name');
     if (name) this.setAttribute('aria-label', name.replace(/[-_]+/g, ' '));

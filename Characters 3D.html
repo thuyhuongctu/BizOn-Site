@@ -30,11 +30,17 @@
   /* Lớp nhãn phủ đúng khung nhìn: nhãn của vật ở ngoài màn hình bị cắt, không làm trang tràn ngang trên điện thoại */
   #labels{position:fixed;inset:0;overflow:hidden;pointer-events:none}
   .label{position:absolute;transform:translate(-50%,-100%);background:rgba(251,246,238,.94);border:2px solid #e6d6bf;border-radius:12px;padding:3px 9px;font:700 12px "Baloo 2",sans-serif;color:#1f4a55;white-space:nowrap;pointer-events:none;transition:opacity .15s}
-  #info{position:fixed;z-index:6;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(520px,92vw);background:#fbf6ee;border:3px solid #e6d6bf;border-radius:20px;padding:14px 18px;box-shadow:0 6px 0 #d9c5a8;text-align:center;display:none}
+  /* 25/12/2026: bảng canh giữa bằng left/right + margin auto. Trước dùng left:50% + translateX(-50%) nên bề rộng bị bó trong nửa màn:
+     điện thoại dọc chỉ còn 195 px, tên dài gãy ba dòng */
+  #info{position:fixed;z-index:6;left:4vw;right:4vw;bottom:16px;margin:0 auto;width:fit-content;max-width:min(520px,92vw);background:#fbf6ee;border:3px solid #e6d6bf;border-radius:20px;padding:14px 18px;box-shadow:0 6px 0 #d9c5a8;text-align:center;display:none}
   #info b{font:800 16px "Baloo 2",sans-serif;color:#1f6f8a;display:block;margin-bottom:2px}
   #info span{font-size:12px;color:#6b6f7a;display:block;margin-bottom:6px}
   #info p{margin:0;font-size:13px;font-style:italic;color:#3a4550}
   @media (max-width:640px){.brand span{display:none}}
+  /* 25/12/2026: màn hẹp (điện thoại dọc và ngang) nhãn chỉ ghi vai/tên gọi cho đỡ chồng; phần còn lại xem trong bảng thông tin khi chạm vào nhân vật */
+  @media (max-width:900px){.label span{display:none}}
+  /* 25/12/2026: điện thoại xoay ngang, bảng thông tin đứng bên phải; trước nằm giữa đáy, che gần hết nhân vật đang xem */
+  @media (orientation:landscape) and (max-height:500px){#info{left:auto;right:12px;bottom:12px;margin:0;width:auto;max-width:min(300px,36vw);padding:10px 14px}}
 </style>
 <script src="js/capture-guard.js"></script>
 </head>
@@ -79,10 +85,28 @@ const entries = chars.roster.map((r, i) => {
   return { r, o, phase: Math.random() * 10 };
 });
 camera.position.set(0, 3.6, 8.6); controls.target.set(0, 1.2, 0);
+/* Khung mở đầu (25/12/2026, rà soát hiển thị). Trước đây máy quay đứng cố định ở (0, 3,6, 8,6): điện thoại dọc chỉ thấy 1/11 nhân vật,
+   máy tính thì mấy nhân vật gần máy bị cắt ở đáy và hai mép. Nay máy quay lùi vừa đủ để cả vòng (từ chân tới chỗ gắn nhãn tên) lọt
+   trong khung, chừa chỗ cho hàng tiêu đề; màn dọc thì mở góc rộng hơn và nhìn từ cao hơn cho hàng trước, hàng sau tách nhau.
+   Người xem đã tự xoay, phóng hay đã chọn một nhân vật thì không tự đặt lại nữa. */
+const DIEM_KHUNG = entries.flatMap(e => [[-0.32, 0], [0.32, 0], [0, 2.05]].map(([dx, y]) => new THREE.Vector3(e.o.position.x + dx, y, e.o.position.z)));
+let tuDat = true;
+controls.addEventListener('start', () => { tuDat = false; });
+function vuaKhung() {
+  const doc = camera.aspect < 1, v = new THREE.Vector3();
+  const huong = (doc ? new THREE.Vector3(0, 0.55, 0.835) : new THREE.Vector3(0, 2.4, 8.6)).normalize();
+  const dau = document.getElementById('top').getBoundingClientRect().bottom + 30;   // chỗ gắn nhãn nằm dưới hàng tiêu đề
+  const tren = 1 - 2 * dau / innerHeight, duoi = -1 + 2 * 14 / innerHeight, ngang = 1 - 2 * 6 / innerWidth;
+  const vua = d => { camera.position.copy(controls.target).addScaledVector(huong, d); camera.lookAt(controls.target); camera.updateMatrixWorld(true);
+    return DIEM_KHUNG.every(p => { v.copy(p).project(camera); return v.z < 1 && Math.abs(v.x) <= ngang && v.y <= tren && v.y >= duoi; }); };
+  let gan = 4, xa = 70; for (let i = 0; i < 20; i++) { const m = (gan + xa) / 2; if (vua(m)) xa = m; else gan = m; }
+  vua(xa); controls.maxDistance = Math.max(24, xa * 1.3); controls.update();
+}
 
 const labelsBox = document.getElementById('labels');
 const labelEls = entries.map(e => {
-  const d = document.createElement('div'); d.className = 'label'; d.textContent = e.r.label + (e.r.name ? ' · ' + e.r.name : '');
+  const d = document.createElement('div'); d.className = 'label'; d.textContent = e.r.label;
+  if (e.r.name) { const s = document.createElement('span'); s.textContent = ' · ' + e.r.name; d.appendChild(s); }   // phần sau ẩn ở màn hẹp (xem CSS)
   labelsBox.appendChild(d); return d;
 });
 
@@ -109,22 +133,62 @@ canvas.addEventListener('pointerup', ev => {
   if (hits[0]) { let o = hits[0].object; while (o.parent && !entries.find(e => e.o === o)) o = o.parent; const i = entries.findIndex(e => e.o === o); if (i >= 0) focusOn(i); }
 });
 
-function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight;
+  camera.fov = camera.aspect < 1 ? 50 : 32; camera.updateProjectionMatrix();   // 25/12/2026: màn dọc mở góc rộng hơn để thấy được nhiều nhân vật
+  if (tuDat && focused < 0) vuaKhung();
+}
 addEventListener('resize', resize); resize();
 
 const clock = new THREE.Clock(); const tmp = new THREE.Vector3();
+/* Xếp nhãn (25/12/2026, rà soát hiển thị). Trước đây nhãn đặt thẳng tại điểm chiếu: sát mép thì bị cắt, chui dưới tiêu đề và nút «Quay lại»,
+   nhãn dài của các nhân vật đứng gần nhau đè lên nhau. Nay nhãn được kẹp vào trong khung; nhân vật gần máy quay được đặt nhãn trước
+   (nhân vật đang xem trước hết), nhãn nào đè lên nhãn đã đặt, tiêu đề, nút hay bảng thông tin thì ẩn. */
+const coNhan = labelEls.map(() => ({ w: 0, h: 0 })); let hopHud = [], tDoHud = -1e9;
+const giao = (a, b, le) => a.l < b.r + le && a.r > b.l - le && a.t < b.b + le && a.b > b.t - le;
+function xepNhan() {
+  const now = performance.now();
+  if (now - tDoHud > 250) {   // đo lại chỗ tiêu đề, nút, bảng thông tin và cỡ nhãn vài lần mỗi giây (phông tải xong, xoay máy, mở bảng)
+    tDoHud = now;
+    hopHud = [...document.querySelectorAll('#top > *, #info')].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => ({ l: r.left, r: r.right, t: r.top, b: r.bottom }));
+    labelEls.forEach((el, i) => { if (el.offsetWidth) { coNhan[i].w = el.offsetWidth; coNhan[i].h = el.offsetHeight; } });
+  }
+  const ds = [], dat = [];
+  entries.forEach((e, i) => { tmp.copy(e.o.position); tmp.y += 2.05; tmp.project(camera);
+    if (tmp.z < 1 && Math.abs(tmp.x) <= 1.05 && Math.abs(tmp.y) <= 1.1) ds.push({ i, x: (tmp.x + 1) / 2 * innerWidth, y: (1 - tmp.y) / 2 * innerHeight, xa: camera.position.distanceToSquared(e.o.position) });
+    else labelEls[i].style.display = 'none'; });
+  ds.sort((a, b) => (b.i === focused) - (a.i === focused) || a.xa - b.xa);
+  ds.forEach(n => { const el = labelEls[n.i], c = coNhan[n.i];
+    if (!c.w) { el.style.display = 'block'; c.w = el.offsetWidth; c.h = el.offsetHeight; }
+    const x = Math.max(c.w / 2 + 6, Math.min(innerWidth - c.w / 2 - 6, n.x)), y = Math.max(c.h + 6, Math.min(innerHeight - 4, n.y));
+    const hop = { l: x - c.w / 2, r: x + c.w / 2, t: y - c.h, b: y }, che = hopHud.some(q => giao(hop, q, 3)) || dat.some(q => giao(hop, q, 3));
+    el.style.display = che ? 'none' : 'block';
+    if (!che) { dat.push(hop); el.style.left = x.toFixed(1) + 'px'; el.style.top = y.toFixed(1) + 'px'; } });
+}
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   entries.forEach(e => chars.animate(e.o, t, focused === entries.indexOf(e) ? 'talk' : 'idle', e.phase));
   if (tween) { const k = Math.min(1, (performance.now() - tween.t0) / 800), ea = 1 - Math.pow(1 - k, 3); camera.position.lerpVectors(tween.fp, tween.p, ea); controls.target.lerpVectors(tween.ft, tween.t, ea); if (k >= 1) tween = null; }
   controls.update();
-  entries.forEach((e, i) => { tmp.copy(e.o.position); tmp.y += 2.05; tmp.project(camera);
-    const vis = tmp.z < 1; labelEls[i].style.display = vis ? 'block' : 'none';
-    if (vis) { labelEls[i].style.left = (tmp.x + 1) / 2 * innerWidth + 'px'; labelEls[i].style.top = (1 - tmp.y) / 2 * innerHeight + 'px'; } });
-  renderer.render(scene, camera);
+  xepNhan();
+  renderer.render(scene, camera); soKhung++;
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
+
+// cửa đọc trạng thái cho test (25/12/2026): chỗ từng nhân vật trên màn hình (đầu, chân, bề rộng tính bằng px) và lối chọn nhân vật
+let soKhung = 0;
+window.__nhanVat3D = {
+  xem: i => focusOn(i),
+  trangThai() {
+    const v = new THREE.Vector3();
+    return { khung: soKhung, dangXem: focused, dangBay: !!tween, fov: camera.fov, cam: camera.position.toArray(),
+      nhanVat: entries.map(e => { const rig = e.o.userData.rig || {}, cao = rig.h || 1.2, tl = (rig.sprite && rig.sprite.userData.aspect) || 0.4;
+        v.copy(e.o.position).project(camera); const x = (v.x + 1) / 2 * innerWidth, chan = (1 - v.y) / 2 * innerHeight, truoc = v.z < 1;
+        v.copy(e.o.position); v.y += cao; v.project(camera); const dau = (1 - v.y) / 2 * innerHeight;
+        return { id: e.r.id, x, dau, chan, rong: (chan - dau) * tl, truoc }; }) };
+  },
+};
 </script>
 </body>
 </html>

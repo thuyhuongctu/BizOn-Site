@@ -12,7 +12,7 @@
  *   floor: màu nền sàn (mặc định be),
  *   decor: [{x,y,w,h,img,radius}]                         // khung ảnh trang trí tĩnh
  *   player: {img, name, tag, x, y, tranhDong}   // tranhDong (tuỳ chọn): tiền tố tờ sprite của Bến BizOn, vd. 'assets/character/tranh-dong/ceo'
- *                                              // + hậu tố '-v2' → đi 3 hướng (trước, ngang, sau) và đứng thở thay cho ảnh tĩnh
+ *                                              // + hậu tố '-v3' (25/12/2026: bản đã xoá vệt bóng sót dưới chân) → đi 3 hướng (trước, ngang, sau) và đứng thở thay cho ảnh tĩnh
  *   npcs: [{id,img,fb,accent,icon,name,tag,x,y,talk(api)}] // talk tuỳ chọn – mặc định mở hội thoại tĩnh từ desc
  *   stations: [{id,icon,art,name,desc,x,y,flat,badge,onOpen(api)}] // badge: nhãn nhỏ (vd. cờ) đè góc trạm, tuỳ chọn
  *   onClose()
@@ -124,7 +124,7 @@
     // Ảnh tĩnh ở nguyên tới khi tờ đứng và một tờ đi đã tải xong; tải hỏng hay «giảm chuyển động» thì giữ ảnh tĩnh.
     const ptEl = q('.pt'), TD = { to: {}, san: false, ten: 'dung', lat: 1, dem: 0, dung: 0 };
     if (cfg.player.tranhDong && !REDUCE) {
-      const goc = cfg.player.tranhDong, hau = cfg.player.tdHauTo == null ? '-v2' : cfg.player.tdHauTo;
+      const goc = cfg.player.tranhDong, hau = cfg.player.tdHauTo == null ? '-v3' : cfg.player.tdHauTo;
       const nap = t => fetch(goc + '-' + t + hau + '.json').then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
         .then(j => new Promise((ok, loi) => { const im = new Image(); im.onload = () => { TD.to[t] = { j, url: im.src }; ok(); }; im.onerror = loi; im.src = goc + '-' + t + hau + '.webp'; }));
       Promise.all(['dung', 'di-truoc'].map(nap)).then(() => { TD.san = true; pimg.style.display = 'none'; ptEl.style.display = 'block'; datTo('dung', 1, 0);

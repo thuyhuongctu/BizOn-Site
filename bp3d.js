@@ -68,7 +68,8 @@ const MK_FALLBACK = [
   { name: 'Lục Đảo', icon: '🏝️', c: '#3f8a45' }, { name: 'Nhật Quang', icon: '🌸', c: '#c0587e' }, { name: 'Tân Cảng', icon: '⚓', c: '#44566e' },
   { name: 'Hỏa Sơn', icon: '🌋', c: '#b8522a' }];
 const MK = (window.__bp && Array.isArray(window.__bp.MKTS) && window.__bp.MKTS.length && window.__bp.MKTS[0] && window.__bp.MKTS[0].name)
-  ? window.__bp.MKTS.map((mk, i) => ({ name: mk.name, icon: mk.icon || MK_FALLBACK[i % 7].icon, c: mk.c || MK_FALLBACK[i % 7].c }))
+  // 25/12/2026: tên là getter – trang ở tiếng Anh thì lấy mk.nameEn (Hộ Chiếu Mini truyền «Thailand», «Germany (EU)»), đổi ngôn ngữ giữa chừng nhãn tự vẽ lại
+  ? window.__bp.MKTS.map((mk, i) => ({ get name() { return tr(mk.name, mk.nameEn || mk.name); }, icon: mk.icon || MK_FALLBACK[i % 7].icon, c: mk.c || MK_FALLBACK[i % 7].c }))
   : MK_FALLBACK;
 const MODE_HEX = ['#2f8fcf', '#e8762d', '#3f8f4a', '#8a5fc9', '#1f8f8a', '#b0473f'];
 const MODE_ICON = ['🛒', '🚢', '🤝', '📜', '🏗️', '🏭'];
@@ -98,27 +99,49 @@ function foam(par, r) { const f = new THREE.Mesh(new THREE.RingGeometry(r, r + 0
 function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 const labels = [];
 function lift(o) { o.traverse(x => { if (x.isSprite) { x.renderOrder = 3; } }); }
-function makeLabel(w = 4.2) {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 150;
+// 25/12/2026: `rows` = số dòng tối đa của dòng chữ thứ hai. Nhãn lời thoại của cố vấn gọi rows = 3 (canvas cao thêm 36px mỗi dòng,
+// hộp mọc lên trên vì sprite neo đáy): câu dài xuống dòng ở cỡ 29px thay vì co còn 21px (trên màn hình chỉ ~9px) rồi vẫn cụt nửa câu.
+function makeLabel(w = 4.2, rows = 1) {
+  const H = 150 + (rows - 1) * 36;
+  const c = document.createElement('canvas'); c.width = 512; c.height = H;
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true, fog: false }));
-  sp.renderOrder = 20; sp.scale.set(w, w * 150 / 512, 1); sp.center.set(0.5, 0); sp.userData.bw = w;
+  sp.renderOrder = 20; sp.scale.set(w, w * H / 512, 1); sp.center.set(0.5, 0); sp.userData.bw = w; sp.userData.ah = H / 512; sp.userData.noi = rows > 1;
   let last = '', args = null;
   const draw = (l1, l2, accent = '#006687', force) => {
     const k = l1 + '|' + l2 + '|' + accent; if (k === last && !force) return; last = k; args = [l1, l2, accent];
-    const g = c.getContext('2d'); g.clearRect(0, 0, 512, 150);
-    g.font = '800 44px ' + FONT; const w1 = g.measureText(l1).width;
-    g.font = '700 29px ' + FONT; const w2 = l2 ? g.measureText(l2).width : 0;
-    const bw = Math.min(504, Math.max(w1, w2) + 52), h = l2 ? 128 : 80, x0 = (512 - bw) / 2;
-    rr(g, x0, 150 - h - 8, bw, h, 32); g.fillStyle = 'rgba(255,255,255,.94)'; g.fill(); g.lineWidth = 5; g.strokeStyle = accent; g.stroke();
+    const g = c.getContext('2d'); g.clearRect(0, 0, 512, H);
+    // 25/12/2026: chữ dài hơn khung (504 − 52 lề = 452px) trước đây tràn hai mép canvas và bị cắt cả hai đầu
+    // («ồi má bán ghe chợ nổi, cũng phải hỏ»). Nay co cỡ chữ cho vừa (không nhỏ hơn 30px / 21px), vẫn dài thì cắt «…» ở cuối.
+    const MAXW = 452, fit = (txt, wt, px, min) => {
+      let f = px; g.font = wt + ' ' + f + 'px ' + FONT; let w = g.measureText(txt).width;
+      if (w > MAXW) { f = Math.max(min, Math.floor(px * MAXW / w)); g.font = wt + ' ' + f + 'px ' + FONT; w = g.measureText(txt).width; }
+      while (w > MAXW && txt.length > 4) { txt = txt.slice(0, -2).replace(/[\s,.;:–-]+$/, '') + '…'; w = g.measureText(txt).width; }
+      return [txt, f, w];
+    };
+    // dòng hai nhiều dòng: ngắt theo từ ở cỡ 29px; quá `rows` dòng mới co dần (không dưới 21px); vẫn quá thì dồn phần thừa vào dòng cuối để cắt «…»
+    const wrap = (txt, px) => { g.font = '700 ' + px + 'px ' + FONT; const out = []; let cur = '';
+      txt.split(/\s+/).forEach(wd => { const nx = cur ? cur + ' ' + wd : wd; if (cur && g.measureText(nx).width > MAXW) { out.push(cur); cur = wd; } else cur = nx; });
+      if (cur) out.push(cur); return out; };
+    const [t1, f1px, w1] = fit(l1, '800', 44, 30);
+    let t2 = [], f2px = 29, w2 = 0;
+    if (l2 && rows > 1) {
+      let ls = wrap(l2, f2px); while (ls.length > rows && f2px > 21) ls = wrap(l2, --f2px);
+      if (ls.length > rows) ls = ls.slice(0, rows - 1).concat(ls.slice(rows - 1).join(' '));
+      ls.forEach(s => { const r = fit(s, '700', f2px, f2px); t2.push(r[0]); w2 = Math.max(w2, r[2]); });
+    } else if (l2) { const r = fit(l2, '700', 29, 21); t2 = [r[0]]; f2px = r[1]; w2 = r[2]; }
+    sp.userData.txt = [l1, l2]; sp.userData.fit = { w1, w2, max: MAXW, f2: f2px, t2 };   // cho test
+    const bw = Math.min(504, Math.max(w1, w2) + 52), h = l2 ? 128 + (t2.length - 1) * 36 : 80, x0 = (512 - bw) / 2, y0 = H - h - 8;
+    rr(g, x0, y0, bw, h, 32); g.fillStyle = 'rgba(255,255,255,.94)'; g.fill(); g.lineWidth = 5; g.strokeStyle = accent; g.stroke();
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#033337';
-    g.font = '800 44px ' + FONT; g.fillText(l1, 256, 150 - h - 8 + (l2 ? 42 : 41));
-    if (l2) { g.font = '700 29px ' + FONT; g.fillStyle = accent; g.fillText(l2, 256, 150 - 8 - 32); }
+    g.font = '800 ' + f1px + 'px ' + FONT; g.fillText(t1, 256, y0 + (l2 ? 42 : 41));
+    if (l2) { g.font = '700 ' + f2px + 'px ' + FONT; g.fillStyle = accent; t2.forEach((s, i) => g.fillText(s, 256, y0 + 96 + i * 36)); }
     tex.needsUpdate = true;
   };
   sp.userData.set = draw; sp.userData.redraw = () => args && draw(args[0], args[1], args[2], true);
   labels.push(sp); return sp;
 }
+window.__bp3dLabels = labels;   // cho test
 function emojiTex(txt, bg, w = 256, h = 160, fs = 92) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
   if (bg) { g.fillStyle = bg; g.fillRect(0, 0, w, h); }
@@ -261,7 +284,7 @@ islandBase(home, 4.4, 0x8cc27a, 0xeedbb0, -2);
   const sg = grp(home, 1.6, 0, -2.3); P(GE.cyl, WOOD2, sg, 0, G0 + 0.6, 0, 0.05, 1.2, 0.05);
   const sign = P(GE.box, M(0xfff4e0), sg, 0, G0 + 1.25, 0, 1.3, 0.5, 0.06);
   sign.material = new THREE.MeshStandardMaterial({ map: emojiTex('🌿 Mộc Nhiên', '#fff4e0', 512, 190, 64) });
-  palm(home, 3.0, -1.4); palm(home, -3.3, 0.6, 0.9); tree(home, 2.4, -2.9, 0x6fb86a, 0.9); tree(home, -0.3, -3.3, 0x5f9e55, 0.8);
+  palm(home, 3.0, -1.4); palm(home, -3.9, -0.8, 0.9); /* 25/12/2026: dời khỏi (-3.3, 0.6) – tàu lá che mặt Bà Sáu Lành (cố vấn đứng ở x = -2.9, z = 1.5) */ tree(home, 2.4, -2.9, 0x6fb86a, 0.9); tree(home, -0.3, -3.3, 0x5f9e55, 0.8);
   P(GE.box, WOOD, home, 1.4, 0.12, 5.6, 1.2, 0.12, 3.4);
   for (let z = 4.4; z <= 7.2; z += 0.7) [0.85, 1.95].forEach(x => P(GE.cyl, WOOD2, home, x, -0.2, z, 0.07, 0.7, 0.07));
   const padM = M(0x5b9a4a), petM = M(0xf2a7bf), petM2 = M(0xf7c9d6);
@@ -335,7 +358,7 @@ const advisors = CAST_FALLBACK.map(([name, f], i) => {
   const g = grp(home, -2.9 + i * 1.16, G0, 1.5 + Math.sin(i / 5 * Math.PI) * 0.9);
   const sp = CLAY.build(CAST_IDS[name], 1.85); g.add(sp); blob(g, 0, 0, 0, 0.38);
   const bub = new THREE.Sprite(new THREE.SpriteMaterial({ map: bubbleTex, depthTest: false, transparent: true })); bub.scale.set(0.55, 0.55, 1); bub.position.y = 1.75; bub.visible = false; bub.renderOrder = 21; g.add(bub);
-  const say3 = makeLabel(4.6); say3.position.y = 2.55; say3.visible = false; g.add(say3);
+  const say3 = makeLabel(4.6, 3); say3.position.y = 2.55; say3.visible = false; g.add(say3);
   return { name, g, sp, bub, say3, talk: 0 };
 });
 
@@ -356,7 +379,7 @@ const islAdv = islands.map((I, m) => {
   const name = ISL_ADV_POOL[m % ISL_ADV_POOL.length];
   const g = grp(I.g, -IR * 0.5, G0, -IR * 0.55);
   g.add(CLAY.build(CAST_IDS[name], 1.2)); blob(g, 0, 0, 0, 0.3);
-  const say3 = makeLabel(4.2); say3.position.y = 2.05; say3.visible = false; g.add(say3);
+  const say3 = makeLabel(4.2, 3); say3.position.y = 2.05; say3.visible = false; g.add(say3);
   return { name, g, say3, until: 0 };
 });
 window.__bp3dIslAdv = islAdv;
@@ -732,6 +755,22 @@ function camGoal(key, t) {
   else if (key === 'end') { T = END.clone().add(new THREE.Vector3(0, 2, 0)); d = 12.5 * k; dir = new THREE.Vector3(0, 0.32, 1); }
   else { const m = +key.slice(1), p = IPOS[m]; T = p.clone().setY(1.2); d = 14.5 * k; dir = HOME.clone().sub(p).setY(0).normalize().setY(0.85); }
   goalT.copy(T); goalP.copy(T).add(dir.normalize().multiplyScalar(d));
+  { const s = hudShift(d); if (s) { const cu = camUp(dir); goalT.addScaledVector(cu, -s); goalP.addScaledVector(cu, -s); } }
+}
+// 25/12/2026: điện thoại – thanh nút và ô nhiệm vụ che một dải trên/dưới của cảnh (hudTop/hudBot, px; máy tính = 0 nên giữ nguyên).
+// Máy quay dịch song song theo trục đứng của nó để tâm ngắm rơi vào giữa phần cảnh còn trống, đảo nhà khỏi nằm dưới ô nhiệm vụ.
+let hudTop = 0, hudBot = 0;
+function camUp(dir) { const r = new THREE.Vector3(0, 1, 0).cross(dir).normalize(); return new THREE.Vector3().crossVectors(dir, r).normalize(); }
+function hudShift(d) { const h = wrap.clientHeight || 1; return (hudBot - hudTop) / 2 / h * 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * d; }
+function hudInsets() {
+  const w = wrap.getBoundingClientRect(), vis = w.height - stageUnder; let top = 0, bot = stageUnder;
+  if (!stageUnder && vis >= 520) return [0, 0];   // máy tính, máy tính bảng: cảnh đủ cao, giữ nguyên như trước
+  [wrap.querySelector('.bp3d-tools'), $('bp3d-quest')].forEach(el => {
+    if (!el || !el.offsetHeight) return; const cs = getComputedStyle(el); if (+cs.opacity < 0.5 || cs.visibility === 'hidden') return; const r = el.getBoundingClientRect();
+    if (r.top - w.top + r.height / 2 < vis / 2) top = Math.max(top, r.bottom - w.top); else bot = Math.max(bot, w.bottom - r.top);
+  });
+  if (vis - top - (bot - stageUnder) < vis * 0.45) return [0, stageUnder];   // cảnh quá thấp (xoay ngang): không dồn thêm
+  return [Math.round(top), Math.round(bot)];
 }
 
 /* ---------- đồng bộ với game ---------- */
@@ -742,6 +781,7 @@ function sync(t) {
   const introEl = $('bp-intro'), endEl = $('bp-end');
   const intro = introEl && !introEl.classList.contains('hidden'), ended = endEl && !endEl.classList.contains('hidden');
   document.body.classList.toggle('bp3d-playing', !intro);
+  { const qb = $('bp3d-quest'); if (qb) qb.style.visibility = ended ? 'hidden' : ''; }   // 25/12/2026: hết game thì ô «Nhiệm vụ quý» thôi đè lên nhóm nhân vật ở cảnh kết thúc
   const justStarted = seen.intro && !intro; seen.intro = intro;
   if (justStarted) { drawCover(); drawInside(); if (!ended) say('⛵ ' + tr('Thuyền sen rời bến Vàm Thịnh', 'The lotus boat leaves Vàm Thịnh'), 3800); }
   homeLabel.userData.set('🏡 Vàm Thịnh', '', '#e8762d');
@@ -940,9 +980,26 @@ function navBottom() {
   return Math.round(b);
 }
 let fitCache = {};
+// 25/12/2026: cảnh 3D chỉ chiếm phần KHÔNG bị bảng quyết định (#bp3d-col) che – cột bên phải ở máy tính, tấm trượt dưới đáy ở
+// điện thoại. Trước đây cảnh trải dưới cả bảng nên thanh nút, ô nhiệm vụ, thẻ câu hỏi, sổ hộ chiếu và các đảo ngoài rìa chui dưới
+// bảng: không thấy, không bấm được. Tấm trượt bo góc 24px nên cảnh lấn xuống dưới mép tấm đúng 24px (UNDER) cho hai góc bo không
+// hở nền trang; --bp3d-under báo cho CSS/HUD biết phần lấn đó. Bảng ẩn (⤢ Mở rộng) thì cảnh lại chiếm trọn khung.
+const UNDER = 24; let stageKey = '', stageTop = 0, stageUnder = 0;
+function stageBox(top) {
+  let w = 0, h = innerHeight - top, under = 0;   // w = 0: trọn bề ngang theo CSS
+  const col = $('bp3d-col');
+  if (col && getComputedStyle(col).display !== 'none') {
+    const r = col.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      if (r.height >= innerHeight * 0.6 && r.left >= innerWidth * 0.25 && r.right >= innerWidth - 2) w = Math.round(r.left);                              // cột bên phải
+      else if (r.width >= innerWidth * 0.6 && r.bottom >= innerHeight - 2 && r.top - top >= 100) { under = UNDER; h = Math.round(r.top - top) + UNDER; }   // tấm trượt dưới đáy
+    }
+  }
+  return [w, h, under];
+}
 function resize() {
-  const top = navBottom();
-  wrap.style.top = top + 'px'; wrap.style.height = (innerHeight - top) + 'px'; // cảnh 3D chiếm toàn khung hình dưới thanh điều hướng; bảng quyết định là lớp phủ (xem CSS)
+  const top = navBottom(), [bw, bh, under] = stageBox(top); stageTop = top; stageUnder = under; stageKey = bw + '|' + bh;
+  wrap.style.top = top + 'px'; wrap.style.height = bh + 'px'; wrap.style.width = bw ? bw + 'px' : ''; wrap.style.setProperty('--bp3d-under', under + 'px');
   const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
   R.setSize(w, h, false); cam.aspect = w / h; cam.clearViewOffset(); cam.updateProjectionMatrix(); fitCache = {};
 }
@@ -951,11 +1008,15 @@ const FIT_PTS = [];
 IPOS.forEach((p, m) => { FIT_PTS.push(new THREE.Vector3(p.x - IR, 0, p.z), new THREE.Vector3(p.x + IR, 0, p.z), new THREE.Vector3(p.x, 0, p.z - IR), new THREE.Vector3(p.x, 4.6 + (m % 2) * 1.7 + 1.3, p.z)); });
 FIT_PTS.push(new THREE.Vector3(HOME.x - 4.6, 0, HOME.z), new THREE.Vector3(HOME.x + 4.6, 0, HOME.z), new THREE.Vector3(DOCK.x, 0, DOCK.z + 1.2));
 function fitDist(T, dir) {
-  const k = cam.aspect.toFixed(3) + dir.x.toFixed(2); if (fitCache[k]) return fitCache[k];
+  const k = cam.aspect.toFixed(3) + dir.x.toFixed(2) + '|' + hudTop + '|' + hudBot; if (fitCache[k]) return fitCache[k];
   const c = cam.clone(false), v = new THREE.Vector3(); let lo = 12, hi = 200;
+  const sh = wrap.clientHeight || 1, yHi = 0.9 - 2 * hudTop / sh, yLo = -0.94 + 2 * hudBot / sh, cu = camUp(dir), T2 = new THREE.Vector3();   // 25/12/2026: chừa dải HUD che (xem hudInsets)
+  // 25/12/2026: nhãn đảo có bề rộng tối thiểu trên màn (88/104px) nên ở cảnh hẹp nhãn hai đảo ngoài rìa bị mép cảnh cắt («Hải Lam» chỉ còn «Lam»)
+  // → điểm đặt nhãn (điểm thứ 4 của mỗi đảo trong FIT_PTS) phải cách mép ít nhất nửa bề rộng nhãn. Cảnh rộng (máy tính) không đổi.
+  const lx = Math.min(0.94, 1 - ((small ? 88 : 104) + 10) / (wrap.clientWidth || 1));
   for (let i = 0; i < 22; i++) {
-    const d = (lo + hi) / 2; c.position.copy(T).addScaledVector(dir, d); c.lookAt(T); c.updateMatrixWorld(); c.updateProjectionMatrix();
-    let ok = true; for (const p of FIT_PTS) { v.copy(p).project(c); if (Math.abs(v.x) > 0.94 || v.y > 0.9 || v.y < -0.94 || v.z > 1) { ok = false; break; } }
+    const d = (lo + hi) / 2; T2.copy(T).addScaledVector(cu, -hudShift(d)); c.position.copy(T2).addScaledVector(dir, d); c.lookAt(T2); c.updateMatrixWorld(); c.updateProjectionMatrix();
+    let ok = true; for (let j = 0; j < FIT_PTS.length; j++) { v.copy(FIT_PTS[j]).project(c); if (Math.abs(v.x) > (j < NMK * 4 && j % 4 === 3 ? lx : 0.94) || v.y > yHi || v.y < yLo || v.z > 1) { ok = false; break; } }
     if (ok) hi = d; else lo = d;
   }
   return (fitCache[k] = hi);
@@ -965,7 +1026,7 @@ drawCover(); drawInside(); drawPage();
 document.fonts && document.fonts.ready.then(() => { labels.forEach(l => l.userData.redraw()); drawCover(); drawInside(); drawPage(); });
 const perf = { n: 0, s: 0, up: false };
 const clock = new THREE.Clock(); let acc = 1, lastT = 0;
-const tmp = new THREE.Vector3(), boatGoal = new THREE.Vector3();
+const tmp = new THREE.Vector3(), boatGoal = new THREE.Vector3(); let hudRect = null;
 camGoal('intro', 0); cam.position.copy(goalP); ctl.target.copy(goalT);
 function frame() {
   requestAnimationFrame(frame);
@@ -973,16 +1034,26 @@ function frame() {
   // ẩn, để khỏi tranh CPU/GPU với animation loop của hub – xem js/clay-hub.js.
   if (document.hidden || window.__clayHubOpen) return;
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime; U.t.value = t;
-  acc += dt; if (acc > 0.25) { acc = 0; sync(t); updateKiosks(); if (window.__bp3dQReady && !LITE) { questTick(); badgeTick(); } }
+  acc += dt; if (acc > 0.25) { acc = 0; { const b = stageBox(stageTop); if (b[0] + '|' + b[1] !== stageKey) resize(); const hi = hudInsets(); if (Math.abs(hi[0] - hudTop) > 6 || Math.abs(hi[1] - hudBot) > 6) { hudTop = hi[0]; hudBot = hi[1]; fitCache = {}; } hudRect = window.__bp3dChoiceRect ? window.__bp3dChoiceRect() : null; if (hudRect) hudRect.cr = R.domElement.getBoundingClientRect(); } sync(t); updateKiosks(); if (window.__bp3dQReady && !LITE) { questTick(); badgeTick(); } }
   // Tự hạ chất lượng: màn nhỏ đo sớm hơn (sau 1,5 s, mỗi 1,2 s) để khỏi giật lâu lúc vào cảnh
   perf.n++; perf.s += dt; if (perf.s > (small ? 1.2 : 2.5)) { const fps = perf.n / perf.s; perf.n = perf.s = 0;
     if (small && !perf.up && fps > 55 && t > 6 && !R.shadowMap.enabled) { perf.up = true; R.shadowMap.enabled = true; scene.traverse(o => o.material && (o.material.needsUpdate = true)); }
     else if (fps < 38 && t > (small ? 1.5 : 4)) { const pr = R.getPixelRatio(); if (pr > 1.01) { R.setPixelRatio(Math.max(1, pr - 0.3)); resize(); } else if (R.shadowMap.enabled) { R.shadowMap.enabled = false; scene.traverse(o => o.material && (o.material.needsUpdate = true)); } } }
   anim.forEach(f => f(t));
   { const ph = R.domElement.clientHeight || 300, fh = 2 * Math.tan(21 * Math.PI / 180);
+    // 25/12/2026: nhãn vẽ không xét chiều sâu (depthTest:false) nên trước đây đè lên trang/bìa sổ hộ chiếu 3D → sổ đang mở hoặc đang
+    // đóng dấu thì tắt vẽ mọi nhãn (material.visible, không đụng .visible do sync() quản). Cố vấn ở Vàm Thịnh đang có nhãn lời thoại thì
+    // nhãn «Vàm Thịnh» và «Hải quan» nhường chỗ, khỏi chồng chữ lên nhau.
+    const bookOn = PP.lift > 0.02, homeTalk = advisors.some(a => a.say3.visible);
+    advisors.forEach(a => { a.bub.material.visible = !bookOn; });   // bong bóng 💬 trên đầu cố vấn cũng vẽ không xét chiều sâu
+    // Bước Quyết định: nhãn nào rơi vào vùng các ô lựa chọn 3D (hudRect, đo 4 lần/giây) thì tắt – trước đây nhãn ló ra giữa các ô, cắt nửa chữ.
+    const cw = R.domElement.clientWidth || 1, hr = hudRect && hudRect.cr;
     labels.forEach(l => { if (!l.parent || !l.userData.bw) return; l.getWorldPosition(tmp); const d = tmp.distanceTo(cam.position);
-      const px = l.userData.bw / (fh * d) * ph, want = THREE.MathUtils.clamp(px, small ? 88 : 104, 230), w = l.userData.bw * want / Math.max(px, 1);
-      l.scale.set(w, w * 150 / 512, 1); }); }
+      let under = false; if (hr) { tmp.project(cam); const lx = hr.left + (tmp.x + 1) / 2 * cw, ly = hr.top + (1 - tmp.y) / 2 * ph; under = lx > hudRect.left - 30 && lx < hudRect.right + 30 && ly > hudRect.top - 14 && ly < hudRect.bottom + 14; }
+      l.material.visible = !(bookOn || under || (homeTalk && (l === homeLabel || l === customs.label)));
+      // 25/12/2026: nhãn lời thoại (noi) rộng tối thiểu 200px trên màn hình để dòng chữ 29px không dưới ~11px, kể cả khi máy quay ở xa (điện thoại)
+      const px = l.userData.bw / (fh * d) * ph, want = THREE.MathUtils.clamp(px, l.userData.noi ? 200 : small ? 88 : 104, 230), w = l.userData.bw * want / Math.max(px, 1);
+      l.scale.set(w, w * l.userData.ah, 1); }); }
   islands.forEach((I, m) => {
     I.fogV += ((I.fogT ?? 0.62) - I.fogV) * Math.min(1, dt * 1.5); I.fm.opacity = I.fogV; I.fog.visible = I.fogV > 0.02;
     I.fog.scale.setScalar(0.75 + I.fogV * 0.35);
@@ -1107,8 +1178,11 @@ function sum(a) { return (a || []).reduce((x, y) => x + (+y || 0), 0); }
 function cntE(S) { return S.entered.filter(v => v !== null && v !== undefined).length; }
 const QK = 'bizon-bp3d-quests';
 let QS = {}; try { QS = JSON.parse(localStorage.getItem(QK) || '{}'); } catch (e) {}
+// 25/12/2026: mọi chỗ `font:<đậm> <cỡ> inherit` trong tệp này (ô nhiệm vụ, thẻ đối đầu/câu hỏi, bảng huy hiệu, sổ tay, tùy biến, biểu đồ, nút lựa chọn…)
+// không hợp lệ – `inherit` không đứng chung với giá trị khác nên trình duyệt bỏ cả khai báo, chữ rơi về 16px/400 (to và mảnh hơn thiết kế).
+// Nay ghi rõ họ chữ Manrope như các khai báo đúng khác trong tệp.
 const qBox = document.createElement('div'); qBox.id = 'bp3d-quest';
-qBox.style.cssText = 'position:absolute;left:10px;bottom:10px;width:min(340px,calc(100% - 20px));background:rgba(255,250,240,.94);color:#033337;border-radius:14px;padding:8px 12px;font:700 12.5px/1.35 inherit;box-shadow:0 4px 0 rgba(3,51,55,.18);display:none;gap:8px;align-items:center;z-index:5;pointer-events:none';
+qBox.style.cssText = 'position:absolute;left:10px;bottom:10px;width:min(340px,calc(100% - 20px));background:rgba(255,250,240,.94);color:#033337;border-radius:14px;padding:8px 12px;font:700 12.5px/1.35 Manrope,sans-serif;box-shadow:0 4px 0 rgba(3,51,55,.18);display:none;gap:8px;align-items:center;z-index:5;pointer-events:none';
 wrap.appendChild(qBox);
 function qSave() { try { localStorage.setItem(QK, JSON.stringify(QS)); } catch (e) {} }
 function questTick() {
@@ -1154,7 +1228,17 @@ const BK = 'bizon-bp3d-badges';
 let BG = {}; try { BG = JSON.parse(localStorage.getItem(BK) || '{}'); } catch (e) {}
 const bBtn = document.createElement('button'); bBtn.type = 'button';
 const TB = $('bp3d-ov') ? $('bp3d-ov').parentElement : wrap; bBtn.className = $('bp3d-ov') ? $('bp3d-ov').className : ''; TB.appendChild(bBtn); bBtn.textContent = '🏆'; if (LITE) bBtn.style.display = 'none';
-function aboveTB(el, gap) { const w = wrap.getBoundingClientRect(), t = TB === wrap ? w.bottom - 10 : TB.getBoundingClientRect().top; el.style.bottom = Math.round(w.bottom - t + gap) + 'px'; el.style.maxHeight = Math.max(120, Math.round(t - w.top - gap - 8)) + 'px'; }
+// 25/12/2026: thanh nút nằm ở nửa trên cảnh (Hộ Chiếu Mini trên điện thoại) thì bảng mở XUỐNG DƯỚI thanh nút – trước đây luôn mở lên
+// trên nên chui dưới thanh tiêu đề; chiều cao bảng không vượt phần cảnh còn thấy (trừ phần lấn dưới tấm trượt).
+function aboveTB(el, gap) {
+  const w = wrap.getBoundingClientRect(), tb = TB === wrap ? null : TB.getBoundingClientRect(), vis = w.height - stageUnder;
+  if (tb && tb.height && tb.top - w.top + tb.height / 2 < vis / 2) {
+    const top = Math.round(tb.bottom - w.top + gap);
+    el.style.top = top + 'px'; el.style.bottom = 'auto'; el.style.maxHeight = Math.max(64, Math.round(vis - top - 8)) + 'px'; return;
+  }
+  const t = tb ? tb.top : w.bottom - 10; el.style.top = '';
+  el.style.bottom = Math.round(w.bottom - t + gap) + 'px'; el.style.maxHeight = Math.max(Math.min(120, Math.round(vis - 16)), Math.round(t - w.top - gap - 8)) + 'px';
+}
 const bPanel = document.createElement('div');
 bPanel.style.cssText = 'position:absolute;right:10px;bottom:60px;z-index:7;width:min(320px,calc(100% - 20px));overflow:auto;background:rgba(255,250,240,.97);color:#033337;border-radius:16px;padding:12px;box-shadow:0 6px 0 rgba(3,51,55,.2);display:none';
 wrap.appendChild(bPanel);
@@ -1164,8 +1248,8 @@ function drawBadges() {
   const got = myB(), n = Object.keys(got).length;
   bBtn.textContent = '🏆 ' + n + '/' + BADGES.length;
   if (bPanel.style.display === 'none') return;
-  bPanel.innerHTML = '<div style="font:800 14px/1.2 inherit;margin-bottom:8px">🏆 ' + tr('Huy hiệu', 'Badges') + ' · ' + n + '/' + BADGES.length + ' · ⭐ ' + qStars() + '</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">' +
-    BADGES.map(b => { const on = got[b.id]; return '<div style="display:flex;gap:6px;align-items:center;padding:6px 8px;border-radius:10px;background:' + (on ? '#fdf0cf' : 'rgba(3,51,55,.06)') + ';opacity:' + (on ? 1 : 0.55) + '"><span style="font-size:20px;filter:' + (on ? 'none' : 'grayscale(1)') + '">' + b.ic + '</span><span style="font:700 12px/1.25 inherit">' + tr(b.vi, b.en) + (on ? '<br><span style="opacity:.6;font-size:10.5px">' + tr('Quý ', 'Q') + on + '</span>' : '') + '</span></div>'; }).join('') + '</div>';
+  bPanel.innerHTML = '<div style="font:800 14px/1.2 Manrope,sans-serif;margin-bottom:8px">🏆 ' + tr('Huy hiệu', 'Badges') + ' · ' + n + '/' + BADGES.length + ' · ⭐ ' + qStars() + '</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">' +
+    BADGES.map(b => { const on = got[b.id]; return '<div style="display:flex;gap:6px;align-items:center;padding:6px 8px;border-radius:10px;background:' + (on ? '#fdf0cf' : 'rgba(3,51,55,.06)') + ';opacity:' + (on ? 1 : 0.55) + '"><span style="font-size:20px;filter:' + (on ? 'none' : 'grayscale(1)') + '">' + b.ic + '</span><span style="font:700 12px/1.25 Manrope,sans-serif">' + tr(b.vi, b.en) + (on ? '<br><span style="opacity:.6;font-size:10.5px">' + tr('Quý ', 'Q') + on + '</span>' : '') + '</span></div>'; }).join('') + '</div>';
 }
 function badgeTick() {
   const B = window.__bp; if (!B || !B.S || !B.S.know) return; const S = B.S, got = myB(); let neu = null;
@@ -1208,11 +1292,11 @@ const sBtn = document.createElement('button'); sBtn.type = 'button'; sBtn.textCo
 sBtn.setAttribute('aria-label', tr('Tuỳ biến thuyền & đồng phục', 'Customize boat & uniform'));
 sBtn.className = bBtn.className; TB.appendChild(sBtn);
 const sPanel = document.createElement('div');
-sPanel.style.cssText = 'position:absolute;right:10px;bottom:58px;z-index:7;overflow:auto;width:min(250px,calc(100% - 20px));background:rgba(255,250,240,.97);color:#033337;border-radius:16px;padding:10px 12px;box-shadow:0 6px 0 rgba(3,51,55,.2);display:none;font:700 12px/1.3 inherit';
+sPanel.style.cssText = 'position:absolute;right:10px;bottom:58px;z-index:7;overflow:auto;width:min(250px,calc(100% - 20px));background:rgba(255,250,240,.97);color:#033337;border-radius:16px;padding:10px 12px;box-shadow:0 6px 0 rgba(3,51,55,.2);display:none;font:700 12px/1.3 Manrope,sans-serif';
 wrap.appendChild(sPanel);
 const ROWS = [['hull', '⛵ Thân thuyền', '⛵ Hull'], ['sail', '🪷 Buồm', '🪷 Sail'], ['flag', '🚩 Cờ hiệu', '🚩 Pennant'], ['scarf', '⭕ Vòng màu đội', '⭕ Team ring']];
 function drawStyle() {
-  sPanel.innerHTML = '<div style="font:800 13.5px/1.2 inherit;margin-bottom:6px">🎨 ' + tr('Thuyền & đồng phục', 'Boat & uniform') + '</div>' + ROWS.map(([p, vi, en]) =>
+  sPanel.innerHTML = '<div style="font:800 13.5px/1.2 Manrope,sans-serif;margin-bottom:6px">🎨 ' + tr('Thuyền & đồng phục', 'Boat & uniform') + '</div>' + ROWS.map(([p, vi, en]) =>
     '<div style="margin-top:6px">' + tr(vi, en) + '</div><div style="display:flex;gap:6px;margin-top:4px">' + STY_OPT[p].map((o, i) => {
       const col = o[0] === null ? 'repeating-linear-gradient(45deg,#fff 0 4px,#ddd 4px 8px)' : '#' + o[0].toString(16).padStart(6, '0');
       return '<button type="button" data-p="' + p + '" data-i="' + i + '" title="' + tr(o[1], o[2]) + '" aria-label="' + tr(o[1], o[2]) + '" style="width:34px;height:34px;border-radius:50%;cursor:pointer;background:' + col + ';border:' + (STY[p] === i ? '3px solid #033337' : '2px solid rgba(3,51,55,.2)') + '"></button>';
@@ -1342,14 +1426,14 @@ islands.forEach((I, m) => {
 /* ---------- sự kiện kịch tính: bầu trời, sấm chớp, pháo hoa, biểu ngữ ---------- */
 const tint = document.createElement('div'); tint.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:2;transition:background .8s;background:transparent';
 const flash = document.createElement('div'); flash.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:3;background:#fff;opacity:0';
-const banner = document.createElement('div'); banner.style.cssText = 'position:absolute;left:50%;top:56px;transform:translate(-50%,-20px);opacity:0;transition:all .45s cubic-bezier(.2,1.4,.4,1);z-index:6;pointer-events:none;width:min(420px,calc(100% - 24px));border-radius:18px;padding:12px 16px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2);font:700 13px/1.4 inherit;text-align:center';
+const banner = document.createElement('div'); banner.style.cssText = 'position:absolute;left:50%;top:56px;transform:translate(-50%,-20px);opacity:0;transition:all .45s cubic-bezier(.2,1.4,.4,1);z-index:6;pointer-events:none;width:min(420px,calc(100% - 24px));border-radius:18px;padding:12px 16px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2);font:700 13px/1.4 Manrope,sans-serif;text-align:center';
 wrap.append(tint, flash, banner);
 const EVSTY = { storm: ['#3a4452', '⛈️', 'Sóng gió thị trường', 'Market storm'], fair: ['#e8762d', '🎪', 'Cơ hội bùng nổ', 'Opportunity'], tariff: ['#a8322a', '🛃', 'Rào cản chính sách', 'Policy barrier'], home: ['#2f6f7a', '⚙️', 'Biến động nội bộ', 'Internal shake-up'] };
 function evBanner(ev, kind, tg) {
   if (!ev) { banner.style.opacity = 0; banner.style.transform = 'translate(-50%,-20px)'; tint.style.background = 'transparent'; U.amp.value = 1; return; }
   const s = EVSTY[kind] || EVSTY.home;
   banner.style.background = s[0];
-  banner.innerHTML = '<div style="font:800 11px/1 inherit;letter-spacing:.08em;text-transform:uppercase;opacity:.85">' + s[1] + ' ' + tr(s[2], s[3]) + '</div><div style="font:800 17px/1.25 inherit;margin-top:5px"></div><div style="opacity:.9;margin-top:3px;font-size:12px"></div>';
+  banner.innerHTML = '<div style="font:800 11px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85">' + s[1] + ' ' + tr(s[2], s[3]) + '</div><div style="font:800 17px/1.25 Manrope,sans-serif;margin-top:5px"></div><div style="opacity:.9;margin-top:3px;font-size:12px"></div>';
   banner.children[1].textContent = tr(ev.t, ev.tEn || ev.t);
   banner.children[2].textContent = tg && tg[0] >= 0 ? tr('Tác động tới: ', 'Affects: ') + tg.map(m => MK[m].icon + ' ' + MK[m].name).join(', ') : tr('Tác động tới: 🏡 Vàm Thịnh', 'Affects: 🏡 Vàm Thịnh');
   requestAnimationFrame(() => { banner.style.opacity = 1; banner.style.transform = 'translate(-50%,0)'; });
@@ -1379,7 +1463,8 @@ const DUEL_OPT = [
   { ic: '🤝', vi: 'Liên minh đối tác địa phương', en: 'Local alliance', ex: ['Liên minh chiến lược: dựa vào đối tác bản địa để có kênh phân phối và hiểu biết văn hoá, chia sẻ rủi ro lẫn lợi nhuận.', 'Strategic alliance: lean on a local partner for distribution and cultural know-how, sharing both risk and profit.'], fx: { cash: -0.2, rep: 2, resil: 6 }, kl: 'back' },
 ];
 const duelCard = document.createElement('div');
-duelCard.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;transition:all .3s;z-index:8;width:min(440px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:#fffaf0;color:#033337;border-radius:20px;padding:14px;box-shadow:0 8px 0 rgba(168,50,42,.35);border:3px solid #e8472d';
+// 25/12/2026: canh giữa và giới hạn chiều cao theo phần cảnh còn thấy (trừ --bp3d-under lấn dưới tấm trượt) – thẻ câu hỏi dùng chung khuôn này
+duelCard.style.cssText = 'position:absolute;left:50%;top:calc(50% - var(--bp3d-under,0px)/2);transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;transition:all .3s;z-index:8;width:min(440px,calc(100% - 20px));max-height:calc(100% - 20px - var(--bp3d-under,0px));overflow:auto;background:#fffaf0;color:#033337;border-radius:20px;padding:14px;box-shadow:0 8px 0 rgba(168,50,42,.35);border:3px solid #e8472d';
 wrap.appendChild(duelCard);
 const DK = 'bizon-bp3d-duels'; let DD = {}; try { DD = JSON.parse(localStorage.getItem(DK) || '{}'); } catch (e) {}
 // Ván mới (bpStart phát 'bp:newgame', không phát khi «Tiếp tục ván»): bỏ sao nhiệm vụ & lựa chọn đối đầu của ván cũ cùng doanh nghiệp.
@@ -1392,9 +1477,9 @@ function whenFree(fn, n = 0) { if (modalBusy()) { if (n < 120) setTimeout(() => 
 window.__bp3dDuel = m => {
   const B = window.__bp; if (!B || !B.S || gameOver()) return; const key = (B.S.firm | 0) + ':' + m; if (DD[key] !== undefined) return;
   if (modalBusy()) { whenFree(() => window.__bp3dDuel(m)); return; }
-  duelCard.innerHTML = '<div style="font:800 11px/1 inherit;letter-spacing:.08em;text-transform:uppercase;color:#e8472d">⚔️ ' + tr('Đối đầu tại ', 'Face-off in ') + MK[m].icon + ' ' + MK[m].name + '</div>' +
-    '<div style="font:800 17px/1.3 inherit;margin:6px 0 4px">' + tr('Kim Long vừa hạ giá 15% ngay cạnh cửa hàng của bạn. Đội phản ứng thế nào?', 'Kim Long just cut prices 15% right next to your store. How does the team respond?') + '</div>' +
-    '<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">' + DUEL_OPT.map((o, i) => '<button type="button" data-i="' + i + '" style="text-align:left;border:2px solid rgba(3,51,55,.15);background:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;font:700 13px/1.35 inherit;color:#033337;min-height:44px"><b style="font-size:14px">' + o.ic + ' ' + tr(o.vi, o.en) + '</b><br><span style="opacity:.7;font-size:11.5px">' + tr('Tiền ', 'Cash ') + o.fx.cash + tr(' tỷ · Uy tín ', 'B · Rep ') + (o.fx.rep > 0 ? '+' : '') + o.fx.rep + tr(' · Chống chịu +', ' · Resilience +') + o.fx.resil + '</span></button>').join('') + '</div>';
+  duelCard.innerHTML = '<div style="font:800 11px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e8472d">⚔️ ' + tr('Đối đầu tại ', 'Face-off in ') + MK[m].icon + ' ' + MK[m].name + '</div>' +
+    '<div style="font:800 17px/1.3 Manrope,sans-serif;margin:6px 0 4px">' + tr('Kim Long vừa hạ giá 15% ngay cạnh cửa hàng của bạn. Đội phản ứng thế nào?', 'Kim Long just cut prices 15% right next to your store. How does the team respond?') + '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">' + DUEL_OPT.map((o, i) => '<button type="button" data-i="' + i + '" style="text-align:left;border:2px solid rgba(3,51,55,.15);background:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;font:700 13px/1.35 Manrope,sans-serif;color:#033337;min-height:44px"><b style="font-size:14px">' + o.ic + ' ' + tr(o.vi, o.en) + '</b><br><span style="opacity:.7;font-size:11.5px">' + tr('Tiền ', 'Cash ') + o.fx.cash + tr(' tỷ · Uy tín ', 'B · Rep ') + (o.fx.rep > 0 ? '+' : '') + o.fx.rep + tr(' · Chống chịu +', ' · Resilience +') + o.fx.resil + '</span></button>').join('') + '</div>';
   duelCard.style.pointerEvents = 'auto'; duelCard.style.opacity = 1; duelCard.style.transform = 'translate(-50%,-50%) scale(1)'; userKey = 'm' + m; autoCam = true; chPanel.style.display = 'none'; // một lớp phủ một lúc
   duelCard.onclick = e => {
     const b = e.target.closest('button[data-i]'); if (!b) return; const o = DUEL_OPT[+b.dataset.i], S = B.S;
@@ -1404,7 +1489,7 @@ window.__bp3dDuel = m => {
     (S.foot = S.foot || []).push(tr('⚔️ ' + MK[m].name + ': chọn "' + o.vi + '" khi đối đầu Kim Long.', '⚔️ ' + MK[m].name + ': chose "' + o.en + '" against Kim Long.'));
     const I = islands[m]; if (I.rival && o.kl === 'back') { I.rival.userData.retreat = 1; }
     sfx(o.kl === 'back' ? 'cheer' : 'coin'); landed.forEach(l => { if (l.r.parent === I.g) l.cheer = 2.5; });
-    duelCard.innerHTML = '<div style="font:800 15px/1.3 inherit">' + o.ic + ' ' + tr(o.vi, o.en) + '</div><p style="margin:8px 0;font:600 13px/1.5 inherit;text-wrap:pretty">' + tr(o.ex[0], o.ex[1]) + '</p><div style="font:700 12px/1.4 inherit;opacity:.75">' + tr('Đã áp dụng: tiền ', 'Applied: cash ') + o.fx.cash + tr(' tỷ, uy tín ', 'B, rep ') + (o.fx.rep > 0 ? '+' : '') + o.fx.rep + (o.kl === 'back' ? tr(' · Kim Long lùi bước.', ' · Kim Long backs off.') : tr(' · Kim Long vẫn bám trụ.', ' · Kim Long holds on.')) + '</div><button type="button" data-i="0" data-done="1" style="margin-top:10px;border:0;border-radius:999px;background:#033337;color:#fff;padding:10px 18px;font:800 13px/1 inherit;cursor:pointer;min-height:44px">' + tr('Tiếp tục', 'Continue') + '</button>';
+    duelCard.innerHTML = '<div style="font:800 15px/1.3 Manrope,sans-serif">' + o.ic + ' ' + tr(o.vi, o.en) + '</div><p style="margin:8px 0;font:600 13px/1.5 Manrope,sans-serif;text-wrap:pretty">' + tr(o.ex[0], o.ex[1]) + '</p><div style="font:700 12px/1.4 Manrope,sans-serif;opacity:.75">' + tr('Đã áp dụng: tiền ', 'Applied: cash ') + o.fx.cash + tr(' tỷ, uy tín ', 'B, rep ') + (o.fx.rep > 0 ? '+' : '') + o.fx.rep + (o.kl === 'back' ? tr(' · Kim Long lùi bước.', ' · Kim Long backs off.') : tr(' · Kim Long vẫn bám trụ.', ' · Kim Long holds on.')) + '</div><button type="button" data-i="0" data-done="1" style="margin-top:10px;border:0;border-radius:999px;background:#033337;color:#fff;padding:10px 18px;font:800 13px/1 Manrope,sans-serif;cursor:pointer;min-height:44px">' + tr('Tiếp tục', 'Continue') + '</button>';
     window.dispatchEvent(new CustomEvent('bp3d-duel', { detail: { m, choice: +b.dataset.i } }));
   };
 };
@@ -1418,7 +1503,7 @@ function buildConvo() {
   const B = window.__bp; if (!B || !B.S) return [];
   const S = B.S, n = S.entered.filter(v => v !== null && v !== undefined).length, avg = Math.round(S.know.reduce((a, b) => a + b, 0) / S.know.length), q = Math.min(NQ, S.q + 1);
   const L = [];
-  L.push(['Lumina', tr('Quý ' + q + '/' + NQ + '. Tiền mặt ' + S.cash + ' tỷ, đã vào ' + n + '/' + NMK + ' thị trường, tri thức trung bình ' + avg + '%.', 'Quarter ' + q + '/' + NQ + '. Cash ' + S.cash + 'B, in ' + n + '/' + NMK + ' markets, average intel ' + avg + '%.')]);
+  L.push(['Lumina', tr('Quý ' + q + '/' + NQ + '. Tiền mặt ' + f1(S.cash) + ' tỷ, đã vào ' + n + '/' + NMK + ' thị trường, tri thức trung bình ' + avg + '%.', 'Quarter ' + q + '/' + NQ + '. Cash ' + f1(S.cash) + 'B, in ' + n + '/' + NMK + ' markets, average intel ' + avg + '%.')]);
   if (avg < 40) { L.push(['Lina Park', tr('Sương mù còn dày. Mua tin trước khi thâm nhập giúp tránh đoán sai nhu cầu – nghiên cứu thị trường rẻ hơn một lần thất bại.', 'The fog is still thick. Buying intel before entering avoids misreading demand – research is cheaper than one failure.')]); L.push(['Bà Sáu Lành', tr('Hồi má bán ghe chợ nổi, cũng phải hỏi giá mấy ghe bên cạnh trước rồi mới hét giá.', 'When I sold on the floating market, I asked the boats next door first before naming my price.')]); }
   else L.push(['An Nhiên', tr('Mình đã hiểu khách rồi. Giờ là lúc kể câu chuyện thương hiệu Vàm Thịnh cho đúng văn hoá từng nước.', 'We understand the customers now. Time to tell the Vàm Thịnh brand story in a way that fits each culture.')]);
   if (S.cash < 2.5) L.push(['Minh Khang', tr('Tiền đang mỏng. Xuất khẩu tốn ít vốn nhất; liên doanh cần nhiều vốn hơn nhưng đổi lại kiểm soát và hiểu thị trường tốt hơn.', 'Cash is thin. Exporting needs the least capital; a joint venture needs more but gives more control and market insight.')]);
@@ -1436,10 +1521,10 @@ TB.insertBefore(cBtn, TB.children[2] || null); if (LITE) cBtn.style.display = 'n
 let lastQ = -1; anim.push(() => { const B = window.__bp; if (!B || !B.S || B.S.phase === 'end') return; if (B.S.phase === 'obs' && B.S.q !== lastQ) { lastQ = B.S.q; if (LIFE.t > 3) setTimeout(startConvo, 1200); } });
 
 /* ---------- sổ tay học tập + câu hỏi ôn sau mỗi lần thâm nhập ---------- */
-function mkPanel(w) { const p = document.createElement('div'); p.style.cssText = 'position:absolute;left:10px;z-index:7;width:min(' + w + 'px,calc(100% - 20px));overflow:auto;background:rgba(255,250,240,.98);color:#033337;border-radius:18px;padding:14px;box-shadow:0 6px 0 rgba(3,51,55,.2);display:none;font:600 12.5px/1.5 inherit'; wrap.appendChild(p);
+function mkPanel(w) { const p = document.createElement('div'); p.style.cssText = 'position:absolute;left:10px;z-index:7;width:min(' + w + 'px,calc(100% - 20px));overflow:auto;background:rgba(255,250,240,.98);color:#033337;border-radius:18px;padding:14px;box-shadow:0 6px 0 rgba(3,51,55,.2);display:none;font:600 12.5px/1.5 Manrope,sans-serif'; wrap.appendChild(p);
   p.addEventListener('click', e => { if (e.target.closest('[data-x]')) p.style.display = 'none'; }); return p; }
 // nút ✕ đóng panel (góc phải tiêu đề) – dùng chung cho sổ tay & biểu đồ quý
-const xBtn = () => '<button type="button" data-x aria-label="' + tr('Đóng', 'Close') + '" style="float:right;margin:-6px -6px 0 8px;width:36px;height:36px;border:0;border-radius:50%;background:#f2eadc;color:#033337;font:800 15px/1 inherit;cursor:pointer">✕</button>';
+const xBtn = () => '<button type="button" data-x aria-label="' + tr('Đóng', 'Close') + '" style="float:right;margin:-6px -6px 0 8px;width:36px;height:36px;border:0;border-radius:50%;background:#f2eadc;color:#033337;font:800 15px/1 Manrope,sans-serif;cursor:pointer">✕</button>';
 const hbPanel = mkPanel(460), chPanel = mkPanel(460);
 const allPanels = () => [hbPanel, chPanel, bPanel, sPanel];
 // force: luôn MỞ (không bật/tắt) – dùng khi tự mở biểu đồ sau quý, để quý sau không vô tình đóng lại panel đang mở.
@@ -1465,16 +1550,16 @@ const REFS = [
 function drawHandbook() {
   const B = window.__bp, MD = B && B.MODES ? B.MODES : [];
   const bar = v => '<span style="display:inline-block;width:52px;height:7px;border-radius:9px;background:rgba(3,51,55,.1);vertical-align:middle"><i style="display:block;height:100%;width:' + Math.round(v * 100) + '%;border-radius:9px;background:#2f8a8c"></i></span>';
-  hbPanel.innerHTML = xBtn() + '<div style="font:800 15px/1.2 inherit;margin-bottom:10px">📘 ' + tr('Sổ tay quốc tế hoá', 'Internationalisation handbook') + '</div>' +
-    '<div style="font:800 12px/1 inherit;text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin-bottom:6px">' + tr('6 phương thức thâm nhập (AIBIS)', '6 entry modes (AIBIS)') + '</div>' +
+  hbPanel.innerHTML = xBtn() + '<div style="font:800 15px/1.2 Manrope,sans-serif;margin-bottom:10px">📘 ' + tr('Sổ tay quốc tế hoá', 'Internationalisation handbook') + '</div>' +
+    '<div style="font:800 12px/1 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin-bottom:6px">' + tr('6 phương thức thâm nhập (AIBIS)', '6 entry modes (AIBIS)') + '</div>' +
     '<div style="display:grid;gap:6px">' + MD.map(md => '<div style="background:#fff;border-radius:12px;padding:8px 10px"><b style="font-size:13.5px">' + md.icon + ' ' + tr(md.name, md.nameEn) + '</b> <span style="opacity:.6">· ' + tr(md.note, md.noteEn) + '</span>' +
       '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;margin-top:5px;font-size:11.5px">' +
       '<span>' + tr('Vốn ', 'Capital ') + md.cost + tr(' tỷ', 'B') + '</span><span>' + tr('Biên LN ', 'Margin ') + Math.round(md.margin * 100) + '%</span>' +
       '<span>' + tr('Quy mô ', 'Reach ') + bar(md.scale / 1.3) + '</span><span>' + tr('Chi phí vận hành ', 'Op. cost ') + bar(md.op / 0.5) + '</span></div></div>').join('') + '</div>' +
-    ((B && B.MKTS ? B.MKTS : []).some(m => m.real) ? '<div style="font:800 12px/1 inherit;text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin:12px 0 6px">' + tr('Quốc gia sở tại (host) – so với ', 'Host countries – compared with ') + (B.HOME ? B.HOME().flag + ' ' + tr(B.HOME().c, B.HOME().cEn) : '') + '</div>' +
+    ((B && B.MKTS ? B.MKTS : []).some(m => m.real) ? '<div style="font:800 12px/1 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin:12px 0 6px">' + tr('Quốc gia sở tại (host) – so với ', 'Host countries – compared with ') + (B.HOME ? B.HOME().flag + ' ' + tr(B.HOME().c, B.HOME().cEn) : '') + '</div>' +
       B.MKTS.filter(m => m.real).map(m => '<details style="background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:6px"><summary style="cursor:pointer;font-weight:800">' + m.real.flag + ' ' + m.name + ' → ' + tr(m.real.c, m.real.cEn) + '</summary><div style="margin-top:6px;display:grid;gap:3px;font-size:11.5px;line-height:1.45"><span><b>' + tr('Hiệp định / thuế', 'Trade deal / tariff') + ':</b> ' + (B.homeInfo ? B.homeInfo(B.MKTS.indexOf(m)).fta : tr(m.real.fta, m.real.ftaEn)) + '</span>' + (B.homeInfo ? '<span><b>' + tr('Khoảng cách văn hoá', 'Cultural distance') + ' (Kogut &amp; Singh, 1988):</b> ' + B.homeInfo(B.MKTS.indexOf(m)).cd.toFixed(2) + ' – ' + B.homeInfo(B.MKTS.indexOf(m)).lvl + '</span>' : '') + '<span><b>' + tr('Văn hoá', 'Culture') + ':</b> ' + tr(m.real.cul, m.real.culEn) + '</span><span><b>' + tr('Rào cản', 'Barriers') + ':</b> ' + tr(m.real.bar, m.real.barEn) + '</span></div></details>').join('') +
       '<p style="margin:2px 0 0;font-size:10.5px;opacity:.6;text-wrap:pretty">' + tr('Thông số trong game đã cách điệu phục vụ giảng dạy; văn hoá theo khung Hofstede et al. (2010). Thuế Hoa Kỳ cập nhật 9/2026.', 'In-game figures are stylised for teaching; culture follows Hofstede et al. (2010). US tariff as of Sep 2026.') + '</p>' : '') +
-    '<div style="font:800 12px/1 inherit;text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin:12px 0 6px">' + tr('Khái niệm then chốt', 'Key concepts') + '</div>' +
+    '<div style="font:800 12px/1 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin:12px 0 6px">' + tr('Khái niệm then chốt', 'Key concepts') + '</div>' +
     CONCEPTS.map(c => '<details style="background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:6px"><summary style="cursor:pointer;font-weight:800">' + c[0] + ' ' + tr(c[1], c[2]) + '</summary><p style="margin:6px 0 0;text-wrap:pretty">' + tr(c[3], c[4]) + '</p></details>').join('') +
     '<details style="background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:6px"><summary style="cursor:pointer;font-weight:800">📚 ' + tr('Tài liệu tham khảo (APA 7)', 'References (APA 7)') + '</summary>' +
     REFS.map(r => '<p style="margin:6px 0 0;padding-left:1.4em;text-indent:-1.4em;font-size:11.5px;line-height:1.45;overflow-wrap:anywhere">' + r.replace(/(https:\/\/doi\.org\/\S+)/, '<a href="$1" target="_blank" rel="noopener" style="color:#006687">$1</a>') + '</p>').join('') + '</details>';
@@ -1495,16 +1580,16 @@ function quiz(md) {
   const B = window.__bp; if (!B || !B.S || gameOver()) return; const key = (B.S.firm | 0) + ':' + md; if (QZ[key] !== undefined || !QUIZ[md]) return;
   if (modalBusy()) { whenFree(() => quiz(md)); return; }
   const [qq, opts, ok] = QUIZ[md];
-  qzCard.innerHTML = '<div style="font:800 11px/1 inherit;letter-spacing:.08em;text-transform:uppercase;color:#2f8a8c">📘 ' + tr('Ôn nhanh · Lumina hỏi', 'Quick check · Lumina asks') + '</div><div style="font:800 16px/1.3 inherit;margin:6px 0 10px">' + tr(qq[0], qq[1]) + '</div>' +
-    opts.map((o, i) => '<button type="button" data-i="' + i + '" style="display:block;width:100%;text-align:left;border:2px solid rgba(3,51,55,.15);background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:7px;cursor:pointer;font:700 13px/1.35 inherit;color:#033337;min-height:44px">' + tr(o[0], o[1]) + '</button>').join('');
+  qzCard.innerHTML = '<div style="font:800 11px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2f8a8c">📘 ' + tr('Ôn nhanh · Lumina hỏi', 'Quick check · Lumina asks') + '</div><div style="font:800 16px/1.3 Manrope,sans-serif;margin:6px 0 10px">' + tr(qq[0], qq[1]) + '</div>' +
+    opts.map((o, i) => '<button type="button" data-i="' + i + '" style="display:block;width:100%;text-align:left;border:2px solid rgba(3,51,55,.15);background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:7px;cursor:pointer;font:700 13px/1.35 Manrope,sans-serif;color:#033337;min-height:44px">' + tr(o[0], o[1]) + '</button>').join('');
   qzCard.style.pointerEvents = 'auto'; qzCard.style.opacity = 1; qzCard.style.transform = 'translate(-50%,-50%) scale(1)'; chPanel.style.display = 'none'; // một lớp phủ một lúc (📈 vẫn mở lại được)
   qzCard.onclick = e => { const b = e.target.closest('button[data-i]'); if (!b) return;
     if (b.dataset.done) { qzCard.style.opacity = 0; qzCard.style.pointerEvents = 'none'; return; }
     const i = +b.dataset.i, right = i === ok; QZ[key] = right ? 1 : 0; try { localStorage.setItem(QZK, JSON.stringify(QZ)); } catch (er) {}
     [...qzCard.querySelectorAll('button[data-i]')].forEach((x, j) => { x.style.borderColor = j === ok ? '#3f8a44' : j === i ? '#c0443a' : 'rgba(3,51,55,.1)'; x.style.background = j === ok ? '#e6f4e1' : j === i ? '#fbe4e1' : '#fff'; x.disabled = true; });
     sfx(right ? 'coin' : 'pop');
-    const f = document.createElement('div'); f.style.cssText = 'margin-top:6px;font:700 12.5px/1.45 inherit;text-wrap:pretty'; f.textContent = right ? tr('✅ Chính xác! Mở 📘 Sổ tay để xem so sánh đầy đủ.', '✅ Correct! Open 📘 Handbook for the full comparison.') : tr('Chưa đúng – đáp án xanh là đáp án đúng. Xem thêm trong 📘 Sổ tay.', 'Not quite – the green answer is correct. See 📘 Handbook.');
-    const c = document.createElement('button'); c.type = 'button'; c.dataset.i = '0'; c.dataset.done = '1'; c.textContent = tr('Tiếp tục', 'Continue'); c.style.cssText = 'margin-top:10px;border:0;border-radius:999px;background:#033337;color:#fff;padding:10px 18px;font:800 13px/1 inherit;cursor:pointer;min-height:44px';
+    const f = document.createElement('div'); f.style.cssText = 'margin-top:6px;font:700 12.5px/1.45 Manrope,sans-serif;text-wrap:pretty'; f.textContent = right ? tr('✅ Chính xác! Mở 📘 Sổ tay để xem so sánh đầy đủ.', '✅ Correct! Open 📘 Handbook for the full comparison.') : tr('Chưa đúng – đáp án xanh là đáp án đúng. Xem thêm trong 📘 Sổ tay.', 'Not quite – the green answer is correct. See 📘 Handbook.');
+    const c = document.createElement('button'); c.type = 'button'; c.dataset.i = '0'; c.dataset.done = '1'; c.textContent = tr('Tiếp tục', 'Continue'); c.style.cssText = 'margin-top:10px;border:0;border-radius:999px;background:#033337;color:#fff;padding:10px 18px;font:800 13px/1 Manrope,sans-serif;cursor:pointer;min-height:44px';
     qzCard.append(f, c); };
 }
 let entSeen = null; anim.push(() => { const B = window.__bp; if (!B || !B.S) return; const e = B.S.entered.map(v => v === null || v === undefined ? -1 : v).join(',');
@@ -1534,10 +1619,10 @@ function svgLine(series, W, H, cols, labels, xl) {
 }
 function drawChart() {
   const B = window.__bp, S = B && B.S, arr = S ? (HIST[S.firm | 0] || []) : [];
-  if (arr.length < 2) { chPanel.innerHTML = xBtn() + '<div style="font:800 15px/1.2 inherit">📈 ' + tr('Kết quả theo quý', 'Quarterly results') + '</div><p style="margin:8px 0 0;opacity:.7">' + tr('Biểu đồ hiện sau khi hết quý đầu tiên.', 'The chart appears after the first quarter.') + '</p>'; return; }
+  if (arr.length < 2) { chPanel.innerHTML = xBtn() + '<div style="font:800 15px/1.2 Manrope,sans-serif">📈 ' + tr('Kết quả theo quý', 'Quarterly results') + '</div><p style="margin:8px 0 0;opacity:.7">' + tr('Biểu đồ hiện sau khi hết quý đầu tiên.', 'The chart appears after the first quarter.') + '</p>'; return; }
   const a = arr[arr.length - 1], b = arr[arr.length - 2], d = (v, u = '') => (v > 0 ? '+' : '') + nf(v, 1) + u, xl = arr.map(x => x.q ? 'Q' + x.q : tr('Đầu', 'Start'));
   const chip = (l, v, dv, good) => '<div style="background:#fff;border-radius:12px;padding:7px 9px"><div style="font-size:10.5px;opacity:.6;text-transform:uppercase;letter-spacing:.04em">' + l + '</div><b style="font-size:16px">' + v + '</b> <span style="font-size:11px;font-weight:800;color:' + (good ? '#3f8a44' : dv === 0 ? '#5a6b74' : '#c0443a') + '">' + d(dv) + '</span></div>';
-  chPanel.innerHTML = xBtn() + '<div style="font:800 15px/1.2 inherit;margin-bottom:8px">📈 ' + tr('Kết quả sau quý ', 'Results after quarter ') + a.q + '</div>' +
+  chPanel.innerHTML = xBtn() + '<div style="font:800 15px/1.2 Manrope,sans-serif;margin-bottom:8px">📈 ' + tr('Kết quả sau quý ', 'Results after quarter ') + a.q + '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">' + chip(tr('Lợi nhuận lũy kế (tỷ)', 'Cum. profit (B)'), nf(a.p), a.p - b.p, a.p >= b.p) + chip(tr('Tiền mặt (tỷ)', 'Cash (B)'), nf(a.c), +(a.c - b.c).toFixed(1), a.c >= b.c) + chip(tr('Uy tín', 'Reputation'), a.r, a.r - b.r, a.r >= b.r) + chip(tr('Tri thức TB', 'Avg. intel'), a.k + '%', a.k - b.k, a.k >= b.k) + '</div>' +
     '<div style="background:#fff;border-radius:12px;padding:8px 10px;margin-top:8px"><b style="font-size:12px">' + tr('Bạn so với Kim Long', 'You vs. Kim Long') + '</b>' + svgLine([arr.map(x => x.p), arr.map(x => x.rp || 0)], 400, 150, ['#2f8a8c', '#e8472d'], [tr('Lợi nhuận lũy kế của bạn', 'Your cum. profit'), tr('Lợi nhuận ước tính Kim Long', 'Kim Long est. profit')], xl) + '</div>' +
     '<div style="background:#fff;border-radius:12px;padding:8px 10px;margin-top:8px"><b style="font-size:12px">' + tr('Uy tín & tri thức', 'Reputation & intel') + '</b>' + svgLine([arr.map(x => x.r), arr.map(x => x.k)], 400, 130, ['#f2b53a', '#6a7fdb'], [tr('Uy tín', 'Reputation'), tr('Tri thức trung bình %', 'Avg. intel %')], xl) + '</div>' +
@@ -1562,11 +1647,11 @@ const introTitle = document.createElement('div');
 introTitle.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:4;opacity:0;transition:opacity .8s;width:min(560px,92%);background:rgba(3,51,55,.72);border-radius:22px;padding:16px 18px;box-shadow:0 6px 0 rgba(3,51,55,.3)';
 function drawIntroTitle() { // vẽ lại được khi đổi ngôn ngữ
 const introBrand = (window.__bp && window.__bp.BRAND) || { kicker: tr('Quốc tế hoá thương hiệu', 'Brand internationalisation'), title: '🛂 ' + tr('Hộ Chiếu Thương Hiệu', 'Brand Passport') };
-introTitle.innerHTML = '<div style="font:800 12px/1 inherit;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px rgba(3,51,55,.6)">BizOn · ' + introBrand.kicker + '</div><div style="font:900 clamp(28px,6vw,54px)/1.05 inherit;color:#fff;margin-top:8px;text-shadow:0 4px 0 #033337,0 8px 24px rgba(3,51,55,.5)">' + introBrand.title + '</div><div style="font:700 14px/1.4 inherit;color:#fff;margin-top:10px;text-shadow:0 2px 6px rgba(3,51,55,.7)">' + tr(NMK + ' thị trường · ' + NQ + ' quý · 1 con thuyền sen từ Vàm Thịnh', NMK + ' markets · ' + NQ + ' quarters · 1 lotus boat from Vàm Thịnh') + '</div>';
+introTitle.innerHTML = '<div style="font:800 12px/1 Manrope,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px rgba(3,51,55,.6)">BizOn · ' + introBrand.kicker + '</div><div style="font:900 clamp(28px,6vw,54px)/1.05 Manrope,sans-serif;color:#fff;margin-top:8px;text-shadow:0 4px 0 #033337,0 8px 24px rgba(3,51,55,.5)">' + introBrand.title + '</div><div style="font:700 14px/1.4 Manrope,sans-serif;color:#fff;margin-top:10px;text-shadow:0 2px 6px rgba(3,51,55,.7)">' + tr(NMK + ' thị trường · ' + NQ + ' quý · 1 con thuyền sen từ Vàm Thịnh', NMK + ' markets · ' + NQ + ' quarters · 1 lotus boat from Vàm Thịnh') + '</div>';
 }
 drawIntroTitle();
 const stampEl = document.createElement('div');
-stampEl.style.cssText = 'position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-12deg) scale(2.4);opacity:0;pointer-events:none;z-index:5;border:6px solid #c23a30;color:#c23a30;border-radius:16px;padding:10px 22px;font:900 clamp(24px,5vw,42px)/1 inherit;letter-spacing:.08em;background:rgba(255,250,240,.85);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s';
+stampEl.style.cssText = 'position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-12deg) scale(2.4);opacity:0;pointer-events:none;z-index:5;border:6px solid #c23a30;color:#c23a30;border-radius:16px;padding:10px 22px;font:900 clamp(24px,5vw,42px)/1 Manrope,sans-serif;letter-spacing:.08em;background:rgba(255,250,240,.85);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s';
 wrap.append(introTitle, stampEl);
 function stamp(txt, ms = 1800) { stampEl.textContent = txt; stampEl.style.transition = 'none'; stampEl.style.opacity = 0; stampEl.style.transform = 'translate(-50%,-50%) rotate(-12deg) scale(2.4)';
   requestAnimationFrame(() => requestAnimationFrame(() => { stampEl.style.transition = ''; stampEl.style.opacity = 1; stampEl.style.transform = 'translate(-50%,-50%) rotate(-12deg) scale(1)'; shake = 0.35; sfx('pop'); }));

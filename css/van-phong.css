@@ -8,9 +8,11 @@
   .dn-mo .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 0}
   .dn-sa{position:relative;margin:28px 0 0;border-radius:36px;overflow:hidden;background:#0B2E33;box-shadow:0 30px 50px -30px rgba(3,51,55,.7)}
   .dn-sa canvas{display:block;width:100%;height:clamp(360px,60vw,620px);touch-action:pan-y;cursor:grab}
-  .dn-sa .goi{position:absolute;left:16px;bottom:14px;right:16px;margin:0;font-size:13px;font-weight:700;color:#C9E7EA;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  /* 25/12/2026: dòng gợi ý thành một dải chú thích ngay dưới cảnh 3D. Trước đây chữ trần nằm đè lên các phòng hàng dưới,
+     gần như mất trên sàn phòng màu nhạt và lẫn vào tán cây ở chủ đề vườn. */
+  .dn-sa .goi{margin:0;padding:9px 18px 11px;font-size:13px;font-weight:700;line-height:1.35;text-align:center;color:#C9E7EA;background:rgba(11,46,51,.72);pointer-events:none}
   .dn-sa .du{display:none;padding:28px;color:#FFF3DA;text-align:center}
-  .dn-sa.loi canvas{display:none}.dn-sa.loi .du{display:block}
+  .dn-sa.loi canvas,.dn-sa.loi .goi{display:none}.dn-sa.loi .du{display:block}
   /* Từng cảnh */
   .canh{--p:0;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(92vh,760px);padding:clamp(40px,8vh,90px) 0;scroll-margin-top:90px}
   .canh:nth-of-type(even) .chu{order:2}
@@ -64,7 +66,9 @@
   .hoi p.lu{max-width:92%;background:var(--clay-tray);border-bottom-left-radius:4px}
   .vao .hoi p{opacity:1;transform:none}.vao .hoi p.lu{transition-delay:.7s}.vao .hoi p.lu+p.lu{transition-delay:1.3s}
   /* Gặp cả đội */
-  .doi-hinh{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,1.4vw,18px);margin-top:26px;padding:24px 12px 0;border-radius:40px;background:linear-gradient(180deg,var(--clay-card),var(--clay-tray))}
+  /* 25/12/2026: căn theo mép trên. Mọi ảnh cao bằng nhau nên chân thẳng hàng; trước đây căn đáy cả ô (ảnh + chú thích)
+     nên ai có chú thích dài hơn thì bị đẩy đứng cao hơn cả hàng. */
+  .doi-hinh{display:flex;align-items:flex-start;justify-content:center;gap:clamp(4px,1.4vw,18px);margin-top:26px;padding:24px 12px 0;border-radius:40px;background:linear-gradient(180deg,var(--clay-card),var(--clay-tray))}
   .doi-hinh figure{margin:0;text-align:center;flex:1 1 0;min-width:0;position:relative}
   /* Mọi nhân vật cao bằng nhau (28/11/2026): trước đây ảnh bị ép vừa bề ngang ô (max-width:100%) nên ảnh rộng vì đạo cụ,
      tay giang (Lam Việt, Mekong Digital) nhỏ hẳn đi. Nay giữ chiều cao chung, ảnh rộng tràn nhẹ sang hai bên, căn giữa ô. */
@@ -79,14 +83,31 @@
   .ket h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.02em}
   .ket p{margin:10px auto 0;max-width:34em;color:var(--clay-sub);font-size:16px;line-height:1.6}
   .ket .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 80px}
+  /* Thẻ số liệu và nhân vật không đè lên nhau (25/12/2026).
+     Tới 1040 px (trước chỉ tới 820 px): thẻ và nhân vật xếp thành cột như trên điện thoại. Ở 821–1040 px khung .san chỉ rộng chừng 400 px mà
+     thẻ chiếm 54 %, nên thẻ che mặt nhân vật (máy tính bảng dọc, điện thoại xoay ngang).
+     Từ 1041 px: thẻ và nhân vật xếp chung một hàng. Chỗ nào vốn không đè thì vị trí y như cũ (nhân vật cách mép trái --x,
+     thẻ sát phải 6 %); ảnh rộng vì đạo cụ, tay giang thì nhân vật dịch dần về mép trái rồi thẻ mới hẹp lại. */
+  @media (min-width:1041px){
+    .san{display:flex;align-items:flex-end;padding:0 6% 34px}
+    .san::before{content:"";flex:0 1000 calc((var(--x,14%) - 6%) / .88)}
+    .san .nv{position:relative;left:auto;bottom:auto;flex:none;height:343px;margin-right:8px}
+    .the{position:relative;top:auto;right:auto;flex:0 1 auto;width:min(61.36%,300px);min-width:0;align-self:flex-start;margin:53px 0 0 auto}
+  }
+  @media (max-width:1040px){
+    .san{display:flex;flex-direction:column;align-items:center;min-height:0;padding:16px 16px 40px}
+    .the{position:relative;top:auto;right:auto;left:auto;width:100%;max-width:360px}
+    .san .nv{position:relative;left:auto;bottom:auto;height:300px;margin-top:14px}
+  }
   @media (max-width:820px){
     .canh{grid-template-columns:1fr;min-height:0;padding:44px 0}
     .canh:nth-of-type(even) .chu{order:0}
     .dn-sa canvas{height:min(95vw,560px)}
-    /* điện thoại: thẻ số liệu nằm trên, nhân vật đứng dưới, không chồng lên nhau */
-    .san{display:flex;flex-direction:column;align-items:center;min-height:0;padding:16px 16px 40px}
-    .the{position:relative;top:auto;right:auto;left:auto;width:100%;max-width:360px}
-    .san .nv{position:relative;left:auto;bottom:auto;height:300px;margin-top:14px}
+  }
+  /* 25/12/2026: điện thoại xoay ngang — sa bàn cao theo màn hình (trừ thanh điều hướng và dải gợi ý) để thấy trọn các phòng
+     một lúc; trước đây canvas cao 60vw (506 px trên màn 844×390). */
+  @media (orientation:landscape) and (max-height:520px){
+    .dn-sa canvas{height:calc(100vh - 128px);height:calc(100svh - 128px);min-height:232px}
   }
   @media (max-width:420px){
     .san .nv{height:260px}
@@ -106,7 +127,6 @@
 .vp-song .dn-sa{background:linear-gradient(#F6C28B,#3E7C80)}
 .vp-bien .dn-sa{background:linear-gradient(#2A4F80,#0E2440)}
 .vp-vuon .dn-sa{background:linear-gradient(#D8EEF2,#A9D6CB)}
-.vp-vuon .dn-sa .goi{color:#24403F;text-shadow:0 1px 0 rgba(255,255,255,.6)}
 .vp-song .dn-mo{background:radial-gradient(80% 60% at 50% 0,rgba(246,194,139,.35),transparent 70%)}
 .vp-bien .dn-mo{background:radial-gradient(80% 60% at 50% 0,rgba(42,79,128,.18),transparent 70%)}
 .vp-vuon .dn-mo{background:radial-gradient(80% 60% at 50% 0,rgba(125,174,102,.22),transparent 70%)}

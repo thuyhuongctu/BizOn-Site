@@ -45,7 +45,7 @@
         { x: 160, y: 20, w: 200, h: 130, img: 'assets/illustrations/game/phong-hop-chien-luoc.webp' },
         { x: 1040, y: 20, w: 200, h: 130, img: 'assets/illustrations/command-center.webp' },
       ],
-      player: { img: f.img || 'assets/character/firms/moc-nhien-cut.webp', name: (f.icon || '🏢') + ' ' + (f.name || T('Đội bạn', 'Your team')), x: 700, y: 760 },
+      player: { img: f.img || 'assets/character/firms/moc-nhien-cut-v2.webp', name: (f.icon || '🏢') + ' ' + (f.name || T('Đội bạn', 'Your team')), x: 700, y: 760 },
       npcs: [
         { id: 'rival', img: 'assets/character/firms/kim-long-rival-cut.webp', icon: '🐉', accent: '#c0392b', name: 'Kim Long Exports', x: 1100, y: 620,
           talk: function (api) {

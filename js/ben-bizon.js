@@ -66,6 +66,10 @@ const NOI = [
     ten: { vi: 'Bảng thành tích', en: 'Achievement board' }, moTa: { vi: 'Bạn đã ghé những game nào.', en: 'Which games you have visited.' } },
 ];
 NOI.forEach(p => { p.huong = Math.atan2(p.mx - p.x, p.mz - p.z); });
+/* 25/12/2026 (rà soát hiển thị): «Đi tới… Lumina / Thầy Tu Phan» đặt người chơi ngay trước mặt cố vấn, máy quay sau lưng nên cố vấn bị
+   che gần hết. Ở hai điểm này máy quay đứng lệch khoảng 55° về phía sân trong (nhìn ra sông), người chơi và cố vấn đứng cạnh nhau trong khung. */
+const LECH_MAY = 0.95;
+NOI.forEach(p => { if (p.thoai === 'lumina' || p.thoai === 'tu') p.huongMay = p.huong + (p.mx < p.x ? LECH_MAY : -LECH_MAY); });
 const GAME = NOI.filter(p => p.url);
 
 const THOAI = {
@@ -402,17 +406,60 @@ const nhanNoi = [];
 
 function datNote(chu, tam) { note.textContent = chu || ''; note.hidden = !chu; if (tam) { clearTimeout(noteT); noteT = setTimeout(() => datNote(noteGiu), tam); } else noteGiu = chu || ''; }
 function veNhan() {
-  labels.textContent = ''; nhanNoi.length = 0;
-  NOI.forEach(p => { const e = document.createElement('div'); e.className = 'bb-lb'; e.textContent = p.bieuTuong + ' ' + L(p.ten); labels.appendChild(e); nhanNoi.push({ p, e }); });
+  labels.textContent = ''; nhanNoi.length = 0; hopHud = null;
+  const day = NOI.map(() => { const d = document.createElement('i'); d.className = 'bb-day'; labels.appendChild(d); return d; });   // vạch nối nằm trước, dưới mọi nhãn
+  NOI.forEach((p, i) => { const e = document.createElement('div'); e.className = 'bb-lb'; e.textContent = p.bieuTuong + ' ' + L(p.ten); labels.appendChild(e); nhanNoi.push({ p, e, d: day[i] }); });
   if (vai) tag.textContent = L(VAI[vai].nhan) + ' · ' + VAI[vai].ten;
 }
 const v3 = new THREE.Vector3();
-function datLen(e, x, y, z, xaToiDa, px, pz) {
+// chiếu một điểm của cảnh lên màn hình: n.hien (có hiện không), n.ax, n.ay (chỗ gắn nhãn, px), n.mo (độ đậm theo khoảng cách)
+function datLen(n, x, y, z, xaToiDa, px, pz) {
   v3.set(x, y, z).project(camera);
   const d = Math.hypot(x - px, z - pz);
-  if (v3.z > 1 || v3.z < -1 || Math.abs(v3.x) > 1.15 || d > xaToiDa) { e.style.display = 'none'; return; }
-  e.style.display = ''; e.style.opacity = String(Math.max(0.35, Math.min(1, 1.5 - d / xaToiDa)));
-  e.style.transform = 'translate(-50%,-100%) translate(' + ((v3.x + 1) / 2 * stage.clientWidth).toFixed(1) + 'px,' + ((1 - v3.y) / 2 * stage.clientHeight).toFixed(1) + 'px)';
+  n.hien = !(v3.z > 1 || v3.z < -1 || Math.abs(v3.x) > 1.15 || v3.y > 1 || v3.y < -1.15 || d > xaToiDa);   // chỗ gắn ở trên mép trên thì nhãn vốn nằm ngoài màn
+  if (!n.hien) return;
+  n.kc = d; n.mo = Math.max(0.35, Math.min(1, 1.5 - d / xaToiDa));
+  n.ax = (v3.x + 1) / 2 * stage.clientWidth; n.ay = (1 - v3.y) / 2 * stage.clientHeight;
+}
+/* Xếp nhãn sau khi chiếu (25/12/2026, rà soát hiển thị). Trước đây nhãn đặt thẳng tại điểm chiếu nên: sát mép thì bị cắt nửa chữ, chui dưới
+   nút «Thoát» / «Đi tới…», lộ nửa chữ sau bảng nhiệm vụ, và ở toàn cảnh trên điện thoại thì chồng thành đống. Nay:
+   • nhãn được kẹp vào trong khung, gặp nút trên cùng thì hạ xuống ngay dưới nút, nằm dưới bảng nhiệm vụ thì ẩn hẳn;
+   • lúc đi: thẻ tên rồi tới địa điểm gần người chơi được đặt trước, nhãn nào đè lên nhãn đã đặt thì ẩn (nhãn dồn về mép không chồng nhau);
+   • toàn cảnh: nhãn đè lên nhãn đã đặt thì nhích lên hoặc xuống tới chỗ trống gần nhất, có vạch nối về đúng địa điểm. */
+const theTen = { e: tag };   // thẻ tên người chơi xếp chung với nhãn địa điểm
+let hopHud = null, tDoHud = 0;
+const giao = (a, b, le) => a.l < b.r + le && a.r > b.l - le && a.t < b.b + le && a.b > b.t - le;
+function xepNhan(ms) {
+  const W = stage.clientWidth, H = stage.clientHeight, toan = tcMuc > 0.5, ds = [theTen].concat(nhanNoi);
+  if (!hopHud || ms - tDoHud > 250) {   // đo lại chỗ các nút, bảng nhiệm vụ và cỡ nhãn vài lần mỗi giây (đổi chữ, xoay máy, mở hay thu bảng)
+    const hop = e => { const r = e && e.getBoundingClientRect(); return r && r.width ? { l: r.left, r: r.right, t: r.top, b: r.bottom } : null; };
+    hopHud = { nut: [hop($('bb-exit')), hop(stage.querySelector('.dc-goto-btn'))].filter(Boolean), bang: hop($('bb-nv')) }; tDoHud = ms;
+    ds.forEach(n => { if (n.e.offsetWidth) { n.w = n.e.offsetWidth; n.h = n.e.offsetHeight; } });
+  }
+  const hien = ds.filter(n => n.hien), dat = [];
+  hien.sort((a, b) => (b === theTen) - (a === theTen) || (toan ? b.ay - a.ay : a.kc - b.kc));   // thẻ tên giữ chỗ trước; toàn cảnh: nhãn từ dưới lên, lúc đi: gần trước
+  ds.forEach(n => { if (!n.hien) { n.e.style.display = 'none'; if (n.d) n.d.style.display = 'none'; } });
+  for (const n of hien) {
+    n.e.style.display = '';
+    if (!n.w) { n.w = n.e.offsetWidth; n.h = n.e.offsetHeight; }
+    const cx = Math.max(n.w / 2 + 6, Math.min(W - n.w / 2 - 6, n.ax)), o = by => ({ l: cx - n.w / 2, r: cx + n.w / 2, t: by - n.h, b: by });
+    let by = Math.max(n.h + 6, Math.min(H - 4, n.ay));
+    hopHud.nut.forEach(q => { if (giao(o(by), q, 2)) by = q.b + n.h + 4; });
+    if (toan) {
+      const y0 = by, trong = y => y - n.h >= 4 && y <= H - 4 && !hopHud.nut.some(q => giao(o(y), q, 2)) && !dat.some(q => giao(o(y), q, 2));
+      for (let k = 0; k <= 40 && !trong(by); k++) by = y0 + (k % 2 ? 1 : -1) * Math.ceil((k + 1) / 2) * 4;   // thử lên 4 px, xuống 4 px, lên 8 px…
+      if (!trong(by)) by = y0;
+    }
+    const hop = o(by), che = !toan && ((hopHud.bang && giao(hop, hopHud.bang, 1)) || dat.some(q => giao(hop, q, 1)));
+    if (!che) dat.push(hop);
+    n.e.style.display = che ? 'none' : ''; n.e.style.opacity = String(n.mo);
+    n.e.style.transform = 'translate(-50%,-100%) translate(' + cx.toFixed(1) + 'px,' + by.toFixed(1) + 'px)';
+    if (n.d) {   // vạch nối từ nhãn về chỗ gắn (chỉ khi nhãn bị đẩy đi rõ rệt)
+      const tu = by < n.ay ? by : n.ay, dai = by < n.ay ? n.ay - by : hop.t - n.ay, co = toan && dai > 4;
+      n.d.style.display = co ? 'block' : 'none';
+      if (co) n.d.style.transform = 'translate(' + Math.max(hop.l + 8, Math.min(hop.r - 8, n.ax)).toFixed(1) + 'px,' + tu.toFixed(1) + 'px) scaleY(' + dai.toFixed(1) + ')';
+    }
+  }
 }
 
 // hội thoại của cố vấn, bảng tin, bảng thành tích
@@ -476,7 +523,7 @@ function veThanhTich() {
   const v = daGhe(), xong = p => v.indexOf(p.url) !== -1 || (CUNG_GAME[p.url] || []).some(u => v.indexOf(u) !== -1);
   const n = GAME.filter(xong).length;
   return { anh: 'assets/icons/icon-192.png', ten: { vi: '🏆 Bảng thành tích', en: '🏆 Achievement board' }, cta: null,
-    cau: [L(CHU.daGhe).replace('{n}', n).replace('{m}', GAME.length), GAME.map(p => (xong(p) ? '✅ ' : '⬜ ') + L(p.ten)).join('  ·  ')] };
+    cau: [L(CHU.daGhe).replace('{n}', n).replace('{m}', GAME.length), GAME.map(p => (xong(p) ? '✅' : '⬜') + '\u00A0' + L(p.ten).replace(/ /g, '\u00A0')).join('\u00A0· ')] };   // 25/12/2026: dấu cách không ngắt, ô không rời tên game, «·» không đứng đầu dòng
 }
 function vaoNoi(p) {
   baoNv({ loai: p.thoai ? 'thoai' : p.viec === 'thanh-tich' ? 'xem' : 'vao', noi: p.id });
@@ -514,9 +561,10 @@ function ve(ms) {
   for (let i = 0; i < dong.length; i++) dong[i](dongHo);
   sun.target.position.set(s.x, 0, s.z); sun.position.set(s.x - 10, 15, s.z + 4);
   renderer.render(scene, camera);
-  datLen(tag, s.x, 1.36, s.z, 99, s.x, s.z);
+  datLen(theTen, s.x, 1.36, s.z, 99, s.x, s.z);
   const xaNhan = tcMuc > 0.5 ? 99 : 26;   // toàn cảnh: hiện tên mọi địa điểm
-  for (let i = 0; i < nhanNoi.length; i++) { const n = nhanNoi[i]; datLen(n.e, n.p.mx, n.p.my, n.p.mz, xaNhan, s.x, s.z); }
+  for (let i = 0; i < nhanNoi.length; i++) { const n = nhanNoi[i]; datLen(n, n.p.mx, n.p.my, n.p.mz, xaNhan, s.x, s.z); }
+  xepNhan(ms);
   if (!daDi && s.speed > 0.5) { daDi = true; hint.hidden = true; }
   if (s.near !== ganTruoc) { ganTruoc = s.near; if (s.near) baoNv({ loai: 'gan', noi: s.near }); }
   // trạng thái tải mô hình: quá 10 giây (theo đồng hồ, không theo số khung hình) chưa có thì báo đang dùng tranh; có rồi thì gỡ dòng báo

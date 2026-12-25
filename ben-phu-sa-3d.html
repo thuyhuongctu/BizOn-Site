@@ -113,8 +113,10 @@
 body:has(#ft-play:not(.hidden)) #bps3d-wrap{display:block}
 /* Khi đang chơi, ẩn tiêu đề trang để cảnh 3D không bị chữ đè lên. */
 body:has(#ft-play:not(.hidden)) > header.pt-24{display:none!important}
+/* 25/12/2026: khung cảnh dừng ở mép tấm quyết định (lấn 24px xuống dưới góc bo của tấm) thay vì cao tới đáy màn hình:
+   trước đây nửa dưới khung bị tấm che nên nhãn địa điểm, hộp thông tin, hộp mưa bão canh giữa khung đều chui xuống dưới tấm. */
 @media (max-width:1023px){
-  #bps3d-wrap{position:fixed!important;left:0!important;right:0!important;top:52px!important;bottom:0!important;width:auto!important;height:auto!important;margin:0!important;border-radius:0!important;box-shadow:none!important;z-index:1}
+  #bps3d-wrap{position:fixed!important;left:0!important;right:0!important;top:52px!important;bottom:calc(52vh - 24px)!important;width:auto!important;height:auto!important;margin:0!important;border-radius:0!important;box-shadow:none!important;z-index:1}
   #bps3d{height:100%!important}
   #ft-play{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:52vh;overflow-y:auto;z-index:3;padding:14px 14px 20px;border-radius:24px 24px 0 0;background:rgba(255,250,241,.96);box-shadow:0 -12px 30px -12px rgba(0,60,80,.4)}
 }
@@ -128,10 +130,19 @@ body:has(#ft-play:not(.hidden)) > header.pt-24{display:none!important}
    và bảng khám phá lên ngay trên mép tấm; dòng gợi ý lên đầu cảnh, dưới 2 chip
    tuần (né nút loa bên phải). */
 @media (max-width:1023px){
-  #bps3d-modes{bottom:calc(52vh + 10px)!important}
-  #bps3d-checklist{bottom:calc(52vh + 10px)!important}
-  #bps3d-coach{bottom:calc(52vh + 58px)!important}
+  /* 25/12/2026: khung cảnh nay dừng ở mép tấm nên các chip tính theo đáy khung (34px = 24px khung lấn dưới tấm + 10px);
+     bốn chip chế độ thu gọn (chữ 11px, lề 6px) để vừa một hàng ở 390px mà mỗi chip vẫn một dòng (trước: chữ gãy đôi,
+     chip cuối chạm mép phải); khung hẹp hơn thì thanh tự xuống hàng. Chip «🎯 n/8» lên trên thanh để không đè chip «Hướng dẫn». */
+  #bps3d-modes{left:8px!important;right:8px;bottom:34px!important;flex-wrap:wrap;gap:3px!important}
+  #bps3d-modes .bps3d-chip{white-space:nowrap;padding-left:6px;padding-right:6px;font-size:11px}
+  #bps3d-checklist{bottom:80px!important}
   #bps3d-hint{top:84px!important;bottom:auto!important;left:14px!important;right:64px!important;transform:none!important;white-space:normal!important}
+  /* hộp thông tin khám phá / mưa bão: canh giữa phần cảnh nhìn thấy (dưới thanh điều hướng, trên tấm quyết định) */
+  /* 25/12/2026: hai thẻ có overflow:hidden viết thẳng trong thẻ nên overflow-y:auto không kèm !important không có hiệu lực: máy thấp
+     (360×640, 320×568) thẻ bị cắt đáy, nút OK không cuộn tới được. Hàng lưới minmax(0,1fr) để max-height:100% tính theo khung thật. */
+  #bps3d-info,#bps3d-storm{padding:40px 0 30px;box-sizing:border-box;grid-template-rows:minmax(0,1fr)}
+  #bps3d-info>div,#bps3d-storm>div{max-height:100%;overflow-y:auto!important}
+  #bps3d-storm img{height:104px!important}
 }
 /* Tuần 1 (chưa chốt tuần nào): giấu cửa hàng, bến đối thủ, đàm phán để màn đầu chỉ còn vòng chơi chính; mở lại từ tuần 2 */
 body.bps-w1 #ft-shop-card,body.bps-w1 #bps-hub-enter,body.bps-w1 #bps-negot-enter{display:none!important}
@@ -157,6 +168,33 @@ body.bps-saban-on #bps3d-hint{display:none!important}
 @media (max-width:1023px){
   #bps3d-coach{top:132px!important;bottom:auto!important;left:14px!important;right:64px!important;max-width:none!important;font-size:11px!important}
 }
+/* 25/12/2026: chip tuần, chấm tuần và nút «Toàn màn hình» trước đặt cách đỉnh khung 12px nên nằm dưới thanh điều hướng
+   (khung bắt đầu ở 52px, thanh cao 86–92px). Đưa xuống 46px; khi mở toàn màn hình (không còn thanh) thì về 12px.
+   z-index 2 (bằng thanh chế độ) để lớp sa bàn (z-index 1) không phủ lên: lớp này vốn đặt trước hàng chip để chip vẫn bấm được. */
+#bps3d-top,#bps3d-full{top:46px!important;z-index:2}
+#bps3d-wrap:fullscreen #bps3d-top,#bps3d-wrap:fullscreen #bps3d-full{top:12px!important}
+@media (max-width:1023px){#bps3d-top{right:128px!important;gap:6px!important}}
+/* 25/12/2026: điện thoại xoay ngang (khung thấp): tấm trượt đáy chỉ chừa cho cảnh một dải ~100px. Chia hai cột như máy tính. */
+@media (max-width:1023px) and (min-width:560px) and (max-height:500px){
+  #bps3d-wrap{right:min(46vw,400px)!important;bottom:0!important}
+  #ft-play{top:52px;left:auto;width:min(46vw,400px);max-height:none;border-radius:0;padding-top:46px;box-shadow:-20px 0 40px -30px rgba(0,60,80,.4)}
+  #bps3d-modes{bottom:10px!important}
+  #bps3d-checklist{bottom:56px!important}
+  .bps3d-legend{display:none}
+  #bps3d-info,#bps3d-storm{padding:38px 0 6px}
+}
+/* 25/12/2026: js/bps-rival-intel.js dùng ba cỡ chữ lẻ không có trong css/tw.css nên chữ rơi về 16px (dòng «Ước tính minh họa»
+   to hơn cả tiêu đề thẻ). Khai tại trang; điện thoại giữ mức sàn 11px, kể cả khi xoay ngang (rộng hơn 640px nhưng thấp ≤500px). */
+.text-\[9\.5px\]{font-size:9.5px}.text-\[10\.5px\]{font-size:10.5px}.text-\[12\.5px\]{font-size:12.5px}
+@media (max-width:640px),(max-height:500px){
+  #ft-rival-cards .text-\[9\.5px\],#ft-rival-cards .text-\[10\.5px\],#ft-rival-cards .text-\[10px\],#bps-rival-arena .text-\[10\.5px\]{font-size:11px}
+  /* 25/12/2026: nhãn phụ trong tấm quyết định (mô tả phương thức, món, địa điểm, đội) không dưới 11px trên điện thoại */
+  #ft-play .ft-opt span[style*="font-size"],#ft-play .ft-row small,#ft-intro .ft-ava,#ft-intro .ft-ava span[style*="font-size"],#ft-teams span[style*="font-size"]{font-size:11px!important}
+}
+/* 25/12/2026: nút nổi «⋯» (góc phải dưới) che dòng cuối của bảng quyết định khi đã cuộn hết: chừa lề đáy để cuộn qua được */
+#ft-play{padding-bottom:84px!important}
+/* 25/12/2026: hub đất sét trên điện thoại: ô gợi ý phím (đáy phải) đè lên cần điều khiển (đáy trái): đưa ô sang phải cần */
+@media (max-width:640px){#chub .hint{left:156px!important;max-width:none!important}}
 /* Lối nhỏ "Vũ trụ" (cố định góc trái dưới) đè thanh chế độ – ẩn khi đang chơi (như bản v8) */
 body:has(#ft-play:not(.hidden)) .vutru-goc{display:none!important}
 </style>
@@ -191,7 +229,7 @@ body:has(#ft-play:not(.hidden)) .vutru-goc{display:none!important}
       <p class="text-white/55 text-[11px] mt-2" data-en-html="🌾 Bến Phù Sa is a fictional town inspired by the floating-market culture of Vietnam's Mekong Delta – best known through &lt;b&gt;Cái Răng Floating Market&lt;/b&gt; (Cần Thơ), a national intangible cultural heritage (2016). Reference: Nguyễn Trần Quỳnh Châu &amp; Nguyễn Thị Bé Ba, «Overview of Floating Markets in the Mekong Delta and Cai Rang Floating Market», ICoISSEE-5 (2025), Can Tho University.">🌾 Bến Phù Sa là thị trấn giả tưởng, lấy cảm hứng từ văn hóa chợ nổi miền Tây – tiêu biểu là <b>Chợ nổi Cái Răng</b> (Cần Thơ), di sản văn hóa phi vật thể quốc gia (2016). Tham khảo: Nguyễn Trần Quỳnh Châu &amp; Nguyễn Thị Bé Ba, «Overview of Floating Markets in the Mekong Delta and Cai Rang Floating Market», ICoISSEE-5 (2025), Trường ĐH Cần Thơ.</p>
     </details>
   </div>
-  <img src="assets/character/phu-sa/huong-tu-ghe-chonoi-v3.webp" data-tranh-dong="assets/character/tranh-dong/huong-tu-ghe-cheo" data-tranh-dong-theo-anh alt="Cô Hương và thầy Tú chèo ghe hàng bông đầy trái cây trên chợ nổi – nhân vật Bến Phù Sa" class="bps-ghe hidden sm:block absolute right-1 bottom-0 w-72 max-w-[42%] pointer-events-none select-none z-0" style="filter:drop-shadow(0 10px 22px rgba(0,0,0,.4))" loading="lazy">
+  <img src="assets/character/phu-sa/huong-tu-ghe-chonoi-v3.webp" data-tranh-dong="assets/character/tranh-dong/huong-tu-ghe-cheo-v2" data-tranh-dong-theo-anh alt="Cô Hương và thầy Tú chèo ghe hàng bông đầy trái cây trên chợ nổi – nhân vật Bến Phù Sa" class="bps-ghe hidden sm:block absolute right-1 bottom-0 w-72 max-w-[42%] pointer-events-none select-none z-0" style="filter:drop-shadow(0 10px 22px rgba(0,0,0,.4))" loading="lazy">
 </header>
 
 <main class="max-w-2xl mx-auto px-5 py-8">
@@ -265,7 +303,7 @@ body:has(#ft-play:not(.hidden)) .vutru-goc{display:none!important}
       <div id="bps-saban" style="position:absolute;inset:0;display:none;z-index:1;background:radial-gradient(ellipse at 50% 30%,#fbf1dc 0%,#ecdbb8 55%,#d9c29a 100%)">
         <div class="bps-sb-box"><img src="assets/bps/sa-ban-ngay.webp" alt="Sa bàn đất sét Bến Phù Sa: vườn cây, chợ nổi, nhà máy, bến tàu"><div class="bps-sb-pins"></div><div class="bps-sb-legend"></div></div>
       </div>
-      <div style="position:absolute;left:14px;right:150px;top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;pointer-events:none">
+      <div id="bps3d-top" style="position:absolute;left:14px;right:150px;top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;pointer-events:none">
         <span id="bps3d-tod" class="bps3d-chip">Tuần 1</span>
         <span id="bps3d-dots" class="bps3d-chip" style="letter-spacing:3px">○○○○○</span>
         <span class="bps3d-chip bps3d-legend" data-en="🧺 You · 🐺🐘🦚 rivals · 👥 crowd = foot traffic · 🌧️ storm">🧺 Bạn · 🐺🐘🦚 đối thủ · 👥 đám đông = lượng khách · 🌧️ mưa bão</span>

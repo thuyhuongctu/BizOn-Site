@@ -53,6 +53,8 @@
   .bb-lb, #bb-tag { position:absolute; left:0; top:0; white-space:nowrap; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; will-change:transform; }
   .bb-lb { background:rgba(255,255,255,.92); color:#033337; box-shadow:0 3px 8px -3px rgba(0,40,50,.45); }
   #bb-tag { z-index:2; background:#006687; color:#fff; }
+  /* vạch nối (25/12/2026): ở toàn cảnh, nhãn bị đẩy khỏi chỗ gắn để không chồng nhãn khác thì có vạch chỉ về đúng địa điểm; nằm trước các nhãn nên luôn ở dưới chữ */
+  .bb-day { position:absolute; left:0; top:0; width:3px; height:1px; margin-left:-1.5px; transform-origin:0 0; background:linear-gradient(90deg, rgba(0,40,50,.4), #fff 34%, #fff 66%, rgba(0,40,50,.4)); display:none; will-change:transform; }   /* cao 1 px, js kéo dài bằng scaleY (không dùng bóng đổ: bóng cũng bị kéo theo) */
   #bb-stage .dc-ui { z-index:4; }
   #bb-exit { position:absolute; z-index:5; left:max(12px,env(safe-area-inset-left,0px)); top:calc(12px + env(safe-area-inset-top,0px)); min-height:46px; padding:10px 16px; border:0; border-radius:999px; background:#fff; color:#033337; font-weight:800; font-size:14px; cursor:pointer; box-shadow:0 8px 20px -8px rgba(0,40,50,.5), inset 0 -3px 0 rgba(0,0,0,.08); }
   #bb-exit:focus-visible, #bb-goc:focus-visible, #bb-am:focus-visible { outline:3px solid #fda127; outline-offset:2px; }
@@ -70,7 +72,8 @@
   #bb-stage.bb-toan-canh .dc-card, #bb-stage.bb-toan-canh .dc-joy, #bb-stage.bb-toan-canh .dc-goto-btn, #bb-stage.bb-toan-canh #bb-mh-chip, #bb-stage.bb-toan-canh #bb-nv { display:none !important; }
   /* danh sách «Đi tới…» đang mở thì các nút tròn góc phải dưới nhường chỗ, không che dòng cuối của danh sách */
   #bb-stage:has(.dc-goto-btn[aria-expanded="true"]) :is(#bb-am, #bb-toan, #bb-nut-phai, #bb-mh-chip) { visibility:hidden; }
-  @media (max-width:600px) { #bb-stage.bb-toan-canh .bb-lb, #bb-stage.bb-toan-canh #bb-tag { font-size:9.5px; padding:2px 6px; } }   /* toàn cảnh trên điện thoại: nhãn nhỏ lại cho đỡ chồng */
+  /* toàn cảnh trên điện thoại: nhãn gọn lại một chút; 25/12/2026: chữ giữ từ 11 px (trước là 9,5 px, khó đọc), nhãn chồng nhau do js/ben-bizon.js tách ra */
+  @media (max-width:600px) { #bb-stage.bb-toan-canh .bb-lb, #bb-stage.bb-toan-canh #bb-tag { font-size:11px; padding:2px 7px; } }
   #bb-am[aria-pressed="false"] { background:#e9eef0; color:#5b6b70; }
   #bb-hint, #bb-note { position:absolute; z-index:3; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 24px); margin:0; padding:7px 14px; border-radius:999px; font-size:12px; font-weight:700; text-align:center; pointer-events:none; }
   #bb-hint { top:calc(70px + env(safe-area-inset-top,0px)); background:rgba(3,51,55,.78); color:#fff; }
@@ -79,19 +82,57 @@
   /* Cột trái trên (specs/003, câu chuyện 1): bảng nhiệm vụ ngay dưới nút «Thoát» (chỗ cũ của nút góc nhìn), dưới nó là dòng báo trạng thái tải */
   #bb-cot { position:absolute; z-index:3; left:max(12px,env(safe-area-inset-left,0px)); top:calc(66px + env(safe-area-inset-top,0px)); width:min(300px, calc(100% - 24px)); display:flex; flex-direction:column; align-items:flex-start; gap:8px; pointer-events:none; }
   #bb-cot #bb-note { position:static; transform:none; max-width:100%; }
-  /* màn ngang thấp: thẻ «Vào» (rộng tối đa 430 px, giữa màn) nằm ngang tầm bảng, nên bảng chỉ chiếm khoảng trống bên trái thẻ */
-  @media (max-height:420px) and (min-width:560px) { #bb-cot { width:max(120px, calc((100% - 430px) / 2 - 20px)); } }
+  /* Màn ngang thấp (điện thoại xoay ngang), 25/12/2026 – rà soát hiển thị:
+     • thẻ «Vào/Hỏi/Xem» xuống sát đáy, trải hết khoảng giữa cần điều khiển và cụm nút tròn (trước nằm giữa màn, che kín nhân vật);
+     • bảng nhiệm vụ vì thế rộng như ở các màn khác (trước bị bó còn khoảng 190 px); mở ra thì «Dẫn đường» đứng cùng hàng với «Tiếp theo»,
+       danh sách việc cuộn trong phần còn lại phía trên cần điều khiển (trước bảng dài quá, nút «Dẫn đường» nằm dưới cần điều khiển, không bấm được). */
+  @media (max-height:420px) and (min-width:560px) {
+    #bb-stage .dc-card { left:calc(max(18px,env(safe-area-inset-left,0px)) + 124px); right:calc(max(16px,env(safe-area-inset-right,0px)) + 184px); bottom:calc(10px + env(safe-area-inset-bottom,0px)); max-width:none; padding:7px 10px 7px 12px; gap:10px; }
+    #bb-stage .dc-card .dc-phu { font-size:12.5px; }   /* nút phụ «Câu hỏi nhanh» chữ nhỏ lại cho thẻ hai nút thấp bớt, vẫn cao ≥ 44 px */
+    #bb-nv-than { display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; }
+    #bb-nv-tiep-theo { flex:1 1 120px; margin:0; }
+    #bb-nv .nv-nut { order:1; flex:none; margin-top:0; }
+    #bb-nv-ds, #bb-nv-chuc { flex:1 1 100%; }
+    #bb-nv-ds { order:2; max-height:max(40px, calc(100vh - 326px)); max-height:max(40px, calc(100dvh - 326px)); overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; }
+  }
+  /* màn ngang thấp mà hẹp: thẻ bỏ ô biểu tượng (và, dưới 700 px, cả dòng mô tả: cột chữ chỉ còn chừng 180 px, mô tả gãy ba dòng
+     đẩy thẻ cao lên che nhân vật) để đủ chỗ cho tên và nút */
+  @media (max-height:420px) and (min-width:560px) and (max-width:759px) { #bb-stage .dc-card .dc-ic { display:none; } }
+  @media (max-height:420px) and (min-width:560px) and (max-width:699px) { #bb-stage .dc-card .dc-mo { display:none; } }
+  /* Màn ngang RẤT thấp (dưới 360 px: điện thoại xoay ngang mà trình duyệt còn thanh địa chỉ), 25/12/2026. Giữa nút «Thoát» và cần điều khiển
+     chỉ còn 80–150 px, nhân vật đứng sát đáy hơn, nên cách xếp ở trên vẫn chưa đủ:
+     • bảng nhiệm vụ mở ra thành MỘT dải ngang (tên nhiệm vụ · «Tiếp theo» · «Dẫn đường» · ▾), cao bằng lúc thu gọn, không có danh sách việc
+       (trước: danh sách việc và lời chúc chui dưới cần điều khiển); đang hiện lời chúc thì lời chúc thay chỗ tên nhiệm vụ;
+     • thẻ «Vào/Hỏi/Xem» còn một hàng: nhãn, tên, hai nút đứng cạnh nhau; bỏ ô biểu tượng và dòng mô tả (trước: thẻ hai nút che gần hết nhân vật).
+       Màn hẹp dưới 700 px không đủ bề ngang cho hai nút cạnh nhau (tên chỉ còn chừng 60 px) nên hai nút vẫn xếp dọc như cũ. */
+  @media (max-height:359px) and (min-width:560px) {
+    #bb-nv-ds { display:none; }
+    #bb-nv:not(.gon, .da-xong) { display:flex; align-items:center; gap:2px 8px; width:max-content; max-width:calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)); }
+    #bb-nv:not(.gon, .da-xong) :is(.nv-dau, #bb-nv-than:not([hidden]), .nv-nut) { display:contents; }
+    #bb-nv:not(.gon, .da-xong) .nv-ten { flex:0 1 auto; min-width:0; }
+    #bb-nv:not(.gon, .da-xong) :is(#bb-nv-tiep-theo, #bb-nv-chuc) { flex:1 1 150px; min-width:0; margin:0; }
+    #bb-nv:not(.gon, .da-xong) .nv-nut button { flex:none; }
+    #bb-nv:not(.gon, .da-xong) #bb-nv-gon { order:1; }
+    #bb-nv:not(.gon, .da-xong):has(#bb-nv-chuc:not([hidden])) .nv-ten { display:none; }
+    #bb-stage .dc-card { padding:6px 10px 6px 12px; }
+    #bb-stage .dc-card :is(.dc-ic, .dc-mo) { display:none; }
+    #bb-stage .dc-card .dc-ten { font-size:14.5px; }
+    #bb-stage .dc-card .dc-vao { min-height:44px; padding:8px 16px; }
+    #bb-stage .dc-card .dc-an { top:-20px; right:-12px; }
+  }
+  @media (max-height:359px) and (min-width:700px) { #bb-stage .dc-card .dc-nut { flex-direction:row; align-items:center; } }
   #bb-nv { pointer-events:auto; width:100%; box-sizing:border-box; background:rgba(255,255,255,.95); color:#033337; border-radius:18px; padding:4px 4px 8px 12px; box-shadow:0 6px 16px -8px rgba(0,40,50,.55); font-size:12.5px; line-height:1.4; }
   #bb-nv:empty { display:none; }
   #bb-nv .nv-dau { display:flex; align-items:center; justify-content:space-between; gap:4px; }
-  #bb-nv .nv-ten { margin:0; font-weight:800; font-size:13px; }
-  #bb-nv-tien { display:inline-block; margin-left:4px; padding:1px 8px; border-radius:999px; background:#e3f1f4; color:#006687; font-size:12px; }
+  /* 25/12/2026: tiêu đề dài («Đã xong · Làm quen Bến BizOn») tự xuống dòng trong ô của nó, huy hiệu «5/5» luôn đứng cạnh, không rớt xuống dòng riêng */
+  #bb-nv .nv-ten { margin:0; font-weight:800; font-size:13px; display:flex; align-items:center; gap:6px; }
+  #bb-nv-tien { flex:none; display:inline-block; padding:1px 8px; border-radius:999px; background:#e3f1f4; color:#006687; font-size:12px; }
   #bb-nv-gon { flex:none; width:44px; height:44px; border:0; border-radius:50%; background:transparent; color:#006687; font-size:16px; font-weight:800; cursor:pointer; }
   #bb-nv-than { padding-right:8px; }
   #bb-nv-than[hidden], #bb-nv-ds[hidden], #bb-nv-chuc[hidden], #bb-nv button[hidden], #bb-nv-tiep-theo[hidden] { display:none; }
   #bb-nv-tiep-theo { margin:0 0 4px; font-weight:700; color:#7a4a0e; }
   #bb-nv-ds { list-style:none; margin:0; padding:0; }
-  #bb-nv-ds li { padding:1px 0; }
+  #bb-nv-ds li { padding:1px 0 1px 1.6em; text-indent:-1.6em; }   /* 25/12/2026: việc dài xuống dòng thì thụt thẳng hàng chữ, không chui dưới ô đánh dấu */
   #bb-nv-ds li.xong { color:#3b6b55; }
   #bb-nv-chuc { margin:0 0 4px; font-weight:700; }
   #bb-nv .nv-nut { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }

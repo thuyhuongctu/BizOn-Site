@@ -89,6 +89,11 @@
     bien.position.set(0, 8.4, -5.9); scene.add(bien);
     let saBan = null;
     if (coSaBan) { try { saBan = SB.dung(THREE, scene, { lang, doan: opts.doan, tinh, bong }); san.visible = false; tuong.visible = false; } catch (e) { saBan = null; } }
+    // 25/12/2026: màn chiếu của sa bàn đứng ở x ≈ 11,6, ngoài phần phòng mà máy quay canh vừa khung (Lumina … mép bàn). Khung hẹp
+    // (điện thoại dọc) thì mép phải cắt ngang dòng chữ trên màn («Hỏi đáp v…»). coKhung() ẩn cả giá màn chiếu khi điểm ở 3/4 bề ngang
+    // màn (hết dòng tiêu đề) không lọt khung; khung rộng vẫn hiện như cũ. Hoạt cảnh tự lái máy quay (opts.mayQuay) thì không đụng tới.
+    let manChieu = null; const diemMan = new THREE.Vector3();
+    if (saBan && saBan.nhom && !opts.mayQuay) saBan.nhom.traverse(o => { if (o.isMesh && o.material && o.material.map && o.material.toneMapped === false && o.parent !== saBan.nhom) manChieu = o; });
 
     // Bàn dài và ghế
     const go = new THREE.MeshLambertMaterial({ color: 0x7B5B3E });
@@ -218,6 +223,11 @@
         // lùi máy quay vừa đủ để cả phòng (Lumina ở x = −9,6 đến mép bàn x = 7,5) nằm trong khung ngang ở mọi tỉ lệ màn hình
         const xa = Math.max(19, 11 / (Math.tan(cam.fov * Math.PI / 360) * cam.aspect) + 1);
         cam.position.set(0, 7.2, xa); cam.lookAt(0, 3.2, -1); cam.updateProjectionMatrix();
+        if (manChieu) {
+          cam.updateMatrixWorld(); manChieu.updateWorldMatrix(true, false);
+          diemMan.set(manChieu.geometry.parameters.width * 0.25, 0, 0).applyMatrix4(manChieu.matrixWorld).project(cam);
+          manChieu.parent.visible = diemMan.x <= 1;
+        }
       }
     }
     let hien = true, chay = true, raf = 0, t0 = performance.now();
@@ -249,7 +259,7 @@
       trinhChieu(x) { if (saBan) { saBan.chieu(x); veLai(); } },
       voTay() { if (saBan) { saBan.voTay(); veLai(); } },
       trangThai: () => ({ hoi: hoiId, sanSang: tong > 0 && daTai >= tong, khung, nhanVat: thanhVien.length, tinh, phanUng: dangPU.map(x => ({ ai: x.m.id, dongTac: x.dongTac })),
-        luot, doi: doi.map(d => Object.assign(d.t.thongSo(), { vai: d.vai, vong: d.vg.visible })), saBan: saBan ? saBan.thongSo() : null, cam: { x: cam.position.x, y: cam.position.y, z: cam.position.z } }),
+        luot, doi: doi.map(d => Object.assign(d.t.thongSo(), { vai: d.vai, vong: d.vg.visible })), saBan: saBan ? saBan.thongSo() : null, manChieu: manChieu ? { hien: manChieu.parent.visible, phai: +diemMan.x.toFixed(3) } : null, cam: { x: cam.position.x, y: cam.position.y, z: cam.position.z } }),
       dispose() {
         chay = false; if (raf) cancelAnimationFrame(raf); if (io) io.disconnect(); doi.forEach(d => d.t.huy());
         document.removeEventListener('visibilitychange', visib);

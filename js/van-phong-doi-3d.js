@@ -10,7 +10,8 @@
   const IMG = id => 'assets/character/solid/' + id + '.webp';
   // Tranh động «đứng thở» (cùng bộ tờ sprite với Bến BizOn, assets/character/tranh-dong/): ảnh gốc hiện trước, tờ sprite tải xong
   // thì thay vào đúng chỗ; tải hỏng hay «giảm chuyển động» thì giữ ảnh gốc. Thở tại chỗ, không nhún nhảy (chị dặn 14/11/2026).
-  const TD = { ceo: 'ceo-dung-v2', cfo: 'cfo-dung-v2', cmo: 'cmo-dung-v2', coo: 'coo-dung-v2', sec: 'sec-dung-v2', lumina: 'lumina-dung', thaytu: 'tu-dung-v3' };
+  // 25/12/2026: đổi sang các tờ đã vá (vệt bóng sót dưới chân, mảng bóng cạnh giày Lumina, tờ đứng thầy Tu cùng cỡ với tờ đi).
+  const TD = { ceo: 'ceo-dung-v3', cfo: 'cfo-dung-v3', cmo: 'cmo-dung-v3', coo: 'coo-dung-v3', sec: 'sec-dung-v3', lumina: 'lumina-dung-v2', thaytu: 'tu-dung-v4' };
   const TD_DIR = 'assets/character/tranh-dong/';
   const khungCua = (j, k) => { const K = j.khung; if (!j.quaLai || K < 3) return ((k % K) + K) % K; const m = k % (2 * K - 2); return m < K ? m : 2 * K - 2 - m; };
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'vi');
@@ -77,18 +78,44 @@
                    cham: [0xFFF3DA, 0xE8762D], nen: 'luong', vachPhong: 0xEADFC8, troiSang: 0xFFF8E6, datSang: 0x5E8C4E, trangTri: 'vuon' },
   };
 
-  function nhan(text, sub, hex) {
-    const c = document.createElement('canvas'); c.width = 512; c.height = 144;
-    const g = c.getContext('2d');
-    g.fillStyle = 'rgba(255,251,244,.94)';
-    const r = 60; g.beginPath(); g.moveTo(r, 8); g.arcTo(504, 8, 504, 136, r); g.arcTo(504, 136, 8, 136, r); g.arcTo(8, 136, 8, 8, r); g.arcTo(8, 8, 504, 8, r); g.fill();
-    g.fillStyle = '#' + hex.toString(16).padStart(6, '0'); g.beginPath(); g.arc(62, 72, 22, 0, 7); g.fill();
-    g.fillStyle = '#033337'; g.font = '800 44px "Be Vietnam Pro", system-ui, sans-serif'; g.textBaseline = 'alphabetic';
-    g.fillText(text, 100, 68, 390);
-    g.fillStyle = '#3E5A5C'; g.font = '600 32px "Be Vietnam Pro", system-ui, sans-serif'; g.fillText(sub, 100, 112, 390);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: .05 }));
-    s.scale.set(5.6, 1.58, 1); return s;
+  /* Bảng tên phòng (sửa 25/12/2026). Trước đây bảng tên là sprite nằm trong cảnh 3D, cỡ tính theo đơn vị của cảnh:
+   * trên điện thoại chữ chỉ còn 5–7 px, chữ dài bị ép hẹp (fillText có maxWidth), bảng đè lên đầu nhân vật và bị mép
+   * canvas cắt. Nay bảng tên vẽ theo ĐIỂM ẢNH màn hình ở một lớp phủ riêng: cỡ chữ cố định (tên 14 px, dòng phụ 12 px;
+   * cảnh nhỏ như trên điện thoại thì gọn lại còn dòng tên 11 px), khung bảng co theo bề rộng chữ.
+   * Trả về { c: canvas đã vẽ, w, h: cỡ bảng theo điểm ảnh CSS, dong: từng dòng chữ kèm cỡ chữ và bề rộng đo được }. */
+  const KIEU_CHU = '"Be Vietnam Pro", system-ui, sans-serif';
+  function nhan(ten, vai, hex, gon, pr, toiDa) {
+    const c = document.createElement('canvas'), g = c.getContext('2d');
+    const kieu = d => d.dam + ' ' + d.co + 'px ' + KIEU_CHU, rong = (chu, dam, co) => { g.font = kieu({ dam, co }); return g.measureText(chu).width; };
+    const dong = [];
+    if (gon) {
+      // tên quá dài so với canvas (gần nửa bề ngang) thì ngắt làm hai dòng ở dấu cách chia đều nhất, không ép hẹp chữ
+      let ds = [ten];
+      if (18 + rong(ten, 800, 11) + 9 > toiDa && ten.includes(' ')) {
+        const tu = ten.split(' '); let tot = 1, dai = Infinity;
+        for (let i = 1; i < tu.length; i++) { const d = Math.max(rong(tu.slice(0, i).join(' '), 800, 11), rong(tu.slice(i).join(' '), 800, 11)); if (d < dai) { dai = d; tot = i; } }
+        ds = [tu.slice(0, tot).join(' '), tu.slice(tot).join(' ')];
+      }
+      ds.forEach(chu => dong.push({ chu, dam: 800, co: 11, mau: '#033337' }));
+    } else {
+      const TOI_DA = 230; let co = 14; if (rong(ten, 800, co) > TOI_DA) co = Math.max(12, Math.floor(co * TOI_DA / rong(ten, 800, co)));
+      dong.push({ chu: ten, dam: 800, co, mau: '#033337' });
+      // dòng phụ: bỏ tên phòng lặp lại ở đầu («Mekong Digital · Phần mềm quản trị» → «Phần mềm quản trị»); còn dài thì bỏ bớt ý cuối
+      let phu = vai.indexOf(ten + ' · ') === 0 ? vai.slice(ten.length + 3) : vai, cp = 12;
+      while (rong(phu, 600, cp) > TOI_DA && phu.includes(' · ')) phu = phu.slice(0, phu.lastIndexOf(' · '));
+      if (rong(phu, 600, cp) > TOI_DA) cp = 11;
+      if (phu) dong.push({ chu: phu, dam: 600, co: cp, mau: '#3E5A5C', phu: true });
+    }
+    dong.forEach(d => { d.rong = rong(d.chu, d.dam, d.co); });
+    const x0 = gon ? 18 : 29, le = gon ? 9 : 14, cho = Math.ceil(Math.max.apply(null, dong.map(d => d.rong)));
+    const w = x0 + cho + le, h = gon ? 6 + 14 * dong.length : 44, r = gon ? 10 : 16;
+    c.width = Math.ceil(w * pr); c.height = Math.ceil(h * pr); g.scale(pr, pr);
+    g.beginPath(); g.moveTo(r, .5); g.arcTo(w - .5, .5, w - .5, h - .5, r); g.arcTo(w - .5, h - .5, .5, h - .5, r); g.arcTo(.5, h - .5, .5, .5, r); g.arcTo(.5, .5, w - .5, .5, r); g.closePath();
+    g.fillStyle = 'rgba(255,251,244,.95)'; g.fill(); g.strokeStyle = 'rgba(3,51,55,.2)'; g.lineWidth = 1; g.stroke();
+    g.fillStyle = '#' + hex.toString(16).padStart(6, '0'); g.beginPath(); g.arc(gon ? 10 : 17, h / 2, gon ? 3.5 : 5, 0, 7); g.fill();
+    g.textBaseline = 'alphabetic';
+    dong.forEach((d, i) => { g.fillStyle = d.mau; g.font = kieu(d); g.fillText(d.chu, x0, gon ? 14 + 14 * i : (dong.length < 2 ? 27 : i ? 35 : 19)); });
+    return { c, w, h, dong: dong.map(d => ({ chu: d.chu, co: d.co, phu: !!d.phu, rong: Math.round(d.rong * 10) / 10, cho })) };
   }
 
   function mount(canvas, opts) {
@@ -103,6 +130,7 @@
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    renderer.autoClear = false;   // mỗi khung vẽ hai lượt: cảnh 3D rồi lớp bảng tên (25/12/2026)
     const scene = new THREE.Scene();
     const CD = CHU_DE[opts.chuDe] || CHU_DE['van-phong'];
     // trời: dải màu dọc vẽ lên canvas
@@ -112,6 +140,8 @@
     const troiTex = new THREE.CanvasTexture(tc); troiTex.colorSpace = THREE.SRGBColorSpace; scene.background = troiTex;
     scene.fog = new THREE.Fog(CD.suong, 80, 150);
     const cam = new THREE.PerspectiveCamera(30, 1, 1, 300);
+    // lớp bảng tên: cảnh riêng, máy quay trực giao tính theo điểm ảnh CSS của canvas (gốc ở góc dưới trái)
+    const lop = new THREE.Scene(), camLop = new THREE.OrthographicCamera(0, 1, 1, 0, -1, 1);
     scene.add(new THREE.HemisphereLight(CD.troiSang, CD.datSang, 1.1));
     const nang = new THREE.DirectionalLight(0xFFF1DC, 1.6); nang.position.set(-18, 30, 14); scene.add(nang);
 
@@ -204,15 +234,17 @@
       doDac(p);
       // nhân vật: ảnh gốc dựng đứng, chân chạm sàn phòng
       const t = loader.load(p.anh.includes('/') ? p.anh : IMG(p.anh)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; tex.push(t);
-      const mat = new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: .35 }); vatLieu.push(mat);
-      const s = new THREE.Sprite(mat); const cao = p.cao || 4.0;
+      // 25/12/2026: tấm ảnh luôn quay về máy quay nên phần đầu ngả ra sau gần 3 đơn vị, xuyên qua đồ đặt sau lưng (bảng biểu đồ,
+      // tán cây cắt ngang người). Nhân vật và viền vì vậy vẽ sau cùng, không thử độ sâu với đồ trong phòng.
+      const mat = new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: .35, depthTest: false, depthWrite: false }); vatLieu.push(mat);
+      const s = new THREE.Sprite(mat); const cao = p.cao || 4.0; s.renderOrder = 2;
       s.center.set(.5, 0); s.scale.set(cao * p.tl, cao, 1);
       const ox = p.giua ? 0 : -p.w * .18, oz = .6;
       s.position.set(p.x + ox, .5, p.z + oz); s.userData.phong = p.id; scene.add(s); chon.push(s);
       // viền tối mờ quanh người để tách nhân vật khỏi sàn phòng sáng màu (áo dài trắng trên sàn kem)
-      const vm = new THREE.SpriteMaterial({ map: t, color: 0x0B2E33, transparent: true, opacity: .5, depthWrite: false }); vatLieu.push(vm);
+      const vm = new THREE.SpriteMaterial({ map: t, color: 0x0B2E33, transparent: true, opacity: .5, depthTest: false, depthWrite: false }); vatLieu.push(vm);
       const vien = new THREE.Sprite(vm); vien.center.set(.5, .02); vien.scale.set(cao * p.tl * 1.09, cao * 1.05, 1);
-      vien.position.copy(s.position); vien.renderOrder = -1; scene.add(vien); s.userData.vien = vien;
+      vien.position.copy(s.position); vien.renderOrder = 1; scene.add(vien); s.userData.vien = vien;
       s.userData.co = [cao * p.tl, cao];
       // chỉ thay khi phòng dùng đúng ảnh mặc định của vai (trang có bộ nhân vật riêng, như Hộ Chiếu Thương Hiệu, giữ ảnh của mình)
       if (!tinh && TD[p.id] && p.anh === (PHONG.find(q => q.id === p.id) || {}).anh) {   // tranh động đứng thở thay cho ảnh tĩnh khi tải xong
@@ -226,8 +258,9 @@
       const bg = new THREE.CircleGeometry(.7, 24); hinh.push(bg);
       const bm = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .22, depthWrite: false }); vatLieu.push(bm);
       const bong = new THREE.Mesh(bg, bm); bong.rotation.x = -Math.PI / 2; bong.position.set(s.position.x, .51, s.position.z); scene.add(bong);
-      const n = nhan(p.ten[lang()], p.vai[lang()], p.sang); n.position.set(p.x, 3.2, p.z - p.d / 2 + .2); scene.add(n); tex.push(n.material.map); vatLieu.push(n.material);
-      nv.push({ s, n, p, y0: .5, pha: Math.random() * 6.28 });
+      // bảng tên: sprite ở lớp phủ, vẽ chữ trong veNhan(), đặt chỗ từng khung hình trong datNhan()
+      const n = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false })); lop.add(n); vatLieu.push(n.material);
+      nv.push({ s, n, p, y0: .5, pha: Math.random() * 6.28, nh: null, hop: { x: 0, y: 0, w: 1, h: 1 }, nvHop: { x: 0, y: 0, w: 1, h: 1 }, gx: 0, gy: 0, neX: 0, neY: 0 });
     });
 
     function datKhung(td) { const j = td.j, n = khungCua(j, Math.floor(td.dem)), cot = n % j.cot, hang = Math.floor(n / j.cot); td.t.offset.set(cot / j.cot, 1 - (hang + 1) / j.hang); }
@@ -333,30 +366,122 @@
     datDong(0);
 
     // Máy quay: nghiêng nhìn xuống, tự lắc nhẹ; kéo ngang để xoay
-    let goc = -.35, keo = null, rong = 1, cao = 1;
+    const GOC0 = -.35, KEO_TOI_DA = .5;
+    let goc = GOC0, keo = null, rong = 1, cao = 1, gon = false, tiLe = 0;
+    // khung dọc (điện thoại) cần lùi xa hơn để thấy đủ bảy phòng
+    const luiXa = () => 46 * coSan * Math.max(1, 1.32 / Math.min(cam.aspect, 1.32));
+    function veNhan(o) {
+      const k = nhan(o.p.ten[lang()], o.p.vai[lang()], o.p.sang, gon, tiLe, rong * .47);
+      const t = new THREE.CanvasTexture(k.c); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter;
+      if (o.n.material.map) o.n.material.map.dispose();
+      o.n.material.map = t; o.n.material.needsUpdate = true; o.n.scale.set(k.w, k.h, 1); o.nh = k;
+    }
     function khung() {
-      const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
+      const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, rongCu = rong;
       rong = w; cao = h; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-      // khung dọc: máy quay lùi xa nên phóng bảng tên lên cho còn đọc được
-      const k = cam.aspect < 1 ? 1.35 : 1; nv.forEach(o => { o.n.scale.set(5.6 * k, 1.58 * k, 1); o.n.position.y = 2.6 + .8 * k;
-        // khung dọc: máy quay lùi xa nên phóng người lên cho dễ nhìn (viền phóng theo)
-        const kn = cam.aspect < 1 ? 1.3 : 1, [cw, ch] = o.s.userData.co; o.s.scale.set(cw * kn, ch * kn, 1); o.s.userData.vien.scale.set(cw * kn * 1.09, ch * kn * 1.05, 1); });
+      camLop.right = w; camLop.top = h; camLop.updateProjectionMatrix();
+      // khung dọc: máy quay lùi xa nên phóng người lên cho dễ nhìn (viền phóng theo)
+      const kn = cam.aspect < 1 ? 1.3 : 1;
+      nv.forEach(o => { const [cw, ch] = o.s.userData.co; o.s.scale.set(cw * kn, ch * kn, 1); o.s.userData.vien.scale.set(cw * kn * 1.09, ch * kn * 1.05, 1); });
+      // cảnh nhỏ (dưới 15 điểm ảnh cho một đơn vị cảnh: điện thoại dọc hay xoay ngang) thì bảng tên gọn lại còn dòng tên;
+      // đổi kiểu bảng, đổi mật độ điểm ảnh hay đổi bề ngang (bảng gọn ngắt dòng theo bề ngang) thì vẽ lại chữ
+      const g2 = h / (2 * luiXa() * Math.tan(Math.PI / 12)) < 15, pr = renderer.getPixelRatio();
+      if (g2 !== gon || pr !== tiLe || (gon && w !== rongCu)) { gon = g2; tiLe = pr; nv.forEach(veNhan); }
     }
+    /* Căn khung (25/12/2026). Độ lùi của máy quay trước đây chỉ tính theo phạm vi sàn phòng, chưa chừa chỗ cho bảng tên và
+     * cho lúc máy quay lắc hay bị kéo xoay: bảng tên hàng trên bị mép canvas cắt, phòng trượt khỏi khung. Nay mỗi khung hình
+     * đo lại: nền các phòng, nhân vật và chỗ cho bảng tên trên đầu phải lọt trong canvas; thiếu chỗ thì dịch đích nhìn,
+     * vẫn thiếu thì lùi thêm. Đủ chỗ sẵn thì giữ nguyên như cũ. */
+    const gocPhong = []; DS.forEach(p => [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(g => gocPhong.push([p.x + g[0] * p.w / 2, p.z + g[1] * p.d / 2])));
+    const diem = new THREE.Vector3();
+    const chieu = (x, y, z) => { diem.set(x, y, z).applyMatrix4(cam.projectionMatrix); return [(diem.x * .5 + .5) * rong, (.5 - diem.y * .5) * cao]; };
+    // hộp nhân vật trên màn hình [trái, trên, phải, dưới]: tấm ảnh luôn quay về máy quay, neo ở chân
+    const hopNv = s => { diem.copy(s.position).applyMatrix4(cam.matrixWorldInverse); const vx = diem.x, vy = diem.y, vz = diem.z;
+      const d = chieu(vx - s.scale.x / 2, vy, vz), tr = chieu(vx + s.scale.x / 2, vy + s.scale.y, vz); return [d[0], tr[1], tr[0], d[1]]; };
+    const LE = 4, HO = 2;   // lề bảng tên tới mép canvas, khe giữa bảng tên và đỉnh đầu
     function datMay(t) {
-      const a = goc + (tinh || keo ? 0 : Math.sin(t * .00012) * (cam.aspect < 1.2 ? .1 : .28));
-      // khung dọc (điện thoại) cần lùi xa hơn để thấy đủ bảy phòng
-      const R = 46 * coSan * Math.max(1, 1.32 / Math.min(cam.aspect, 1.32));
-      cam.position.set(tamX + Math.sin(a) * R * .62, R * .78, tamZ + Math.cos(a) * R * .62);
-      cam.lookAt(tamX, 0, tamZ + .4);
+      const lac = thongKe.lac == null ? Math.sin(t * .00012) : thongKe.lac;
+      const a = goc + (tinh || keo ? 0 : lac * (cam.aspect < 1.2 ? .1 : .28)), sa = Math.sin(a), ca = Math.cos(a);
+      // khung dọc còn thừa chỗ trên dưới: máy quay nhìn chúc xuống hơn (51° → 62°) cho các hàng phòng giãn ra, bảng tên của
+      // hàng dưới bớt lấn vào chân người hàng trên
+      const doc = Math.max(0, Math.min(1, (1.32 - cam.aspect) / .37)), xa = .62 - .16 * doc, len0 = .78 + .105 * doc;
+      let lui = 1, len = 0, ngang = 0;   // lùi thêm mấy lần; dịch đích nhìn về phía máy quay và sang phải (đơn vị cảnh)
+      for (let lan = 0; ; lan++) {
+        const R = luiXa() * lui, tx = tamX + sa * len + ca * ngang, tz = tamZ + .4 + ca * len - sa * ngang;
+        cam.position.set(tx + sa * R * xa, R * len0, tz - .4 + ca * R * xa);
+        cam.lookAt(tx, 0, tz); cam.updateMatrixWorld();
+        if (lan === 3) break;
+        let tren = Infinity, duoi = -Infinity, trai = Infinity, phai = -Infinity;
+        gocPhong.forEach(g => { diem.set(g[0], 0, g[1]).applyMatrix4(cam.matrixWorldInverse); const q = chieu(diem.x, diem.y, diem.z); trai = Math.min(trai, q[0]); phai = Math.max(phai, q[0]); tren = Math.min(tren, q[1]); duoi = Math.max(duoi, q[1]); });
+        nv.forEach(o => { const h = hopNv(o.s); trai = Math.min(trai, h[0]); phai = Math.max(phai, h[2]); duoi = Math.max(duoi, h[3]); tren = Math.min(tren, h[1] - HO - o.nh.h - LE); });
+        trai -= LE; phai += LE; duoi += LE;
+        const k = Math.max(1, (duoi - tren) / cao, (phai - trai) / rong);
+        // lùi k lần thì mọi thứ co về tâm khung; sau đó còn lệch phía nào thì dịch về phía ấy
+        const co = (v, giua) => giua + (v - giua) / k, lech = (dau, cuoi, dai) => (dau < 0 ? -dau : cuoi > dai ? dai - cuoi : 0);
+        const dy = lech(co(tren, cao / 2), co(duoi, cao / 2), cao), dx = lech(co(trai, rong / 2), co(phai, rong / 2), rong);
+        if (k < 1.0005 && Math.abs(dx) < .25 && Math.abs(dy) < .25) break;
+        const moiDv = cao / (2 * R * k * Math.tan(Math.PI / 12));   // điểm ảnh cho một đơn vị cảnh ở tầm đích nhìn
+        lui *= k; len -= dy / (len0 * moiDv); ngang -= dx / moiDv;
+      }
     }
+    /* Đặt bảng tên (25/12/2026): chiếu nhân vật ra điểm ảnh màn hình, bảng nằm ngay trên đỉnh đầu người ấy nên không bao giờ
+     * đè lên mặt; kẹp trong khung canvas nên không bị mép cắt. Rồi né: bảng đang che người đứng hàng trên thì trượt ngang
+     * (vẫn ở trên đầu chủ của nó); hai bảng chạm nhau thì bảng trên nhích lên hoặc hai bảng tách sang hai bên, chọn hướng
+     * phải dời ít hơn. Phần dời đi vì né thì lướt dần, để lúc máy quay lắc làm đổi cách né bảng không nhảy cóc.
+     * Ghi lại hộp của bảng và của nhân vật để bấm chọn và để test đo. */
+    function datNhan(dt) {
+      const kep = h => { h.x = Math.max(LE, Math.min(rong - LE - h.w, h.x)); h.y = Math.max(LE, Math.min(cao - LE - h.h, h.y)); };
+      nv.forEach(o => {
+        const q = hopNv(o.s), h = o.hop; o.nvHop = { x: q[0], y: q[1], w: q[2] - q[0], h: q[3] - q[1] };
+        h.w = o.nh.w; h.h = o.nh.h; h.x = (q[0] + q[2]) / 2 - h.w / 2; h.y = q[1] - HO - h.h; kep(h); o.gx = h.x; o.gy = h.y;
+      });
+      nv.forEach(o => {
+        const h = o.hop, giua = o.nvHop.x + o.nvHop.w / 2, min = Math.max(LE, giua + 12 - h.w), max = Math.min(rong - LE - h.w, giua - 12);
+        nv.forEach(q => {
+          if (q === o) return;
+          const n = q.nvHop, tr = n.x + n.w * .2, ph = n.x + n.w * .8;   // phần thân, bỏ lề trong suốt hai bên ảnh
+          if (h.y + h.h <= n.y || h.y >= n.y + n.h || h.x + h.w <= tr || h.x >= ph) return;
+          const sangPhai = ph + 1, sangTrai = tr - 1 - h.w, duocP = sangPhai <= max, duocT = sangTrai >= min;
+          if (duocP && (!duocT || sangPhai - h.x <= h.x - sangTrai)) h.x = sangPhai; else if (duocT) h.x = sangTrai;
+        });
+      });
+      for (let lan = 0; lan < 8; lan++) {
+        let cham = false;
+        for (let i = 0; i < nv.length; i++) for (let j = i + 1; j < nv.length; j++) {
+          const a = nv[i].hop, b = nv[j].hop;
+          const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) + HO, oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + HO;
+          if (ox <= 0 || oy <= 0) continue;
+          cham = true;
+          if (oy < ox) { const tren = a.y <= b.y ? a : b, y = tren.y; tren.y = Math.max(LE, y - oy); if (y - tren.y > oy - .01) continue; }
+          const trai = a.x + a.w / 2 <= b.x + b.w / 2 ? a : b, phai = trai === a ? b : a;
+          trai.x -= ox / 2; phai.x += ox / 2; kep(trai); kep(phai);
+          let con = trai.x + trai.w + HO - phai.x;   // một bên đã chạm mép canvas: bên kia dời nốt phần còn lại
+          if (con > 0) { phai.x += con; kep(phai); con = trai.x + trai.w + HO - phai.x; if (con > 0) { trai.x -= con; kep(trai); } }
+        }
+        if (!cham) break;
+      }
+      const muot = dt == null || tinh ? 1 : 1 - Math.exp(-dt * 10);
+      nv.forEach(o => {
+        const h = o.hop; o.neX += (h.x - o.gx - o.neX) * muot; o.neY += (h.y - o.gy - o.neY) * muot;
+        h.x = Math.round((o.gx + o.neX) * tiLe) / tiLe; h.y = Math.round((o.gy + o.neY) * tiLe) / tiLe; o.n.position.set(h.x + h.w / 2, cao - h.y - h.h / 2, 0);
+      });
+    }
+    function veCanh() { renderer.clear(); renderer.render(scene, cam); thongKe.lanVe++; thongKe.tamGiac = renderer.info.render.triangles; renderer.render(lop, camLop); }
     const ray = new THREE.Raycaster(), chuot = new THREE.Vector2();
     function trung(e) {
       const r = canvas.getBoundingClientRect(); chuot.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      // bấm trúng bảng tên thì tính là bấm vào phòng của bảng ấy (bảng nằm ở lớp phủ, tia chiếu không thấy)
+      const px = e.clientX - r.left, py = e.clientY - r.top, tn = nv.find(o => px >= o.hop.x && px <= o.hop.x + o.hop.w && py >= o.hop.y && py <= o.hop.y + o.hop.h);
+      if (tn) return tn.p.id;
       ray.setFromCamera(chuot, cam); const h = ray.intersectObjects(chon, false)[0]; return h ? h.object.userData.phong : null;
     }
-    const down = e => { keo = { x: e.clientX, g: goc, dx: 0 }; };
+    const down = e => { keo = { x: e.clientX, px: e.clientX, dx: 0 }; };
     const move = e => {
-      if (keo) { keo.dx = e.clientX - keo.x; goc = keo.g - keo.dx / Math.max(rong, 1) * 2.2; }
+      // 25/12/2026: chỉ xoay trong khoảng nửa radian quanh hướng nhìn mặc định. Vách phòng, chỗ đứng của nhân vật và độ lùi
+      // của máy quay chỉ dựng cho hướng ấy; xoay cả vòng thì phòng trượt khỏi khung và nhân vật đứng sau vách phòng mình.
+      // Góc cộng dồn theo từng bước di chuyển (px: chỗ ngón tay ở bước trước), không tính từ điểm đặt tay: kéo quá giới hạn rồi kéo ngược
+      // lại thì cảnh xoay lại ngay, không đứng im cho tới khi tay về gần điểm bắt đầu. dx (tổng quãng kéo) chỉ để phân biệt bấm với kéo.
+      if (keo) { keo.dx = e.clientX - keo.x; goc = Math.max(GOC0 - KEO_TOI_DA, Math.min(GOC0 + KEO_TOI_DA, goc - (e.clientX - keo.px) / Math.max(rong, 1) * 2.2)); keo.px = e.clientX; }
       else canvas.style.cursor = trung(e) ? 'pointer' : 'grab';
     };
     const up = e => { const k = keo; keo = null; if (k && Math.abs(k.dx) < 6) { const id = trung(e); if (id && opts.onPick) opts.onPick(id); } };
@@ -365,7 +490,12 @@
     // CurvePath.getPointAt trả null khi t sát 1 do làm tròn số thực: kẹp lại và bỏ qua khung ấy
     const datCham = c => { const q = c.c.getPointAt(Math.min(c.t, .999)); if (q) c.m.position.copy(q); };
     // số liệu cho test: đã vẽ bao nhiêu khung, khung cuối có bao nhiêu tam giác
-    const thongKe = canvas.__vanPhong = { lanVe: 0, tamGiac: 0,
+    // lac: test đặt -1…1 để giữ máy quay ở một điểm của nhịp tự lắc (null: lắc theo thời gian); goc: góc đang xoay;
+    // nhan: hộp bảng tên và hộp nhân vật theo điểm ảnh CSS của canvas, cỡ chữ từng dòng (thêm 25/12/2026)
+    const thongKe = canvas.__vanPhong = { lanVe: 0, tamGiac: 0, lac: null,
+      get goc() { return goc; },
+      get nhan() { return nv.map(o => ({ id: o.p.id, x: o.hop.x, y: o.hop.y, w: o.hop.w, h: o.hop.h, co: Math.min.apply(null, o.nh.dong.filter(d => !d.phu).map(d => d.co)),
+        phu: (o.nh.dong.find(d => d.phu) || { co: 0 }).co, dong: o.nh.dong, nv: o.nvHop, sau: !o.s.material.depthTest && o.s.renderOrder > 0 })); },
       get tranhDong() { return nv.filter(o => o.s.userData.td).map(o => ({ id: o.p.id, khung: Math.floor(o.s.userData.td.dem), ox: o.s.userData.td.t.offset.x, oy: o.s.userData.td.t.offset.y })); } };
     let chay = false, raf = 0, t0 = performance.now(), truoc = t0;
     function ve(t) {
@@ -390,7 +520,7 @@
         }
         datDong(t);
       } else cham.forEach(datCham);
-      renderer.render(scene, cam); thongKe.lanVe++; thongKe.tamGiac = renderer.info.render.triangles;
+      datNhan(dt); veCanh();
     }
     function bat() { if (!chay && !document.hidden) { chay = true; truoc = performance.now(); raf = requestAnimationFrame(ve); } }
     function tat() { chay = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
@@ -398,16 +528,21 @@
     const vis = () => (document.hidden ? tat() : (canvas.getBoundingClientRect().bottom > 0 && bat()));
     document.addEventListener('visibilitychange', vis);
     // đổi ngôn ngữ thì vẽ lại bảng tên
-    const mo = new MutationObserver(() => nv.forEach(o => {
-      const n = nhan(o.p.ten[lang()], o.p.vai[lang()], o.p.sang); o.n.material.map.dispose(); o.n.material.map = n.material.map; n.material.dispose();
-    }));
+    const mo = new MutationObserver(() => nv.forEach(veNhan));
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    khung(); datMay(0); renderer.render(scene, cam);
+    khung(); datMay(0); datNhan(); veCanh(); thongKe.lanVe = 0;
+    // phông chữ tải xong sau lúc dựng cảnh thì vẽ lại bảng tên cho đúng phông và đúng bề rộng
+    // 25/12/2026: lệnh chờ phải kèm chính chữ của các bảng tên (cả VI lẫn EN). Phông chia tệp theo unicode-range; không kèm chữ thì trình duyệt
+    // chỉ chờ tệp «latin», tệp «vietnamese» và «latin-ext» về sau đó không ai vẽ lại, bảng tên giữ chữ lẫn hai phông. Một độ đậm tải hỏng
+    // (ngoại tuyến, tệp chưa có trong bộ nhớ đệm) thì vẫn vẽ lại bằng độ đậm kia.
+    let daBo = false;
+    const chuNhan = nv.map(o => [o.p.ten.vi, o.p.ten.en, o.p.vai.vi, o.p.vai.en].join('')).join('');
+    if (document.fonts && document.fonts.load) Promise.all(['800 14px ', '600 12px '].map(k => document.fonts.load(k + KIEU_CHU, chuNhan).catch(() => {}))).then(() => { if (!daBo) nv.forEach(veNhan); });
 
     return {
       phong: DS.map(p => p.id),
       dispose() {
-        tat(); io.disconnect(); mo.disconnect(); document.removeEventListener('visibilitychange', vis);
+        daBo = true; tat(); io.disconnect(); mo.disconnect(); document.removeEventListener('visibilitychange', vis);
         canvas.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up);
         nv.forEach(o => o.n.material.map.dispose());
         hinh.forEach(g => g.dispose()); vatLieu.forEach(m => m.dispose()); tex.forEach(t => t && t.dispose()); renderer.dispose();

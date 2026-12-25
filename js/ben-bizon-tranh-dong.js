@@ -22,10 +22,17 @@ const CO_VAN = ['lumina', 'tu'];   // cố vấn mở cảnh bằng dáng đứn
 /* Tờ đã làm lại thì nạp bản mới (tệp cũ giữ nguyên trong kho). Thầy Tu Phan v2 (13/11/2026): dựng thẳng từ tranh gốc áo dài
  * assets/character/anh-tu-ao-dai-cut-v2.webp, vì bản đầu làm từ ảnh mẫu vẽ lại nên chưa giống. Tờ đứng v3 (13/11/2026): đầu thu còn
  * 80 % cho cân với thân (chị thấy đầu to hơn thân), tờ nói v2 giữ nguyên vì tỷ lệ đã cân. */
-export const BAN_MOI = { 'tu-dung': 'tu-dung-v3', 'tu-noi': 'tu-noi-v2' };
+export const BAN_MOI = { 'tu-dung': 'tu-dung-v4', 'tu-noi': 'tu-noi-v2' };
+/* 25/12/2026 (rà soát game 3D, chị: «nhân vật cắt bị lỗi»): vá lại tờ sprite, lưu tệp mới, tờ cũ giữ nguyên trong kho.
+ * Thầy Tu Phan: ba tờ đi «-v2» lấp vạt áo dài và ống quần phía sau bị bán trong suốt (lộ nền qua người); tờ đứng «-v4» phóng 1,047 lần
+ * quanh đường chân cho bằng cỡ với ba tờ đi (trước đó đổi tờ là người thấp đi một chút). Lumina: bốn tờ «-v2» xoá mảng bóng phông dính
+ * cạnh giày và vệt bóng rời khi nhấc chân. */
+['di-truoc', 'di-ngang', 'di-sau'].forEach(t => { BAN_MOI['tu-' + t] = 'tu-' + t + '-v2'; });
+[...DI, 'dung'].forEach(t => { BAN_MOI['lumina-' + t] = 'lumina-' + t + '-v2'; });
 /* Tờ nén lại cho nhẹ (16/11/2026, rà soát dung lượng): 20 tờ của năm vai đội lưu bản «-v2» nén WebP chất lượng 80 (alpha 85), nhẹ hơn
- * khoảng 27 %, khung và số khung giữ nguyên (tệp .json chép y nguyên); tờ gốc giữ trong kho. */
-['ceo', 'cfo', 'cmo', 'coo', 'sec'].forEach(v => [...DI, 'dung'].forEach(t => { BAN_MOI[v + '-' + t] = v + '-' + t + '-v2'; }));
+ * khoảng 27 %, khung và số khung giữ nguyên (tệp .json chép y nguyên); tờ gốc giữ trong kho.
+ * 25/12/2026: bản «-v3» của 20 tờ ấy xoá vệt bóng phông xanh sót dưới bàn chân và mảnh rời, lấp vùng bán trong suốt bên trong thân. */
+['ceo', 'cfo', 'cmo', 'coo', 'sec'].forEach(v => [...DI, 'dung'].forEach(t => { BAN_MOI[v + '-' + t] = v + '-' + t + '-v3'; }));
 const tep = (id, t) => THU_MUC + (BAN_MOI[id + '-' + t] || id + '-' + t);
 export const diDuoc = id => !!BO_TRANH[id] && DI.every(t => BO_TRANH[id].includes(t));
 const gocGan = a => Math.atan2(Math.sin(a), Math.cos(a));

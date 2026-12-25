@@ -25,7 +25,7 @@ const CTY = [
   { id: 'mekong-digital', ten: 'Mekong Digital', mau: '#6b4c8a' }];
 const ctyCua = id => CTY.find(c => c.id === id) || CTY[0];
 const DAO = [
-  { id: 'nha', ten: 'Đảo Mekong', x: 0, z: 0, r: 13, vi: 'Đảo nhà – nơi bốn doanh nghiệp xuất phát.', en: 'Home island – where the four companies set out.' },
+  { id: 'nha', ten: 'Đảo Mekong', tenEn: 'Mekong Island', x: 0, z: 0, r: 13, vi: 'Đảo nhà – nơi bốn doanh nghiệp xuất phát.', en: 'Home island – where the four companies set out.' },
   { id: 'bac-phong', ten: 'Bắc Phong', x: -46, z: -34, r: 12, vi: 'Tiêu chuẩn nghiêm ngặt: chứng nhận trước, bán hàng sau.', en: 'Strict standards: certification first, sales second.' },
   { id: 'hai-lam', ten: 'Hải Lam', x: 44, z: -38, r: 12, vi: 'Thị trường số: kênh trực tuyến quyết định thắng thua.', en: 'Digital market: online channels decide who wins.' },
   { id: 'hoa-son', ten: 'Hỏa Sơn', x: -54, z: 22, r: 12, vi: 'Phân mảnh theo vùng đảo: mỗi vùng một cách phân phối.', en: 'Fragmented by island region: each region needs its own distribution.' },
@@ -33,6 +33,8 @@ const DAO = [
   { id: 'luc-dao', ten: 'Lục Đảo', x: -16, z: -64, r: 12, vi: 'Thị trường xanh: cần hồ sơ bền vững.', en: 'Green market: a sustainability record is required.' },
   { id: 'nhat-quang', ten: 'Nhật Quang', x: 22, z: -66, r: 12, vi: 'Quan hệ dài hạn: niềm tin xây từng bước.', en: 'Long-term relationships: trust is built step by step.' },
   { id: 'tan-cang', ten: 'Tân Cảng', x: 8, z: 52, r: 12, vi: 'Cửa ngõ khu vực: logistics là lợi thế.', en: 'Regional gateway: logistics is the advantage.' }];
+
+const tenDao = o => (EN() && o.tenEn) || o.ten;   // 25/12/2026: bản tiếng Anh gọi đảo nhà là «Mekong Island» (trước còn sót «Đảo Mekong»)
 
 // ---------- dựng cảnh ----------
 const stage = $('rk-stage');
@@ -172,13 +174,17 @@ chay(() => { [[-12, -12, .9], [-15, 6, -.6], [61, 26, 2.2]].forEach(([x, z, q]) 
       datMH(g, t, x, y - .03, z, /flower/.test(t) ? .55 : /rock|stump/.test(t) ? .7 : .9, k * 1.9); } }); });
 
 // nhãn chữ trên canvas (tên đảo, tên người chơi)
-function nhan(text, mauNen, w = 512) { const c = document.createElement('canvas'); c.width = w; c.height = 128; const g = c.getContext('2d');
-  g.font = '800 54px Manrope, "Be Vietnam Pro", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+// 25/12/2026: tên dài (ô nhập cho 24 ký tự, còn nối «  ✦N») trước đây tràn canvas 512 px nên bị cắt hai đầu. Nay bảng tên nới canvas
+// tới 768 px (sprite rộng theo, chữ giữ cỡ), vẫn chưa đủ thì co chữ. Viền chữ nhãn đảo bo tròn (lineJoin) cho hết gai nhọn.
+function nhan(text, mauNen, w = 512) { const c = document.createElement('canvas'), g = c.getContext('2d'), F = px => '800 ' + px + 'px Manrope, "Be Vietnam Pro", sans-serif', le = mauNen ? 64 : 28;
+  g.font = F(54); if (mauNen) w = clamp(Math.ceil((g.measureText(text).width + le) / 2) * 2, w, 768);
+  c.width = w; c.height = 128; let px = 54; g.font = F(px); while (px > 24 && g.measureText(text).width > w - le) g.font = F(px -= 2);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
   if (mauNen) { const tw = Math.min(w - 8, g.measureText(text).width + 56); g.fillStyle = mauNen; g.beginPath(); g.roundRect((w - tw) / 2, 18, tw, 92, 46); g.fill(); g.fillStyle = '#ffffff'; }
-  else { g.lineWidth = 12; g.strokeStyle = 'rgba(15,30,34,.85)'; g.strokeText(text, w / 2, 66); g.fillStyle = '#fffcf5'; }
+  else { g.lineWidth = 12; g.lineJoin = 'round'; g.strokeStyle = 'rgba(15,30,34,.85)'; g.strokeText(text, w / 2, 66); g.fillStyle = '#fffcf5'; }
   g.fillText(text, w / 2, 66); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false })); s.scale.set(w / 128 * 2.2, 2.2, 1); s.renderOrder = 5; return s; }
-DAO.forEach(o => { const s = nhan(o.ten); s.scale.multiplyScalar(1.1); const top = { 'bac-phong': 15, 'hoa-son': 17, 'hai-lam': 15, 'luc-dao': 11 }[o.id] || 9; s.position.set(o.x, top, o.z); scene.add(s); });
+DAO.forEach(o => { const s = nhan(tenDao(o)); s.scale.multiplyScalar(1.1); const top = { 'bac-phong': 15, 'hoa-son': 17, 'hai-lam': 15, 'luc-dao': 11 }[o.id] || 9; s.position.set(o.x, top, o.z); scene.add(s); });
 
 // thuyền: thân màu doanh nghiệp, cờ, hình nhà sáng lập đứng trên boong
 const anhCty = {}; const loader = new THREE.TextureLoader();
@@ -193,7 +199,10 @@ function taoThuyen(ctyId, ten, cuaMinh) { const c = ctyCua(ctyId), g = new THREE
   const cot = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 3.4, 5), clay('#7a5634')); cot.position.set(0, 2.2, .9);
   const buom = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 2.4), clay('#fff7e6', { side: THREE.DoubleSide })); buom.position.set(0, 2.3, .9); buom.rotation.y = Math.PI / 2;
   if (!MH_XONG) vo.add(than, mui, cot, buom); bong(g);
-  const a = anhCty[c.id]; const nv = new THREE.Sprite(new THREE.SpriteMaterial({ map: a.tex, transparent: true, alphaTest: .05 })); nv.center.set(.5, 0); nv.position.set(0, .75, 1.2); g.add(nv); g.userData.nv = nv; g.userData.cty = c.id; NV_DS.push(g);
+  const a = anhCty[c.id]; const nv = new THREE.Sprite(new THREE.SpriteMaterial({ map: a.tex, transparent: true, alphaTest: .05 })); nv.center.set(.5, 0); nv.position.set(0, .75, 1.2); g.add(nv);
+  // 25/12/2026: thuyền Kenney có cabin ở nửa trước (z −0,1…1,5, nóc cao 2,03), boong trống ở nửa sau cao 0,95. Chỗ đứng cũ (z 1,2) nằm lọt
+  // trong cabin nên từ máy quay bám đuôi chỉ thấy nhân vật từ ngực trở lên: cho đứng ra boong sau.
+  chay(() => { if (MH['boat-fishing-small']) nv.position.set(0, .95, -1.1); }); g.userData.nv = nv; g.userData.cty = c.id; NV_DS.push(g);
   const tag = nhan(ten, cuaMinh ? '#006687' : c.mau); tag.position.set(0, 4.6, 0); tag.scale.multiplyScalar(.42); g.add(tag); g.userData.tag = tag;
   scene.add(g); return g; }
 function datTen(g, ten, cuaMinh, dau) { g.remove(g.userData.tag); g.userData.tag.material.map.dispose(); const tag = nhan(ten + (dau ? '  ✦' + dau : ''), cuaMinh ? '#006687' : ctyCua(g.userData.cty).mau); tag.position.set(0, 4.6, 0); tag.scale.multiplyScalar(.42); g.add(tag); g.userData.tag = tag; }
@@ -222,6 +231,13 @@ const id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slic
 const xp = Math.random() * 2.4 - 1.2;   // chỗ xuất phát: rải quanh bến cho khỏi chồng lên nhau
 const toi = { ten: '', cty: ls.get(KEY_CTY) || 'phu-sa-foods', x: Math.sin(xp) * 24, z: Math.cos(xp) * 24, h: xp + Math.PI, v: 0, g: null, dau: new Set(JSON.parse(ls.get(KEY_DAU) || '[]')) };
 const ban = new Map();   // id → { g, ten, cty, dau, mau: [{t,x,z,h}] }
+// 25/12/2026: chỗ xuất phát chia 30 ô quanh đảo nhà (bán kính 24, hai ô cạnh nhau cách 5), ô 0 ngay trước bến rồi toả dần sang hai bên.
+// Trước đây mỗi máy tự bốc ngẫu nhiên trên một cung hẹp nên cả lớp vào là thuyền đè lên nhau, bảng tên chồng thành một dải.
+// Vào phòng: nhận ô theo số thuyền đã có mặt. Hai máy vào cùng lúc trùng ô thì máy có id lớn hơn nhường sang ô kế (xem nhanTin).
+// Chỉ xếp chỗ khi người chơi chưa lái (daDi); không có kết nối thì giữ chỗ ngẫu nhiên như cũ.
+const choXuatPhat = k => { const o = k % SUC_CHUA, a = (o % 2 ? 1 : -1) * Math.ceil(o / 2) * Math.PI * 2 / SUC_CHUA; return { x: Math.sin(a) * 24, z: Math.cos(a) * 24, h: a + Math.PI }; };
+let oXP = -1, daDi = false;
+function datCho(k) { oXP = k; Object.assign(toi, choXuatPhat(k)); toi.v = 0; }
 let phong = null, maPhong = '', ketNoi = false;
 
 const sach = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 24);
@@ -249,7 +265,11 @@ function nhanDanhSach(ds) {
 function nhanTin(ev, p) {
   if (!p || typeof p !== 'object' || p.i === id) return; const b = ban.get(p.i); if (!b) return;
   if (ev === 'p') { const x = so(p.x, -200, 200), z = so(p.z, -200, 200), h = so(p.h, -50, 50); if (x === null || z === null || h === null) return;
-    b.mau.push({ t: performance.now(), x, z, h }); if (b.mau.length > 12) b.mau.shift(); b.g.visible = true; }
+    const truoc = b.mau[b.mau.length - 1]; b.mau.push({ t: performance.now(), x, z, h }); if (b.mau.length > 12) b.mau.shift(); b.g.visible = true;
+    // 25/12/2026: chỉ nhường ô khi thuyền kia đang ĐẬU ở đó (gói vị trí liền trước gần như trùng, hoặc đây là gói đầu tiên của nó).
+    // Trước đây gói nào của thuyền id nhỏ hơn rơi trong bán kính 4,5 cũng đẩy thuyền mình sang ô kế, nên một bạn chỉ lái ngang qua bến
+    // (mỗi gói cách gói trước tới 1,4 đơn vị) cũng làm thuyền của người chưa chạm phím nhảy ô, máy quay quét theo.
+    if (!daDi && toi.g && p.i < id && (!truoc || Math.hypot(x - truoc.x, z - truoc.z) < .3) && Math.hypot(x - toi.x, z - toi.z) < 4.5) datCho(oXP + 1); }
   else if (ev === 'e') { if (p.k === 'vay') vayTay(b.g); else if (p.k === 'phao') phaoHoa(b.g, ctyCua(b.cty).mau);
     else if (p.k === 'dau') { const d = DAO.find(o => o.id === p.d); if (d) { phaoHoa(b.g, '#ffd27a'); toast(T('✦ ' + b.ten + ' vừa đóng dấu ' + d.ten, '✦ ' + b.ten + ' got the ' + d.ten + ' stamp')); } } } }
 
@@ -262,6 +282,7 @@ function vaoPhong(ma, lan = 0) {
     trangThai: () => ({ ten: toi.ten, cty: toi.cty, dau: toi.dau.size }),
     onTin: nhanTin,
     onDanhSach: ds => { if (!daXet && ketNoi) { daXet = true;
+        if (!daDi && oXP < 0) datCho(ds.filter(m => m.id !== id).length);
         if (ds.length > SUC_CHUA && lan < 9) { const moi = ma.replace(/-\d+$/, '') + '-' + (lan + 2); toast(T('Phòng ' + ma + ' đã đủ ' + SUC_CHUA + ' thuyền, chuyển sang ' + moi, 'Room ' + ma + ' is full, moving to ' + moi)); roiPhong(); vaoPhong(moi, lan + 1); return; } }
       nhanDanhSach(ds); },
     onTrangThai: s => { ketNoi = s === 'da-vao'; if (s === 'mat-ket-noi') toast(T('Mất kết nối, đang nối lại…', 'Connection lost, reconnecting…')); veDanhSach(); } });
@@ -304,7 +325,7 @@ let daoGan = null;
 $('rk-port').onclick = () => { if (!daoGan) return; const d = daoGan;
   $('rk-mkt-img').src = d.id === 'nha' ? 'assets/illustrations/game/mkt-tan-cang.webp' : 'assets/illustrations/game/mkt-' + d.id + '.webp';
   $('rk-mkt-img').hidden = d.id === 'nha';
-  $('rk-mkt-h').textContent = d.ten; $('rk-mkt-p').textContent = T(d.vi, d.en);
+  $('rk-mkt-h').textContent = tenDao(d); $('rk-mkt-p').textContent = T(d.vi, d.en);
   if (d.id !== 'nha') { const moi = !toi.dau.has(d.id); toi.dau.add(d.id); ls.set(KEY_DAU, JSON.stringify([...toi.dau]));
     $('rk-mkt-dau').hidden = false; $('rk-mkt-dau').textContent = moi ? T('✦ Đã đóng dấu – ' + toi.dau.size + '/7 thị trường', '✦ Stamped – ' + toi.dau.size + '/7 markets') : T('✦ Đã có dấu ' + d.ten, '✦ You already have the ' + d.ten + ' stamp');
     if (moi) { datTen(toi.g, toi.ten, true, toi.dau.size); phaoHoa(toi.g, '#ffd27a'); phong && (phong.phat('e', { i: id, k: 'dau', d: d.id }), phong.capNhat()); veDanhSach(); } }
@@ -324,6 +345,7 @@ function vong(now) {
   if (toi.g) {
     const len = (phim['arrowup'] || phim['w'] ? 1 : 0) - (phim['arrowdown'] || phim['s'] ? 1 : 0) - joy.y;
     const re = (phim['arrowleft'] || phim['a'] ? 1 : 0) - (phim['arrowright'] || phim['d'] ? 1 : 0) - joy.x;
+    if (len || re) daDi = true;
     toi.v += (clamp(len, -1, 1) * 11 - toi.v) * Math.min(1, dt * 1.6); toi.h += clamp(re, -1, 1) * dt * 1.5 * (.35 + Math.min(1, Math.abs(toi.v) / 6));
     toi.x += Math.sin(toi.h) * toi.v * dt; toi.z += Math.cos(toi.h) * toi.v * dt;
     // không lên bờ: đẩy ra ngoài bán kính đảo; không ra khỏi biển
@@ -346,7 +368,8 @@ function vong(now) {
   for (const [, b] of ban) { const m = b.mau; if (!m.length) continue; let a = m[0], c = m[m.length - 1];
     for (let i = 0; i < m.length - 1; i++) if (m[i].t <= tr && m[i + 1].t >= tr) { a = m[i]; c = m[i + 1]; break; }
     const k = c.t > a.t ? clamp((tr - a.t) / (c.t - a.t), 0, 1) : 1; let dh = c.h - a.h; dh = Math.atan2(Math.sin(dh), Math.cos(dh));
-    const x = a.x + (c.x - a.x) * k, z = a.z + (c.z - a.z) * k; b.g.position.set(x, song(x, z, t), z); b.g.rotation.set(Math.sin(t * 1.3) * .03, a.h + dh * k, Math.sin(t * 1.7) * .04); }
+    const x = a.x + (c.x - a.x) * k, z = a.z + (c.z - a.z) * k; b.g.position.set(x, song(x, z, t), z); b.g.rotation.set(Math.sin(t * 1.3) * .03, a.h + dh * k, Math.sin(t * 1.7) * .04);
+    b.g.userData.tag.material.opacity = ss(8, 15, Math.hypot(camPos.x - x, camPos.y - 4.6, camPos.z - z)); }   // 25/12/2026: thuyền lọt sát máy quay thì bảng tên (cao 4,6) mờ dần, khỏi phóng to che cả màn hình
   // hình nhà sáng lập trên boong: đúng tỉ lệ ảnh khi ảnh đã nạp
   NV_DS.forEach(o => { const a = anhCty[o.userData.cty]; o.userData.nv.scale.set(2.3 * a.ratio, 2.3, 1); });
   NHA_NOI.forEach((b, k) => { b.position.y = song(b.position.x, b.position.z, t) * .7; b.rotation.z = Math.sin(t * 1.1 + k) * .025; });

@@ -1,4 +1,6 @@
 /* BizOn Hộ Chiếu – lớp giao diện «bảng điều hành kinh doanh quốc tế + hộ chiếu» (nạp SAU style nội tuyến). */
+/* 25/12/2026: bỏ viết tắt `font:<đậm> <cỡ> inherit` (không hợp lệ: `inherit` không đứng chung với giá trị khác, trình duyệt bỏ cả
+   khai báo nên chữ rơi về 16px/400) – tách thành font-weight/font-size/line-height, họ chữ vẫn thừa hưởng. */
 @font-face{font-family:"IB Mono";src:url(../assets/fonts/IBMPlexMono-600-latin.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"IB Mono";src:url(../assets/fonts/IBMPlexMono-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{--ib-ink:#0b2a33;--ib-teal:#006687;--ib-teal2:#2f8a8c;--ib-orange:#e8762d;--ib-gold:#fda127;--ib-line:#d6e4e7;--ib-soft:#f3f8f9;--ib-red:#c0443a;--ib-green:#3f8a44}
@@ -12,7 +14,8 @@ body{background:radial-gradient(1200px 600px at 10% -10%,#e2f0f4 0,transparent 6
 .bp-opt:hover{border-color:var(--ib-teal2)!important;box-shadow:0 0 0 3px rgba(47,138,140,.12)!important}
 .bp-opt.sel,.bp-opt[aria-pressed="true"]{border-color:var(--ib-teal)!important;box-shadow:0 0 0 3px rgba(0,102,135,.18)!important}
 .ib-num{font-family:"IB Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.ib-eyebrow{font:800 10px/1 inherit;letter-spacing:.12em;text-transform:uppercase;color:#5a7a82}
+/* 25/12/2026 (soát lại): 11px thay cho 10px – cùng mốc «nhãn nhỏ ≥ 11px» của đợt rà soát (trước khi sửa viết tắt font, nhãn này hiện 16px). */
+.ib-eyebrow{font-weight:800;font-size:11px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:#5a7a82}
 /* KPI dashboard */
 #bp-hud{display:none!important}
 #ib-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:8px 0}
@@ -22,7 +25,7 @@ body{background:radial-gradient(1200px 600px at 10% -10%,#e2f0f4 0,transparent 6
 .ib-d{font:600 10.5px/1 "IB Mono",ui-monospace,monospace}
 .ib-up{color:var(--ib-green)}.ib-dn{color:var(--ib-red)}.ib-eq{color:#7b949a}
 .ib-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.ib-btn{border:1px solid var(--ib-line);background:#fff;color:var(--ib-ink);border-radius:10px;padding:7px 12px;font:800 12px inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.ib-btn{border:1px solid var(--ib-line);background:#fff;color:var(--ib-ink);border-radius:10px;padding:7px 12px;font-family:inherit;font-weight:800;font-size:12px;line-height:normal;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .ib-btn:hover{border-color:var(--ib-teal2)}
 .ib-btn.pri{background:var(--ib-ink);color:#fff;border-color:var(--ib-ink)}
 /* Hộ chiếu – dải thị thực */
@@ -42,6 +45,9 @@ body{background:radial-gradient(1200px 600px at 10% -10%,#e2f0f4 0,transparent 6
 .ib-stamp.new{animation:ibStamp .7s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes ibStamp{0%{transform:scale(2.4) rotate(-30deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-12deg)}}
 @media (max-width:560px){.ib-visas{grid-template-columns:repeat(4,minmax(0,1fr))}#ib-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.ib-tile b{font-size:16px}}
+/* 25/12/2026 (soát lại): ô KPI ba cột trên điện thoại chỉ rộng 87–105px. Ở 11px với giãn chữ .12em, «REPUTATION» / «CAPABILITY» / «RESILIENCE»
+   (bản EN) lòi qua viền ô 1px ở 390px và 11px ở 360px → riêng nhãn trong ô KPI giãn chữ .02em, lề ngang ô 7px (trước 11px): chữ nằm trong ô từ 360px. */
+@media (max-width:560px){#ib-kpi .ib-tile{padding:9px 7px}#ib-kpi .ib-eyebrow{letter-spacing:.02em}}
 /* Hồ sơ quốc gia */
 .ib-ovl{position:fixed;inset:0;z-index:9990;background:rgba(6,24,30,.55);backdrop-filter:blur(3px);display:flex;align-items:stretch;justify-content:flex-end}
 .ib-ovl.full{align-items:center;justify-content:center;padding:12px}
@@ -52,7 +58,7 @@ body{background:radial-gradient(1200px 600px at 10% -10%,#e2f0f4 0,transparent 6
 .ib-mapwin .side{border-left:1px solid var(--ib-line);overflow:auto;padding:14px}
 @media (max-width:820px){.ib-mapwin .body{grid-template-columns:1fr;grid-template-rows:auto 1fr}.ib-mapwin .side{border-left:0;border-top:1px solid var(--ib-line)}}
 .ib-dhead{padding:18px 20px 14px;background:linear-gradient(135deg,#0b2a33,#12505e);color:#fff;position:sticky;top:0;z-index:1}
-.ib-dhead h3{margin:4px 0 2px;font:800 22px/1.15 inherit}
+.ib-dhead h3{margin:4px 0 2px;font-weight:800;font-size:22px;line-height:1.15}
 .ib-dbody{padding:16px 20px 24px;display:flex;flex-direction:column;gap:14px}
 .ib-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ib-fact{background:var(--ib-soft);border-radius:12px;padding:8px 10px;min-width:0}
@@ -61,7 +67,7 @@ body{background:radial-gradient(1200px 600px at 10% -10%,#e2f0f4 0,transparent 6
 .ib-row>span:first-child{font-weight:800;color:#5a7a82}
 .ib-hof{display:grid;grid-template-columns:40px minmax(0,1fr) 34px;gap:4px 8px;align-items:center;font-size:11px}
 .ib-hof i{display:block;height:7px;border-radius:9px}
-.ib-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;font:800 11px inherit;background:var(--ib-soft)}
+.ib-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;font-weight:800;font-size:11px;line-height:normal;background:var(--ib-soft)}
 .ib-pill.ok{background:#e3f3e5;color:#2a6a2f}.ib-pill.warn{background:#fdecdc;color:#9a4a12}.ib-pill.bad{background:#fbe1dd;color:#9a2f25}
 /* Thẻ thị trường trên màn giới thiệu */
 .ib-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}

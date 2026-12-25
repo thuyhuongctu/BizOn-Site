@@ -70,7 +70,8 @@ function signTex(txt, bg, fg = '#ffffff', w = 512, h = 128, fs = 56) {
   g.fillText(txt, w / 2, h / 2 + 3);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (texCache[k] = t);
 }
-const signMat = (txt, bg, fg, w, h, fs) => new THREE.MeshStandardMaterial({ map: signTex(txt, bg, fg, w, h, fs), roughness: 0.6 });
+// 25/12/2026: nền biển bo góc, bốn góc canvas trong suốt – phải cắt theo alpha, không thì góc hiện thành tam giác đen.
+const signMat = (txt, bg, fg, w, h, fs) => new THREE.MeshStandardMaterial({ map: signTex(txt, bg, fg, w, h, fs), roughness: 0.6, alphaTest: 0.5 });
 const hex = n => '#' + n.toString(16).padStart(6, '0');
 const TL = new THREE.TextureLoader();
 function artSprite(src, h, par, x, y, z) {
@@ -138,7 +139,8 @@ const EXTRA = [
   (g) => { // Nhật Quang
     for (let i = 0; i < 7; i++) { const x = -21 + i * 7; P(GE.cyl, M(0x6a3f2c), g, x, 0.9, i % 2 ? 3.9 : -3.9, 0.12, 1.8, 0.12); for (let k = 0; k < 4; k++) P(GE.ico, M(k % 2 ? 0xf6b8cb : 0xf08fae, { flatShading: true }), g, x + (k - 1.5) * 0.5, 2.2 + (k % 2) * 0.3, (i % 2 ? 3.9 : -3.9) + (k % 3 - 1) * 0.3, 0.7); }
     const lm = new THREE.MeshStandardMaterial({ color: 0xffb24a, emissive: 0xff8a2a, emissiveIntensity: 0.8 });
-    for (let x = -22; x <= 22; x += 2.2) P(GE.sph, lm, g, x, 4.2 + Math.sin(x * 0.7) * 0.15, 0, 0.2, 0.26, 0.2);
+    // 25/12/2026: bỏ năm chiếc đèn lồng ngay trước cửa hàng (|x| < 5,5) – ở màn dọc chúng nằm đúng trên chữ biển hiệu suốt cảnh quay vòng.
+    for (let x = -22; x <= 22; x += 2.2) if (Math.abs(x) >= 5.5) P(GE.sph, lm, g, x, 4.2 + Math.sin(x * 0.7) * 0.15, 0, 0.2, 0.26, 0.2);
     P(GE.box, M(0x444444), g, 0, 4.4, 0, 46, 0.02, 0.02);
     snow(g, 0xf6b8cb, 0.14, 0.5);
     const tor = grp(g, -24, 0, 0); [-2, 2].forEach(z => P(GE.cyl, M(0xc8372d), tor, 0, 2.4, z, 0.22, 4.8, 0.22)); P(GE.box, M(0xc8372d), tor, 0, 4.9, 0, 0.4, 0.35, 5.6); P(GE.box, M(0x222222), tor, 0, 5.2, 0, 0.5, 0.2, 6.2);
@@ -197,7 +199,7 @@ function myStore(g, m) {
     const dr = grp(s); P(GE.box, M(0x333a44), dr, 0, 0, 0, 0.5, 0.12, 0.5); P(GE.box, M(0xfda127), dr, 0, -0.22, 0, 0.3, 0.26, 0.3);
     anim.push(tt => { const k = (tt * 0.15) % 1; dr.position.set(-w / 2 - 1.2 + Math.sin(k * Math.PI * 2) * 6, 3.4 + Math.abs(Math.sin(k * Math.PI)) * 3, front + 1 + Math.cos(k * Math.PI * 2) * 2); });
   } else if (md === 2) { // đối tác địa phương: bảng đối tác
-    const pb = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.55), signMat(tr('🤝 Đối tác', '🤝 Partner'), '#3f8f4a', '#ffffff', 384, 118, 50)); pb.position.set(w * 0.32, 2.65, front + 0.09); s.add(pb);
+    const pb = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.55), signMat(tr('🤝 Đối tác', '🤝 Partner'), '#3f8f4a', '#ffffff', 384, 118, 50)); pb.position.set(w * 0.32, 2.2, front + 0.09); s.add(pb);   // 25/12/2026: hạ từ y 2,65 xuống 2,2 – trước nằm sát gầm mái hiên, bị mái che mất nửa trên chữ
   } else { // xuất khẩu: xe tải giao hàng
     const tk = grp(s, -w / 2 - 2.2, 0, front + 2.2); P(GE.box, M(0xe8762d), tk, 0, 0.95, 0, 2.6, 1.3, 1.2); P(GE.box, M(0xffffff), tk, 1.7, 0.75, 0, 0.9, 0.9, 1.1);
     [[-0.8, .62], [0.8, .62], [-0.8, -.62], [0.8, -.62], [1.7, .6], [1.7, -.6]].forEach(([x, z]) => P(GE.cyl, M(0x222222), tk, x, 0.28, z, 0.28, 0.16, 0.28).rotation.x = Math.PI / 2);
@@ -267,14 +269,22 @@ function shots(info, m) {
   const inQ = SNAP.qin ? SNAP.qin[m] : 0;
   list.push({ d: 5, p: [V(-26, th.h[1] + 9, 0.5), V(-13, th.h[1] * 0.45 + 3, 1.2)], l: [V(-6, 1.5, -2), V(-1, 2, -4.5)],
     cap: th.icon + ' ' + th.name + ' – ' + tr(th.trait[0], th.trait[1]) });
-  list.push({ d: 5.5, p: [V(-14, 1.7, 3.9), V(-4.5, 1.7, 3.4)], l: [V(-6, 1.6, -3), V(0, 1.8, -5.5)],
+  // 25/12/2026: màn dọc dừng sớm hơn để ba nhân vật trước cửa hàng không bị mép màn hình cắt (fit: COO bên trái, CMO bên phải).
+  list.push({ d: 5.5, p: [V(-14, 1.7, 3.9), V(-4.5, 1.7, 3.4)], l: [V(-6, 1.6, -3), V(0, 1.8, -5.5)], ...(info.ent ? { fit: [V(-3.7, 1.2, -4.8), V(2.9, 1.2, -4.3)], back: 4.5, bv: V(-1, 0, 0) } : {}),
     cap: info.ent ? tr('Lượng khách ', 'Customer traffic ') + info.cust + '/100 · ' + (SNAP.know ? tr('tri thức thị trường ', 'market intel ') + SNAP.know[m] + '%' : '')
       : tr('Phố vẫn đông, nhưng thương hiệu của bạn chưa có mặt ở đây.', 'The street is busy, but your brand is not here yet.') });
-  list.push({ d: 5, orbit: { c: V(0, 1.6, -5.5), r: 8.5, a0: -1.0, a1: 0.9, y: 3.4 },
+  // 25/12/2026: vòng quay thu về ±0,7 rad (trước −1,0…0,9) để máy không bay xuyên hai dây cờ ở x = ±6 – lá cờ sát ống kính che chữ
+  // biển hiệu; điểm nhìn nâng 1,6 → 2,0 để biển không bị cắt mép trên ở màn rộng.
+  list.push({ d: 5, orbit: { c: V(0, 2.0, -5.5), r: 8.5, a0: -0.7, a1: 0.7, y: 3.4 },
     cap: info.ent ? MODES[md][0] + ' ' + tr(MODES[md][1], MODES[md][2]) + (inQ ? ' · ' + inQ + tr(' quý hiện diện', ' quarters present') : '') : tr('🌫️ Sương mù thông tin – hãy mua tin trước khi thâm nhập.', '🌫️ Fog of information – buy intel before entering.') });
-  list.push({ d: 4, p: [V(0.4, 2.6, 5), V(0, 3.4, -0.6)], l: [V(0, 3.6, -5.6), V(0, 3.8, -5.6)],
+  // 25/12/2026: `fit` = hai đầu biển hiệu phải lọt khung (màn dọc trước đây cắt còn «Mộc Nh…», «Sắp có m…»), xem canKhung().
+  const bw = md == null ? 1.8 : (md === 1 ? 7 : 5.6) * 0.43, by = md == null ? 3.2 : (md === 1 ? 5.4 : 4.6) - 0.8;
+  list.push({ d: 4, p: [V(0.4, 2.6, 5), V(0, 3.4, -0.6)], l: [V(0, 3.6, -5.6), V(0, 3.8, -5.6)], fit: [V(-bw, by, -5.43), V(bw, by, -5.43)], back: 5.2, bv: V(0.5, -0.14, 1),
     cap: info.ent ? f.icon + ' ' + f.name + tr(' – dấu mộc ', ' – stamp ') + th.name + ' ✓' : tr('🔒 Cửa hàng chờ khai trương', '🔒 Store waiting to open') });
-  if (info.rival) list.push({ d: 4.5, p: [V(2, 2.2, -2.2), V(3.5, 2, 0)], l: [V(7, 3, 5.5), V(7, 3.4, 5.5)],
+  // 25/12/2026: cảnh đối thủ nhìn thẳng từ bên này đường và hạ điểm nhìn để thấy cả nhân vật đối thủ lẫn biển hiệu
+  // (trước: máy đứng sát, ngước lên biển ở y 3–3,4 nên nhân vật tụt xuống dưới thanh chip hoặc ra ngoài khung).
+  if (info.rival) list.push({ d: 4.5, p: [V(4.5, 2.7, -3.9), V(5.5, 2.4, -3.6)], l: [V(6.4, 2.1, 5.5), V(6.6, 2.15, 5.5)], back: 0.6, bv: V(0, 0, -1),
+    fit: [V(RIVAL.x - 2.85, 1.95, 4.6), V(RIVAL.x - 2.2, 0.55, 4.6), V(RIVAL.x - 2.3, 4.4, 5.43), V(RIVAL.x + 2.3, 4.4, 5.43)],
     cap: '⚔️ ' + (SNAP.rival.name || tr('Đối thủ', 'Rival')) + tr(' đã mở cửa ngay bên kia đường.', ' has opened right across the street.') });
   return list;
 }
@@ -285,6 +295,26 @@ function pose(sh, u) {
   if (sh.orbit) { const o = sh.orbit, a = o.a0 + (o.a1 - o.a0) * k; pTmp.set(o.c.x + Math.sin(a) * o.r, o.y, o.c.z + Math.cos(a) * o.r); lTmp.copy(o.c); }
   else { pTmp.lerpVectors(sh.p[0], sh.p[1], k); lTmp.lerpVectors(sh.l[0], sh.l[1], k); }
   if (cam.aspect < 0.8 && !sh.p) { const back = lTmp.clone().sub(pTmp).normalize().multiplyScalar(-(0.8 / cam.aspect - 1) * 5); pTmp.add(back); }
+  fovT = FOV0;
+  if (sh.fit) { if (sh.fk !== cam.aspect + '|' + wrap.clientHeight) canKhung(sh); pTmp.addScaledVector(sh.bv, sh.lui * k); fovT = sh.fov; }
+}
+/* 25/12/2026: cảnh có `fit` (những điểm phải lọt vào vùng trống giữa thanh trên và ô chú thích). Màn hẹp hoặc thấp thì lùi máy
+   theo hướng `bv` (tối đa `back`, để máy không chui vào dãy nhà đối diện; `bv` lệch ngang một chút để né cột đèn, quầy hàng);
+   vẫn chưa lọt thì mở rộng góc nhìn (tối đa 74°). Màn đã đủ chỗ (máy tính) thì lui = 0, góc giữ 46° như cũ.
+   Kết quả nhớ theo tỉ lệ khung, tính lại khi khung đổi. */
+const FOV0 = 46, camF = new THREE.PerspectiveCamera(FOV0, 1, 0.1, 300), vF = V(0, 0, 0); let fovT = FOV0;
+function lotKhung(sh, lui, fov, yT, yB) {
+  camF.fov = fov; camF.aspect = cam.aspect; camF.updateProjectionMatrix();
+  camF.position.copy(sh.p[1]).addScaledVector(sh.bv, lui); camF.lookAt(sh.l[1]); camF.updateMatrixWorld();
+  return sh.fit.every(q => { vF.copy(q).project(camF); return vF.z < 1 && Math.abs(vF.x) <= 0.96 && vF.y <= yT && vF.y >= yB; });
+}
+function canKhung(sh) {
+  const H = wrap.clientHeight || 1, bar = document.querySelector('.ps-bar'), dk = document.querySelector('.ps-dock');
+  const yT = 1 - 2 * ((bar ? bar.offsetHeight : 60) + 6) / H, yB = -1 + 2 * ((dk ? dk.offsetHeight : 128) + 16 + cap.offsetHeight) / H;
+  let lui = 0, fov = FOV0;
+  while (lui < sh.back && !lotKhung(sh, lui, fov, yT, yB)) lui = Math.min(sh.back, lui + 0.2);
+  while (fov < 74 && !lotKhung(sh, lui, fov, yT, yB)) fov += 2;
+  sh.fk = cam.aspect + '|' + H; sh.lui = lui; sh.fov = fov;
 }
 
 /* ---------- giao diện ---------- */
@@ -342,6 +372,7 @@ function frame() {
   }
   const sh = SH[shotI]; pose(sh, shotT / sh.d);
   const k = 1 - Math.exp(-dt * 4); cam.position.lerp(pTmp, k); look.lerp(lTmp, k); cam.lookAt(look);
+  if (Math.abs(cam.fov - fovT) > 0.01) { cam.fov += (fovT - cam.fov) * k; cam.updateProjectionMatrix(); }
   perfN++; perfS += dt; if (perfS > 3) { const fps = perfN / perfS; perfN = perfS = 0; if (fps < 36 && t > 5) { const pr = R.getPixelRatio(); if (pr > 1.01) { R.setPixelRatio(Math.max(1, pr - 0.3)); resize(); } else if (R.shadowMap.enabled) R.shadowMap.enabled = false; } }
   R.render(scene, cam);
 }
@@ -357,6 +388,7 @@ function car(par, col, kind) {
 }
 function streetLife(w, m, th, ent) {
   const cols = [0xe8604c, 0x3aa0d8, 0xf2a73b, 0xffffff, 0x4f9a55, 0x2b3f6b];
+  const rival = (SNAP.rival.in || []).indexOf(m) >= 0;
   // xe chạy hai chiều
   for (let i = 0; i < (small ? 4 : 7); i++) {
     const kind = m === 2 || m === 6 ? (i % 2 ? 'bike' : 'car') : i % 3 === 0 ? 'bike' : 'car', dir = i % 2 ? 1 : -1, c = car(w, cols[i % cols.length], kind);
@@ -368,11 +400,13 @@ function streetLife(w, m, th, ent) {
     anim.push(t => { const k = (t * 0.35) % 1; box.position.set(STORE.x + 2.6 - k * 1.8, 0.45 + Math.sin(k * Math.PI) * 0.4, -2.6 - k * 0.8); }); }
   // cây xanh & chậu hoa dọc vỉa hè
   for (let x = -28; x <= 28; x += 7) [-1, 1].forEach(sd => { const px = x + (sd > 0 ? 3.5 : 0); if (Math.abs(px - STORE.x) < 3 && sd < 0) return;
+    if (rival && sd > 0 && Math.abs(px - RIVAL.x) < 3.6) return;   // 25/12/2026: chậu hoa trước đây nằm trùng chỗ nhân vật đối thủ đứng
     if (m === 1) { P(GE.cone, M(0x3f7a52, { flatShading: true }), w, px, 1.3, sd * 4.6, 0.6, 1.8, 0.6); P(GE.cone, M(0xffffff), w, px, 2.05, sd * 4.6, 0.25, 0.35, 0.25); }
     else { P(GE.cyl, M(0x7a4f2c), w, px, 0.7, sd * 4.6, 0.08, 1.2, 0.08); P(GE.ico, M(m === 4 ? 0xf6b8cb : m === 2 ? 0x4f9a4a : 0x5f9e55, { flatShading: true }), w, px, 1.6, sd * 4.6, 0.7); }
     P(GE.box, M(0x9a8a7a), w, px + 1.6, 0.4, sd * 4.7, 0.9, 0.45, 0.5); P(GE.sph, M(cols[(x + 30) % 6]), w, px + 1.6, 0.72, sd * 4.7, 0.35, 0.18, 0.2); });
   // dây cờ / đèn lồng băng ngang phố
   for (let k = 0; k < 4; k++) { const x0 = -18 + k * 12;
+    if (rival && Math.abs(x0 - RIVAL.x) < 2.7) continue;   // 25/12/2026: dây cờ này kết thúc ngay trước biển hiệu đối thủ, che mất chữ
     for (let j = 0; j <= 10; j++) { const z = -4.8 + j * 0.96, y = 4.6 - Math.sin(j / 10 * Math.PI) * 0.9;
       if (m === 4) { const l = P(GE.sph, new THREE.MeshStandardMaterial({ color: 0xff6a4a, emissive: 0xff3a1a, emissiveIntensity: 0.5 }), w, x0, y - 0.25, z, 0.16, 0.22, 0.16); l.castShadow = false; }
       else { const f = P(GE.cone4, M(cols[j % 6], { side: THREE.DoubleSide }), w, x0, y - 0.22, z, 0.2, 0.36, 0.04); f.rotation.x = Math.PI; f.castShadow = false; } } }
@@ -391,5 +425,5 @@ function streetLife(w, m, th, ent) {
       CLAY.animate(p, t, k < 0.2 ? 'walk' : 'walk', i); }); }
   // biển quảng cáo thương hiệu trên nóc
   if (ent) { const bb = grp(w, 6, 0, -5.2); P(GE.box, M(0x444444), bb, 0, 5.5, 0, 0.12, 3, 0.12);
-    const pan = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.8, 0.1), new THREE.MeshStandardMaterial({ map: signTex((SNAP.firm.icon || '🌿') + ' ' + (SNAP.firm.name || 'Mộc Nhiên'), '#fff4e0', '#033337') })); pan.position.y = 7.3; bb.add(pan); }
+    const pan = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.8, 0.1), new THREE.MeshStandardMaterial({ map: signTex((SNAP.firm.icon || '🌿') + ' ' + (SNAP.firm.name || 'Mộc Nhiên'), '#fff4e0', '#033337'), alphaTest: 0.5 })); pan.position.y = 7.3; bb.add(pan); }
 }

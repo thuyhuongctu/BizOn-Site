@@ -56,13 +56,15 @@
   .bp-adv .who { font-weight:800; font-size:11px; opacity:.65; }
   .bp-adv .face { width:52px; flex-shrink:0; display:flex; align-items:flex-start; justify-content:center; font-size:22px; }
   .bp-adv .face img { width:52px; height:auto; object-fit:contain; filter:drop-shadow(0 3px 6px rgba(0,102,135,.18)); }
-  .bp-badge { width:18px; height:18px; object-fit:cover; border-radius:6px; vertical-align:-4px; margin-right:3px; }
+  /* 25/12/2026: display:inline-block – preflight của css/tw.css đặt img{display:block} nên biểu tượng thị trường từng chiếm trọn một dòng, đẩy tên xuống dòng dưới */
+  .bp-badge { display:inline-block; width:18px; height:18px; object-fit:cover; border-radius:6px; vertical-align:-4px; margin-right:3px; }
   .bp-evt-banner { width:100%; height:96px; object-fit:cover; border-radius:14px; margin-bottom:10px; display:block; }
   .bp-cast { display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap; }
   .bp-cast figure { width:92px; text-align:center; margin:0; }
-  .bp-cast img { width:100%; height:auto; }
+  /* 25/12/2026: ảnh cắt khác khung (760×1100 có lề, Tu Phan 629×1322 và Lumina 522×1100 cắt sát) nên width:100% làm hai người cao gấp rưỡi bốn người kia → đặt chung chiều cao, canh chân */
+  .bp-cast img { height:133px; width:auto; max-width:100%; margin:0 auto; object-fit:contain; object-position:50% 100%; }
   .bp-cast .ph { width:92px; height:92px; border-radius:16px; border:2px dashed rgba(0,102,135,.2); display:flex; align-items:center; justify-content:center; font-size:26px; }
-  .bp-cast figcaption { font-size:9.5px; font-weight:800; line-height:1.2; margin-top:3px; opacity:.7; }
+  .bp-cast figcaption { font-size:11px; font-weight:800; line-height:1.2; margin-top:3px; opacity:.7; } /* 25/12/2026: 9.5px → 11px cho đọc được trên điện thoại */
   .bp-firm { display:flex; gap:9px; align-items:center; }
   .bp-firm img { width:64px; height:auto; max-height:94px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 3px 6px rgba(0,102,135,.18)); }
   .bp-firm-txt { flex:1; min-width:0; }
@@ -88,6 +90,10 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
   }
+  /* 25/12/2026: hai lớp cỡ chữ này không có trong css/tw.css (trang không có bước build) nên chữ từng rơi về 16px, to hơn cả tiêu đề của nó */
+  .text-\[12\.5px\] { font-size:12.5px; } .text-\[11\.5px\] { font-size:11.5px; }
+  /* 25/12/2026: máy tính – cột quyết định chỉ rộng 460px nên hàng «Mã lớp · Tên · Nộp» xếp ngang (sm:flex-row tính theo bề rộng màn) tràn khỏi cột, nút «Nộp» nằm ngoài màn → xếp dọc như điện thoại */
+  @media (min-width:1024px) { #bp-end .bp-submit-row { flex-direction:column; } }
 </style>
 <link rel="stylesheet" href="css/tw.css">
 <script type="importmap">
@@ -108,7 +114,7 @@
   .bp3d-tools button { font:800 12px Manrope,sans-serif; color:#033337; background:rgba(255,255,255,.92); border-radius:999px; padding:9px 14px; min-height:40px;
     box-shadow:0 6px 16px -6px rgba(0,60,80,.4), inset 0 -3px 0 rgba(0,0,0,.06); }
   .bp3d-tools button:active { transform:translateY(1px); }
-  #bp3d-act { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); width:min(94%,440px); background:#fffaf1; border-radius:22px; padding:12px; box-shadow:0 10px 30px rgba(3,51,55,.28), inset 0 -4px 0 rgba(3,51,55,.08); z-index:6; font-family:inherit; color:#033337; }
+  #bp3d-act { position:absolute; left:50%; bottom:calc(12px + var(--bp3d-under, 0px)); transform:translateX(-50%); width:min(94%,440px); background:#fffaf1; border-radius:22px; padding:12px; box-shadow:0 10px 30px rgba(3,51,55,.28), inset 0 -4px 0 rgba(3,51,55,.08); z-index:6; font-family:inherit; color:#033337; }
   #bp3d-act[hidden] { display:none; }
   #bp3d-act h4 { margin:0 0 2px; font-weight:800; font-size:14px; } #bp3d-act p { margin:0 0 8px; font-size:11.5px; opacity:.72; }
   #bp3d-act .g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
@@ -154,6 +160,17 @@
     body #bp3d-col { box-sizing:border-box; left:auto; top:0; bottom:0; width:460px; max-height:none; height:100vh; margin-left:0; padding-top:72px; border-radius:0; box-shadow:-20px 0 40px -30px rgba(0,60,80,.4); pointer-events:auto; }
   }
   @media (max-width:379px) { .bp3d-tools button { padding:8px 11px; font-size:11px; } #bp3d-hint { display:none; } }
+  /* 25/12/2026: bp3d.js nay cho cảnh 3D dừng ở mép bảng quyết định (lấn dưới tấm trượt đúng --bp3d-under = 24px cho kín hai góc bo),
+     nên dải mờ dưới đáy cảnh không còn cần ở điện thoại */
+  @media (max-width:1023px) { #bp3d-stage::after { display:none; } }
+  /* 25/12/2026: điện thoại xoay ngang (màn thấp ≤ 520px) – tấm trượt đáy cao 50svh chỉ chừa cho cảnh 3D một dải 143px (ở 844×390):
+     nhãn đảo, ô lựa chọn, thẻ câu hỏi đều quá nhỏ. Bảng quyết định chuyển thành cột bên phải như ở máy tính, cảnh 3D dùng nửa trái trọn chiều cao. */
+  @media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (max-width:1023px) {
+    html body #bp3d-col, html body.bp3d-choice-hud #bp3d-col { left:auto; right:0; top:52px; bottom:0; width:min(50%, 420px); max-height:none !important;
+      border-radius:24px 0 0 24px; box-shadow:-12px 0 30px -12px rgba(0,60,80,.4); }
+    /* cảnh thấp: ô «Nhiệm vụ quý» nằm đè lên ô «Chốt quý này» trong cảnh → tạm ẩn ở bước Quyết định, sang bước khác hiện lại */
+    body.bp3d-choice-hud #bp3d-quest { display:none !important; }
+  }
   @media (min-width:1024px) {
     #bp3d-stage { height:100vh; width:calc(100% - 500px); }
     #bp3d-stage::after { display:none; }
@@ -220,7 +237,7 @@
 <link rel="manifest" href="manifest-hochieu-3d.webmanifest">
 <script src="js/vendor/d3.min.js"></script>
 <script src="js/vendor/topojson-client.min.js"></script>
-<link rel="stylesheet" href="css/bp-ib.css?v=4">
+<link rel="stylesheet" href="css/bp-ib.css?v=5">
 <link rel="stylesheet" href="css/clay-tool-skin.css">
 <script src="js/capture-guard.js"></script>
 </head>
@@ -438,7 +455,7 @@
       <div class="mt-5 text-left hidden" id="bp-submit-box">
         <p class="text-[11px] font-extrabold uppercase tracking-wide opacity-55 mb-1.5" data-en="📡 Submit your result to the instructor">📡 Nộp kết quả cho giảng viên</p>
         <div id="bp-login"></div>
-        <div class="flex flex-col sm:flex-row gap-2">
+        <div class="flex flex-col sm:flex-row gap-2 bp-submit-row">
           <input type="text" id="bp-class" placeholder="Mã lớp (VD: QTKD-2026-A)" data-en-ph="Class code (e.g. QTKD-2026-A)" class="flex-1 border-2 rounded-xl px-3 py-2.5 text-sm font-semibold" style="border-color:rgba(0,102,135,.25);background:transparent;color:inherit">
           <input type="text" id="bp-name" maxlength="60" placeholder="Tên hoặc biệt danh (hiện trên bảng lớp)" data-en-ph="Name or nickname (shown on the class board)" class="flex-1 border-2 rounded-xl px-3 py-2.5 text-sm font-semibold" style="border-color:rgba(0,102,135,.25);background:transparent;color:inherit">
           <button type="button" id="bp-send" onclick="bpSubmit()" class="clay-btn bg-deep-teal text-white font-display font-extrabold px-5 py-2.5 text-sm shrink-0" data-en="Submit">Nộp</button>
@@ -451,7 +468,7 @@
       </div>
       <div class="mt-4 text-left">
         <button type="button" onclick="bpExportCsv()" class="clay-btn bg-surface-bright text-deep-teal font-display font-extrabold px-4 py-2.5 text-[12px]" data-en="📊 Export result as CSV (no internet needed)">📊 Xuất kết quả CSV (khi không có mạng)</button>
-        <p class="text-[10.5px] opacity-55 mt-1" data-en-html="For classes not using the online class-code system: save this file and send it to your instructor, who can drag it into the &lt;a href=&quot;Ho%20Chieu%20Thuong%20Hieu%20-%20GV%20Bang%20Diem%20CSV.html&quot; target=&quot;_blank&quot; class=&quot;underline&quot;&gt;Teacher Dashboard page&lt;/a&gt;.">Dành cho lớp chưa dùng mã lớp trực tuyến: lưu file này rồi gửi giảng viên, giảng viên kéo-thả vào <a href="Ho%20Chieu%20Thuong%20Hieu%20-%20GV%20Bang%20Diem%20CSV.html" target="_blank" class="underline">trang Bảng tổng kết lớp</a>.</p>
+        <p class="text-[11px] opacity-55 mt-1" data-en-html="For classes not using the online class-code system: save this file and send it to your instructor, who can drag it into the &lt;a href=&quot;Ho%20Chieu%20Thuong%20Hieu%20-%20GV%20Bang%20Diem%20CSV.html&quot; target=&quot;_blank&quot; class=&quot;underline&quot;&gt;Teacher Dashboard page&lt;/a&gt;.">Dành cho lớp chưa dùng mã lớp trực tuyến: lưu file này rồi gửi giảng viên, giảng viên kéo-thả vào <a href="Ho%20Chieu%20Thuong%20Hieu%20-%20GV%20Bang%20Diem%20CSV.html" target="_blank" class="underline">trang Bảng tổng kết lớp</a>.</p>
       </div>
       <div class="flex gap-3 mt-6">
         <button type="button" onclick="localStorage.removeItem('bizon-bp-save');location.reload()" class="clay-btn flex-1 bg-clay-gold text-deep-teal font-display font-extrabold py-3.5" data-en="🔄 Play again">🔄 Chơi lại</button>
@@ -605,7 +622,7 @@
   MKTS.forEach(function (m) { m.real = REAL[m.key]; });
   // 5 doanh nghiệp – mỗi nhà một hành trình (concept mục 2)
   var FIRMS = [
-    { icon: '🧴', name: 'Mộc Nhiên', prod: 'Mỹ phẩm thảo mộc', prodEn: 'Herbal cosmetics', adv: 'Câu chuyện thương hiệu mạnh', advEn: 'Strong brand story', weak: 'Khó đạt tiêu chuẩn quốc tế', weakEn: 'Hard to meet international standards', mat: 'thảo mộc', matEn: 'herbs', story: 'câu chuyện thảo mộc Việt', storyEn: 'the Vietnamese herbal story', cash: 8, rep: 55, capab: 38, susts: 0, img: 'assets/character/firms/moc-nhien-cut.webp' },
+    { icon: '🧴', name: 'Mộc Nhiên', prod: 'Mỹ phẩm thảo mộc', prodEn: 'Herbal cosmetics', adv: 'Câu chuyện thương hiệu mạnh', advEn: 'Strong brand story', weak: 'Khó đạt tiêu chuẩn quốc tế', weakEn: 'Hard to meet international standards', mat: 'thảo mộc', matEn: 'herbs', story: 'câu chuyện thảo mộc Việt', storyEn: 'the Vietnamese herbal story', cash: 8, rep: 55, capab: 38, susts: 0, img: 'assets/character/firms/moc-nhien-cut-v2.webp' },
     { icon: '🥫', name: 'Phù Sa Foods', prod: 'Thực phẩm chế biến', prodEn: 'Processed food', adv: 'Hương vị đặc trưng · hợp khách trẻ', advEn: 'Distinctive flavor · a fit for young customers', weak: 'Chi phí bảo quản cao (+20% vận hành)', weakEn: 'High storage cost (+20% operating)', mat: 'nông sản tươi', matEn: 'fresh produce', story: 'câu chuyện hương vị miền Tây', storyEn: 'the Mekong Delta flavour story', cash: 8, rep: 48, capab: 45, susts: 0, img: 'assets/character/firms/phu-sa-foods-cut.webp' },
     { icon: '👗', name: 'Lam Việt', prod: 'Thời trang bền vững', prodEn: 'Sustainable fashion', adv: 'Hồ sơ xanh sẵn có · hợp Lục Đảo', advEn: 'Ready-made green record · a fit for Lục Đảo', weak: 'Năng lực sản xuất hạn chế', weakEn: 'Limited production capacity', mat: 'sợi vải hữu cơ', matEn: 'organic fabric', story: 'câu chuyện thời trang xanh', storyEn: 'the green fashion story', cash: 8, rep: 50, capab: 32, susts: 1, img: 'assets/character/firms/lam-viet-cut.webp' },
     { icon: '💻', name: 'Mekong Digital', prod: 'Phần mềm quản trị', prodEn: 'Management software', adv: 'Kênh số cực mạnh · biên lời cao', advEn: 'Very strong digital channel · high margins', weak: 'Mù mờ pháp luật dữ liệu', weakEn: 'Shaky on data regulations', mat: 'thiết bị máy chủ', matEn: 'server hardware', story: 'câu chuyện phần mềm Việt', storyEn: 'the Vietnamese software story', cash: 7, rep: 46, capab: 48, susts: 0, img: 'assets/character/firms/mekong-digital-cut.webp' },
@@ -991,11 +1008,13 @@
   // Tạo hình cố vấn – có ảnh thì dùng ảnh, chưa có thì dùng biểu tượng (đang bổ sung dần)
   // Mỗi cố vấn hai tạo hình: áo dài dùng ở màn giới thiệu (bản sắc Việt),
   // trang phục công sở dùng trong ván (bối cảnh đàm phán quốc tế).
+  // 25/12/2026 (soát lại): chú thích dàn cố vấn nay 11px trong ô 92px – từ «Internationalization» (109px) lòi 17px sang ô bên cạnh.
+  // \u00AD là gạch nối mềm: chỉ hiện khi phải ngắt dòng («Lecturer · Inter-» / «nationalization»), chú thích vẫn ba dòng như các cố vấn khác.
   var CAST = [
     { name: 'Bà Sáu Lành', role: 'Nhà sáng lập', roleEn: 'Founder', icon: '👵', gala: 'assets/character/advisors/ba-sau-lanh-aodai-cut.webp', img: 'assets/character/advisors/ba-sau-lanh-cut.webp' },
-    { name: 'Minh Khang', role: 'CFO', roleEn: 'CFO', icon: '💰', gala: 'assets/character/advisors/minh-khang-aodai-cut.webp', img: 'assets/character/advisors/minh-khang-cut.webp' },
-    { name: 'An Nhiên', role: 'Chiến lược & Đổi mới', roleEn: 'Strategy & Innovation', icon: '📣', gala: 'assets/character/advisors/an-nhien-aodai-cut.webp', img: 'assets/character/advisors/an-nhien-cut.webp' },
-    { name: 'Thầy Tú Phan', role: 'Giảng viên · Quốc tế hóa', roleEn: 'Lecturer · Internationalization', icon: '🎓', gala: 'assets/character/advisors/tu-phan-cut-v4.webp', img: 'assets/character/advisors/tu-phan-cut-v4.webp' },
+    { name: 'Minh Khang', role: 'CFO', roleEn: 'CFO', icon: '💰', gala: 'assets/character/advisors/minh-khang-aodai-cut.webp', img: 'assets/character/advisors/minh-khang-cut-v2.webp' },
+    { name: 'An Nhiên', role: 'Chiến lược & Đổi mới', roleEn: 'Strategy & Innovation', icon: '📣', gala: 'assets/character/advisors/an-nhien-aodai-cut.webp', img: 'assets/character/advisors/an-nhien-cut-v2.webp' },
+    { name: 'Thầy Tú Phan', role: 'Giảng viên · Quốc tế hóa', roleEn: 'Lecturer · Inter\u00ADnational\u00ADization', icon: '🎓', gala: 'assets/character/advisors/tu-phan-cut-v4.webp', img: 'assets/character/advisors/tu-phan-cut-v4.webp' },
     { name: 'Lina Park', role: 'Phân phối', roleEn: 'Distribution', icon: '🚢', gala: 'assets/character/advisors/lina-park-aodai-cut.webp', img: 'assets/character/advisors/lina-park-cut.webp' },
     { name: 'Lumina', role: 'Cố vấn chiến lược', roleEn: 'Strategy Advisor', icon: '🤖', gala: 'assets/character/advisors/lumina-aodai-cut.webp', img: 'assets/character/advisors/lumina-vest-cut-v2.webp' },
   ];
@@ -1072,7 +1091,7 @@
       '<span class="w-16 shrink-0">' + rivalBadge() + T('Đối thủ', 'Rival') + '</span>' +
       '<div class="flex-1 h-2.5 rounded-full bg-deep-teal/10 overflow-hidden"><div class="h-full bg-clay-gold" style="width:' + Math.max(4, theirs / max * 100) + '%"></div></div>' +
       '<span class="w-16 text-right shrink-0">' + f1(theirs) + TY() + '</span></div>' +
-      '<p class="text-[9.5px] opacity-40 mt-1.5">' + T('Ước tính minh họa – không tính vào điểm số.', 'Illustrative estimate – not part of your score.') + '</p>';
+      '<p class="text-[11px] opacity-40 mt-1.5">' + T('Ước tính minh họa – không tính vào điểm số.', 'Illustrative estimate – not part of your score.') + '</p>';
   }
 
   // Biểu đồ cột lợi nhuận bạn-vs-đối thủ theo TỪNG quý (khác raceHtml ở trên

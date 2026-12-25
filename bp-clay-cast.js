@@ -19,7 +19,7 @@ export const RIVAL_ID = 'bp_kimlong';
 export function makeBPCast(THREE) {
   const C = makeCharacters(THREE);
   // Ảnh đất sét gốc của Bật Nghiệp / Hộ Chiếu cho các nhân vật có tên (cùng cách hiển thị với BizOn Game 3D)
-  const ARTMAP = { bp_sau: 'advisors/ba-sau-lanh-cut.webp', bp_khang: 'advisors/minh-khang-cut.webp', bp_annhien: 'advisors/an-nhien-cut.webp', bp_lina: 'advisors/lina-park-cut.webp', victor: 'advisors/tu-phan-cut-v4.webp', bp_kimlong: 'firms/kim-long-rival-cut.webp' };
+  const ARTMAP = { bp_sau: 'advisors/ba-sau-lanh-cut.webp', bp_khang: 'advisors/minh-khang-cut-v2.webp', bp_annhien: 'advisors/an-nhien-cut-v2.webp', bp_lina: 'advisors/lina-park-cut.webp', victor: 'advisors/tu-phan-cut-v4.webp', bp_kimlong: 'firms/kim-long-rival-cut.webp' };
   const TL = new THREE.TextureLoader(), tc = {}, blobM = new THREE.MeshBasicMaterial({ color: 0x3a2a1a, transparent: true, opacity: 0.22, depthWrite: false });
   function artChar(src, h) {
     const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
@@ -41,7 +41,7 @@ export function makeBPCast(THREE) {
   const TD = { ceo: 1, cfo: 1, cmo: 1, coo: 1, sec: 1 }, TD_DIR = 'assets/character/tranh-dong/';
   const GIAM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
   const tdCache = {};
-  const napTo = (id, t) => { const k = id + '-' + t + '-v2'; return tdCache[k] || (tdCache[k] = fetch(TD_DIR + k + '.json').then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+  const napTo = (id, t) => { const k = id + '-' + t + '-v3'; return tdCache[k] || (tdCache[k] = fetch(TD_DIR + k + '.json').then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
     .then(j => new Promise((ok, loi) => { const tx = TL.load(TD_DIR + k + '.webp', () => ok({ tx, j }), undefined, loi); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; }))); };
   const khungCua = (j, k) => { const K = j.khung; if (!j.quaLai || K < 3) return ((k % K) + K) % K; const m = k % (2 * K - 2); return m < K ? m : 2 * K - 2 - m; };
   function tdChar(id, h) {

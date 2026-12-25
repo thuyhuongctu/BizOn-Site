@@ -117,7 +117,7 @@
       'transition:all .28s ease; pointer-events:none"></div>' +
       '<div class="clay-card" style="position:fixed; left:50%; transform:translateX(-50%);' +
       (phone ? 'bottom:calc(10px + env(safe-area-inset-bottom, 0px))' : below ? 'top:' + Math.min(innerHeight - 240, top + h + 14) + 'px' : 'bottom:' + Math.max(16, innerHeight - top + 14) + 'px') +
-      '; width:min(92vw, 360px); padding:' + (phone ? '12px 14px 10px' : '18px 18px 14px') + '; z-index:1; text-align:left' + (phone ? '; max-height:42vh; overflow:auto' : '') + '">' +
+      '; width:min(92vw, 360px); padding:' + (phone ? '12px 14px 10px' : '18px 18px 14px') + '; z-index:1; text-align:left' + (phone ? '; max-height:42vh; overflow:auto' : '; max-height:calc(100vh - 16px); overflow:auto') + '">' +
       '<div style="display:flex; gap:10px; align-items:center; margin-bottom:6px">' +
       '<img src="' + (step.face || FACE_NEUTRAL).src + '" alt="" style="width:38px; height:38px;' +
       (step.face && step.face.contain ? ' object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,102,135,.25))' : ' border-radius:999px; object-fit:cover; object-position:50% 12%') + '">' +
@@ -131,6 +131,12 @@
       '<button id="bp-tour-next" class="clay-btn bg-primary text-white font-display font-bold" style="flex:1.4; padding:10px; font-size:12px">' + (idx === steps.length - 1 ? T('Hoàn tất 🎉', 'Done 🎉') : T('Tiếp theo →', 'Next →')) + '</button></div></div>';
     overlay.querySelector('#bp-tour-next').onclick = next;
     overlay.querySelector('#bp-tour-skip').onclick = function () { idx ? go(idx - 1) : stop(); };
+    // 25/12/2026: thẻ cao 260–320px trong khi phép tính trên giả định 240px, nên ở màn thấp (1280×800, điện thoại xoay ngang 844×390)
+    // hai nút Lùi/Tiếp tràn khỏi đáy hoặc đỉnh màn, không bấm tiếp được → đo chiều cao thật rồi kẹp thẻ vào trong màn.
+    if (!phone) {
+      var card = overlay.lastElementChild, cr = card.getBoundingClientRect();
+      if (cr.top < 8 || cr.bottom > innerHeight - 8) { card.style.bottom = 'auto'; card.style.top = Math.max(8, Math.min(cr.top, innerHeight - cr.height - 8)) + 'px'; }
+    }
   }
 
   function go(i) {
@@ -148,6 +154,13 @@
       // điện thoại: thẻ hướng dẫn chiếm đáy màn hình → đưa phần tử lên phần ba trên để không bị thẻ che
       if (shown(el)) el.scrollIntoView({ behavior: 'instant', block: innerWidth < 640 ? 'start' : 'center' });
       if (innerWidth < 640 && shown(el)) { var rr = el.getBoundingClientRect(); if (rr.top < 56) scrollBy(0, rr.top - 56); }
+      // 25/12/2026: bản 3D – bảng quyết định là tấm trượt tự cuộn (#bp3d-col) có thanh trạng thái dính (#bp-status-bar) ở đỉnh, nên
+      // phần tử vừa cuộn lên sát đỉnh tấm nằm khuất dưới thanh đó (tour soi nhầm vào thanh trạng thái) → lùi lại đúng phần bị che.
+      var col3d = shown(el) && el.closest ? el.closest('#bp3d-col') : null, sbar = document.getElementById('bp-status-bar');
+      if (col3d && sbar && getComputedStyle(sbar).position === 'sticky') {
+        var ea = el.getBoundingClientRect(), sb = sbar.getBoundingClientRect();
+        if (ea.top < sb.bottom + 12) col3d.scrollTop -= sb.bottom + 12 - ea.top;
+      }
       setTimeout(paint, 120);
     }, 180);
   }
