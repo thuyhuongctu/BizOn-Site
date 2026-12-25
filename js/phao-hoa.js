@@ -4,7 +4,7 @@
    tuyet-roi.js nạp tệp này thay vào. Màn hình tối dịu đi một nhịp, nhân vật của trang bay ngang để lại vệt sáng, pháo hoa
    nổ theo màu của trang, rồi một chùm pháo kết thành số năm mới (2027) kèm lời chúc ba thứ tiếng; xong tự gỡ (~7,5 giây).
    - jemappellehuong.com: Hương phi hành gia, pháo màu đất sét (đất nung, hổ phách, xanh sông);
-   - bizonland.com: bé rồng ôm sầu riêng, pháo màu BizOn (cam, xanh ngọc, vàng).
+   - bizonland.com: Tèo Soi tạo hình mới vỗ cánh, pháo màu BizOn (cam, xanh ngọc, vàng).
    Dùng chung cho hai kho (assets/js/ bên jemappellehuong.com, js/ bên bizonland.com): sửa một bên thì chép sang bên kia.
 
    - Chạy MỘT lần mỗi phiên, sau khi trang tải xong. Không chạy khi khách bật «giảm chuyển động».
@@ -33,7 +33,8 @@
   var CAU_HINH = {
     jmh: { bay: 'assets/img/huong-phi-hanh-gia-bay-v2.webp', bayCao: 0.17,
       mau: ['#ffb38a', '#ffd98a', '#8fd4c6', '#fff3d6', '#f2a9bd', '#e08055'] },
-    bizon: { bay: 'assets/character/arcade-rong-bay-sau-rieng-cut.webp', bayCao: 0.2,
+    // 26/12/2026 (chị: «Rồng xanh bạn lấy ảnh tèo soi mới nhất / Ảnh bay ngang màn hình trang chủ đổi rồng mới»): Tèo Soi tạo hình mới
+    bizon: { bay: 'assets/character/teo-soi-bay-gon-v1.webp', bayCao: 0.2,
       mau: ['#ffb070', '#8fd4ea', '#ffe08a', '#ffffff', '#ff8fa3', '#e8762d'] }
   }[BO];
   var CHUC = { vi: 'Chúc mừng năm mới', en: 'Happy New Year', fr: 'Bonne année' };
