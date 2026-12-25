@@ -65,7 +65,10 @@
             '<p style="font-size:11px;color:rgba(3,51,55,.55);margin:0 0 6px;line-height:1.4">' + T('Bỏ trống vẫn chơi trọn vẹn ở chế độ chơi thử. Điền mã lớp để kết quả gửi về máy chủ lớp học.', 'Leave blank to play in full trial mode. Add a class code to send results to the class server.') + '</p>' +
             '<input id="g3d-class" type="text" placeholder="' + T('VD: QTKD-2026-A', 'e.g. QTKD-2026-A') + '" style="width:100%;border:2px solid rgba(0,102,135,.18);border-radius:14px;padding:11px 14px;margin:0 0 18px;font:inherit;box-sizing:border-box">' +
             '<button id="g3d-go" type="button" class="clay-btn w-full bg-clay-gold text-deep-teal font-display font-extrabold py-4">' + T('Bắt đầu 🚀', 'Start 🚀') + '</button>' +
-            '<button id="g3d-demo" type="button" style="display:block;width:100%;background:none;border:0;padding:12px 0 0;font:700 13px inherit;color:rgba(3,51,55,.65);cursor:pointer">' + T('👥 Chơi thử nhanh, không cần điền', '👥 Quick play, skip the form') + '</button>' +
+            // 25/12/2026: trước dùng thuộc tính viết tắt font với giá trị «700 13px inherit» – không hợp lệ (inherit không đứng chung
+            // được với giá trị khác) nên trình duyệt bỏ cả khai báo, chữ hiện 16px/400. Khai rời từng thuộc tính, giữ đúng ý:
+            // đậm 700, 13px, phông của thẻ.
+            '<button id="g3d-demo" type="button" style="display:block;width:100%;background:none;border:0;padding:12px 0 0;font-weight:700;font-size:13px;font-family:inherit;color:rgba(3,51,55,.65);cursor:pointer">' + T('👥 Chơi thử nhanh, không cần điền', '👥 Quick play, skip the form') + '</button>' +
           '</div>';
       }
       paint();

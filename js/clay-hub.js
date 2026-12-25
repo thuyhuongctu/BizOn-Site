@@ -23,6 +23,8 @@
 (function () {
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
+  // 25/12/2026: màn hẹp (≤ 640 px) ô gợi ý phím (.hint: đáy phải, rộng tới 290 px) đè lên cần điều khiển (.joy: đáy trái, mép phải
+  // ở 144 px). Trong khối @media cuối: ô gợi ý bắt đầu từ 156 px, tức bên phải cần điều khiển, chữ tự xuống dòng.
   const CSS = `
 #chub{position:fixed;inset:0;z-index:70;background:#dfeaf0;font-family:inherit;color:#033337;overflow:hidden;user-select:none}
 #chub .w{position:absolute;left:0;top:0;background:radial-gradient(#c5d9e3 1.5px,transparent 1.5px) 0 0/28px 28px,#e6f0f5;will-change:transform}
@@ -67,7 +69,7 @@
 @keyframes chub-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 #chub .npc img{transition:rotate .5s ease}
 @media (prefers-reduced-motion:reduce){#chub .npc img{animation:none}#chub .dust{display:none}}
-@media (max-width:640px){#chub .dlg{flex-direction:column;align-items:center;padding:12px}#chub .dlg .av{height:96px}#chub .npc img{height:150px}#chub .pl img{height:165px}#chub .pl .pt{height:165px}}`;
+@media (max-width:640px){#chub .dlg{flex-direction:column;align-items:center;padding:12px}#chub .dlg .av{height:96px}#chub .npc img{height:150px}#chub .pl img{height:165px}#chub .pl .pt{height:165px}#chub .hint{left:156px;max-width:none}}`;
 
   let activeClose = null, debugState = () => null;
 
