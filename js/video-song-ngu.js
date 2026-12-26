@@ -1,5 +1,6 @@
 /* Video hai thứ tiếng (dùng chung): video vẽ tay CHAM «Hòa vốn sau năm tháng» (cham/tham-dinh.html, 14/11/2026) và
- * Bến Phù Sa «Thứ không treo lên sào được» (ben-phu-sa-3d.html, 14/11/2026).
+ * Bến Phù Sa «Thứ không treo lên sào được» (ben-phu-sa-3d.html, 14/11/2026),
+ * phim ngắn của ba bé (phim-ba-be.html, 26/12/2026).
  * Mỗi video có bản lời đọc tiếng Việt và tiếng Anh (giọng tác giả Đỗ Thùy Hương). Khách chọn tiếng Anh thì phát bản tiếng Anh.
  * Video ghi sẵn data-vi-src / data-en-src, data-vi-poster / data-en-poster; tệp này đổi nguồn theo ngôn ngữ, cả khi khách đổi
  * ngôn ngữ giữa chừng (sự kiện bizon:langchange của bizon-clay-i18n.js). Không tải trước (preload="none"). */
