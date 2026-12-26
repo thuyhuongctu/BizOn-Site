@@ -73,6 +73,9 @@ body.clay.cham{background:var(--ch-paper);color:var(--ch-body);font-family:var(-
 .ch-btn.ghost{background:transparent;color:var(--ch-ink);box-shadow:none;border:2px solid rgba(11,79,99,.25)}
 .ch-btn:active{box-shadow:var(--ch-sink);transform:translateY(1px)}
 .ch-btn:disabled{opacity:.55;cursor:default}
+/* Nút tải bản Windows (27/12/2026); đang mở bằng ứng dụng đã cài thì không mời cài nữa */
+.ch-ms{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 12px}
+@media (display-mode:standalone),(display-mode:fullscreen),(display-mode:window-controls-overlay){.ch-ms{display:none}}
 .ch-btn.sm{min-height:36px;padding:7px 14px;font-size:13px}
 .cham :focus-visible{outline:3px solid var(--ch-yellow);outline-offset:2px}
 

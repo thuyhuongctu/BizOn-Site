@@ -13,6 +13,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'cham-microsoft-store', ngay:'2026-12-27', loai:'tinh-nang', href:'https://apps.microsoft.com/detail/9PFB7G1X0M0C',
+      vi:{ t:'CHAM đã có trên Microsoft Store',
+           s:'Tình huống giảng dạy về homestay sinh thái trên cù lao Tân Lộc, Cần Thơ, nay cài được trên máy tính Windows: câu chuyện một ngày ở Tân Lộc, trò chơi nhà sáng lập với bảy quyết định, thẩm định kế hoạch, bộ công cụ và bài giảng chín slide. CHAM là dự án đang ở giai đoạn kế hoạch, số liệu là giả định để thẩm định. Tải miễn phí, xếp hạng 3+, có tiếng Việt và tiếng Anh, không cần tài khoản và không có quảng cáo.' },
+      en:{ t:'CHAM is now on Microsoft Store',
+           s:'The teaching case about an eco-homestay on Tân Lộc river island, Cần Thơ, can now be installed on Windows PCs: a day on Tân Lộc, a founder game with seven decisions, a plan review, a teaching kit and a nine-slide deck. CHAM is a planned project, and its figures are assumptions for students to examine. Free to download, rated 3+, in Vietnamese and English, with no account and no advertising.' } },
     { id:'enquiz-microsoft-store', ngay:'2026-12-26', loai:'tinh-nang', href:'https://apps.microsoft.com/detail/9NDM44N15NPW',
       vi:{ t:'EnQuiz đã có trên Microsoft Store',
            s:'Ứng dụng ôn tập môn Khởi sự doanh nghiệp nay cài được trên máy tính Windows: 300 câu trắc nghiệm theo năm chương, thi thử có bấm giờ, ôn lại câu sai. Tải miễn phí, xếp hạng 3+, có tiếng Việt và tiếng Anh, không cần tài khoản. Điện thoại Android tải ở Google Play.' },
