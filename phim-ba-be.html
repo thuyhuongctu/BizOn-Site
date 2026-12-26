@@ -12,18 +12,21 @@
 <script src="js/bizon-lang.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title data-en="Wait, Let Khéo Count! · animated shorts · BizOnland">Wait, Let Khéo Count! · hoạt hình ngắn · BizOnland</title>
-<meta name="description" data-en-content="One-minute business cartoons from BizOnland. Episode 1: a boat sells three times more than going on foot, so why did Tèo lose money?" content="Hoạt hình một phút học kinh doanh của BizOnland. Tập 1: ghe bán gấp ba gánh, sao Tèo vẫn lỗ? Tèo, Khéo và Mùi cùng tính lại chuyến hàng đầu tiên.">
+<meta name="description" data-en-content="One-minute business cartoons from BizOnland. Episode 1: a boat sells three times more than going on foot, so why did Tèo lose money? Episode 2: the busiest spot, and smaller sales." content="Hoạt hình một phút học kinh doanh của BizOnland. Tập 1: ghe bán gấp ba gánh, sao Tèo vẫn lỗ? Tập 2: chỗ đông khách, sao bán được ít?">
 <meta property="og:url" content="https://bizonland.com/phim-ba-be.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wait, Let Khéo Count! · hoạt hình ngắn BizOnland">
-<meta property="og:description" content="Tập 1: ghe bán gấp ba gánh, sao Tèo vẫn lỗ?">
+<meta property="og:description" content="Tập 1: ghe bán gấp ba gánh, sao Tèo vẫn lỗ? Tập 2: chỗ đông khách, sao bán được ít?">
 <meta property="og:image" content="https://bizonland.com/assets/og/ba-be-tap-01.jpg">
 <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
 <script src="js/bizon-boot.js"></script>
 <link rel="stylesheet" href="css/bizon-clay-fonts.css">
 <link rel="stylesheet" href="css/bizon-clay.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoObject","name":"Chuyến ghe của Tèo – Wait, Let Khéo Count! Tập 1","description":"Ghe bán gấp ba gánh, sao Tèo vẫn lỗ? Hoạt hình một phút về chi phí cố định.","thumbnailUrl":"https://bizonland.com/assets/og/ba-be-tap-01.jpg","contentUrl":"https://bizonland.com/assets/video/ba-be-tap-01-vi-v2-720p.mp4","uploadDate":"2026-12-26T08:00:00+07:00","duration":"PT1M3S","inLanguage":"vi"}
+[
+{"@context":"https://schema.org","@type":"VideoObject","name":"Chuyến ghe của Tèo – Wait, Let Khéo Count! Tập 1","description":"Ghe bán gấp ba gánh, sao Tèo vẫn lỗ? Hoạt hình một phút về chi phí cố định.","thumbnailUrl":"https://bizonland.com/assets/og/ba-be-tap-01.jpg","contentUrl":"https://bizonland.com/assets/video/ba-be-tap-01-vi-v2-720p.mp4","uploadDate":"2026-12-26T08:00:00+07:00","duration":"PT1M3S","inLanguage":"vi"},
+{"@context":"https://schema.org","@type":"VideoObject","name":"Đông vui, hao khách – Wait, Let Khéo Count! Tập 2","description":"Chỗ đông khách, sao Tèo bán được ít? Hoạt hình một phút về đối thủ và chọn chỗ bán.","thumbnailUrl":"https://bizonland.com/assets/og/ba-be-tap-02.jpg","contentUrl":"https://bizonland.com/assets/video/ba-be-tap-02-vi-720p.mp4","uploadDate":"2026-12-26T12:00:00+07:00","duration":"PT1M3S","inLanguage":"vi"}
+]
 </script>
 <style>
   .bb{--ink:#033337;--teal:#006687;--card:#FFFBF4;--muted:#4A5A5C;max-width:1080px;margin:0 auto;padding:24px clamp(16px,3vw,24px) 56px;color:var(--ink)}
@@ -32,6 +35,8 @@
   body.clay .bb-xem video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:82vh;border-radius:28px;background:#0B4A4F;object-fit:contain;box-shadow:0 22px 34px -20px rgba(31,42,68,.5)}
   body.clay .bb-loat{margin:0;font-weight:800;color:#8C4A00;font-size:17px}
   body.clay .bb h1{margin:8px 0 12px;font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+  body.clay .bb .bb-chuyen h2{margin:8px 0 12px;font-size:clamp(30px,4.4vw,46px);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+  body.clay .bb-xem+.bb-xem{margin-top:clamp(48px,7vw,88px);scroll-margin-top:96px}
   body.clay .bb-lede{margin:0 0 12px;font-size:18px;line-height:1.6;max-width:32em;text-wrap:pretty}
   body.clay .bb-phu{margin:0 0 18px;font-size:15px;line-height:1.6;color:var(--muted)}
   body.clay .bb-btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;background:#C4302B;color:#fff}
@@ -65,6 +70,20 @@
     </div>
   </section>
 
+  <section class="bb-xem" id="tap-2" aria-labelledby="bb-tieu-de-2">
+    <video controls playsinline preload="none" width="720" height="1280" poster="assets/video/ba-be-tap-02-vi-poster.webp" aria-labelledby="bb-tieu-de-2"
+      data-vi-src="assets/video/ba-be-tap-02-vi-720p.mp4" data-en-src="assets/video/ba-be-tap-02-en-720p.mp4"
+      data-vi-poster="assets/video/ba-be-tap-02-vi-poster.webp" data-en-poster="assets/video/ba-be-tap-02-en-poster.webp">
+      <source src="assets/video/ba-be-tap-02-vi-720p.mp4" type="video/mp4">
+    </video>
+    <div class="bb-chuyen">
+      <p class="bb-loat" data-en="Wait, Let Khéo Count! · Episode 2">Wait, Let Khéo Count! · Tập 2</p>
+      <h2 id="bb-tieu-de-2" data-en="Busy spot, shared customers">Đông vui, hao khách</h2>
+      <p class="bb-lede" data-en="The floating market is packed, so Tèo squeezes in with two baskets of bánh mì. Three other sellers are already there. Khéo does the sums, and Mùi asks where to go next.">Chợ nổi đông quá trời, Tèo gánh bánh mì chen vô liền. Mà ở đó đã có ba nhà bán rồi. Khéo tính lại, còn Mùi hỏi nên đi đâu bán.</p>
+      <p class="bb-phu" data-en="About one minute. English voices, every line shown on screen.">Dài một phút, lời thoại hiện đủ trên hình.</p>
+    </div>
+  </section>
+
   <h2 data-en="Three little ones, three ways to do business">Ba bé, ba kiểu buôn bán</h2>
   <ul class="bb-be">
     <li><img src="assets/dragon/teo-soi-v2/carry-jump.webp" alt="" width="190" height="190" loading="lazy"><h3>Tèo</h3><p data-en="Jumps in first, asks the price later. Thanks to Tèo, the team always has real numbers.">Làm trước, hỏi giá sau. Nhờ Tèo mà cả nhóm luôn có số thật.</p></li>
@@ -76,9 +95,10 @@
   <ol class="bb-hoi">
     <li data-en="The boat costs 1.5 million ₫ a week. How much must you sell on foot before switching to the boat pays off?">Ghe tốn 1,5 triệu đồng một tuần. Đi gánh phải bán được bao nhiêu thì đổi sang ghe mới đáng?</li>
     <li data-en="How many weeks would your team go on foot before hiring a boat, and why?">Đội bạn sẽ đi gánh mấy tuần rồi mới thuê ghe? Vì sao?</li>
+    <li data-en="Selling alone at the floating market brings in 2.2 million ₫; with four sellers, each gets 1 million ₫. Next week the other sellers move to the ferry pier too. What will your team do?">Ở Chợ nổi, bán một mình được 2,2 triệu đồng; bốn nhà cùng bán thì mỗi nhà còn 1 triệu. Tuần sau các nhà kia cũng ra Bến phà, đội bạn làm gì?</li>
   </ol>
   <p class="bb-chu" data-en="© 2026 Bizonland · Do Thuy Huong &amp; Phan Anh Tu · All rights reserved. Please do not cut, edit or repost the films; sharing the link to this page is welcome.">© 2026 Bizonland · Đỗ Thùy Hương &amp; Phan Anh Tú · Bảo lưu mọi quyền. Xin không cắt ghép, sửa hoặc đăng lại phim; mời chia sẻ đường dẫn trang này.</p>
-  <p class="bb-chu" data-en="The boat’s fee and its triple sales follow the rules of Bến Phù Sa. The sales in the film are one example round, not a forecast for your own team.">Phí ghe và mức bán gấp ba lấy theo luật chơi Bến Phù Sa. Doanh thu trong phim là một ván ví dụ, không phải dự đoán cho đội bạn.</p>
+  <p class="bb-chu" data-en="The boat’s fee, its triple sales and the way sellers share customers follow the rules of Bến Phù Sa. The sales in the films are one example round, not a forecast for your own team.">Phí ghe, mức bán gấp ba và cách chia khách lấy theo luật chơi Bến Phù Sa. Doanh thu trong phim là một ván ví dụ, không phải dự đoán cho đội bạn.</p>
   <h2 data-en="Coming in 2027: Fruit to the Sea">Sắp chiếu năm 2027: Đưa trái ra biển</h2>
   <p class="bb-lede" data-en="A small Mekong Delta cooperative ships its first durian to the world. Each episode stops at a real logistics decision, and viewers vote on the route.">Một hợp tác xã nhỏ ở miền Tây đưa lô sầu riêng đầu tiên ra thế giới. Mỗi tập dừng ở một quyết định logistics có thật, người xem bình chọn đường đi.</p>
   <p class="bb-phu"><a href="phim-dua-trai-ra-bien.html" data-en="See the cast and the schedule">Xem nhân vật và lịch phát</a></p>
