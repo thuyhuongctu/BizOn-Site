@@ -290,5 +290,20 @@ class Component extends DCLogic{
 }
 </script>
 <script src="js/thong-ke.js" defer></script>
+<script>
+/* Nội dung trang vẽ sau khi tải xong nên đường dẫn có neo (hoi-dap.html, phim-ba-be.html dẫn sang #faq, #what-if…) mở ra
+ * đầu trang; đợi mục ấy hiện, bố cục đứng yên rồi mới cuộn tới. Người xem tự cuộn thì thôi. */
+(function(){
+  var h=location.hash.slice(1),het=Date.now()+6000,cu=null,yen=0,thoi=false;if(!h)return;
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(k){addEventListener(k,function(){thoi=true},{once:true,passive:true})});
+  (function xem(){
+    if(thoi||Date.now()>het)return;
+    var e=document.getElementById(h),y=e&&Math.round(e.getBoundingClientRect().top+scrollY);
+    yen=e&&y===cu?yen+1:0;cu=y;
+    if(e&&yen===1)e.scrollIntoView({behavior:'instant'});
+    if(yen<12)setTimeout(xem,100);
+  })();
+})();
+</script>
 </body>
 </html>
