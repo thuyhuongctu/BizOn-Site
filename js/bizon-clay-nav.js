@@ -48,7 +48,7 @@
         { href:'huong-dan.html',             vi:'Hướng dẫn chơi', en:'How to play', dvi:'Từng bước cho người mới', den:'Step by step for newcomers' },
         { href:'thu-vien.html',              vi:'Thư viện Sáng tạo', en:'Creative Library', dvi:'Tranh, video, MV, tình huống', den:'Art, videos, music videos, cases' },
         { href:'am-nhac.html',               vi:'Kho Âm nhạc', en:'Music Library', dvi:'Bài hát BizOn và lời', den:'BizOn songs and lyrics' },
-        { href:'phim-dua-trai-ra-bien.html', vi:'Phim «Đưa trái ra biển»', en:'Film «Fruit to the Sea»', dvi:'Loạt phim hoạt hình BizOn', den:'The BizOn animated series' }
+        { href:'phim-ba-be.html', vi:'Phim hoạt hình', en:'Animated films', dvi:'«Wait, Let Khéo Count!» và «Đưa trái ra biển»', den:'«Wait, Let Khéo Count!» and «Fruit to the Sea»' }
       ]},
       { id:'gioi-thieu', vi:'Giới thiệu', en:'About', items: [
         { href:'doi-ngu.html',    vi:'Đội ngũ & sứ mệnh', en:'Team & mission', dvi:'Ai làm BizOn và vì sao', den:'Who builds BizOn and why' },

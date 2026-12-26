@@ -13,6 +13,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'phim-ba-be-tap-1', ngay:'2026-12-26', loai:'bao-chi', href:'phim-ba-be.html',
+      vi:{ t:'Phim ngắn «Wait, Let Khéo Count!», tập 1: Chuyến ghe của Tèo',
+           s:'Ghe bán gấp ba gánh, sao Tèo vẫn lỗ? Hoạt hình một phút với Tèo, Khéo và Mùi, kể về phí thuê ghe trong Bến Phù Sa. Cuối trang có hai câu hỏi để cả lớp bàn tiếp.' },
+      en:{ t:'Animated short «Wait, Let Khéo Count!», episode 1: Tèo’s boat trip',
+           s:'A boat sells three times more than going on foot, so why did Tèo lose money? A one-minute cartoon with Tèo, Khéo and Mùi about the boat fee in Bến Phù Sa, with two questions for class discussion. Vietnamese voices.' } },
     { id:'microsoft-store', ngay:'2026-12-25', loai:'tinh-nang', href:'https://apps.microsoft.com/detail/9MVDTHNNN8ZK',
       vi:{ t:'BizOn đã có trên Microsoft Store',
            s:'Từ sáng 25/12/2026, máy tính Windows (Windows 10 bản 19041 trở lên) tải BizOn: Business Simulation miễn phí từ Microsoft Store. Ứng dụng xếp hạng 3+, có tiếng Việt và tiếng Anh, nặng khoảng 1,1 MB và tự cập nhật theo bizonland.com. Gói Khám phá dùng ngay, không cần tài khoản; các game còn lại mở bằng mã lớp như trên web. Điện thoại Android vẫn tải ở Google Play.' },

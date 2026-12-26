@@ -6,7 +6,7 @@
 
    - Chỉ chạy trong mùa: 1/12 đến hết 25/12 (giờ Việt Nam). Thử ngoài mùa: thêm ?tuyet=1; tắt hẳn: ?tuyet=0.
      24/12/2026 (chị: «Nhớ tắt hiệu ứng noel sau hết noel / Và đón tết dương lịch 2027»): mùa tuyết vốn kéo tới 10/1, nay
-     dừng sau 25/12, kéo theo quà Noel; từ 26/12 tới hết 3/1 tệp này nạp phao-hoa.js (pháo hoa đón năm mới) thay vào; bizonland.com có thêm dịp Tết Nguyên đán (xem TET_AM).
+     dừng sau 25/12, kéo theo quà Noel; từ 26/12 tới hết 3/1 tệp này nạp phao-hoa.js (pháo hoa đón năm mới) thay vào; dịp Tết Nguyên đán cũng vậy (xem TET_AM).
    - Khách bấm «Ẩn tuyết»: nhớ theo mùa (khóa localStorage 'tuyet_an' = mã mùa, ví dụ '2026-27'), mùa sau lại rơi.
    - 17/12/2026 (chị: «Có làm nút bật tuyết»): đã ẩn thì trong mùa vẫn còn một nút tròn ❄ nhỏ ở đúng chỗ nút «Ẩn tuyết»;
      bấm vào thì tuyết rơi lại và trang quên lựa chọn ẩn. Trước đây ẩn rồi thì chỉ còn cách thêm ?tuyet=1.
@@ -31,9 +31,9 @@
   var thang = bay.getUTCMonth() + 1, ngay = bay.getUTCDate(), nam = bay.getUTCFullYear();
   var trongMua = thang === 12 && ngay <= 25;
   var trongTet = (thang === 12 && ngay >= 26) || (thang === 1 && ngay <= 3);   // Tết Dương lịch: pháo hoa (phao-hoa.js)
-  // Tết Nguyên đán, chỉ bizonland.com: 23 tháng Chạp tới mùng 7 (mùng 1 Tết Đinh Mùi là 6/2/2027). Năm sau thêm một dòng.
+  // Tết Nguyên đán: 23 tháng Chạp tới mùng 7 (mùng 1 Tết Đinh Mùi là 6/2/2027). Năm sau thêm một dòng.
   var TET_AM = { 2027: [130, 212] }[nam], maNgay = thang * 100 + ngay;
-  var trongTetAm = !!TET_AM && maNgay >= TET_AM[0] && maNgay <= TET_AM[1] && !!(sc && sc.src) && !/\/assets\/js\/tuyet-roi\.js/.test(sc.src);
+  var trongTetAm = !!TET_AM && maNgay >= TET_AM[0] && maNgay <= TET_AM[1];
   var MUA = thang === 12 ? nam + '-' + String(nam + 1).slice(2) : (nam - 1) + '-' + String(nam).slice(2);
   var q = location.search, ep = /[?&]tuyet=1\b/.test(q), cam = /[?&]tuyet=0\b/.test(q);
   function doc(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
