@@ -58,8 +58,8 @@
         { href:'lien-he.html',    vi:'Liên hệ & hợp tác', en:'Contact & partnerships', dvi:'Đặt lịch, hỏi giấy phép, hợp tác', den:'Book a call, ask about licences, partner' }
       ]}
     ],
-    /* Nút chính (chị chọn 02/12/2026): «Chơi thử miễn phí» – Bến Phù Sa thuộc Gói Khám phá miễn phí (đặc tả 013) */
-    cta: { href:'ben-phu-sa.html', vi:'Chơi thử miễn phí', en:'Try it free', svi:'Chơi thử', sen:'Try free' },
+    /* Nút chính (chị chọn 02/12/2026): «Chơi thử miễn phí» – Bến Phù Sa thuộc Gói Khám phá miễn phí (đặc tả 013); 26/12/2026 chị chọn mở bản 3D */
+    cta: { href:'ben-phu-sa-3d.html', vi:'Chơi thử miễn phí', en:'Try it free', svi:'Chơi thử', sen:'Try free' },
     /* Hàng pháp lý cuối chân trang (đặc tả 017, PR 2). 02/12/2026 (chị chọn): bỏ «Sơ đồ trang» khỏi hàng này cho gọn;
        trang so-do-trang.html vẫn còn, vẫn có trong sitemap.xml */
     legal: [

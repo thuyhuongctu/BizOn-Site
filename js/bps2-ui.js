@@ -78,6 +78,7 @@ const BPS2 = (() => {
         <button class="bn2-btn pri block" style="margin-top:16px" type="submit" ${readyFlag ? '' : 'disabled'}>${readyFlag ? T('Bắt đầu 5 tuần', 'Start the 5 weeks') : `<span class="bp2-loading"><i></i>${T('Đang nạp engine…', 'Loading the engine…')}</span>`}</button>
       </form>
       <p class="bn2-small bn2-muted" style="margin-top:14px">${T('Muốn bản đầy đủ (luật chơi chi tiết, góc văn hoá thương hồ, nhạc)?', 'Want the full version (detailed rules, river-trader culture, music)?')} <a href="ben-phu-sa.html">ben-phu-sa.html</a> · <a href="ben-phu-sa-3d.html">${T('bản 3D', '3D version')}</a></p>
+      <p class="bn2-small bn2-muted" style="margin:0"><a href="phim-ba-be.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px">${T('Phim hoạt hình: ba bé bán bánh mì ở Bến Phù Sa', 'Cartoon: three kids sell bánh mì in Bến Phù Sa')}</a></p>
     </div></main>`;
   }
 
