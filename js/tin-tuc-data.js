@@ -13,6 +13,16 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'enquiz-microsoft-store', ngay:'2026-12-26', loai:'tinh-nang', href:'https://apps.microsoft.com/detail/9NDM44N15NPW',
+      vi:{ t:'EnQuiz đã có trên Microsoft Store',
+           s:'Ứng dụng ôn tập môn Khởi sự doanh nghiệp nay cài được trên máy tính Windows: 300 câu trắc nghiệm theo năm chương, thi thử có bấm giờ, ôn lại câu sai. Tải miễn phí, xếp hạng 3+, có tiếng Việt và tiếng Anh, không cần tài khoản. Điện thoại Android tải ở Google Play.' },
+      en:{ t:'EnQuiz is now on Microsoft Store',
+           s:'The revision app for the Entrepreneurship course can now be installed on Windows PCs: 300 multiple-choice questions in five chapters, timed mock exams and a second try at missed questions. Free to download, rated 3+, in Vietnamese and English, with no account. Android phones get it on Google Play.' } },
+    { id:'gravity-lab-microsoft-store', ngay:'2026-12-26', loai:'tinh-nang', href:'https://apps.microsoft.com/detail/9NW2Q9V7B5F9',
+      vi:{ t:'Gravity Lab đã có trên Microsoft Store',
+           s:'Phòng lab mô hình lực hấp dẫn nay cài được trên máy tính Windows: chín cảnh 3D đi từ quả táo của Newton tới dòng vốn FDI vào Việt Nam, rồi ước lượng OLS và PPML trên tệp CSV ngay trong máy. Tải miễn phí, xếp hạng 3+, có tiếng Việt và tiếng Anh, không cần tài khoản và không có quảng cáo. Điện thoại Android tải ở Google Play.' },
+      en:{ t:'Gravity Lab is now on Microsoft Store',
+           s:'The gravity-model lab can now be installed on Windows PCs: nine 3D scenes from Newton’s apple to FDI into Viet Nam, then OLS and PPML estimation on a CSV file, right on your own computer. Free to download, rated 3+, in Vietnamese and English, with no account and no advertising. Android phones get it on Google Play.' } },
     { id:'su-viet-microsoft-store', ngay:'2026-12-26', loai:'tinh-nang', href:'https://apps.microsoft.com/detail/9NG29ZK443DG',
       vi:{ t:'Sử Việt Games đã có trên Microsoft Store',
            s:'Cổng Trò Chơi Sử Việt nay cài được trên máy tính Windows: năm trò chơi về Vân Đồn năm 1149, Bắc Hải Đảo năm 1780 và chợ nổi thế kỷ XIX. Tải miễn phí, xếp hạng 3+, có tiếng Việt và tiếng Anh, không cần tài khoản và không có quảng cáo.' },
@@ -20,9 +30,9 @@
            s:'The Vietnamese History Game Portal can now be installed on Windows PCs: five games set in Vân Đồn in 1149, Bắc Hải Đảo in 1780 and a 19th-century floating market. Free to download, rated 3+, in Vietnamese and English, with no account and no advertising.' } },
     { id:'phim-ba-be', ngay:'2026-12-26', loai:'bao-chi', href:'phim-ba-be.html#bat-nghiep',
       vi:{ t:'Phim ngắn «Wait, Let Khéo Count!» có series Bật Nghiệp',
-           s:'Hoạt hình một phút với Tèo, Khéo và Mùi, tiếng Việt và tiếng Anh. Series Bật Nghiệp quay ngay trong trụ sở của game 3D: «Năm cái ghế» về năm vai trong đội, «Hai lượt Nếu–Thì» về chuyện thử giá trước khi khóa quyết định. Series Bến Phù Sa có bốn tập ở chợ nổi và lớp học. Cuối trang có câu hỏi thảo luận cho lớp.' },
+           s:'Hoạt hình một phút với Tèo, Khéo và Mùi, tiếng Việt và tiếng Anh. Series Bật Nghiệp quay ngay trong trụ sở của game 3D: «Năm cái ghế» về năm vai trong đội, «Hai lượt Nếu–Thì» về chuyện thử giá trước khi khóa quyết định, «Kho đầy, kho trống» về cách chọn sản lượng. Series Bến Phù Sa có bốn tập ở chợ nổi và lớp học. Cuối trang có câu hỏi thảo luận cho lớp.' },
       en:{ t:'Animated shorts «Wait, Let Khéo Count!» now have a Bật Nghiệp series',
-           s:'One-minute cartoons with Tèo, Khéo and Mùi, in Vietnamese and English. The Bật Nghiệp series is set inside the headquarters of the 3D game: “Five seats” is about the five roles in a team, “Two What-If runs” about testing a price before locking it in. The Bến Phù Sa series has four episodes, at the floating market and in class. Discussion questions for class are at the end of the page.' } },
+           s:'One-minute cartoons with Tèo, Khéo and Mùi, in Vietnamese and English. The Bật Nghiệp series is set inside the headquarters of the 3D game: “Five seats” is about the five roles in a team, “Two What-If runs” about testing a price before locking it in, “Too full, too empty” about choosing how much to make. The Bến Phù Sa series has four episodes, at the floating market and in class. Discussion questions for class are at the end of the page.' } },
     { id:'microsoft-store', ngay:'2026-12-25', loai:'tinh-nang', href:'https://apps.microsoft.com/detail/9MVDTHNNN8ZK',
       vi:{ t:'BizOn đã có trên Microsoft Store',
            s:'Từ sáng 25/12/2026, máy tính Windows (Windows 10 bản 19041 trở lên) tải BizOn: Business Simulation miễn phí từ Microsoft Store. Ứng dụng xếp hạng 3+, có tiếng Việt và tiếng Anh, nặng khoảng 1,1 MB và tự cập nhật theo bizonland.com. Gói Khám phá dùng ngay, không cần tài khoản; các game còn lại mở bằng mã lớp như trên web. Điện thoại Android vẫn tải ở Google Play.' },
