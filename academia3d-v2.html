@@ -50,6 +50,9 @@
   .hp-door-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
   .hp-door-more a{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px 8px 8px;border-radius:20px;background:var(--clay-card);color:var(--clay-ink);text-decoration:none;box-shadow:var(--clay-night-shadow,inset 0 -4px 0 rgba(110,70,30,.1),inset 0 3px 0 rgba(255,255,255,.9),0 10px 18px -12px rgba(110,70,30,.5));transition:transform .15s}
   .hp-door-more a:hover{transform:translateY(-2px);color:var(--clay-ink)}
+  .hp-door-more .hp-xin-ma{grid-column:1/-1}
+  .hp-dau{padding-bottom:120px}
+  @media (max-width:600px){.hp-dau{padding-bottom:80px}}
   .hp-more-i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--clay-c2);font-size:19px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),inset 0 3px 0 rgba(255,255,255,.4)}
   .hp-more-i.play{background:var(--clay-teal,#006687);color:#fff;font-size:14px;padding-left:2px}
   .hp-more-x{display:flex;flex-direction:column;min-width:0;line-height:1.25}
@@ -464,7 +467,7 @@
   <!-- HERO -->
   <section class="hp-hero">
     <div class="wrap">
-      <div style="padding-bottom:120px">
+      <div class="hp-dau">
         <span class="hp-kicker"><span class="star" aria-hidden="true">★</span><span data-en="Designed in the Mekong Delta · Built for the World">Thiết kế tại Đồng bằng sông Cửu Long · Vươn ra thế giới</span></span>
         <h1 class="hp-h1"><span data-en="Simulation-based business learning">Học kinh doanh qua mô phỏng</span> <span style="color:var(--clay-teal)" data-en="from Vietnam to the world.">từ Việt Nam ra thế giới.</span></h1>
         <nav id="ba-cua" aria-label="Lối vào theo vai" data-en-aria="Choose your way in">
@@ -476,6 +479,7 @@
           <div class="hp-door-more">
             <a data-door-extra="giang-vien" href="man-hinh-lop-hoc.html?demo=1"><span class="hp-more-i" aria-hidden="true">🏫</span><span class="hp-more-x"><span class="hp-more-t" data-en="Sample class">Lớp demo</span><span class="hp-more-d" data-en="Class screen for instructors">Màn hình lớp cho giảng viên</span></span></a>
             <a data-door-extra="khach" href="assets/video/bizon-trailer-v6-720p.mp4" data-trailer="assets/video/bizon-trailer-v6-720p.mp4" data-poster="assets/video/bizon-trailer-poster.webp" data-title="Bật Nghiệp" data-title-en="Bật Nghiệp"><span class="hp-more-i play" aria-hidden="true">▶</span><span class="hp-more-x"><span class="hp-more-t">Bật Nghiệp 3D</span><span class="hp-more-d" data-en="Watch the video">Xem video</span></span></a>
+            <a class="hp-xin-ma" data-door-extra="giang-vien" href="lien-he.html?y=dung-thu"><span class="hp-more-i" aria-hidden="true">🔑</span><span class="hp-more-x"><span class="hp-more-t" data-en="Instructors: request a trial code">Giảng viên: xin mã dùng thử</span><span class="hp-more-d" data-en="Free for one class, one semester">Miễn phí cho một lớp, một học kỳ</span></span></a>
           </div>
         </nav>
         <a class="hp-news hp-le" id="hp-castid-2026" href="trien-lam-truc-tuyen.html" data-tu="2026-12-22" data-den="2026-12-25" hidden><b data-en="Live">Trực tiếp</b><span data-en="22–25 Dec 2026 · visit the BizOn booth at CASTID 2026 in Can Tho · scan the QR code to play →">22–25/12/2026 · ghé gian BizOn tại CASTID 2026 ở Cần Thơ · quét mã QR là chơi →</span></a>

@@ -11,6 +11,7 @@
  * - 24/12/2026: QUAN_TRI đã đăng nhập Trang Giảng viên (máy chủ xác nhận phiên) thì vào thẳng; người khác cần mã lớp (mã chung
  *   BIZONLAND2026 là lớp của quản trị trên máy chủ, migration 20261224000000; mã lớp riêng vẫn dùng).
  * - Máy chủ chưa có hàm: coi như trước ngày bật. Lỗi mạng: báo, cho thử lại. App Android: không hiện giá, không đường mua.
+ * - 26/12/2026: thêm dòng «Thầy cô: xin mã dùng thử miễn phí» trên dòng xem gói (không hiện trong app Android).
  * - Máy thử (127.0.0.1, localhost): cổng chỉ chạy khi có ?cong_ngay=YYYY-MM-DD. «Khóa cửa lịch sự»: bảo vệ thật ở máy chủ và LICENSE.
  */
 (function (root) {
@@ -82,6 +83,7 @@
         moDau: [ten + ' dành cho lớp học có giấy phép BizOn. Nhập mã lớp thầy cô đã gửi để vào chơi.', ten.charAt(0).toUpperCase() + ten.slice(1) + ' is for classes with a BizOn licence. Enter the class code your instructor gave you.'],
         oNhap: ['Mã lớp, ví dụ KT330H-HK2', 'Class code, e.g. KT330H-HK2'],
         nut: ['Mở game', 'Open game'], thuLai: ['Thử lại', 'Try again'], dangKiem: ['Đang kiểm tra mã lớp…', 'Checking the class code…'],
+        xinMa: ['🔑 Thầy cô: xin mã dùng thử miễn phí →', '🔑 Instructors: request a free trial code →'],
         mienPhi: ['🛶 Chơi Bến Phù Sa miễn phí', '🛶 Play Bến Phù Sa for free'], goi: ['Thầy cô: xem gói cho nhà trường →', 'Instructors: see packages for institutions →'],
         app: ['Nhập mã lớp do trường cấp.', 'Enter the class code from your school.'],
         khong_co: ['Không tìm thấy mã lớp này. Kiểm tra lại chữ và số, hoặc hỏi thầy cô.', 'This class code was not found. Check it again or ask your instructor.'],
@@ -166,13 +168,13 @@
     var phu = doc.createElement('div'); phu.className = 'phu';
     phu.innerHTML = '<div class="the" role="dialog" aria-modal="true" aria-labelledby="t" aria-describedby="m"><h2 id="t"></h2><p id="m"></p>' +
       '<form novalidate><label for="o" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></label><input id="o" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><p class="loi" id="l" role="alert"></p><button type="submit" id="n"></button></form>' +
-      '<a id="f"></a>' + (app ? '<p id="a"></p>' : '<a id="g"></a>') + '</div>';
+      '<a id="f"></a>' + (app ? '<p id="a"></p>' : '<a id="x"></a><a id="g"></a>') + '</div>';
     var $ = function (id) { return phu.querySelector('#' + id); };
     $('t').textContent = core.cau('tieuDe', E, game); $('m').textContent = core.cau('moDau', E, game);
     $('o').placeholder = core.cau('oNhap', E, game); phu.querySelector('label').textContent = core.cau('oNhap', E, game);
     $('n').textContent = core.cau('nut', E, game);
     $('f').textContent = core.cau('mienPhi', E, game); $('f').href = goc + 'ben-phu-sa-3d.html';
-    if (app) $('a').textContent = core.cau('app', E, game); else { $('g').textContent = core.cau('goi', E, game); $('g').href = goc + 'giai-phap.html'; }
+    if (app) $('a').textContent = core.cau('app', E, game); else { $('x').textContent = core.cau('xinMa', E, game); $('x').href = goc + 'lien-he.html?y=dung-thu'; $('g').textContent = core.cau('goi', E, game); $('g').href = goc + 'giai-phap.html'; }
     if (lyDoDau) $('l').textContent = core.cau(lyDoDau, E, game, het);
     sr.appendChild(phu); dlg = phu; xong('cong');
     var cu = doc.documentElement.style.overflow; doc.documentElement.style.overflow = 'hidden'; khoaCuon = true;
