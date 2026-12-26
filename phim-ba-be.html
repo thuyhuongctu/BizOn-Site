@@ -36,26 +36,38 @@
   body.clay .bb-loat{margin:0;font-weight:800;color:#8C4A00;font-size:17px}
   body.clay .bb h1{margin:8px 0 12px;font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
   body.clay .bb .bb-chuyen h2{margin:8px 0 12px;font-size:clamp(30px,4.4vw,46px);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
-  body.clay .bb-xem+.bb-xem{margin-top:clamp(48px,7vw,88px);scroll-margin-top:96px}
+  body.clay .bb-xem{margin-top:clamp(48px,7vw,88px);scroll-margin-top:96px}
+  body.clay .bb-dau{margin-bottom:28px}
   body.clay .bb-lede{margin:0 0 12px;font-size:18px;line-height:1.6;max-width:32em;text-wrap:pretty}
   body.clay .bb-phu{margin:0 0 18px;font-size:15px;line-height:1.6;color:var(--muted)}
   body.clay .bb-btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;background:#C4302B;color:#fff}
   body.clay .bb h2{font-size:var(--clay-fs-h2);margin:56px 0 12px;letter-spacing:-.02em}
   body.clay .bb-be{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:0}
   body.clay .bb-be img{display:block;width:100%;height:190px;object-fit:contain}
-  body.clay .bb-be h3{margin:10px 0 2px;font-size:20px}
-  body.clay .bb-be p{margin:0;line-height:1.55;font-size:16px}
+  body.clay .bb .bb-be h2{margin:10px 0 2px;font-size:20px;letter-spacing:0}
+  body.clay .bb-be b{display:block;color:#8C4A00}
+  body.clay .bb-be p{margin:0;text-align:left;line-height:1.55;font-size:16px}
   body.clay .bb-hoi{margin:0;padding-left:1.3em;line-height:1.65;font-size:17px;max-width:44em}
   body.clay .bb-phu a{display:inline-block;padding:11px 0;font-weight:800;color:var(--teal)}
   body.clay .bb-hoi li+li{margin-top:8px}
   body.clay .bb-chu{margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--muted);max-width:52em}
   @media (max-width:760px){body.clay .bb-xem{grid-template-columns:1fr}body.clay .bb-xem video{max-width:340px;max-height:none;margin:0 auto}body.clay .bb-chuyen{order:-1}
-    body.clay .bb-be{grid-template-columns:1fr}body.clay .bb-be li{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px}body.clay .bb-be img{height:110px;grid-row:span 2}body.clay .bb-be h3{align-self:end}}
+    body.clay .bb-be{grid-template-columns:1fr}body.clay .bb-be li{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px}body.clay .bb-be img{height:110px;grid-row:span 2}body.clay .bb .bb-be h2{margin:0 0 2px;align-self:end}}
 </style>
 </head>
 <body class="clay">
 <main class="bb">
-  <section class="bb-xem" aria-labelledby="bb-tieu-de">
+  <header class="bb-dau">
+    <h1 id="bb-loat-phim">Wait, Let Khéo Count!</h1>
+    <p class="bb-lede" data-en="Three little friends run a small street stall in the Mekong Delta. One jumps in, one does the sums, one asks. Meet them first, then watch.">Ba bé mở một gánh hàng nhỏ ở miền Tây: một bé làm liền, một bé ngồi tính, một bé hay hỏi. Làm quen ba bé rồi xem phim nhé.</p>
+  </header>
+  <ul class="bb-be" id="ba-be">
+    <li><img src="assets/dragon/teo-soi-v2/carry-jump.webp" alt="" width="190" height="190"><h2>Tèo</h2><p><b data-en="“Leave it to Tèo!”">«Để Tèo!»</b> <span data-en="Jumps in first, asks the price later. Thanks to Tèo, the team always has real numbers.">Làm trước, hỏi giá sau. Nhờ Tèo mà cả nhóm luôn có số thật.</span></p></li>
+    <li><img src="assets/dragon/mai-kheo/so-do-khoe-trang.webp" alt="" width="190" height="190"><h2>Khéo</h2><p><b data-en="“Wait, let Khéo count!”">«Khoan, để Khéo tính!»</b> <span data-en="Writes everything in the red notebook. Good at sums, slow to start.">Ghi hết vào sổ đỏ. Tính giỏi, mà tính hoài chưa dám làm.</span></p></li>
+    <li><img src="assets/dragon/mui/ngoam-giay.webp" alt="" width="190" height="190"><h2>Mùi</h2><p><b data-en="“Huh? How come?”">«Ủa, sao vậy?»</b> <span data-en="Always chewing something, and always asking the question the other two forgot.">Lúc nào cũng nhai, và hay hỏi đúng điều hai bạn quên.</span></p></li>
+  </ul>
+
+  <section class="bb-xem" id="tap-1" aria-labelledby="bb-tieu-de">
     <video controls playsinline preload="none" width="720" height="1280" poster="assets/video/ba-be-tap-01-vi-v2-poster.webp" aria-labelledby="bb-tieu-de"
       data-vi-src="assets/video/ba-be-tap-01-vi-v2-720p.mp4" data-en-src="assets/video/ba-be-tap-01-en-720p.mp4"
       data-vi-poster="assets/video/ba-be-tap-01-vi-v2-poster.webp" data-en-poster="assets/video/ba-be-tap-01-en-poster.webp">
@@ -63,7 +75,7 @@
     </video>
     <div class="bb-chuyen">
       <p class="bb-loat" data-en="Wait, Let Khéo Count! · Episode 1">Wait, Let Khéo Count! · Tập 1</p>
-      <h1 id="bb-tieu-de" data-en="Tèo’s boat trip">Chuyến ghe của Tèo</h1>
+      <h2 id="bb-tieu-de" data-en="Tèo’s boat trip">Chuyến ghe của Tèo</h2>
       <p class="bb-lede" data-en="A boat sells three times more than going on foot. Tèo hires one at once, for a whole week, and comes home with a loss. Khéo opens the notebook to see where the money went.">Ghe bán gấp ba gánh. Tèo thuê ngay một chuyến, chạy cả tuần, rồi về lỗ. Khéo mở sổ xem tiền đi đâu.</p>
       <p class="bb-phu" data-en="About one minute. English voices, every line shown on screen.">Dài một phút, lời thoại hiện đủ trên hình.</p>
       <a class="bb-btn" href="ben-phu-sa.html" data-en="Play Bến Phù Sa for free">Chơi thử miễn phí Bến Phù Sa</a>
@@ -83,13 +95,6 @@
       <p class="bb-phu" data-en="About one minute. English voices, every line shown on screen.">Dài một phút, lời thoại hiện đủ trên hình.</p>
     </div>
   </section>
-
-  <h2 data-en="Three little ones, three ways to do business">Ba bé, ba kiểu buôn bán</h2>
-  <ul class="bb-be">
-    <li><img src="assets/dragon/teo-soi-v2/carry-jump.webp" alt="" width="190" height="190" loading="lazy"><h3>Tèo</h3><p data-en="Jumps in first, asks the price later. Thanks to Tèo, the team always has real numbers.">Làm trước, hỏi giá sau. Nhờ Tèo mà cả nhóm luôn có số thật.</p></li>
-    <li><img src="assets/dragon/mai-kheo/so-do-khoe-trang.webp" alt="" width="190" height="190" loading="lazy"><h3>Khéo</h3><p data-en="Writes everything in the red notebook. Good at sums, slow to start.">Ghi hết vào sổ đỏ. Tính giỏi, mà tính hoài chưa dám làm.</p></li>
-    <li><img src="assets/dragon/mui/ngoam-giay.webp" alt="" width="190" height="190" loading="lazy"><h3>Mùi</h3><p data-en="Always chewing something, and always asking the question the other two forgot.">Lúc nào cũng nhai, và hay hỏi đúng điều hai bạn quên.</p></li>
-  </ul>
 
   <h2 data-en="To discuss after watching">Xem xong, bàn thêm</h2>
   <ol class="bb-hoi">
