@@ -403,7 +403,7 @@ body.bps-net-on .vutru-goc{display:none}
     </div>
     <figure id="ft-mv" class="clay-card mt-5" style="margin:16px 0 0;padding:10px;border-radius:24px;overflow:hidden">
       <div style="position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(135deg,#e9f3f6 0 12px,#dcebef 12px 24px)">
-        <iframe id="ft-mv-frame" src="bp3d-boat/ghe-hang-bong.html" title="MV 3D Lumina &amp; Tú Phan – Golden Silt Journey" loading="lazy" allow="autoplay; fullscreen" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe>
+        <iframe id="ft-mv-frame" src="bp3d-boat/ghe-hang-bong.html" title="MV 3D Lumina &amp; Tu Phan – Golden Silt Journey" loading="lazy" allow="autoplay; fullscreen" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe>
       </div>
       <figcaption style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 6px 2px;font:800 13px/1.3 'Plus Jakarta Sans',sans-serif;color:#033337"><span>🎬 MV «Golden Silt Journey – Bến Phù Sa»</span><a href="bp3d-boat/ghe-hang-bong.html" target="_blank" style="font-weight:700;font-size:11px;color:#006687;white-space:nowrap" data-en="⤢ Open full screen">⤢ Mở toàn màn hình</a></figcaption>
     </figure>
@@ -615,7 +615,7 @@ body.bps-net-on .vutru-goc{display:none}
     ] },
     { name: 'Đội Phù Sa', nameEn: 'Phù Sa Team', icon: '🌾', members: [
       { img: 'assets/character/phu-sa/huong-new-v5.webp', name: 'Lumina', perk: 'fnd', perkVi: '🧺 Gánh hàng rong biết chắc khu đông nhất tuần sau', perkEn: '🧺 Street cart learns the busiest spot next week for sure', role: 'Nhà sáng lập', roleEn: 'Founder' },
-      { img: 'assets/character/phu-sa/tu-phan-v2.png', name: 'Tú Phan', perk: 'cof', perkVi: '🎓 Dữ liệu khảo sát luôn chính xác', perkEn: '🎓 Survey data is always accurate', role: 'Người đồng hành', roleEn: 'Co-founder' },
+      { img: 'assets/character/phu-sa/tu-phan-v2.png', name: 'Tu Phan', perk: 'cof', perkVi: '🎓 Dữ liệu khảo sát luôn chính xác', perkEn: '🎓 Survey data is always accurate', role: 'Người đồng hành', roleEn: 'Co-founder' },
     ] },
   ];
   function tmName(i) { return T(TEAMS[i].name, TEAMS[i].nameEn); }
@@ -1028,7 +1028,7 @@ body.bps-net-on .vutru-goc{display:none}
     if (m === 2) {
       // Khảo sát: dữ liệu lịch sử về CẶP món + khu tốt nhất (đúng như luật) –
       // đúng hướng nhưng 20% là dữ liệu lỗi thời (lệch cả món lẫn khu), trừ khi
-      // có perk Tú Phan (luôn chính xác); Thư ký Gia Hân khảo sát miễn phí.
+      // có perk Tu Phan (luôn chính xác); Thư ký Gia Hân khảo sát miễn phí.
       S.total -= surveyCost();
       var bc = bestBaseD();
       var noisy = !PERK('cof') && rnd() < 0.2;
@@ -1037,8 +1037,8 @@ body.bps-net-on .vutru-goc{display:none}
       S.surveyMenu = rm; S.surveyLoc = rl;
       S.history.push({ w: w, m: 2, menu: null, loc: null, net: -surveyCost() });
       addLog(w + 1, T(
-        '📋 Sổ ghi chép của tiểu thương: mùa trước, cặp bán chạy nhất là ' + MENUS[rm][0] + ' <b>' + mName(rm) + '</b> × ' + LOCS[rl][0] + ' <b>' + lName(rl) + '</b> <i>(dữ liệu cũ – ' + (PERK('cof') ? 'Tú Phan đã kiểm chứng' : 'đúng hướng nhưng có thể lỗi thời') + ' · phí ' + f1(surveyCost()) + ' ' + MU() + ')</i>.',
-        "📋 The trader's old ledger: last season, the best-selling pair was " + MENUS[rm][0] + ' <b>' + mName(rm) + '</b> × ' + LOCS[rl][0] + ' <b>' + lName(rl) + '</b> <i>(old data – ' + (PERK('cof') ? 'verified by Tú Phan' : 'points the right way but may be stale') + ' · cost ' + f1(surveyCost()) + ' ' + MU() + ')</i>.'
+        '📋 Sổ ghi chép của tiểu thương: mùa trước, cặp bán chạy nhất là ' + MENUS[rm][0] + ' <b>' + mName(rm) + '</b> × ' + LOCS[rl][0] + ' <b>' + lName(rl) + '</b> <i>(dữ liệu cũ – ' + (PERK('cof') ? 'Tu Phan đã kiểm chứng' : 'đúng hướng nhưng có thể lỗi thời') + ' · phí ' + f1(surveyCost()) + ' ' + MU() + ')</i>.',
+        "📋 The trader's old ledger: last season, the best-selling pair was " + MENUS[rm][0] + ' <b>' + mName(rm) + '</b> × ' + LOCS[rl][0] + ' <b>' + lName(rl) + '</b> <i>(old data – ' + (PERK('cof') ? 'verified by Tu Phan' : 'points the right way but may be stale') + ' · cost ' + f1(surveyCost()) + ' ' + MU() + ')</i>.'
       ));
     } else {
       var mult = m === 0 ? 3 : 1;
@@ -1533,7 +1533,7 @@ window.bpsNet = function (on) { var o = document.getElementById('bps-net'), fr =
     if (!modP) return [];
     var list = [
       { id: 'lumina', img: 'assets/character/phu-sa/huong-new-v5.webp', x3: modP[1][0], z3: modP[1][1], h3: 3.6, tag: 'Lumina', tagBg: '#006687', tagFg: '#fff' },
-      { id: 'tu', img: 'assets/character/phu-sa/tu-phan-v2.png', x3: modP[5][0], z3: modP[5][1], h3: 3.6, tag: 'Tú Phan', tagBg: '#fda127', tagFg: '#033337' },
+      { id: 'tu', img: 'assets/character/phu-sa/tu-phan-v2.png', x3: modP[5][0], z3: modP[5][1], h3: 3.6, tag: 'Tu Phan', tagBg: '#fda127', tagFg: '#033337' },
     ];
     var b = bps();
     if (b) {
@@ -1547,7 +1547,7 @@ window.bpsNet = function (on) { var o = document.getElementById('bps-net'), fr =
   }
   var DIALOGUE = {
     lumina: { vi: ['Lumina', 'Mỗi tuần quan sát kỹ một khu trước khi chốt Ghe hàng bông nhé – đi mù dễ lỗ phí ghe lắm!'], en: ['Lumina', 'Scout a spot well before committing the trading boat each week – going in blind often eats the boat fee.'] },
-    tu: { vi: ['Tú Phan', 'Chè bưởi ngon nhưng khó bảo quản – thỉnh thoảng hao hụt một mẻ. Muốn chắc ăn thì mua Bảo hiểm hao hụt.'], en: ['Tú Phan', 'Chè bưởi is tasty but hard to keep – now and then a batch spoils. To be safe, grab Spoilage Insurance.'] },
+    tu: { vi: ['Tu Phan', 'Chè bưởi ngon nhưng khó bảo quản – thỉnh thoảng hao hụt một mẻ. Muốn chắc ăn thì mua Bảo hiểm hao hụt.'], en: ['Tu Phan', 'Chè bưởi is tasty but hard to keep – now and then a batch spoils. To be safe, grab Spoilage Insurance.'] },
   };
   function ensureExtra() {
     var extra = document.getElementById('bps3d-info-extra');
