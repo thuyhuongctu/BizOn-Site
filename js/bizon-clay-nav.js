@@ -55,6 +55,7 @@
         { href:'bao-chi.html',    vi:'Báo chí', en:'Press', dvi:'BizOn và đội ngũ trên báo', den:'BizOn and the team in the press' },
         { href:'tuyen-dung.html', vi:'Tuyển dụng', en:'Careers', dvi:'Cùng làm BizOn', den:'Work with us' },
         { href:'chinh-sach.html', vi:'Giấy phép & quyền riêng tư', en:'Licence & privacy', dvi:'Gói Khám phá miễn phí, mã lớp, dữ liệu người học', den:'Free Discovery Pack, class codes, learner data' },
+        { href:'tai-khoan.html',  vi:'Đăng nhập, tạo tài khoản', en:'Sign in, create an account', dvi:'Sinh viên nộp bài, giảng viên mở lớp', den:'Students submit work, instructors set up classes' },
         { href:'lien-he.html',    vi:'Liên hệ & hợp tác', en:'Contact & partnerships', dvi:'Đặt lịch, hỏi giấy phép, hợp tác', den:'Book a call, ask about licences, partner' }
       ]}
     ],

@@ -85,6 +85,7 @@
         nut: ['Mở game', 'Open game'], thuLai: ['Thử lại', 'Try again'], dangKiem: ['Đang kiểm tra mã lớp…', 'Checking the class code…'],
         xinMa: ['🔑 Thầy cô: xin mã dùng thử miễn phí →', '🔑 Instructors: request a free trial code →'],
         mienPhi: ['🛶 Chơi Bến Phù Sa miễn phí', '🛶 Play Bến Phù Sa for free'], goi: ['Thầy cô: xem gói cho nhà trường →', 'Instructors: see packages for institutions →'],
+        taiKhoan: ['👤 Đăng nhập / Tạo tài khoản →', '👤 Sign in / Create an account →'],
         app: ['Nhập mã lớp do trường cấp.', 'Enter the class code from your school.'],
         khong_co: ['Không tìm thấy mã lớp này. Kiểm tra lại chữ và số, hoặc hỏi thầy cô.', 'This class code was not found. Check it again or ask your instructor.'],
         het_han: ['Mã lớp này đã hết hạn giấy phép' + (ngay ? ' ngày ' + ngay : '') + '. Thầy cô cần gia hạn.', 'This class code’s licence expired' + (ngay ? ' on ' + ngay : '') + '. Your instructor needs to renew it.'],
@@ -136,8 +137,8 @@
   // ---------- giao diện (Shadow DOM: không đụng CSS, biến của trang) ----------
   var host, sr, dlg;
   var CSS = ':host{all:initial}*{box-sizing:border-box;font-family:"Be Vietnam Pro",system-ui,sans-serif}' +
-    '.phu{position:fixed;inset:0;z-index:2147483000;background:rgba(3,40,44,.72);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}' +
-    '.the{width:100%;max-width:420px;background:#FFFBF4;color:#123B2E;border-radius:24px;padding:22px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}' +
+    '.phu{position:fixed;inset:0;z-index:2147483000;background:rgba(3,40,44,.72);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}' +
+    '.the{margin:auto;width:100%;max-width:420px;background:#FFFBF4;color:#123B2E;border-radius:24px;padding:22px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}' +
     'h2{margin:0 0 8px;font-size:22px;color:#033337}p{margin:0 0 12px;font-size:15px;line-height:1.5}' +
     'input{width:100%;min-height:48px;border:2px solid #9DB8B4;border-radius:14px;padding:10px 12px;font-size:17px;letter-spacing:.04em;text-transform:uppercase;background:#fff;color:#123B2E}' +
     'input:focus,button:focus-visible,a:focus-visible{outline:3px solid #0E7C86;outline-offset:2px}' +
@@ -169,13 +170,13 @@
     var phu = doc.createElement('div'); phu.className = 'phu';
     phu.innerHTML = '<div class="the" role="dialog" aria-modal="true" aria-labelledby="t" aria-describedby="m"><h2 id="t"></h2><p id="m"></p>' +
       '<form novalidate><label for="o" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></label><input id="o" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><p class="loi" id="l" role="alert"></p><button type="submit" id="n"></button></form>' +
-      '<a id="f"></a>' + (app ? '<p id="a"></p>' : '<a id="x"></a><a id="g"></a>') + '</div>';
+      '<a id="f"></a>' + (app ? '<p id="a"></p>' : '<a id="tk"></a><a id="x"></a><a id="g"></a>') + '</div>';
     var $ = function (id) { return phu.querySelector('#' + id); };
     $('t').textContent = core.cau('tieuDe', E, game); $('m').textContent = core.cau('moDau', E, game);
     $('o').placeholder = core.cau('oNhap', E, game); phu.querySelector('label').textContent = core.cau('oNhap', E, game);
     $('n').textContent = core.cau('nut', E, game);
     $('f').textContent = core.cau('mienPhi', E, game); $('f').href = goc + 'ben-phu-sa-3d.html';
-    if (app) $('a').textContent = core.cau('app', E, game); else { $('x').textContent = core.cau('xinMa', E, game); $('x').href = goc + 'lien-he.html?y=dung-thu'; $('g').textContent = core.cau('goi', E, game); $('g').href = goc + 'giai-phap.html'; }
+    if (app) $('a').textContent = core.cau('app', E, game); else { $('tk').textContent = core.cau('taiKhoan', E, game); $('tk').href = goc + 'tai-khoan.html' + (E ? '?lang=en' : ''); $('x').textContent = core.cau('xinMa', E, game); $('x').href = goc + 'lien-he.html?y=dung-thu'; $('g').textContent = core.cau('goi', E, game); $('g').href = goc + 'giai-phap.html'; }
     if (lyDoDau) $('l').textContent = core.cau(lyDoDau, E, game, het);
     sr.appendChild(phu); dlg = phu; xong('cong');
     var cu = doc.documentElement.style.overflow; doc.documentElement.style.overflow = 'hidden'; khoaCuon = true;

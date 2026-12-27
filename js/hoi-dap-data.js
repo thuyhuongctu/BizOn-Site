@@ -239,11 +239,11 @@ window.BZ_FAQ = [
     "id": "ky-thuat-3",
     "vi": {
      "q": "Có phải khai họ tên, email không?",
-     "a": "Không bắt buộc danh tính: người học có thể chơi mà không cung cấp họ tên, email hay số điện thoại. Email chỉ được ghi nhận khi người học tự nguyện nhập ở chế độ lớp học (có mã lớp); khi đó email và kết quả được gửi đến máy chủ lớp học để giảng viên đánh giá. Mã đội được băm (hash); nhật ký lỗi kỹ thuật không chứa thông tin định danh. Thời hạn lưu trữ: kết quả lớp học 12 tháng, khảo sát 24 tháng, tiến trình đội 90 ngày kể từ lần dùng cuối."
+     "a": "Không bắt buộc danh tính: người học có thể chơi mà không cung cấp họ tên, email hay số điện thoại. Email chỉ được ghi nhận khi người học tạo tài khoản hoặc tự nguyện nhập ở chế độ lớp học (có mã lớp); ở chế độ lớp học, email và kết quả được gửi đến máy chủ lớp học để giảng viên đánh giá. Mã đội được băm (hash); nhật ký lỗi kỹ thuật không chứa thông tin định danh. Thời hạn lưu trữ: kết quả lớp học 12 tháng, khảo sát 24 tháng, tiến trình đội 90 ngày kể từ lần dùng cuối."
     },
     "en": {
      "q": "Do I have to give my name or email?",
-     "a": "No identity required: learners can play without giving a name, email or phone number. An email is recorded only if a learner voluntarily enters it in classroom mode (with a class code); it is then sent with the results to the class server for instructor assessment. Team codes are hashed; technical error logs contain no personal identifiers. Retention: classroom results 12 months, surveys 24 months, team progress 90 days after last use."
+     "a": "No identity required: learners can play without giving a name, email or phone number. An email is recorded only if a learner creates an account or voluntarily enters it in classroom mode (with a class code); in classroom mode it is sent with the results to the class server for instructor assessment. Team codes are hashed; technical error logs contain no personal identifiers. Retention: classroom results 12 months, surveys 24 months, team progress 90 days after last use."
     },
     "nguon": "chinh-sach.html#nguyen-tac"
    },

@@ -382,7 +382,9 @@
     }
     setStatus(`Đang đăng ký lớp ${classCode}…`);
     try {
-      await rpc('bizon_claim_class', { p_class_code: classCode });
+      // Lớp đã là của mình thì chỉ mở xem: gọi bizon_claim_class sẽ bị từ chối hoặc tốn một chỗ khi lớp đã hết hạn (28/12/2026)
+      const cuaToi = await rpc('bizon_my_classes', {}).catch(() => null);
+      if (!(Array.isArray(cuaToi) && cuaToi.some(c => c.class_code === classCode))) await rpc('bizon_claim_class', { p_class_code: classCode });
     } catch (error) {
       setStatus(`Không đăng ký được mã lớp (${error.message}).`, 'error');
       return;

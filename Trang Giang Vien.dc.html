@@ -52,7 +52,7 @@ input,select,textarea,button{font-family:inherit}
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <span style="font-size:13px;color:#5a6b74">{{ email }}</span>
         <sc-if value="{{ showBackNav }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ backToClasses }}" style="border:2px solid #cbb797;background:#fff;border-radius:12px;padding:7px 12px;font-weight:700;color:#1f4a55;cursor:pointer">{{ L.k47 }}</button></sc-if>
-        <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ openAdmin }}" style="border:2px solid #2f8a8c;background:#e3f1ef;border-radius:12px;padding:7px 12px;font-weight:700;color:#1f4a55;cursor:pointer">{{ L.k88 }}</button></sc-if>
+        <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ openAdmin }}" style="border:2px solid #2f8a8c;background:#e3f1ef;border-radius:12px;padding:7px 12px;font-weight:700;color:#1f4a55;cursor:pointer">{{ tQuanTri }}</button></sc-if>
         <button type="button" onClick="{{ signOut }}" style="border:2px solid #cbb797;background:#fff;border-radius:12px;padding:7px 12px;font-weight:700;color:#1f4a55;cursor:pointer">{{ tSignOut }}</button>
       </div>
     </sc-if>
@@ -64,6 +64,10 @@ input,select,textarea,button{font-family:inherit}
 
   <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
     <div style="margin:14px 22px 0;padding:10px 14px;border-radius:12px;background:#fde4e1;color:#9c2f26;font-weight:600;font-size:14px">{{ error }}</div>
+  </sc-if>
+
+  <sc-if value="{{ tin }}" hint-placeholder-val="{{ false }}">
+    <div id="gv-tin" role="status" style="margin:14px 22px 0;padding:10px 14px;border-radius:12px;background:#e1f1e3;color:#1f5a2c;font-weight:600;font-size:14px;line-height:1.5">{{ tin }}</div>
   </sc-if>
 
   <sc-if value="{{ migNote }}" hint-placeholder-val="{{ false }}">
@@ -92,7 +96,7 @@ input,select,textarea,button{font-family:inherit}
           <button type="button" onClick="{{ forgotLink }}" style="border:0;background:none;color:#1f6f8a;font-weight:700;cursor:pointer;font-size:13px;text-align:left">{{ tForgot }}</button>
         </sc-if>
         <sc-if value="{{ showModeLink }}" hint-placeholder-val="{{ true }}">
-          <button type="button" onClick="{{ toggleMode }}" style="border:0;background:none;color:#1f6f8a;font-weight:700;cursor:pointer;font-size:14px">{{ modeLink }}</button>
+          <button type="button" id="gv-doi-kieu" onClick="{{ toggleMode }}" style="border:2px solid #2f8a8c;background:#e3f1ef;color:#1f4a55;border-radius:14px;padding:11px;min-height:44px;font-weight:800;cursor:pointer;font-size:15px">{{ modeLink }}</button>
         </sc-if>
         <sc-if value="{{ showBackLink }}" hint-placeholder-val="{{ false }}">
           <button type="button" onClick="{{ backToLogin }}" style="border:0;background:none;color:#1f6f8a;font-weight:700;cursor:pointer;font-size:14px">{{ tBack }}</button>
@@ -102,7 +106,8 @@ input,select,textarea,button{font-family:inherit}
             <sc-if value="{{ mayThu }}" hint-placeholder-val="{{ false }}">
               <button type="button" onClick="{{ tryDemo }}" style="border:2px solid #cbb797;background:#fff;border-radius:14px;padding:11px;font-weight:700;color:#1f4a55;cursor:pointer">{{ tDemo }}</button>
             </sc-if>
-            <a id="gv-xin-dung-thu" href="{{ demoHref }}" style="border:2px solid #cbb797;background:#fff;border-radius:14px;padding:11px;font-weight:700;color:#1f4a55;text-align:center;text-decoration:none">{{ tXin }}</a>
+            <sc-if value="{{ hienXin }}" hint-placeholder-val="{{ true }}"><a id="gv-xin-dung-thu" href="{{ demoHref }}" style="border:2px solid #cbb797;background:#fff;border-radius:14px;padding:11px;font-weight:700;color:#1f4a55;text-align:center;text-decoration:none">{{ tXin }}</a></sc-if>
+            <a href="{{ svHref }}" style="color:#1f6f8a;font-weight:700;font-size:14px;text-align:center;padding:10px 4px">{{ tSinhVien }}</a>
             <div style="font-size:12px;color:#5a6b74;text-align:center">{{ backendNote }}</div>
           </div>
         </sc-if>
@@ -114,10 +119,48 @@ input,select,textarea,button{font-family:inherit}
     <main style="flex:1;padding:24px 22px;max-width:980px;width:100%;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
       <div style="border-radius:22px;overflow:hidden;box-shadow:0 5px 0 #d9c5a8"><img src="assets/illustrations/holo-strategy-briefing.webp" alt="Buổi họp chiến lược BizOn" style="width:100%;aspect-ratio:985/580;object-fit:cover;display:block"></div>
       <div style="font:800 24px 'Baloo 2',sans-serif">{{ L.k14 }}</div>
+      <sc-if value="{{ duocTaoLop }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;gap:10px;flex-wrap:wrap;background:#fbf6ee;border:3px solid #e6d6bf;border-radius:20px;padding:14px">
         <input type="text" value="{{ fCode }}" onChange="{{ onCode }}" placeholder="{{ L.a06 }}" style="flex:1;min-width:200px;padding:11px 14px;border-radius:14px;border:2px solid #e6d6bf;font-size:15px;text-transform:uppercase"></input>
         <button type="button" onClick="{{ claim }}" style="border:0;background:#e8843a;color:#fff;border-radius:14px;padding:11px 16px;font:800 15px 'Baloo 2',sans-serif;box-shadow:0 4px 0 #b8611f;cursor:pointer;white-space:nowrap">{{ L.k58 }}</button>
       </div>
+      </sc-if>
+      <sc-if value="{{ hetLop }}" hint-placeholder-val="{{ false }}">
+        <div id="gv-het-lop" style="background:#fff4e4;border:2px solid #e8a35a;border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:15px;line-height:1.5;color:#4b3a22">
+          <span style="flex:1 1 240px">{{ hetLopChu }}</span>
+          <sc-if value="{{ hetLopTruong }}" hint-placeholder-val="{{ false }}"><button type="button" id="gv-xin-truong" onClick="{{ xinTruong }}" style="border:0;background:#2f8a8c;color:#fff;border-radius:14px;padding:11px 16px;min-height:44px;font-weight:800;font-size:15px;cursor:pointer">{{ hetLopNut }}</button></sc-if>
+          <sc-if value="{{ hetLopLienHe }}" hint-placeholder-val="{{ false }}"><a href="{{ demoHref }}" style="display:inline-flex;align-items:center;min-height:44px;color:#1f6f8a;font-weight:800">{{ hetLopNut }}</a></sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ chuaDuyet }}" hint-placeholder-val="{{ false }}">
+        <section id="gv-cho-duyet" aria-labelledby="gv-cd-h" style="background:#fbf6ee;border:3px solid {{ cdVien }};border-radius:20px;padding:18px;box-shadow:0 5px 0 #d9c5a8;display:flex;flex-direction:column;gap:12px">
+          <h2 id="gv-cd-h" style="margin:0;font:800 21px/1.2 'Baloo 2',sans-serif;color:#1f4a55">{{ cdTieuDe }}</h2>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:#4b5b64;text-wrap:pretty">{{ cdMoTa }}</p>
+          <sc-if value="{{ cdGia }}" hint-placeholder-val="{{ false }}"><a id="gv-yc-gia" href="{{ cdGiaHref }}" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;color:#1f6f8a;font-weight:800;font-size:15px">{{ cdGiaChu }}</a></sc-if>
+          <sc-if value="{{ cdLyDo }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:10px 12px;border-radius:12px;background:#fff;border:2px solid #e6d6bf;font-size:15px;line-height:1.5;overflow-wrap:anywhere">{{ cdLyDo }}</p></sc-if>
+          <sc-if value="{{ cdForm }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px;max-width:560px">
+              <label style="display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;color:#1f4a55">{{ cdTenLabel }}<input id="gv-yc-ten" type="text" autocomplete="name" maxlength="120" value="{{ ycTen }}" onChange="{{ onYcTen }}" style="padding:11px 14px;border-radius:14px;border:2px solid #cbb797;background:#fff;color:#1f4a55;font-size:16px;font-weight:600;min-height:44px;box-sizing:border-box;width:100%"></input></label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;color:#1f4a55">{{ cdTruongLabel }}<input id="gv-yc-truong" type="text" autocomplete="organization" maxlength="200" value="{{ ycTruong }}" onChange="{{ onYcTruong }}" placeholder="{{ cdTruongPh }}" style="padding:11px 14px;border-radius:14px;border:2px solid #cbb797;background:#fff;color:#1f4a55;font-size:16px;font-weight:600;min-height:44px;box-sizing:border-box;width:100%"></input></label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;color:#1f4a55">{{ cdHpLabel }}<input id="gv-yc-hp" type="text" maxlength="500" value="{{ ycHp }}" onChange="{{ onYcHp }}" placeholder="{{ cdHpPh }}" style="padding:11px 14px;border-radius:14px;border:2px solid #cbb797;background:#fff;color:#1f4a55;font-size:16px;font-weight:600;min-height:44px;box-sizing:border-box;width:100%"></input></label>
+              <button type="button" id="gv-yc-gui" onClick="{{ guiYeuCau }}" style="border:0;background:#2f8a8c;color:#fff;border-radius:14px;padding:12px 16px;min-height:48px;font:800 16px 'Baloo 2',sans-serif;box-shadow:0 4px 0 #1b5a5a;cursor:pointer">{{ cdGui }}</button>
+              <sc-if value="{{ cdThoi }}" hint-placeholder-val="{{ false }}"><button type="button" id="gv-yc-thoi" onClick="{{ thoiSua }}" style="border:2px solid #cbb797;background:#fff;color:#1f4a55;border-radius:14px;padding:11px 16px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer">{{ cdThoiChu }}</button></sc-if>
+              <p style="margin:0;font-size:13px;line-height:1.5;color:#5a6b74">{{ cdRieng }} <a href="chinh-sach.html" style="color:#1f6f8a;font-weight:700">{{ cdRiengLink }}</a></p>
+            </div>
+          </sc-if>
+          <sc-if value="{{ cdDaGui }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <p style="margin:0;padding:10px 12px;border-radius:12px;background:#fff;border:2px solid #e6d6bf;font-size:15px;line-height:1.55;overflow-wrap:anywhere"><b>{{ ycTen }}</b><br>{{ cdTom }}</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" id="gv-yc-xem-lai" onClick="{{ kiemLai }}" style="border:0;background:#2f8a8c;color:#fff;border-radius:14px;padding:11px 16px;min-height:44px;font-weight:800;font-size:15px;cursor:pointer">{{ cdKiemLai }}</button>
+                <button type="button" id="gv-yc-sua" onClick="{{ suaYeuCau }}" style="border:2px solid #cbb797;background:#fff;color:#1f4a55;border-radius:14px;padding:11px 16px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer">{{ cdSua }}</button>
+                <a id="gv-yc-thu" href="{{ cdThuHref }}" style="display:inline-flex;align-items:center;border:2px solid #cbb797;background:#fff;color:#1f4a55;border-radius:14px;padding:9px 16px;min-height:44px;box-sizing:border-box;font-weight:700;font-size:15px;text-decoration:none">{{ cdThu }}</a>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ cdCu }}" hint-placeholder-val="{{ false }}"><a id="gv-yc-lien-he" href="{{ demoHref }}" style="align-self:flex-start;border-radius:14px;padding:12px 16px;background:#2f8a8c;color:#fff;font-weight:800;text-decoration:none">{{ tXin }}</a></sc-if>
+        </section>
+      </sc-if>
       <sc-if value="{{ noClasses }}" hint-placeholder-val="{{ false }}">
         <div style="text-align:center;padding:20px 10px;display:flex;flex-direction:column;align-items:center;gap:10px">
           <img src="assets/illustrations/game/phong-hop-chien-luoc.webp" alt="Phòng họp chiến lược BizOn" style="width:100%;max-width:320px;border-radius:20px;border:3px solid #e6d6bf">
@@ -149,6 +192,31 @@ input,select,textarea,button{font-family:inherit}
           <div style="font-size:13px;opacity:.9">{{ L.k32 }}</div>
         </div>
       </div>
+      <section id="gv-duyet" aria-labelledby="gv-duyet-h" style="border:3px solid #e8a35a;background:#fbf6ee;border-radius:20px;padding:18px;box-shadow:0 5px 0 #d9c5a8;display:flex;flex-direction:column;gap:12px">
+        <h2 id="gv-duyet-h" style="margin:0;font:800 20px 'Baloo 2',sans-serif;color:#1f4a55">{{ dyTitle }}</h2>
+        <p style="margin:0;font-size:14px;line-height:1.5;color:#5a6b74">{{ dyIntro }}</p>
+        <sc-if value="{{ dyMsg }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0;padding:10px 12px;border-radius:12px;background:#fff;border:2px solid #e6d6bf;font-size:15px;line-height:1.5;color:#1f4a55;font-weight:700">{{ dyMsg }} <sc-if value="{{ dyThuHref }}" hint-placeholder-val="{{ false }}"><a id="gv-duyet-thu" href="{{ dyThuHref }}" style="display:inline-block;padding:6px 0;color:#1f6f8a">{{ dyThu }}</a></sc-if></p></sc-if>
+        <sc-if value="{{ dyCo }}" hint-placeholder-val="{{ false }}">
+          <label style="display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;color:#1f4a55;max-width:320px">{{ dyHanLabel }}<input id="gv-duyet-han" type="date" value="{{ dyHan }}" onChange="{{ onDyHan }}" style="padding:8px 10px;border-radius:10px;border:2px solid #cbb797;background:#fff;font-size:16px;min-height:44px;box-sizing:border-box;width:100%"></input></label>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ dyRows }}" as="y" hint-placeholder-count="1">
+            <div data-yeu-cau="{{ y.email }}" style="background:#fff;border:2px solid #e6d6bf;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere">
+              <span style="font-weight:800;font-size:16px;color:#1f4a55">{{ y.ten }}</span>
+              <span style="font-size:14px;color:#4b5b64">{{ y.email }} · {{ y.ngay }}</span>
+              <span style="font-size:14px;color:#4b5b64">{{ y.truong }}</span>
+              <sc-if value="{{ y.hocPhan }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#4b5b64">{{ y.hocPhan }}</span></sc-if>
+              <sc-if value="{{ y.gpTruong }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:700;color:#1f5a2c">{{ y.gpTruong }}</span></sc-if>
+              <sc-if value="{{ y.canhBao }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:700;color:#9c2f26">{{ y.canhBao }}</span></sc-if>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+                <sc-if value="{{ y.gpTruong }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ y.duyetTruong }}" style="border:0;background:#2f6b3a;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px">{{ dyNutTruong }}</button></sc-if>
+                <button type="button" onClick="{{ y.duyetThu }}" style="border:0;background:#2f8a8c;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px">{{ dyNutThu }}</button>
+                <button type="button" onClick="{{ y.tuChoi }}" style="border:2px solid #cbb797;background:#fff;color:#9c2f26;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px">{{ dyNutTuChoi }}</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
       <sc-if value="{{ noAdminClasses }}" hint-placeholder-val="{{ false }}">
         <div style="text-align:center;padding:20px 10px;font-size:14px;color:#5a6b74">{{ L.k04 }}</div>
       </sc-if>
@@ -661,7 +729,7 @@ const GV_LANG = () => { try { return localStorage.getItem('bizon-lang') === 'en'
 // Khớp «Minimum password length» = 8 của Supabase Auth và trang đăng ký sinh viên (js/student-auth.js).
 const GV_MIN_PASS = 8;
 class Component extends DCLogic {
-  state = { view: 'login', mode: 'in', err: '', fEmail: '', fPass: '', fNewPass: '', recoveryToken: '', fCode: '', classes: [], adminClasses: [], code: '', tab: 'teams', subs: [], st: {}, memberLog: [], bpResults: [], exam: null, examNow: null, exSetup: '', exRound: '', selTeam: '', fEvent: '', fMsg: '', gTeam: '*', gAmt: '', gReason: '', edits: {}, saved: {}, board: false, ready: false, certCode: '', certName: '', certDates: '', certSaved: false, certOrgName: '', certOrgSub: '', certOrgLogo: '', certOrgLogo2: '', certSignerName: '', certSignerTitle: '', certIssuerSaved: false, rubric: {}, rLv1: '', rLv2: '', rLv3: '', rLv4: '', rubricSaved: false, rosterText: '', rosterSaved: false, sigTu: '', certMsg: '', lang: GV_LANG() };
+  state = { view: 'login', mode: 'in', err: '', tin: null, fEmail: '', fPass: '', fNewPass: '', recoveryToken: '', fCode: '', classes: [], adminClasses: [], code: '', tab: 'teams', subs: [], st: {}, memberLog: [], bpResults: [], exam: null, examNow: null, exSetup: '', exRound: '', selTeam: '', fEvent: '', fMsg: '', gTeam: '*', gAmt: '', gReason: '', edits: {}, saved: {}, board: false, ready: false, certCode: '', certName: '', certDates: '', certSaved: false, certOrgName: '', certOrgSub: '', certOrgLogo: '', certOrgLogo2: '', certSignerName: '', certSignerTitle: '', certIssuerSaved: false, rubric: {}, rLv1: '', rLv2: '', rLv3: '', rLv4: '', rubricSaved: false, rosterText: '', rosterSaved: false, sigTu: '', certMsg: '', lang: GV_LANG() };
   tr(vi, en) { return this.state.lang === 'en' ? en : vi; }
   /* Bảng chữ tĩnh của giao diện (06/11/2026): markup dùng {{ L.kNN }} / {{ L.aNN }} */
   L() {
@@ -790,19 +858,86 @@ class Component extends DCLogic {
   componentDidMount() {
     document.documentElement.lang = this.state.lang;
     try { const sig = localStorage.getItem(SIG_KEY); if (sig) this.setState({ sigTu: sig }); } catch (e) {}
-    const t = setInterval(() => { if (this.api() && this.P()) { clearInterval(t); this.setState({ ready: true }); if (this.api().signedIn) this.loadClasses(); } }, 100);
+    const t = setInterval(() => { if (this.api() && this.P()) { clearInterval(t); this.setState({ ready: true }); this.batDau(); } }, 100);
     setInterval(() => { if (this.state.tab === 'controls' && this.state.exam && this.state.exam.active) this.forceUpdate(); }, 1000);
     try {
       const h = new URLSearchParams(location.hash.replace(/^#/, ''));
       if (h.get('type') === 'recovery' && h.get('access_token')) {
         this.setState({ mode: 'newpass', recoveryToken: h.get('access_token') });
         history.replaceState(null, '', location.pathname + location.search);
+      } else if (h.get('type') === 'signup' && h.get('access_token')) {   // vừa bấm liên kết trong thư xác nhận: vẫn đăng nhập bằng mật khẩu của mình
+        this.setState({ mode: 'in', tin: ['Đã xác nhận email. Đăng nhập để gửi yêu cầu duyệt.', 'Email confirmed. Sign in to send your approval request.'] });
+        this.vuaXacNhan = h.get('access_token');
+        history.replaceState(null, '', location.pathname);
+      } else if (h.get('error_code')) {
+        this.setState({ mode: 'in', err: this.tr('Liên kết trong thư đã hết hạn hoặc đã dùng rồi. Thử đăng nhập, hoặc bấm «Quên mật khẩu?».', 'The link in the email has expired or was already used. Try signing in, or tap “Forgot password?”.') });
+        history.replaceState(null, '', location.pathname);
       }
     } catch (e) {}
   }
-  fail(e) { const m = (e && e.message) || String(e); this.setState({ err: m }); }
-  async loadClasses() { try { const c = await this.api().myClasses(); this.setState({ classes: c || [], view: 'classes', err: '' }); } catch (e) { this.fail(e); } }
-  async loadAdmin() { try { const c = await this.api().adminAllClasses(); this.setState({ adminClasses: c || [], view: 'admin', err: '' }); } catch (e) { this.fail(e); } this.loadGiayPhep(); }
+  async batDau() {
+    const A = this.api(), taoMoi = () => { if (/[?&]tao=1(&|$)/.test(location.search) && this.state.mode === 'in' && !this.state.tin) this.setState({ mode: 'up', err: '' }); };
+    if (this.vuaXacNhan && A.signedIn) {   // vừa xác nhận email mới mà máy còn phiên của tài khoản khác: ra khỏi phiên cũ
+      let moi = ''; try { moi = JSON.parse(decodeURIComponent(escape(atob(this.vuaXacNhan.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))))).email || ''; } catch (e) {}
+      if (moi && moi.toLowerCase() !== String(A.email || '').toLowerCase()) A.signOut();
+    }
+    if (!A.signedIn) return taoMoi();
+    await this.loadClasses(); if (!A.signedIn) taoMoi();
+  }
+  // Lời báo của máy chủ sang ngôn ngữ đang xem (thư viện đăng nhập báo tiếng Anh, hàm BizOn báo tiếng Việt)
+  loiNoi(e) {
+    const m = (e && e.message) || String(e), B = [
+      [/^Invalid login credentials$/i, 'Sai email hoặc mật khẩu.', 'Wrong email or password.'],
+      [/^Email not confirmed$/i, 'Email chưa được xác nhận. Mở thư xác nhận (cả mục Spam) và bấm liên kết trong thư.', 'This email is not confirmed yet. Open the confirmation email (check Spam) and tap the link.'],
+      [/^User already registered$/i, 'Email này đã có tài khoản. Đăng nhập hoặc bấm «Quên mật khẩu?».', 'This email already has an account. Sign in or tap “Forgot password?”.'],
+      [/rate limit|security purposes/i, 'Gửi thư quá nhiều lần. Đợi vài phút rồi thử lại.', 'Too many emails sent. Wait a few minutes and try again.'],
+      [/^Failed to fetch$|NetworkError|Load failed/i, 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.', 'Could not reach the server. Check your connection and try again.'],
+      [/^Phiên đăng nhập đã hết/, m, 'Your session has expired. Sign in again.'], [/^Chưa đăng nhập\.$/, m, 'You are not signed in.'],
+      [/^Hôm nay có quá nhiều yêu cầu/, m, 'Too many requests today. Please send yours again tomorrow.'], [/^Họ tên cần 2/, m, 'The name needs 2 to 120 characters.'],
+      [/^Tên trường hoặc khoa cần/, m, 'The institution needs 2 to 200 characters.'], [/^Phần học phần tối đa/, m, 'The course field takes at most 500 characters.'],
+      [/^Tài khoản này đã được duyệt/, m, 'This account is already approved. If all its classes are used, contact BizOn to open more.'], [/^Tài khoản này chưa được duyệt/, m, 'This account is not approved as an instructor yet.'],
+      [/^Trường hoặc tài khoản của thầy cô chưa có giấy phép/, m, 'Your institution or account has no valid BizOn licence, or has used all its classes. Ask for one at bizonland.com/lien-he.html.'],
+      [/^Mã lớp này đã được một giảng viên khác/, m, 'Another instructor has already registered this class code.'], [/^Mã lớp cần 3-40 ký tự/, m, 'A class code needs 3–40 characters: capital letters, digits, underscore or hyphen.'],
+      [/^Yêu cầu này đã được xử lý/, m, 'This request has already been handled. The list has been reloaded.'], [/^Trường này chưa có giấy phép còn hạn/, m, 'This institution has no valid licence, or has used all its classes.'],
+      [/^Mã dùng thử tối đa 6 tháng/, m, 'A trial lasts at most 6 months.'], [/^Hạn dùng thử phải từ hôm nay/, m, 'The trial end date must be today or later.']
+    ].find(x => x[0].test(m)); return B ? this.tr(B[1], B[2]) : m;
+  }
+  fail(e) { this.setState({ err: this.loiNoi(e), tin: null }); if (this.state.view !== 'login' && this.api() && !this.api().signedIn) this.setState({ view: 'login', mode: 'in' }); }
+  async loadClasses() { try {
+      const A = this.api(), [c, tt] = await Promise.all([A.myClasses(), A.gvTrangThai ? A.gvTrangThai().catch(() => null) : null]);   // không hỏi được trạng thái thì để máy chủ báo lúc tạo lớp
+      const y = (tt && tt.yeu_cau) || {}, coi = this.state.gvTT ? {} : { ycTen: y.ho_ten || '', ycTruong: y.truong || '', ycHp: y.hoc_phan || '' };
+      this.setState(Object.assign({ classes: c || [], gvTT: tt || { duyet: true }, view: 'classes', err: '' }, coi));
+      if (A.isAdmin && !A.demo) this.loadChoDuyet();
+    } catch (e) { this.fail(e); } }
+  // Duyệt giảng viên (đặc tả 028)
+  async guiYeuCau() { const s = this.state;
+    if (String(s.ycTen || '').trim().length < 2 || String(s.ycTruong || '').trim().length < 2) return this.fail(this.tr('Điền họ tên và tên trường hoặc khoa.', 'Enter your full name and your school or faculty.'));
+    if (this.dangGui) return; this.dangGui = true;
+    try { await this.api().gvGuiYeuCau(s.ycTen, s.ycTruong, s.ycHp); const tt = await this.api().gvTrangThai(); this.setState({ gvTT: tt, ycSua: false, ycNang: false, err: '', tin: null }); }
+    catch (e) { if (/^Tài khoản này đã được duyệt/.test((e && e.message) || '')) await this.kiemLai(); else this.fail(e); } this.dangGui = false; }
+  async kiemLai() { try { const tt = await this.api().gvTrangThai(), cho = tt && (tt.duyet === false || tt.len_truong) && tt.yeu_cau && tt.yeu_cau.trang_thai === 'cho_duyet';
+      this.setState({ gvTT: tt, ycSua: false, ycNang: false, err: '', tin: tt && tt.duyet && !tt.het_lop ? ['Tài khoản đã được duyệt. Thầy cô tạo lớp được rồi. Lớp cũ đã hết hạn thì gõ lại mã lớp ấy để mở lại.', 'Your account is approved. You can create classes now. To reopen an expired class, type its code again.'] : cho ? ['Vẫn đang chờ duyệt.', 'Still waiting for approval.'] : null }); } catch (e) { this.fail(e); } }
+  async loadChoDuyet() { try { const d = await this.api().gvChoDuyet(); this.setState({ dyList: d || [], dyThieu: d === null, dyLoi: '' }); } catch (e) { this.setState({ dyLoi: this.loiNoi(e) }); } }
+  ngayDep(d) { d = String(d || ''); if (/T/.test(d)) { const g = new Date(d); return ('0' + g.getDate()).slice(-2) + '/' + ('0' + (g.getMonth() + 1)).slice(-2) + '/' + g.getFullYear(); } const p = d.slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+  async duyetGv(y, cach) {
+    if (this.dangDuyet) return;
+    const han = this.state.dyHan || '', ten = y.ho_ten + ' (' + y.email + ')'; let ghi = '';
+    if (cach === 'tu_choi') { ghi = window.prompt(this.tr('Từ chối ' + ten + '. Lý do (người gửi đọc được):', 'Decline ' + ten + '. Reason (the sender can read it):'), ''); if (ghi === null) return; }
+    else if (!window.confirm(cach === 'dung_thu' ? this.tr('Duyệt dùng thử cho ' + ten + ': một lớp, ' + (han ? 'hết ngày ' + this.ngayDep(han) : '6 tháng') + '?', 'Approve a trial for ' + ten + ': one class, ' + (han ? 'until ' + this.ngayDep(han) : '6 months') + '?')
+      : this.tr('Duyệt ' + ten + ' theo giấy phép của ' + y.giay_phep_truong + '?', 'Approve ' + ten + ' under the licence of ' + y.giay_phep_truong + '?'))) return;
+    this.dangDuyet = true;
+    try {
+      const het = await this.api().gvDuyet(y.user_id, cach, cach === 'dung_thu' ? han : '', ghi), D = this.ngayDep(het), w = 'https://bizonland.com/';
+      const thu = cach === 'tu_choi'
+        ? ['Yêu cầu tài khoản giảng viên BizOn', 'Kính gửi thầy/cô ' + y.ho_ten + ',\n\nBizOn chưa duyệt được tài khoản giảng viên ' + y.email + '.' + (ghi.trim() ? '\nLý do: ' + ghi.trim() : '') + '\n\nThầy/cô có thể sửa thông tin rồi gửi lại tại ' + w + 'Trang%20Giang%20Vien.dc.html\n\nTrân trọng,\nBizOn']
+        : ['Tài khoản giảng viên BizOn đã được duyệt', 'Kính gửi thầy/cô ' + y.ho_ten + ',\n\nTài khoản giảng viên ' + y.email + ' đã được duyệt' + (cach === 'dung_thu' ? ', dùng thử một lớp đến hết ngày ' + D : '') + '.' + (cach === 'dung_thu' && y.da_dung_thu ? ' Lớp cũ đã hết hạn thì gõ lại đúng mã lớp ấy ở ô «Tạo lớp» để mở lại, hoặc tạo mã lớp mới.' : '') + '\n\n1. Đăng nhập tại ' + w + 'Trang%20Giang%20Vien.dc.html\n2. Gõ mã lớp mới rồi bấm «Tạo lớp».\n3. Gửi mã lớp cho sinh viên; sinh viên vào ở ' + w + 'vao-lop.html\n\nHướng dẫn: ' + w + 'truong-giang-vien.html\n\nTrân trọng,\nBizOn'];
+      this.setState({ dyThuHref: 'mailto:' + y.email + '?subject=' + encodeURIComponent(thu[0]) + '&body=' + encodeURIComponent(thu[1]),
+        dyMsg: cach === 'tu_choi' ? this.tr('Đã từ chối ' + y.ho_ten + '.', 'Declined ' + y.ho_ten + '.') : this.tr('✅ Đã duyệt ' + y.ho_ten + ', dùng được đến hết ngày ' + D + '.', '✅ Approved ' + y.ho_ten + ', valid until ' + D + '.') });
+      this.loadChoDuyet(); this.loadGiayPhep();
+    } catch (e) { this.setState({ dyMsg: '⚠️ ' + this.loiNoi(e), dyThuHref: '' }); this.loadChoDuyet(); }
+    this.dangDuyet = false;
+  }
+  async loadAdmin() { this.setState({ tin: null }); this.loadChoDuyet(); try { const c = await this.api().adminAllClasses(); this.setState({ adminClasses: c || [], view: 'admin', err: '' }); } catch (e) { this.fail(e); } this.loadGiayPhep(); }
   // Giấy phép (đặc tả 013): danh sách, tạo giấy phép hoặc mã dùng thử, gắn lớp, đổi ngày bật khóa. Lỗi máy chủ hiện ngay trong mục.
   async loadGiayPhep() { try { const g = await this.api().giayPhepDs(); this.setState({ gpList: g || [], gpMissing: g === null }); } catch (e) { this.setState({ gpMsg: '⚠️ ' + (e.message || e) }); } }
   async luuGiayPhep() { const s = this.state, G = { 'tat-ca': ['bat-nghiep','hcth','hcsr','hanh-trinh','lab','pitch','lop-hoc'], 'tru-cot': ['bat-nghiep','hcth','lop-hoc'], 'lab': ['lab','pitch','lop-hoc'] };
@@ -810,10 +945,56 @@ class Component extends DCLogic {
       this.setState({ gpMsg: this.tr('✅ Đã lưu giấy phép.', '✅ Licence saved.'), gpDonVi: '', gpTenMien: '', gpEmail: '', gpHetHan: '', gpSoLop: '' }); this.loadGiayPhep(); } catch (e) { this.setState({ gpMsg: '⚠️ ' + (e.message || e) }); } }
   async ganLop() { const s = this.state; try { await this.api().giayPhepGanLop(s.gpGanMa, s.gpGanId); this.setState({ gpMsg: this.tr('✅ Đã gắn lớp ', '✅ Linked class ') + String(s.gpGanMa || '').toUpperCase(), gpGanMa: '' }); this.loadGiayPhep(); } catch (e) { this.setState({ gpMsg: '⚠️ ' + (e.message || e) }); } }
   async datNgayBat() { try { await this.api().datNgayBatKhoa(this.state.gpNgayBat); this.setState({ gpMsg: this.tr('✅ Đã đổi ngày bật khóa.', '✅ Lock date updated.') }); } catch (e) { this.setState({ gpMsg: '⚠️ ' + (e.message || e) }); } }
+  // Chữ và giá trị của khung «chờ duyệt» (giảng viên) và mục «Giảng viên chờ duyệt» (quản trị)
+  duyetVals(tr) {
+    const s = this.state, tt = s.gvTT || { duyet: true }, y = tt.yeu_cau || null, chua = tt.duyet === false, n = (s.dyList || []).length;
+    const nang = !chua && !!tt.len_truong, dangXin = nang && !!y && y.trang_thai === 'cho_duyet', khung = chua || (nang && (dangXin || !!s.ycNang));
+    const loai = !khung ? '' : tt.cu ? 'cu' : nang && !dangXin ? 'nang' : y && y.trang_thai === 'cho_duyet' ? 'cho' : y && y.trang_thai === 'tu_choi' ? 'tu_choi' : tt.het_han ? 'het' : 'moi';
+    const form = khung && loai !== 'cu' && (loai !== 'cho' || !!s.ycSua), T = {
+      cu: [tr('Tài khoản chưa được duyệt', 'This account is not approved yet'), tr('Tài khoản giảng viên cần BizOn duyệt trước khi tạo lớp. Gửi thư xin dùng thử, ghi đúng email đang đăng nhập.', 'BizOn approves instructor accounts before they can create classes. Send a trial request and mention the email you signed in with.')],
+      cho: [tr('⏳ Đang chờ duyệt', '⏳ Waiting for approval'), nang ? tr('BizOn đã nhận yêu cầu chuyển sang giấy phép của trường. Lớp đang mở vẫn dùng bình thường.', 'BizOn has received your request to move to your institution’s licence. Your current classes keep working.') : tr('BizOn đã nhận yêu cầu của thầy cô. Được duyệt rồi thì ô «Tạo lớp» hiện ra ở đây.', 'BizOn has received your request. Once approved, the “Create class” box appears here.')],
+      nang: [tr('Xin dùng giấy phép của trường', 'Ask to use your institution’s licence'), tr('Trường của thầy cô đã có giấy phép BizOn. Kiểm lại thông tin rồi gửi, được duyệt thì mở thêm lớp được.', 'Your institution has a BizOn licence. Check your details and send; once approved, you can open more classes.')],
+      tu_choi: [tr('Yêu cầu chưa được duyệt', 'Your request was not approved'), tr('Thầy cô sửa thông tin rồi gửi lại nhé.', 'Update your details and send the request again.')],
+      het: [tr('Đã hết hạn dùng ngày ', 'Your access expired on ') + this.ngayDep(tt.het_han), tr('Lớp cũ và bài nộp vẫn còn bên dưới. Dùng thử chỉ cấp một lần cho mỗi cơ sở, dùng tiếp thì cần giấy phép. Trường đã có giấy phép mới thì thầy cô gửi lại yêu cầu.', 'Your earlier classes and submissions are still listed below. A trial is given once per institution; to continue, a licence is needed. If your institution now has one, send a new request.')],
+      moi: [tr('Còn một bước: gửi thông tin để được duyệt', 'One more step: send your details for approval'), tr('BizOn duyệt từng tài khoản giảng viên. Dùng thử một lớp, trong một học kỳ, mỗi cơ sở một lần.', 'BizOn approves each instructor account. The trial covers one class for one semester, once per institution.')]
+    }[loai] || ['', ''];
+    const thu = tr('Tôi vừa gửi yêu cầu duyệt tài khoản giảng viên BizOn.\nHọ tên: ', 'I have just sent an approval request for my BizOn instructor account.\nName: ') + (s.ycTen || '') + tr('\nTrường, khoa: ', '\nInstitution: ') + (s.ycTruong || '') + tr('\nEmail đăng nhập: ', '\nSign-in email: ') + ((this.api() && this.api().email) || '');
+    return {
+      duocTaoLop: !chua, chuaDuyet: khung,
+      hetLop: !chua && !!tt.het_lop && !khung, hetLopTruong: nang, hetLopLienHe: !nang, xinTruong: () => this.setState({ ycNang: true, tin: null }),
+      hetLopChu: tr('Giấy phép hiện tại đã dùng hết số lớp.', 'The current licence has used all its classes.') + (nang ? tr(' Trường của thầy cô có giấy phép riêng.', ' Your institution has its own licence.') : '')
+        + (nang && y && y.trang_thai === 'tu_choi' ? tr(' Yêu cầu chuyển sang giấy phép ấy chưa được duyệt.', ' Your request to move to it was not approved.') + (y.ghi_chu ? tr(' Lý do: ', ' Reason: ') + y.ghi_chu : '') : ''),
+      hetLopNut: nang ? tr('Xin dùng giấy phép của trường', 'Ask to use it') : tr('Liên hệ để mở thêm lớp →', 'Contact us to open more classes →'),
+      cdVien: loai === 'cho' ? '#e8a35a' : '#e6d6bf', cdTieuDe: T[0], cdMoTa: T[1], cdCu: loai === 'cu',
+      cdLyDo: (loai === 'tu_choi' || (loai === 'nang' && y && y.trang_thai === 'tu_choi')) && y.ghi_chu ? tr('Lý do: ', 'Reason: ') + y.ghi_chu : '', cdForm: form, cdDaGui: loai === 'cho' && !s.ycSua,
+      cdTenLabel: tr('Họ và tên', 'Full name'), cdTruongLabel: tr('Trường, khoa', 'University, faculty'), cdTruongPh: tr('VD: Trường Kinh tế, Đại học Cần Thơ', 'e.g. School of Economics, Can Tho University'),
+      cdHpLabel: tr('Học phần và số sinh viên dự kiến (không bắt buộc)', 'Course and expected number of students (optional)'), cdHpPh: tr('VD: Khởi sự kinh doanh, 60 sinh viên', 'e.g. Entrepreneurship, 60 students'),
+      ycTen: s.ycTen || '', ycTruong: s.ycTruong || '', ycHp: s.ycHp || '', onYcTen: e => this.setState({ ycTen: e.target.value }), onYcTruong: e => this.setState({ ycTruong: e.target.value }), onYcHp: e => this.setState({ ycHp: e.target.value }),
+      cdGui: tr('Gửi yêu cầu duyệt', 'Send approval request'), guiYeuCau: () => this.guiYeuCau(),
+      cdRieng: tr('Thông tin này chỉ quản trị BizOn đọc, để duyệt tài khoản.', 'Only BizOn admins read this information, to approve your account.'), cdRiengLink: tr('Chính sách dữ liệu', 'Data policy'),
+      cdTom: [s.ycTruong, s.ycHp, y ? tr('Gửi ngày ', 'Sent on ') + this.ngayDep(y.gui_luc) : ''].filter(Boolean).join(' · '),
+      cdKiemLai: tr('Kiểm tra lại', 'Check again'), kiemLai: () => this.kiemLai(), cdSua: tr('Sửa thông tin', 'Edit details'), suaYeuCau: () => this.setState({ ycSua: true, tin: null }),
+      cdThoi: (loai === 'cho' && !!s.ycSua) || loai === 'nang', cdThoiChu: tr('Thôi, giữ như cũ', 'Cancel, keep it as is'), thoiSua: () => this.setState({ ycSua: false, ycNang: false, err: '', ycTen: (y && y.ho_ten) || '', ycTruong: (y && y.truong) || '', ycHp: (y && y.hoc_phan) || '' }),
+      cdGia: loai === 'het', cdGiaHref: 'bang-gia.html' + (s.lang === 'en' ? '?lang=en' : ''), cdGiaChu: tr('Xem giấy phép và bảng giá →', 'See licences and pricing →'),
+      cdThu: tr('Nhắn BizOn qua email', 'Email BizOn'), cdThuHref: 'mailto:thuyhuongctu@gmail.com?subject=' + encodeURIComponent(tr('Yêu cầu duyệt tài khoản giảng viên', 'Instructor account approval request')) + '&body=' + encodeURIComponent(thu),
+      tQuanTri: this.L().k88 + (n ? ' · ' + n + tr(' chờ duyệt', ' waiting') : ''),
+      dyTitle: tr('🧑‍🏫 Giảng viên chờ duyệt', '🧑‍🏫 Instructors waiting for approval') + (n ? ' (' + n + ')' : ''), dyCo: n > 0,
+      dyIntro: s.dyLoi ? tr('⚠️ Chưa tải được danh sách: ', '⚠️ Could not load the list: ') + s.dyLoi : s.dyThieu ? tr('Chưa áp migration 20261228000000_yeu_cau_duyet_giang_vien.sql nên chưa nhận được yêu cầu.', 'Migration 20261228000000_yeu_cau_duyet_giang_vien.sql is not applied yet, so requests cannot be received.')
+        : n ? tr('Xem họ tên, trường và email rồi bấm duyệt. BizOn không tự gửi thư: bấm «Soạn thư báo» sau khi duyệt.', 'Check the name, institution and email, then approve. BizOn sends no automatic email: tap “Write the email” after approving.')
+        : tr('Không có yêu cầu nào đang chờ.', 'No requests are waiting.'),
+      dyMsg: s.dyMsg || '', dyThuHref: s.dyThuHref || '', dyThu: tr('✉️ Soạn thư báo', '✉️ Write the email'),
+      dyHanLabel: tr('Hạn dùng thử (để trống = 6 tháng)', 'Trial end date (blank = 6 months)'), dyHan: s.dyHan || '', onDyHan: e => this.setState({ dyHan: e.target.value }),
+      dyNutThu: tr('Duyệt dùng thử (1 lớp)', 'Approve trial (1 class)'), dyNutTruong: tr('Duyệt theo giấy phép trường', 'Approve under school licence'), dyNutTuChoi: tr('Từ chối', 'Decline'),
+      dyRows: (s.dyList || []).map(r => ({ ten: r.ho_ten, email: r.email, truong: r.truong, hocPhan: r.hoc_phan || '', ngay: this.ngayDep(r.gui_luc),
+        gpTruong: r.giay_phep_truong ? tr('Trường đã có giấy phép: ', 'School licence: ') + r.giay_phep_truong : '',
+        canhBao: [r.email_sinh_vien ? tr('Đây là email sinh viên.', 'This is a student email.') : '', r.da_dung_thu ? tr('Cơ sở này đã được cấp dùng thử ' + r.da_dung_thu + ' lần.', 'This institution has already had ' + r.da_dung_thu + ' trial(s).') : ''].filter(Boolean).join(' '),
+        duyetThu: () => this.duyetGv(r, 'dung_thu'), duyetTruong: () => this.duyetGv(r, 'giay_phep_truong'), tuChoi: () => this.duyetGv(r, 'tu_choi') }))
+    };
+  }
   async removeClass(code) {
     if (!confirm(this.tr('Xóa lớp ', 'Delete class ') + code + this.tr('? Lớp sẽ hết thuộc quyền quản lý – dữ liệu bài nộp cũ của sinh viên vẫn được giữ nguyên, có thể đăng ký lại mã này sau.', '? The class leaves your management; students\u2019 earlier submissions are kept and the code can be registered again later.'))) return;
     try { await this.api().deleteClass(code); if (this.state.view === 'admin') this.loadAdmin(); else this.loadClasses(); } catch (e) { this.fail(e); } }
-  async openClass(code) { this.setState({ code, view: 'class', tab: 'teams', err: '', subs: [], st: {}, memberLog: [], bpResults: [], selTeam: '', gTeam: '*', gAmt: '', gReason: '', edits: {}, saved: {}, exSetup: '', exRound: '', certCode: '', certName: '', certDates: '', certSaved: false, certOrgName: '', certOrgSub: '', certOrgLogo: '', certOrgLogo2: '', certSignerName: '', certSignerTitle: '', certIssuerSaved: false, rLv1: '', rLv2: '', rLv3: '', rLv4: '', rubricSaved: false, rosterText: this.getRosterText(code), rosterSaved: false, sigTu: this.localSig(), sigCloud: false }); await this.reload(code); this.loadSigCloud(code); }
+  async openClass(code) { this.setState({ tin: null, code, view: 'class', tab: 'teams', err: '', subs: [], st: {}, memberLog: [], bpResults: [], selTeam: '', gTeam: '*', gAmt: '', gReason: '', edits: {}, saved: {}, exSetup: '', exRound: '', certCode: '', certName: '', certDates: '', certSaved: false, certOrgName: '', certOrgSub: '', certOrgLogo: '', certOrgLogo2: '', certSignerName: '', certSignerTitle: '', certIssuerSaved: false, rLv1: '', rLv2: '', rLv3: '', rLv4: '', rubricSaved: false, rosterText: this.getRosterText(code), rosterSaved: false, sigTu: this.localSig(), sigCloud: false }); await this.reload(code); this.loadSigCloud(code); }
   getRosterText(code) { try { return localStorage.getItem('bizon-gv-roster-' + code) || ''; } catch (e) { return ''; } }
   // Nhập danh sách từ tệp Excel/CSV (đọc trong trình duyệt, không gửi đi), thay danh sách đang có rồi lưu trên máy này.
   async importRosterFile(e) {
@@ -847,9 +1028,9 @@ class Component extends DCLogic {
   async login() {
     const { fEmail, fPass, mode } = this.state; if (!fEmail || !fPass) return this.fail(this.tr('Nhập email và mật khẩu.', 'Enter your email and password.'));
     if (mode === 'up' && fPass.length < GV_MIN_PASS) return this.fail(this.tr('Mật khẩu cần tối thiểu 8 ký tự.', 'The password needs at least 8 characters.'));
-    try { if (mode === 'up') { const ok = await this.api().signUp(fEmail, fPass); if (!ok) return this.setState({ err: this.tr('Đã tạo tài khoản. Kiểm tra email để xác nhận rồi đăng nhập.', 'Account created. Check your email to confirm, then sign in.'), mode: 'in' }); }
+    try { if (mode === 'up') { const ok = await this.api().signUp(fEmail, fPass); if (!ok) return this.setState({ err: '', tin: ['Đã tạo tài khoản. Kiểm tra email (cả mục Spam) và bấm liên kết xác nhận, rồi đăng nhập ở đây để gửi yêu cầu duyệt. Không thấy thư? Có thể email này đã có tài khoản: đăng nhập hoặc bấm «Quên mật khẩu?».', 'Account created. Check your email (and Spam), open the confirmation link, then sign in here to send your approval request. No email? This address may already have an account: sign in or tap “Forgot password?”.'], mode: 'in' }); }
       else await this.api().signIn(fEmail, fPass);
-      this.setState({ fPass: '' }); this.loadClasses(); } catch (e) { this.fail(e); } }
+      this.setState({ fPass: '', tin: null, gvTT: null }); this.loadClasses(); } catch (e) { this.fail(e); } }
   async requestReset() {
     const { fEmail } = this.state; if (!fEmail) return this.fail(this.tr('Nhập email để đặt lại mật khẩu.', 'Enter your email to reset the password.'));
     try { await this.api().resetPassword(fEmail); this.setState({ mode: 'in', err: this.tr('Nếu email này có tài khoản, một email đặt lại mật khẩu đã được gửi. Kiểm tra hộp thư (cả Spam).', 'If this email has an account, a password-reset email has been sent. Check your inbox (and Spam).') }); }
@@ -858,7 +1039,7 @@ class Component extends DCLogic {
     const { fNewPass, recoveryToken } = this.state; if (!fNewPass || fNewPass.length < GV_MIN_PASS) return this.fail(this.tr('Mật khẩu mới cần tối thiểu 8 ký tự.', 'The new password needs at least 8 characters.'));
     try { await this.api().completeRecovery(recoveryToken, fNewPass); this.setState({ mode: 'in', fPass: '', fNewPass: '', recoveryToken: '', err: this.tr('Đã đặt lại mật khẩu. Đăng nhập bằng mật khẩu mới.', 'Password reset. Sign in with your new password.') }); }
     catch (e) { this.fail(e); } }
-  async claim() { try { await this.api().claimClass(this.state.fCode); this.setState({ fCode: '' }); this.loadClasses(); } catch (e) { this.fail(e); } }
+  async claim() { try { await this.api().claimClass(this.state.fCode); this.setState({ fCode: '', tin: null }); this.loadClasses(); } catch (e) { this.fail(e); } }
   // Gói dữ liệu nghiên cứu ẩn danh (R4): vòng Bật Nghiệp + hộ chiếu + bài tình huống + phiếu khảo sát → ZIP các CSV, README, từ điển biến.
   async exportResearchPack() {
     const s = this.state; if (!window.BizOnResearchPack || !window.BizOnZip) { alert(this.tr('Thiếu mô-đun gói dữ liệu.', 'Research-pack module missing.')); return; }
@@ -1002,10 +1183,13 @@ class Component extends DCLogic {
       L: this.L(),
       subtitle: inClass ? this.tr('Bảng điều khiển lớp', 'Class dashboard') : inAdmin ? this.tr('Quản trị hệ thống', 'System admin') : signedIn ? this.tr('Quản lý lớp học', 'My classes') : tr('Đăng nhập giảng viên', 'Instructor sign-in'),
       tHead: tr('BizOn · Giảng viên', 'BizOn · Instructors'), tSignOut: tr('Đăng xuất', 'Sign out'),
-      tAuthNote: tr('Tài khoản giảng viên dùng Supabase Auth. Mỗi mã lớp chỉ thuộc về một giảng viên.', 'Instructor accounts use Supabase Auth. Each class code belongs to one instructor.'),
+      tAuthNote: s.mode === 'up' ? tr('Dùng email trường. Xác nhận email xong, thầy cô gửi họ tên và tên trường để BizOn duyệt; được duyệt thì tạo lớp và phát mã lớp cho sinh viên.', 'Use your university email. After confirming it, send your name and institution for BizOn to approve; once approved you can create classes and hand out class codes.')
+        : tr('Dành cho giảng viên mở lớp và xem bài nộp.', 'For instructors who set up classes and review submissions.'),
+      tin: s.tin ? tr(s.tin[0], s.tin[1]) : '', tSinhVien: tr('Bạn là sinh viên? Vào lớp ở đây →', 'Are you a student? Join your class here →'), svHref: 'tai-khoan.html' + (s.lang === 'en' ? '?lang=en' : '') + '#sinh-vien',
+      ...this.duyetVals(tr),
       tEmailPh: tr('giangvien@truong.edu.vn', 'instructor@university.edu'), tPass: tr('Mật khẩu', 'Password'), tNewPass: tr('Mật khẩu mới', 'New password'), tPassPh: tr('Tối thiểu 8 ký tự', 'At least 8 characters'),
-      tForgot: tr('Quên mật khẩu?', 'Forgot password?'), tBack: tr('← Quay lại đăng nhập', '← Back to sign-in'), tDemo: tr('👀 Dùng thử với lớp mẫu DEMO-2026', '👀 Try the DEMO-2026 sample class'), tXin: tr('Xin tài khoản dùng thử', 'Ask for a trial account'),
-      mayThu: !!(ok && A.choThu),
+      tForgot: tr('Quên mật khẩu?', 'Forgot password?'), tBack: tr('← Quay lại đăng nhập', '← Back to sign-in'), tDemo: tr('👀 Dùng thử với lớp mẫu DEMO-2026', '👀 Try the DEMO-2026 sample class'), tXin: tr('Hỏi về dùng thử qua email', 'Ask about the trial by email'),
+      mayThu: !!(ok && A.choThu), hienXin: s.mode !== 'up',
       setVi: () => this.setLang('vi'), setEn: () => this.setLang('en'), viOn: s.lang !== 'en' ? 'true' : 'false', enOn: s.lang === 'en' ? 'true' : 'false',
       viBg: s.lang !== 'en' ? '#1f4a55' : 'transparent', viFg: s.lang !== 'en' ? '#fff' : '#1f4a55', enBg: s.lang === 'en' ? '#1f4a55' : 'transparent', enFg: s.lang === 'en' ? '#fff' : '#1f4a55',
       // Bản dùng thử (chị Hương, 27/12/2026): có người tưởng lớp tạo ở đây là lớp thật
@@ -1017,17 +1201,17 @@ class Component extends DCLogic {
       loginTitle: s.mode === 'up' ? tr('Tạo tài khoản giảng viên', 'Create an instructor account') : s.mode === 'forgot' ? tr('Đặt lại mật khẩu', 'Reset password') : s.mode === 'newpass' ? tr('Đặt mật khẩu mới', 'Set a new password') : tr('Đăng nhập giảng viên', 'Instructor sign-in'),
       loginBtn: s.mode === 'up' ? tr('Tạo tài khoản', 'Create account') : s.mode === 'forgot' ? tr('Gửi email đặt lại', 'Send reset email') : s.mode === 'newpass' ? tr('Lưu mật khẩu mới', 'Save new password') : tr('Đăng nhập', 'Sign in'),
       modeLink: s.mode === 'up' ? tr('Đã có tài khoản? Đăng nhập', 'Already have an account? Sign in') : tr('Chưa có tài khoản? Tạo mới', 'No account yet? Create one'),
-      backendNote: ok && A.backendOn ? tr('Đang kết nối Supabase của dự án.', 'Connected to the project Supabase.') : tr('Máy chủ chưa bật.', 'Server is off.'),
+      backendNote: ok && A.backendOn ? tr('Máy chủ sẵn sàng.', 'Server ready.') : tr('Máy chủ chưa bật.', 'Server is off.'),
       showEmailField: s.mode === 'in' || s.mode === 'up' || s.mode === 'forgot', showPassField: s.mode === 'in' || s.mode === 'up', showNewPassField: s.mode === 'newpass',
       showForgotLink: s.mode === 'in', showModeLink: s.mode === 'in' || s.mode === 'up', showBackLink: s.mode === 'forgot' || s.mode === 'newpass', showDemoBlock: s.mode === 'in' || s.mode === 'up',
       fEmail: s.fEmail, fPass: s.fPass, fNewPass: s.fNewPass, fCode: s.fCode,
       onEmail: e => this.setState({ fEmail: e.target.value }), onPass: e => this.setState({ fPass: e.target.value }), onNewPass: e => this.setState({ fNewPass: e.target.value }), onCode: e => this.setState({ fCode: e.target.value.toUpperCase() }),
       submitLogin: () => s.mode === 'forgot' ? this.requestReset() : s.mode === 'newpass' ? this.submitNewPassword() : this.login(),
-      toggleMode: () => this.setState({ mode: s.mode === 'up' ? 'in' : 'up', err: '' }),
-      forgotLink: () => this.setState({ mode: 'forgot', err: '' }), backToLogin: () => this.setState({ mode: 'in', err: '' }),
-      tryDemo: () => { if (A.useDemo()) this.loadClasses(); }, signOut: () => { A.signOut(); this.setState({ view: 'login', classes: [], code: '' }); },
+      toggleMode: () => this.setState({ mode: s.mode === 'up' ? 'in' : 'up', err: '', tin: null }),
+      forgotLink: () => this.setState({ mode: 'forgot', err: '', tin: null }), backToLogin: () => this.setState({ mode: 'in', err: '', tin: null }),
+      tryDemo: () => { if (A.useDemo()) this.loadClasses(); }, signOut: () => { A.signOut(); this.setState({ view: 'login', classes: [], code: '', gvTT: null, tin: null, ycTen: '', ycTruong: '', ycHp: '', ycSua: false, ycNang: false, dyList: [], dyMsg: '', dyThuHref: '' }); },
       backToClasses: () => this.setState({ view: 'classes', board: false }), claim: () => this.claim(), openAdmin: () => this.loadAdmin(),
-      noClasses: !(s.classes || []).length, noAdminClasses: !(s.adminClasses || []).length,
+      noClasses: !(s.classes || []).length && !(s.gvTT && s.gvTT.duyet === false), noAdminClasses: !(s.adminClasses || []).length,
       gpTitle: tr('🔑 Giấy phép và mã dùng thử', '🔑 Licences and trial codes'),
       gpIntro: tr('Từ ngày bật khóa, chỉ giảng viên thuộc giấy phép còn hạn (theo tên miền email của trường hoặc email riêng) mới tạo được lớp mới; sinh viên mở game trả phí bằng mã lớp đó. Mã dùng thử tối đa 6 tháng.', 'From the lock date, only instructors covered by a valid licence (by school e-mail domain or personal e-mail) can create classes; students open paid games with that class code. Trial codes last at most 6 months.'),
       gpMissing: !!s.gpMissing, gpMissingNote: tr('Chưa áp migration 20261201000000_giay_phep.sql: chạy workflow «Supabase – áp migration lên production».', 'Migration 20261201000000_giay_phep.sql is not applied yet: run the «Supabase – apply migration» workflow.'),

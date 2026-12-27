@@ -50,7 +50,9 @@
   .hp-door-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
   .hp-door-more a{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px 8px 8px;border-radius:20px;background:var(--clay-card);color:var(--clay-ink);text-decoration:none;box-shadow:var(--clay-night-shadow,inset 0 -4px 0 rgba(110,70,30,.1),inset 0 3px 0 rgba(255,255,255,.9),0 10px 18px -12px rgba(110,70,30,.5));transition:transform .15s}
   .hp-door-more a:hover{transform:translateY(-2px);color:var(--clay-ink)}
-  .hp-door-more .hp-xin-ma{grid-column:1/-1}
+  .hp-door-more .hp-xin-ma,.hp-door-more .hp-tai-khoan{grid-column:1/-1}
+  /* 28/12/2026: trên điện thoại viên tài khoản gọn một dòng để trang không dài thêm quá mức cho phép (đặc tả 011: 13,1 màn) */
+  @media (max-width:640px){.hp-door-more{gap:6px;margin-top:8px}.hp-door-more .hp-xin-ma{min-height:52px;padding-block:5px}.hp-door-more .hp-tai-khoan{min-height:44px;padding:3px 12px 3px 8px}.hp-door-more .hp-tai-khoan .hp-more-d{display:none}#ba-cua~.hp-lead{margin-top:10px}}
   /* 27/12/2026: biểu tượng màn đầu là một bộ nét vẽ (thay emoji, mỗi máy hiện một kiểu) */
   .hp-door-i svg,.hp-more-i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .hp-door-i{color:var(--clay-teal)}
@@ -71,7 +73,7 @@
   @media (max-width:420px){.hp-door-more a{gap:8px;padding-right:8px}.hp-more-i{width:34px;height:34px;font-size:16px}.hp-more-i.play{font-size:12px}.hp-more-t{font-size:14px}.hp-more-d{font-size:13px}}
   @media (prefers-reduced-motion:reduce){.hp-door-more a{transition:none}.hp-door-more a:hover{transform:none}}
   @media (max-width:760px){
-    .hp-doors{grid-template-columns:1fr;gap:10px;margin-top:18px}
+    .hp-doors{grid-template-columns:1fr;gap:9px;margin-top:16px}
     .hp-door{display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;padding:12px 14px;border-radius:20px}
     .hp-door-i{grid-row:1/3}
     .hp-door-t{font-size:17px}
@@ -489,10 +491,11 @@
           <div class="hp-doors">
             <a class="hp-door" data-door="sinh-vien" href="vao-lop.html" style="background:var(--clay-c5)"><span class="hp-door-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.2c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.2M21.5 9.5v5.2"/></svg></span><span class="hp-door-t" data-en="I'm a student">Tôi là sinh viên</span><span class="hp-door-d" data-en="Join your class with the code from your instructor.">Vào lớp bằng mã giảng viên gửi.</span><span class="hp-door-go" aria-hidden="true">→<span data-en=" Join class"> Vào lớp</span></span></a>
             <a class="hp-door" data-door="giang-vien" href="truong-giang-vien.html" style="background:var(--clay-c2)"><span class="hp-door-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="6.4" cy="9.4" r="2.4"/><path d="M2.4 19.5v-1.4a4 4 0 0 1 8 0v1.4M10.5 4.5h11v9.4h-7.6M13.6 10.4l2-2 1.5 1.3 2-2.3"/></svg></span><span class="hp-door-t" data-en="I'm an instructor">Tôi là giảng viên</span><span class="hp-door-d" data-en="Set up a class step by step.">Mở lớp theo từng bước.</span><span class="hp-door-go" aria-hidden="true">→<span data-en=" Guide"> Hướng dẫn</span></span></a>
-            <a class="hp-door" data-door="khach" href="ben-phu-sa-3d.html" style="background:var(--clay-c4)"><span class="hp-door-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.8"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg></span><span class="hp-door-t" data-en="I'm learning on my own">Tôi tự học</span><span class="hp-door-d" data-en="Start at level 1: Bến Phù Sa. Free, no sign-in.">Bắt đầu từ Bậc 1: Bến Phù Sa. Miễn phí, không cần đăng nhập.</span><span class="hp-door-go" aria-hidden="true">→<span data-en=" Play"> Chơi thử</span></span></a>
+            <a class="hp-door" data-door="khach" href="ben-phu-sa-3d.html" style="background:var(--clay-c4)"><span class="hp-door-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.8"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg></span><span class="hp-door-t" data-en="I'm learning on my own">Tôi tự học</span><span class="hp-door-d" data-en="Start at level 1: Bến Phù Sa.">Vào ngay Bậc 1: Bến Phù Sa.</span><span class="hp-door-go" aria-hidden="true">→<span data-en=" Play"> Chơi thử</span></span></a>
           </div>
           <div class="hp-door-more">
             <a class="hp-xin-ma" data-door-extra="giang-vien" href="lien-he.html?y=dung-thu"><span class="hp-more-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="8" cy="15.8" r="4.1"/><path d="m11 12.9 8.6-8.4M16.2 7.8l2.6 2.6M13.6 10.3l1.8 1.8"/></svg></span><span class="hp-more-x"><span class="hp-more-t" data-en="Instructors: request a trial code">Giảng viên: xin mã dùng thử</span><span class="hp-more-d" data-en="Free for one class, one semester">Miễn phí cho một lớp, một học kỳ</span></span></a>
+            <a class="hp-tai-khoan" href="tai-khoan.html"><span class="hp-more-i" aria-hidden="true" style="background:var(--clay-c5)"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20v-1.2a7.2 7.2 0 0 1 14.4 0V20"/></svg></span><span class="hp-more-x"><span class="hp-more-t" data-en="Sign in / Create an account">Đăng nhập / Tạo tài khoản</span><span class="hp-more-d" data-en="Students submit work, instructors set up classes">Sinh viên nộp bài, giảng viên mở lớp</span></span></a>
           </div>
         </nav>
         <a class="hp-news hp-le" id="hp-castid-2026" href="trien-lam-truc-tuyen.html" data-tu="2026-12-22" data-den="2026-12-25" hidden><b data-en="Live">Trực tiếp</b><span data-en="22–25 Dec 2026 · visit the BizOn booth at CASTID 2026 in Can Tho · scan the QR code to play →">22–25/12/2026 · ghé gian BizOn tại CASTID 2026 ở Cần Thơ · quét mã QR là chơi →</span></a>
@@ -504,7 +507,7 @@
           <a class="hp-cta" style="background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -7px 0 rgba(110,70,30,.12),inset 0 4px 0 rgba(255,255,255,.9),0 16px 24px -14px rgba(110,70,30,.45))" href="#cong" data-en="See all simulations">Xem tất cả trò chơi</a>
           <div class="hp-stores"><a class="hp-cta hp-store" href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon" target="_blank" rel="noopener"><span><span class="hp-store-pre" data-en="Get it on ">Tải trên </span>Google Play</span></a>
           <a class="hp-cta hp-store" id="hp-ms-store" href="https://apps.microsoft.com/detail/9MVDTHNNN8ZK" target="_blank" rel="noopener"><span><span class="hp-store-pre" data-en="Get it from ">Tải trên </span>Microsoft Store</span></a></div>
-          <a class="hp-qr" id="hp-qr-choi-thu" href="game.html"><img src="assets/qr/qr-choi-thu-bat-nghiep.svg" width="92" height="92" alt="Mã QR mở trò chơi Bật Nghiệp: bizonland.com/game.html" data-en-alt="QR code to play Bật Nghiệp: bizonland.com/game.html"><span class="hp-qr-t"><span data-en="Scan to try it">Quét mã để chơi thử</span><small data-en="Bật Nghiệp · no sign-in">Bật Nghiệp · không cần đăng nhập</small></span></a>
+          <a class="hp-qr" id="hp-qr-choi-thu" href="game.html"><img src="assets/qr/qr-choi-thu-bat-nghiep.svg" width="92" height="92" alt="Mã QR mở trò chơi Bật Nghiệp: bizonland.com/game.html" data-en-alt="QR code to play Bật Nghiệp: bizonland.com/game.html"><span class="hp-qr-t"><span data-en="Scan to play">Quét mã để chơi</span><small data-en="Bật Nghiệp · with a class code">Bật Nghiệp · vào bằng mã lớp</small></span></a>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px">
           <span class="hp-pill" style="background:var(--clay-c5);color:#03474F" data-en="Same decisions, same results">Cùng quyết định, cùng kết quả</span>

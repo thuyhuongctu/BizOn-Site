@@ -105,6 +105,8 @@ Lệnh `cartoon-3d-short` và `captions` (`.claude/skills/cartoon-3d-short/`, `.
 
 **Spec Kit** (`.specify/`, các lệnh `speckit-*` trong `.claude/skills/`) lấy nguyên từ **github/spec-kit** bản 0.9.5.dev0 (© GitHub, Inc., giấy phép **MIT**), cài qua bản sao `thuyhuongctu/spec-kit`; chỉ phần hiến chương `.specify/memory/constitution.md` là viết riêng cho BizOn. Lệnh `dac-ta` (`.claude/skills/dac-ta/`) là lối vào tiếng Việt viết riêng cho BizOn, phỏng theo quy trình của Spec Kit, gọi lại các lệnh `speckit-*` chứ không chép mẫu. Đây là công cụ phát triển, không chạy trên trang web.
 
+Lệnh `phim-cpp` (`.claude/skills/phim-cpp/`, thêm 26/12/2026) phỏng theo skill «Code to Video (C++)» và dùng thư viện mẫu **C++ 3D Styles** của **petergpt/cpp-3d-styles** (© 2026 petergpt and contributors, giấy phép **MIT**, toàn văn trong `LICENSE` cùng thư mục; nguồn, commit và quy tắc BizOn ghi ở `NGUON.md`). Thư viện không nằm trong kho: `scripts/phim-cpp/lay-thu-vien.sh` tải về ngoài kho, đúng commit đã rà. Phần giấy phép ấy loại ra (cảnh quay gốc của OpenAI, hình và tiếng của Apple) không được dùng. Mã C++ của mẫu nào được sửa cho phim BizOn thì giữ trong `film/<tên-phim>/` kèm bản giấy phép.
+
 Bộ vẽ đất sét 3D trong `scripts/video/ba-be/dat-nan/` (thêm 27/12/2026) chép nguyên bốn tệp `studio.hpp`, `atelier.hpp`, `nib.hpp`, `lens.hpp` của **petergpt/cpp-3d-styles** (<https://github.com/petergpt/cpp-3d-styles>, commit `21d98c1`, giấy phép **MIT**, toàn văn trong `LICENSE` cùng thư mục); cảnh `dat-nan.cpp` (sáu lớp chi phí, đồng xu, đế gốm) viết riêng cho BizOn. Chỉ chạy lúc dựng phim, trang web chỉ có ảnh đã vẽ xong.
 
 ## 7 · Nội dung được tạo với sự hỗ trợ của công cụ AI

@@ -11,7 +11,7 @@
   async function auth(path, body) {
     const r = await fetch(base() + '/auth/v1/' + path, { method: 'POST', headers: { apikey: cfg().anonKey, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error_description || j.msg || j.message || ('Lỗi đăng nhập ' + r.status));
+    if (!r.ok) throw Object.assign(new Error(j.error_description || j.msg || j.message || ('Lỗi đăng nhập ' + r.status)), { status: r.status });
     return j;
   }
   async function authPut(path, tok, body) {
@@ -21,9 +21,26 @@
     return j;
   }
   const keep = j => saveS({ access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000, email: j.user && j.user.email });
+  let lamMoi = null;   // nhiều lời gọi cùng lúc chỉ làm mới phiên một lần: refresh token dùng được một lần
+  // Trang Giảng viên mở nhiều thẻ dùng chung một phiên: thẻ khác vừa đăng nhập lại hay làm mới thì lấy phiên ấy, không xóa đè
+  const phienThe = cu => { try { const s = JSON.parse(localStorage.getItem(SKEY) || 'null'); return s && s.refresh && s.refresh !== cu.refresh && s.email === cu.email ? s : null; } catch (e) { return null; } };
   async function token() {
     if (!session) throw new Error('Chưa đăng nhập.');
-    if (Date.now() > session.exp - 60000) keep(await auth('token?grant_type=refresh_token', { refresh_token: session.refresh }));
+    if (Date.now() > session.exp - 60000) session = phienThe(session) || session;
+    if (Date.now() > session.exp - 60000) {
+      const cu = session;
+      lamMoi = lamMoi || auth('token?grant_type=refresh_token', { refresh_token: cu.refresh }).then(j => { if (session === cu) keep(j); })
+        .catch(e => {
+          if (!(e.status >= 400 && e.status < 500 && e.status !== 429 && session === cu)) throw e;
+          const moi = phienThe(cu); if (moi && moi.exp > Date.now() + 60000) { session = moi; return; }
+          let kho = null; try { kho = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (_) {}
+          if (kho && kho.refresh !== cu.refresh) session = null; else saveS(null);   // chỉ xóa đúng phiên vừa bị từ chối
+          throw new Error('Phiên đăng nhập đã hết. Đăng nhập lại.');
+        })
+        .finally(() => { lamMoi = null; });
+      await lamMoi;
+      if (!session) throw new Error('Chưa đăng nhập.');
+    }
     return session.access;
   }
   async function rpc(fn, args) {
@@ -77,7 +94,7 @@
     get choThu() { return typeof location === 'undefined' || !location.hostname || /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname); },
     useDemo() { if (api.choThu) demo = true; return demo; },
     async signIn(email, password) { demo = false; keep(await auth('token?grant_type=password', { email, password })); },
-    async signUp(email, password) { const j = await auth('signup', { email, password }); if (j.access_token) keep(j); return !!j.access_token; },
+    async signUp(email, password) { const j = await auth('signup?redirect_to=' + encodeURIComponent(location.href.split(/[?#]/)[0]), { email, password }); if (j.access_token) keep(j); return !!j.access_token; },
     signOut() { demo = false; saveS(null); },
     async resetPassword(email) { return auth('recover?redirect_to=' + encodeURIComponent(location.href.split('#')[0]), { email }); },
     async completeRecovery(recoveryToken, password) { return authPut('user', recoveryToken, { password }); },
@@ -92,6 +109,14 @@
     async giayPhepGanLop(code, id) { return rpc('bizon_admin_giay_phep_gan_lop', { p_class_code: String(code || '').trim().toUpperCase(), p_giay_phep: id }); },
     async datNgayBatKhoa(ngay) { return rpc('bizon_admin_dat_ngay_bat_khoa', { p_ngay: ngay }); },
     async giayPhepLopToi() { if (demo) return []; try { return (await rpc('bizon_giay_phep_lop_toi')) || []; } catch (e) { if (missing(e)) return []; throw e; } },
+    // Duyệt giảng viên (đặc tả 028, migration 20261228000000_yeu_cau_duyet_giang_vien.sql). Chưa áp migration: gvTrangThai hỏi hàm cũ
+    // bizon_is_instructor và đặt cu = true (không gửi yêu cầu được, trang chỉ sang thư xin dùng thử); gvChoDuyet trả null.
+    async gvTrangThai() { if (demo || api.isAdmin) return { duyet: true };
+      try { return await rpc('bizon_gv_trang_thai'); } catch (e) { if (!missing(e)) throw e; }
+      try { return { duyet: (await rpc('bizon_is_instructor')) !== false, cu: true }; } catch (e) { if (missing(e)) return { duyet: true, cu: true }; throw e; } },
+    async gvGuiYeuCau(ten, truong, hocPhan) { return rpc('bizon_gv_gui_yeu_cau', { p_ho_ten: ten, p_truong: truong, p_hoc_phan: hocPhan || '' }); },
+    async gvChoDuyet() { if (demo) return []; try { return (await rpc('bizon_admin_gv_cho_duyet')) || []; } catch (e) { if (missing(e)) return null; throw e; } },
+    async gvDuyet(user, cach, hetHan, ghiChu) { return rpc('bizon_admin_gv_duyet', { p_user: user, p_cach: cach, p_het_han: hetHan || null, p_ghi_chu: ghiChu || null }); },
     needsMigration: false, migrationNote: MIG,
     async submissions(code) { if (demo) return dRows(code);
       try { return await rpc('bizon_submissions_v2', { p_class_code: code }); }
