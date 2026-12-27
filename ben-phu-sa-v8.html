@@ -53,6 +53,8 @@
   html[data-theme="dark"] .ft-known-badge { background:#5cc4e6; color:#033337; box-shadow:0 0 0 2px #0e2a33; }
   .ft-ava { border:2px solid rgba(0,102,135,.16); border-radius:16px; padding:5px 4px 7px; cursor:pointer; background:transparent; color:inherit; width:100%; font-weight:700; font-size:10px; line-height:1.25; transition:all .12s; }
   .ft-ava img { width:100%; aspect-ratio:1/1; object-fit:contain; object-position:center bottom; border-radius:12px; }
+  /* Đội từ ba người trở lên: ô nhỏ nên lấy chân dung; đội hai người thì hiện trọn người, không cắt ngang tay */
+  .ft-ava:first-child:nth-last-child(n+3) img, .ft-ava:first-child:nth-last-child(n+3) ~ .ft-ava img { aspect-ratio:4/5; object-fit:cover; object-position:top; }
   .ft-ava.sel { border-color:#006687; background:rgba(0,102,135,.08); box-shadow:0 4px 12px -4px rgba(0,102,135,.35); }
   .ft-chip { display:inline-flex; align-items:center; gap:5px; }
   .ft-chip img { width:20px; height:20px; border-radius:9999px; object-fit:cover; object-position:top; }
@@ -612,7 +614,7 @@ body.bps-net-on .vutru-goc{display:none}
       { img: 'assets/character/team/gia-han-cut.webp', name: 'Gia Hân', perk: 'sec', perkVi: '📋 Khảo sát chợ miễn phí', perkEn: '📋 Market survey is free', role: 'Thư ký', roleEn: 'Secretary' },
     ] },
     { name: 'Đội Phù Sa', nameEn: 'Phù Sa Team', icon: '🌾', members: [
-      { img: 'assets/character/phu-sa/huong-new-v4.webp', ava: 'assets/character/phu-sa/lumina-xoai-v2.webp', name: 'Lumina', perk: 'fnd', perkVi: '🧺 Gánh hàng rong biết chắc khu đông nhất tuần sau', perkEn: '🧺 Street cart learns the busiest spot next week for sure', role: 'Nhà sáng lập', roleEn: 'Founder' },
+      { img: 'assets/character/phu-sa/huong-new-v4.webp', name: 'Lumina', perk: 'fnd', perkVi: '🧺 Gánh hàng rong biết chắc khu đông nhất tuần sau', perkEn: '🧺 Street cart learns the busiest spot next week for sure', role: 'Nhà sáng lập', roleEn: 'Founder' },
       { img: 'assets/character/phu-sa/tu-phan-v2.png', name: 'Tú Phan', perk: 'cof', perkVi: '🎓 Dữ liệu khảo sát luôn chính xác', perkEn: '🎓 Survey data is always accurate', role: 'Người đồng hành', roleEn: 'Co-founder' },
     ] },
   ];
