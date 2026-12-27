@@ -51,6 +51,41 @@
   /* ---- Trạng thái mini-game ---- */
   var quiz = null, price = null, h2h = null, enq = false;
 
+  /* ---- Dải ảnh đàn xếp của 4 game chính: luôn có đúng một thẻ mở, đổi ngôn ngữ vẫn giữ thẻ đang mở ---- */
+  var dangMo = 0, rong = window.matchMedia('(min-width:900px)'), reChuot = window.matchMedia('(hover:hover) and (pointer:fine)');
+  (function(){ var m = /^#g([0-3])$/.exec(location.hash); if(m) dangMo = +m[1]; })();
+  function theGame(){ return [].slice.call(document.querySelectorAll('#ar-mains > .gx')); }
+  function moThe(i){
+    var ds = theGame(); if(!ds[i]) return;
+    dangMo = i; document.getElementById('ar-mains').setAttribute('data-mo', i);
+    ds.forEach(function(a,k){ var n = a.querySelector('.gx-nut'), mo = k === i; a.classList.toggle('mo', mo); n.setAttribute('aria-expanded', mo); n.setAttribute('aria-disabled', mo); });
+  }
+  /* Máy rộng: đo phần chữ để cả hàng cao bằng nhau, thẻ nào mở cũng không đẩy trang xuống */
+  function doCao(){
+    var hop = document.getElementById('ar-mains'); if(!hop || !rong.matches) return;
+    var cao = theGame().map(function(a){ var h = a.querySelector('.gx-than').offsetHeight; a.style.setProperty('--gx-than', h + 'px'); return h; });
+    hop.style.setProperty('--gx-cao', Math.max.apply(null, cao) + 290 + 'px');
+  }
+  function ganDai(){
+    var hen = 0;
+    moThe(dangMo); doCao();
+    theGame().forEach(function(a,i){
+      a.querySelector('.gx-nut').addEventListener('click', function(){
+        clearTimeout(hen); if(i === dangMo) return;
+        var truoc = a.getBoundingClientRect().top; moThe(i);
+        /* máy hẹp: thẻ phía trên thu lại làm trang co lên; giữ thẻ vừa chạm đứng yên dưới ngón tay */
+        if(!rong.matches) window.scrollBy({ top: a.getBoundingClientRect().top - truoc, behavior: 'instant' });
+      });
+      a.addEventListener('mouseenter', function(){ if(!rong.matches || !reChuot.matches) return; clearTimeout(hen); hen = setTimeout(function(){ moThe(i); }, 130); });
+      a.addEventListener('mouseleave', function(){ clearTimeout(hen); });
+    });
+  }
+  window.addEventListener('resize', doCao);
+  window.addEventListener('load', doCao);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(doCao);
+  /* Nút nhảy #g0…#g3 ở đầu trang: mở đúng thẻ trước khi trình duyệt cuộn tới */
+  document.addEventListener('click', function(e){ var l = e.target.closest && e.target.closest('a[href^="#g"]'), m = l && /^#g([0-3])$/.exec(l.getAttribute('href')); if(m) moThe(+m[1]); });
+
   /* =================== Static blocks =================== */
   function renderStatic(){
     var t = T[lang()];
@@ -84,18 +119,20 @@
     var tagBg = ['#0F5C4E','#B3541A','#B3541A','#B3541A'];   // 23/11/2026: chữ trắng trên cam #E8762D chỉ 2,97:1 → #B3541A (WCAG 1.4.3)
     var play = [B+'ben-phu-sa.html', B+'game.html', B+'brand-passport.html', B+'lab/ho-chieu-sau-rieng.html'];
     var d3 = [B+'ben-phu-sa-3d.html', B+'BizOn Game 3D.html', B+'Ho Chieu Thuong Hieu 3D.html', B+'lab/ho-chieu-sau-rieng-3d.html'];
+    var tam = ['22%','61%','56%','25%'];   // khi thu thành dải, giữ người và ghe trong khung
     var journey = '<a id="ar-journey" href="'+B+'hanh-trinh.html" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 22px;padding:20px 24px;border-radius:30px;background:var(--clay-card);border:3px solid var(--clay-teal);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -8px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 22px 30px -22px rgba(110,70,30,.5))">'
       + '<div style="flex:1 1 320px;min-width:0"><div style="font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--clay-teal)">'+esc(t.journeyKicker)+'</div>'
       + '<h3 style="margin:4px 0 6px;font-family:var(--clay-head);font-size:28px;font-weight:800;line-height:1.14">'+esc(t.journeyTitle)+'</h3>'
       + '<p style="margin:0;max-width:44em;font-size:15px;line-height:1.6;color:var(--clay-sub)">'+esc(t.journeyBody)+'</p></div>'
       + '<span style="display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:18px;background:var(--clay-teal);color:#fff;font-family:var(--clay-head);font-size:17px;font-weight:800;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);white-space:nowrap">'+esc(t.journeyCta)+' →</span></a>';
     set('ar-mains', t.mains.map(function(m,i){
-      return '<article id="g'+i+'" style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;padding:14px;border-radius:32px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 26px 36px -26px rgba(110,70,30,.55))">'
-        + '<div style="flex:1 1 340px;max-width:420px;margin:0 auto;position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:var(--clay-tray)"><img src="'+img[i]+'" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>'
-        + '<div style="flex:999 1 320px;padding:8px 14px 8px 4px;display:flex;flex-direction:column;gap:10px">'
+      var mo = i === dangMo;
+      return '<article id="g'+i+'" class="gx'+(mo?' mo':'')+'" style="--gx-x:'+tam[i]+'">'
+        + '<button type="button" class="gx-nut" aria-expanded="'+mo+'" aria-disabled="'+mo+'" aria-controls="gx-than-'+i+'"><img src="'+img[i]+'" alt="" loading="lazy"><span class="gx-nhan"><span class="gx-so" style="background:'+CLAY[i]+'">'+['1','2','3','3'][i]+'</span>'+esc(m[2])+'</span></button>'
+        + '<div class="gx-than" id="gx-than-'+i+'"><div class="gx-chu">'
         + '<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="padding:5px 12px;border-radius:999px;background:'+tagBg[i]+';color:#fff;font-size:12px;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)">'+esc(m[0])+'</span>'+(m[1]?'<span style="padding:5px 12px;border-radius:999px;background:var(--clay-c5);color:#03474F;font-size:12px;font-weight:800">'+esc(m[1])+'</span>':'')+'</div>'
-        + '<h3 style="margin:0;font-family:var(--clay-head);font-size:30px;font-weight:800;line-height:1.14">'+esc(m[2])+'</h3>'
-        + '<p style="margin:0;font-size:15px;line-height:1.6;color:var(--clay-sub)">'+esc(m[3])+'</p>'
+        + '<h3>'+esc(m[2])+'</h3>'
+        + '<p>'+esc(m[3])+'</p>'
         + '<div style="font-size:13px;font-weight:700;color:#6B7F80">'+esc(m[4])+'</div>'
         + '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">'
         + '<a href="'+esc(play[i])+'" style="padding:13px 22px;border-radius:18px;background:var(--clay-orange);color:var(--clay-on-orange);font-family:var(--clay-head);font-size:18px;font-weight:800;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.3),0 12px 18px -10px rgba(232,118,45,.8)">'+esc(t.play)+'</a>'
@@ -109,6 +146,7 @@
         + (i===3 ? '<a href="'+B+'lop-hoc.html" style="padding:13px 20px;border-radius:18px;background:var(--clay-tray);color:var(--clay-ink);font-family:var(--clay-head);font-size:16px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(110,70,30,.15)">'+esc(t.playbook)+'</a>' : '')
         + '</div></div></article>';
     }).join('') + journey);
+    ganDai();
 
     /* sides */
     var sbg = ['var(--clay-mint-soft)','var(--clay-amber-soft)','var(--clay-c5)'];

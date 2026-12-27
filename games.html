@@ -54,7 +54,40 @@
   @media (max-width:560px){ .ar-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px} .ar-chip{flex:none} .ar-dem{font-size:13px} }
   .ar-title{margin:4px 0 22px;font-family:var(--clay-head);font-size:var(--clay-fs-h2);font-weight:800;line-height:1.14}
   #ar-jumps{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  #ar-mains{display:flex;flex-direction:column;gap:20px}
+  /* Dải ảnh đàn xếp cho 4 game chính (28/12/2026): một ảnh mở rộng, ba ảnh còn lại thu thành dải.
+     Từ 900 px: bốn ảnh đứng cạnh nhau, rê chuột hay bấm thì mở; hẹp hơn: xếp dọc, chạm thì mở. Mã mở ở js/games-clay.js. */
+  #ar-mains{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}
+  .gx{position:relative;display:flex;flex-direction:column;overflow:hidden;min-width:0;border-radius:30px;background:var(--clay-card);scroll-margin-top:170px;box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(110,70,30,.08),0 26px 36px -26px rgba(110,70,30,.55))}
+  .clay .gx-nut{position:relative;display:block;flex:none;width:100%;height:92px;margin:0;padding:0;border:0;border-radius:30px;overflow:hidden;background:var(--clay-tray);color:var(--clay-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .clay .gx.mo .gx-nut{height:210px;cursor:default}
+  .clay .gx-nut:focus-visible{outline:4px solid var(--clay-accent);outline-offset:-4px}
+  .gx-nut img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--gx-x,50%) 50%}
+  .gx-nhan{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:9px;max-width:calc(100% - 24px);padding:7px 15px 7px 7px;border-radius:999px;background:var(--clay-card);font:800 17px/1.2 var(--clay-head);white-space:nowrap;box-shadow:inset 0 -3px 0 rgba(110,70,30,.12),0 8px 14px -8px rgba(40,20,5,.6)}
+  .gx-so{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;color:var(--clay-ink);font-size:14px}
+  .gx.mo .gx-nhan{display:none}
+  .gx-than{display:none}
+  .gx.mo .gx-than{display:block}
+  .gx-chu{display:flex;flex-direction:column;gap:10px;padding:16px 18px 24px}
+  .gx-chu h3{margin:0;font-family:var(--clay-head);font-size:30px;font-weight:800;line-height:1.14}
+  .gx-chu p{margin:0;font-size:15px;line-height:1.6;color:var(--clay-sub)}
+  @media (min-width:900px){
+    /* Hai chiều cao do js đo: --gx-cao cho cả hàng (theo thẻ dài chữ nhất, để hàng không nhảy), --gx-than cho phần chữ từng thẻ */
+    #ar-mains{container-type:inline-size;grid-template-columns:var(--gx-mo) 104px 104px 104px;transition:grid-template-columns .5s cubic-bezier(.3,.8,.3,1);--gx-mo:calc(100% - 354px)}
+    #ar-mains[data-mo="1"]{grid-template-columns:104px var(--gx-mo) 104px 104px}
+    #ar-mains[data-mo="2"]{grid-template-columns:104px 104px var(--gx-mo) 104px}
+    #ar-mains[data-mo="3"]{grid-template-columns:104px 104px 104px var(--gx-mo)}
+    #ar-journey{grid-column:1/-1}
+    .gx{height:var(--gx-cao,640px)}
+    .clay .gx-nut{height:100%;transition:height .5s cubic-bezier(.3,.8,.3,1)}
+    .clay .gx.mo .gx-nut{height:calc(100% - var(--gx-than,340px))}
+    .gx-nhan{left:50%;bottom:16px;max-width:none;padding:14px 7px 8px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);flex-direction:row}
+    .gx-so{transform:rotate(180deg);writing-mode:horizontal-tb}
+    .gx-than,.gx.mo .gx-than{display:block;position:absolute;left:0;bottom:0;width:calc(100cqw - 354px)}
+    .gx-than{visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .15s}
+    .gx.mo .gx-than{visibility:visible;opacity:1;transition:opacity .3s .22s,visibility 0s}
+    .gx-chu{padding:18px 24px 28px}
+  }
+  @media (prefers-reduced-motion:reduce){ #ar-mains,.clay .gx-nut,.gx-than,.gx.mo .gx-than{transition:none!important} }
   #ar-sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:20px}
   .ar-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
   #ar-quiz{grid-column:1/-1;padding:24px;border-radius:30px;background:var(--clay-c5);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(0,0,0,.07),inset 0 5px 0 rgba(255,255,255,.6),0 24px 32px -24px rgba(0,60,80,.55))}
