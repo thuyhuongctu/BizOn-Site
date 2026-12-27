@@ -74,11 +74,12 @@ function signTex(txt, bg, fg = '#ffffff', w = 512, h = 128, fs = 56) {
 const signMat = (txt, bg, fg, w, h, fs) => new THREE.MeshStandardMaterial({ map: signTex(txt, bg, fg, w, h, fs), roughness: 0.6, alphaTest: 0.5 });
 const hex = n => '#' + n.toString(16).padStart(6, '0');
 const TL = new THREE.TextureLoader();
-function artSprite(src, h, par, x, y, z) {
+function artSprite(src, h, par, x, y, z, kho) {
   const mat = new THREE.SpriteMaterial({ transparent: false, alphaTest: 0.5, toneMapped: false });
   mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <alphatest_fragment>', 'diffuseColor.a = smoothstep(0.03, 0.2, diffuseColor.a);\n#include <alphatest_fragment>'); };
   const sp = new THREE.Sprite(mat); sp.center.set(0.5, 0); sp.position.set(x, y, z); sp.visible = false; par.add(sp);
-  TL.load(src, t => { t.colorSpace = THREE.SRGBColorSpace; mat.map = t; mat.needsUpdate = true; sp.scale.set(h * t.image.width / t.image.height, h, 1); sp.visible = true; });
+  const gan = t => { t.colorSpace = THREE.SRGBColorSpace; mat.map = t; mat.needsUpdate = true; sp.scale.set(h * t.image.width / t.image.height, h, 1); sp.visible = true; };
+  if (!kho) TL.load(src, gan); else if (kho[src] && kho[src].image) gan(kho[src]); else if (kho[src]) kho[src].cho = gan; else { kho[src] = TL.load(src, t => t.cho(t)); kho[src].cho = gan; }
   return sp;
 }
 
@@ -102,14 +103,38 @@ function building(par, x, side, w, h, wall, roof, name, awn, th) {
   sg.position.set(0, 2.9, face - side * 0.06); if (side > 0) sg.rotation.y = Math.PI; g.add(sg);
   return g;
 }
-let pn = 0;
-function person(par, color, skin) {
-  const r = CLAY.villager(color, skin ?? null, pn++, 1.35); par.add(r);
-  const rig = r.userData.rig || {}; r.userData.b = rig.body || r; r.userData.legs = [new THREE.Object3D(), new THREE.Object3D()]; r.userData.walk = true;
-  if (Math.random() < 0.35) P(GE.box, M([0xfda127, 0xe8604c, 0xffffff, 0x3aa0d8][pn % 4]), r, 0.2 / (r.scale.x || 1), 0.45 / (r.scale.x || 1), 0, 0.14 / (r.scale.x || 1), 0.2 / (r.scale.x || 1), 0.2 / (r.scale.x || 1));
-  return r;
+// 27/12/2026 (chị: «Phố thị trường thì cho người vẽ 3d thay vì dùng người robot»): khách trên phố là ảnh nhân vật vẽ 3D trong
+// assets/character/khach-pho/, thay cho người ghép khối (CLAY.villager). Mỗi ảnh chỉ dùng một lần trong một phố để không có hai
+// người giống hệt nhau. Ảnh gốc đều quay mặt sang phải; đi sang trái thì lật gương.
+// [tên ảnh, chiều cao trong cảnh]
+const KHACH_DI = [['anh-ao-xanh-la', 1.74], ['co-dam-xanh', 1.62], ['khach-sinh-vien', 1.68], ['khach-ba', 1.52], ['chi-ao-trang', 1.6], ['chu-ao-ca-ro', 1.68], ['khach-me', 1.62], ['be-non-la', 1.05], ['co-ao-vang', 1.6], ['ban-ao-khoac', 1.7], ['cau-ao-cam', 1.5], ['ong-chong-gay', 1.58], ['chi-toc-bim', 1.62]];
+const KHACH_DUNG = [['ba-cam-quat', 1.54], ['anh-ao-ba-lo', 1.74], ['chi-chau-cay', 1.6], ['co-ao-dai', 1.64], ['be-gai-non-la', 1.12], ['bac-ao-tim', 1.62]];
+const NGUOI_BAN = [['chu-rau', 1.6], ['ba-ao-xanh', 1.56], ['ba-ao-hong', 1.56]];
+let hangDi = [], hangDung = [], hangBan = [];
+const bongM = new THREE.MeshBasicMaterial({ color: 0x3a2a1a, transparent: true, opacity: 0.24, depthWrite: false });
+const anhKhach = {};   // ảnh tải một lần, đổi phố không tải lại
+function nguoiVe(par, [ten, cao]) {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body); par.add(root);
+  const sp = artSprite('assets/character/khach-pho/' + ten + '.webp', cao, body, 0, 0, 0, anhKhach);
+  const bong = new THREE.Mesh(new THREE.CircleGeometry(cao * 0.19, 20), bongM); bong.rotation.x = -Math.PI / 2; bong.position.y = 0.012; bong.scale.set(1, 0.65, 1); root.add(bong);
+  root.userData.ten = ten; root.userData.sp = sp; root.userData.body = body; root.userData.cao = cao; root.userData.lat = 1;
+  return root;
 }
-const PEOPLE_C = [0xe8604c, 0x3aa0d8, 0xf2a73b, 0x4f9a55, 0x8a6ad0, 0xf2a7bf, 0x2f6f7a, 0xffffff];
+// Bước đi: nhún theo nhịp chân, nghiêng nhẹ; đứng: thở. «Giảm chuyển động» thì đứng yên dáng, không nhún.
+function cuDong(r, t, di, ph) {
+  const u = r.userData, m = u.sp.material, tt = t + ph * 1.3;
+  if (reduce) return;
+  if (di) { const k = Math.abs(Math.sin(tt * 5.2)); u.body.position.y = k * 0.035 * u.cao; m.rotation = Math.sin(tt * 5.2) * 0.028; }
+  else { u.body.position.y = 0; m.rotation = Math.sin(tt * 0.9) * 0.012; }
+}
+// Quay mặt theo hướng đi TRÊN MÀN HÌNH (máy quay bay quanh phố nên trái, phải đổi theo cảnh)
+const phaiM = new THREE.Vector3();
+function quayMat(r, dx, dz) {
+  phaiM.setFromMatrixColumn(cam.matrixWorld, 0); const s = dx * phaiM.x + dz * phaiM.z, u = r.userData;
+  if (Math.abs(s) > 0.12) u.lat = s > 0 ? 1 : -1;
+  r.visible = phaiM.setFromMatrixPosition(r.matrixWorld).distanceTo(cam.position) > 2.6;   // đi ngang sát ống kính thì ẩn, khỏi che cả màn hình
+  const tx = u.sp.material.map; if (tx && u.latDat !== u.lat) { tx.repeat.x = u.lat; tx.offset.x = u.lat > 0 ? 0 : 1; u.latDat = u.lat; }
+}
 
 /* ---------- chủ đề riêng từng thị trường ---------- */
 const EXTRA = [
@@ -223,7 +248,7 @@ function rivalStore(g) {
 let peds = [], cur = 0, crowd = 0;
 function build(m) {
   if (world) { scene.remove(world); world.traverse(o => { if (o.geometry && !Object.values(GE).includes(o.geometry)) o.geometry.dispose(); }); }
-  anim = []; peds = []; clay = []; world = new THREE.Group(); scene.add(world);
+  anim = []; peds = []; clay = []; hangDi = KHACH_DI.slice(m * 3 % KHACH_DI.length).concat(KHACH_DI.slice(0, m * 3 % KHACH_DI.length)); hangDung = KHACH_DUNG.slice(m % KHACH_DUNG.length).concat(KHACH_DUNG.slice(0, m % KHACH_DUNG.length)); hangBan = NGUOI_BAN.slice(m % 3).concat(NGUOI_BAN.slice(0, m % 3)); world = new THREE.Group(); scene.add(world);
   const th = TH[m]; scene.background = new THREE.Color(th.sky); scene.fog = new THREE.Fog(th.sky, 40, 95);
   const warm = m === 4; sun.intensity = warm ? 1.7 : 2.2; sun.color.set(warm ? 0xffc9a0 : 0xfff0d8);
   P(new THREE.PlaneGeometry(200, 200), M(th.ground), world, 0, -0.02, 0).rotation.x = -Math.PI / 2;
@@ -249,14 +274,16 @@ function build(m) {
   // khách bộ hành – lượng khách theo S.cust và việc đã thâm nhập
   const cust = SNAP.cust ? SNAP.cust[m] || 60 : 60;
   crowd = ent ? cust : 25;
-  const n = Math.round((small ? 7 : 12) * (0.5 + crowd / 100));
+  const n = Math.min(hangDi.length, Math.round((small ? 7 : 12) * (0.5 + crowd / 100)));
   for (let i = 0; i < n; i++) {
-    const p = person(world, PEOPLE_C[i % PEOPLE_C.length], [0xf1c9a5, 0xd9a47a, 0xa8764f, 0xf6d8bf][i % 4]);
+    const p = nguoiVe(world, hangDi.shift());
     const lane = i % 2 ? 1 : -1, dir = Math.random() < 0.5 ? 1 : -1;
-    p.position.set(-30 + Math.random() * 60, 0.18, lane * (3.3 + Math.random() * 0.9)); p.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
-    peds.push({ p, dir, sp: 1 + Math.random() * 0.8, ph: Math.random() * 6 });
+    // rải đều dọc phố để không ai đứng chồng lên ai; mỗi người một làn hẹp riêng
+    p.position.set(-30 + (i + Math.random() * 0.6) * 60 / n, 0.18, lane * (2.95 + (i % 3) * 0.42));
+    peds.push({ p, dir, sp: p.userData.ten === 'be-non-la' ? 1.7 : p.userData.ten === 'ong-chong-gay' ? 0.55 : 0.85 + Math.random() * 0.4, ph: Math.random() * 6 });
   }
-  if (ent) { const q = Math.round(cust / 16); for (let i = 0; i < q; i++) { const p = person(world, PEOPLE_C[(i + 3) % PEOPLE_C.length]); p.position.set(-1.6 - i * 0.62, 0.18, -3.4); p.rotation.y = -Math.PI / 2; peds.push({ p, q: true, ph: i }); } }
+  // xếp hàng trước cửa: nối ra vỉa hè bên trái cửa hàng, chừa chỗ cho đội ngũ đứng đón; «xuất khẩu» có xe tải đậu nên hàng ngắn, sát cửa
+  if (ent) { const xe = SNAP.entered[m] !== 0 && SNAP.entered[m] !== 2, q = Math.min(hangDung.length, xe ? 3 : 5, Math.round(cust / 16)); for (let i = 0; i < q; i++) { const p = nguoiVe(world, hangDung.shift()); p.position.set((xe ? -0.9 : -4.1) - i * 0.78, 0.18, -3.0 - (i % 2) * 0.12); peds.push({ p, q: true, ph: i }); } }
   world.traverse(o => { if (o.isMesh && o.material && o.material.transparent) o.castShadow = false; });
   return { ent, rival, cust };
 }
@@ -360,11 +387,9 @@ function frame() {
   anim.forEach(f => f(t, dt));
   clay.forEach((c, i) => CLAY.animate(c.r, t, c.mode, i * 1.7));
   peds.forEach(o => {
-    const u = o.p.userData;
-    if (o.q) { CLAY.animate(o.p, t, 'idle', o.ph); return; }
-    CLAY.animate(o.p, t, 'walk', o.ph);
+    if (o.q) { cuDong(o.p, t, false, o.ph); quayMat(o.p, 1, 0); return; }
+    cuDong(o.p, t, true, o.ph); quayMat(o.p, o.dir, 0);
     o.p.position.x += o.dir * o.sp * dt; if (o.p.position.x > 32) o.p.position.x = -32; if (o.p.position.x < -32) o.p.position.x = 32;
-    
   });
   if (playing && SH.length) {
     shotT += dt; const sh = SH[shotI];
@@ -381,7 +406,9 @@ frame();
 /* ---------- phố đông vui: xe cộ, cây, dây cờ, quầy rong, chim, khách xách túi ---------- */
 function car(par, col, kind) {
   const g = grp(par);
-  if (kind === 'bike') { P(GE.box, M(col), g, 0, 0.45, 0, 1.1, 0.25, 0.3); [-0.4, 0.4].forEach(x => P(new THREE.TorusGeometry(0.2, 0.06, 8, 16), M(0x222222), g, x, 0.22, 0)); const r = person(g, PEOPLE_C[Math.floor(Math.random() * 8)]); r.position.set(-0.05, 0.3, 0); r.rotation.y = Math.PI / 2; r.scale.multiplyScalar(0.85); }
+  if (kind === 'lam') {   // xe lam ba bánh (27/12/2026: thay xe máy có người lái ghép khối)
+    P(GE.box, M(col), g, -0.2, 0.55, 0, 1.3, 0.5, 0.9); P(GE.box, M(0xfff4e0), g, -0.2, 1.42, 0, 1.5, 0.08, 1.0); P(GE.box, M(col), g, 0.72, 0.6, 0, 0.5, 0.6, 0.7); P(GE.box, M(0x9fd4ef), g, 0.62, 1.12, 0, 0.1, 0.5, 0.75);
+    [-0.85, 0.45].forEach(x => [-0.42, 0.42].forEach(z => P(GE.cyl, M(0x3a4048), g, x, 1.1, z, 0.03, 0.62, 0.03))); [[0.72, 0], [-0.6, 0.42], [-0.6, -0.42]].forEach(([x, z]) => P(GE.cyl, M(0x222222), g, x, 0.22, z, 0.22, 0.12, 0.22).rotation.x = Math.PI / 2); }
   else if (kind === 'van') { P(GE.box, M(col), g, 0, 0.9, 0, 3, 1.4, 1.5); P(GE.box, M(0x9fd4ef), g, 1.3, 1.15, 0, 0.42, 0.6, 1.4); [-1, 1].forEach(x => [-1, 1].forEach(z => P(GE.cyl, M(0x222222), g, x, 0.3, z * 0.75, 0.3, 0.2, 0.3).rotation.x = Math.PI / 2)); }
   else { P(GE.box, M(col), g, 0, 0.5, 0, 2.2, 0.55, 1.1); P(GE.box, M(col), g, -0.1, 0.95, 0, 1.2, 0.45, 1.0); P(GE.box, M(0x9fd4ef), g, -0.1, 0.97, 0, 1.25, 0.35, 1.02); [-0.7, 0.7].forEach(x => [-1, 1].forEach(z => P(GE.cyl, M(0x222222), g, x, 0.25, z * 0.52, 0.25, 0.16, 0.25).rotation.x = Math.PI / 2)); }
   return g;
@@ -391,8 +418,8 @@ function streetLife(w, m, th, ent) {
   const rival = (SNAP.rival.in || []).indexOf(m) >= 0;
   // xe chạy hai chiều
   for (let i = 0; i < (small ? 4 : 7); i++) {
-    const kind = m === 2 || m === 6 ? (i % 2 ? 'bike' : 'car') : i % 3 === 0 ? 'bike' : 'car', dir = i % 2 ? 1 : -1, c = car(w, cols[i % cols.length], kind);
-    c.position.set(-34 + i * 11, 0.02, dir * 0.85); c.rotation.y = dir > 0 ? 0 : Math.PI; const sp = kind === 'bike' ? 3.2 : 4.5 + (i % 3);
+    const kind = m === 2 || m === 6 ? (i % 2 ? 'lam' : 'car') : i % 3 === 0 ? 'lam' : 'car', dir = i % 2 ? 1 : -1, c = car(w, cols[i % cols.length], kind);
+    c.position.set(-34 + i * 11, 0.02, dir * 0.85); c.rotation.y = dir > 0 ? 0 : Math.PI; const sp = kind === 'lam' ? 3.2 : 4.5 + (i % 3);
     anim.push((t, dt) => { c.position.x += dir * sp * (dt || 0.016); if (c.position.x > 38) c.position.x = -38; if (c.position.x < -38) c.position.x = 38; });
   }
   // xe giao hàng trước cửa hàng mình
@@ -415,14 +442,13 @@ function streetLife(w, m, th, ent) {
     P(GE.box, M(0x9a6a3a), g, 0, 0.45, 0, 1.4, 0.8, 0.8); P(GE.box, M(cols[i + 1]), g, 0, 1.65, 0, 1.7, 0.1, 1.1);
     [-0.65, 0.65].forEach(a => P(GE.cyl, M(0x7a4f2c), g, a, 1.1, 0.45, 0.03, 1.1, 0.03));
     for (let f = 0; f < 5; f++) P(GE.sph, M(cols[(f + i) % 6]), g, -0.5 + f * 0.25, 0.92, 0, 0.1);
-    const v = person(g, 0xffffff); v.position.set(0, 0, -0.75); clay.push({ r: v, mode: 'talk' }); });
+    const v = nguoiVe(g, hangBan.shift()); v.position.set(0, 0, -0.62); peds.push({ p: v, q: true, ph: i }); });
   // chim bồ câu trên vỉa hè
   for (let i = 0; i < 6; i++) { const b = grp(w, -6 + i * 1.3, 0.2, 3.9 + (i % 2) * 0.4); P(GE.sph, M(0x8a8f99), b, 0, 0.1, 0, 0.12, 0.1, 0.16); P(GE.sph, M(0x6a6f79), b, 0, 0.2, 0.1, 0.07);
     anim.push(t => { b.children[1].position.y = 0.2 - Math.max(0, Math.sin(t * 3 + i * 2)) * 0.06; b.rotation.y = Math.sin(t * 0.5 + i) * 1.2; }); }
-  // khách xách túi thương hiệu đi ra từ cửa hàng
-  if (ent) for (let i = 0; i < 3; i++) { const p = person(w, PEOPLE_C[(i + 5) % 8]); { const k = 1 / (p.scale.x || 1); P(GE.box, M(0xf2b53a), p, -0.24 * k, 0.45 * k, 0, 0.18 * k, 0.26 * k, 0.24 * k); }
-    anim.push(t => { const k = ((t * 0.12) + i / 3) % 1; p.position.set(STORE.x + (k < 0.2 ? 0 : (k - 0.2) * 30 * (i % 2 ? 1 : -1)), 0.18, -5.4 + Math.min(k, 0.2) * 12); p.rotation.y = k < 0.2 ? 0 : (i % 2 ? Math.PI / 2 : -Math.PI / 2);
-      CLAY.animate(p, t, k < 0.2 ? 'walk' : 'walk', i); }); }
+  // khách mua xong đi ra từ cửa hàng
+  if (ent) for (let i = 0; i < 3; i++) { const p = nguoiVe(w, hangDi.shift());
+    anim.push(t => { const k = ((t * 0.045) + i / 3) % 1, d = i % 2 ? 1 : -1, ra = k < 0.12; p.position.set(STORE.x + 1.2 + (ra ? 0 : (k - 0.12) * 30 * d), 0.18, -5.4 + Math.min(k, 0.12) * 20 + i * 0.12); cuDong(p, t, true, i); quayMat(p, ra ? 0 : d, ra ? 1 : 0); }); }
   // biển quảng cáo thương hiệu trên nóc
   if (ent) { const bb = grp(w, 6, 0, -5.2); P(GE.box, M(0x444444), bb, 0, 5.5, 0, 0.12, 3, 0.12);
     const pan = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.8, 0.1), new THREE.MeshStandardMaterial({ map: signTex((SNAP.firm.icon || '🌿') + ' ' + (SNAP.firm.name || 'Mộc Nhiên'), '#fff4e0', '#033337'), alphaTest: 0.5 })); pan.position.y = 7.3; bb.add(pan); }

@@ -70,6 +70,9 @@
   .gia .gia-tien{margin:0;text-align:right}
   .gia .gia-so{display:block;font-family:var(--clay-head);font-weight:800;font-size:clamp(26px,5vw,34px);line-height:1.05;letter-spacing:-.01em;color:var(--clay-ink)}
   .gia .gia-so.chu{font-size:22px}
+  /* 27/12/2026: giá USD tham khảo, chỉ hiện ở giao diện tiếng Anh */
+  .gia .gia-usd{display:none;margin-top:4px;font-family:var(--clay-head);font-weight:800;font-size:17px;color:var(--clay-teal)}
+  html[lang="en"] .gia .gia-usd{display:block}
   .gia .gia-don{display:block;margin-top:4px;font-size:13px;color:var(--clay-sub)}
   .clay a.gia-nut{min-height:48px;width:100%;text-align:center}
   .clay a.gia-nut-phu,.clay a.gia-nut-phu:hover{background:var(--clay-card);color:var(--clay-teal);box-shadow:inset 0 0 0 2px var(--clay-teal),inset 0 -5px 0 rgba(0,0,0,.06)}
@@ -169,7 +172,7 @@
 
   <section class="gia-khoi" aria-labelledby="gia-tuyen-h">
     <h2 class="gia-h2" id="gia-tuyen-h" data-en="Five stops, from Bến Phù Sa to the sea port">Năm bến, từ Bến Phù Sa ra cảng biển</h2>
-    <p class="gia-ghi" data-khong-deu data-en="Prices in Vietnamese dong. Indicative prices for the pilot stage; contact us to agree the scope. Tax, the form of contract and invoicing are agreed when you contact us.">Giá tính bằng đồng Việt Nam. Giá dự kiến cho giai đoạn pilot; liên hệ để chốt phạm vi. Thuế, hình thức hợp đồng và hóa đơn chốt khi liên hệ.</p>
+    <p class="gia-ghi" data-khong-deu data-en="Prices in Vietnamese dong, with approximate US dollar figures at about 26,000₫ to US$1; payment is in dong. Indicative prices for the pilot stage; contact us to agree the scope. Tax, the form of contract and invoicing are agreed when you contact us.">Giá tính bằng đồng Việt Nam. Giá dự kiến cho giai đoạn pilot; liên hệ để chốt phạm vi. Thuế, hình thức hợp đồng và hóa đơn chốt khi liên hệ.</p>
 
     <ol class="gia-tuyen">
       <li class="gia-ben" id="goi-kham-pha">
@@ -220,7 +223,7 @@
             <li data-en="End-of-pilot summary report">Báo cáo tổng kết cuối pilot</li>
           </ul>
           <div class="gia-mua">
-            <p class="gia-tien"><span class="gia-so">3.000.000₫</span><span class="gia-don" data-en="per class, per semester">mỗi lớp, mỗi học kỳ</span></p>
+            <p class="gia-tien"><span class="gia-so" data-en="3,000,000₫">3.000.000₫</span><span class="gia-usd" lang="en">≈ US$115</span><span class="gia-don" data-en="per class, per semester">mỗi lớp, mỗi học kỳ</span></p>
             <a class="clay-btn clay-btn-pill gia-nut gia-nut-phu" href="lien-he.html?y=pilot" data-en="Register a pilot">Đăng ký pilot</a>
           </div>
         </article>
@@ -238,7 +241,7 @@
             <li data-en="Lesson-plan library">Thư viện giáo án</li>
           </ul>
           <div class="gia-mua">
-            <p class="gia-tien"><span class="gia-so">12.000.000₫</span><span class="gia-don" data-en="per instructor, per year">mỗi giảng viên, mỗi năm</span></p>
+            <p class="gia-tien"><span class="gia-so" data-en="12,000,000₫">12.000.000₫</span><span class="gia-usd" lang="en">≈ US$460</span><span class="gia-don" data-en="per instructor, per year">mỗi giảng viên, mỗi năm</span></p>
             <a class="clay-btn clay-btn-pill gia-nut" href="lien-he.html?y=instructor-pro" data-en="Contact us">Liên hệ</a>
           </div>
         </article>
@@ -275,8 +278,8 @@
       </div>
       <div class="gia-ra">
         <div class="gia-ra-hang">
-          <p class="gia-ra-o"><b>Pilot Classroom</b><strong id="gia-pilot">6.000.000₫</strong><span id="gia-pilot-sv">75.000₫ mỗi sinh viên mỗi học kỳ</span></p>
-          <p class="gia-ra-o"><b>Instructor Pro</b><strong id="gia-pro">12.000.000₫</strong><span id="gia-pro-sv">150.000₫ mỗi sinh viên mỗi học kỳ</span></p>
+          <p class="gia-ra-o"><b>Pilot Classroom</b><strong id="gia-pilot">6.000.000₫</strong><span class="gia-usd" id="gia-pilot-usd" lang="en"></span><span id="gia-pilot-sv">75.000₫ mỗi sinh viên mỗi học kỳ</span></p>
+          <p class="gia-ra-o"><b>Instructor Pro</b><strong id="gia-pro">12.000.000₫</strong><span class="gia-usd" id="gia-pro-usd" lang="en"></span><span id="gia-pro-sv">150.000₫ mỗi sinh viên mỗi học kỳ</span></p>
         </div>
         <p class="gia-ket" id="gia-ket" aria-live="polite">Với số lớp này, Pilot Classroom thấp hơn 6.000.000₫ mỗi năm.</p>
         <p class="gia-khac" id="gia-khac" data-en="The two packs include different things. Pilot Classroom covers one class and comes with live online support for up to 2 sessions and an end-of-pilot summary report. Instructor Pro has no limit on classes and comes with scenarios tailored to your course and the lesson-plan library.">Hai gói khác nhau về quyền lợi. Pilot Classroom dành cho một lớp, kèm hỗ trợ trực tuyến tối đa 2 buổi chơi và báo cáo tổng kết cuối pilot. Instructor Pro không giới hạn số lớp, kèm kịch bản tùy biến theo học phần và thư viện giáo án.</p>
@@ -341,19 +344,25 @@
   var PILOT = 3000000, PRO = 12000000, $ = function(i){ return document.getElementById(i); };
   var lop = $('gia-lop'), hk = $('gia-hk'), sv = $('gia-sv');
   if(!lop || !hk || !sv) return;
-  var tien = function(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '₫'; };
+  var laEn = function(){ return !!(window.clayCurrentLang && window.clayCurrentLang() === 'en'); };
+  var tien = function(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, laEn() ? ',' : '.') + '₫'; };
+  /* USD tham khảo (27/12/2026: 1 US$ ≈ 25.960₫, làm tròn 26.000₫): từ 10 US$ làm tròn tới 5, dưới 10 US$ giữ một số lẻ.
+     Đổi TY_GIA thì đổi cả hai số US$ trên thẻ và câu ghi chú giá. */
+  var TY_GIA = 26000;
+  var usd = function(n){ var d = n / TY_GIA; return '≈ US$' + (d < 10 ? d.toFixed(1) : String(Math.round(d / 5) * 5).replace(/\B(?=(\d{3})+(?!\d))/g, ',')); };
   function ve(){
-    var en = window.clayCurrentLang && window.clayCurrentLang() === 'en';
+    var en = laEn(), kem = function(n){ return en ? ' (' + usd(n) + ')' : ''; };
     var l = +lop.value, h = +hk.value, s = +sv.value, pilot = PILOT * l * h, moi = en ? ' per student per semester' : ' mỗi sinh viên mỗi học kỳ';
     $('gia-lop-o').textContent = l; $('gia-hk-o').textContent = h; $('gia-sv-o').textContent = s;
     $('gia-pilot').textContent = tien(pilot); $('gia-pro').textContent = tien(PRO);
-    $('gia-pilot-sv').textContent = tien(PILOT / s) + moi;
-    $('gia-pro-sv').textContent = tien(PRO / (l * h * s)) + moi;
+    $('gia-pilot-usd').textContent = usd(pilot); $('gia-pro-usd').textContent = usd(PRO);
+    $('gia-pilot-sv').textContent = tien(PILOT / s) + kem(PILOT / s) + moi;
+    $('gia-pro-sv').textContent = tien(PRO / (l * h * s)) + kem(PRO / (l * h * s)) + moi;
     $('gia-ket').textContent = pilot < PRO
-      ? (en ? 'With these classes, Pilot Classroom costs ' + tien(PRO - pilot) + ' less per year.' : 'Với số lớp này, Pilot Classroom thấp hơn ' + tien(PRO - pilot) + ' mỗi năm.')
+      ? (en ? 'With these classes, Pilot Classroom costs ' + tien(PRO - pilot) + kem(PRO - pilot) + ' less per year.' : 'Với số lớp này, Pilot Classroom thấp hơn ' + tien(PRO - pilot) + ' mỗi năm.')
       : pilot === PRO
         ? (en ? 'The two cost the same; Instructor Pro has no limit on classes.' : 'Hai gói bằng giá; Instructor Pro không giới hạn số lớp.')
-        : (en ? 'Instructor Pro costs ' + tien(pilot - PRO) + ' less per year and has no limit on classes.' : 'Instructor Pro thấp hơn ' + tien(pilot - PRO) + ' mỗi năm và không giới hạn số lớp.');
+        : (en ? 'Instructor Pro costs ' + tien(pilot - PRO) + kem(pilot - PRO) + ' less per year and has no limit on classes.' : 'Instructor Pro thấp hơn ' + tien(pilot - PRO) + ' mỗi năm và không giới hạn số lớp.');
   }
   [lop, hk, sv].forEach(function(e){ e.addEventListener('input', ve); });
   window.addEventListener('bizon:langchange', ve);
