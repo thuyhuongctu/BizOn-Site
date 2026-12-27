@@ -166,9 +166,9 @@ export function makeMascots(THREE, h) {
     if (pose === 'cheer') vnFlag(g.getObjectByName('tuong'), -0.125, 0.03, 0.04);
     return g;
   }
-  const wolf = (p, s = 1) => tuong(p, 'mascot_wolf_alpha', 'soi', 0.47, s, q => khoiSoi(q));
-  const elephant = (p, s = 1) => tuong(p, 'mascot_elephant_mekong', 'voi', 0.46, s, q => khoiVoi(q));
-  const peacock = (p, s = 1) => tuong(p, 'mascot_peacock_star', 'cong', 0.48, s, q => khoiCong(q));
+  const wolf = (p, s = 1) => tuong(p, 'mascot_wolf_alpha', 'soi-cam-loa', 0.47, s, q => khoiSoi(q));
+  const elephant = (p, s = 1) => tuong(p, 'mascot_elephant_mekong', 'voi-om-lua', 0.46, s, q => khoiVoi(q));
+  const peacock = (p, s = 1) => tuong(p, 'mascot_peacock_star', 'cong-om-binh', 0.48, s, q => khoiCong(q));
 
   // ---------- gốm đi kèm & kệ trưng bày
   function lotusJar(p, s = 1) {
@@ -188,7 +188,7 @@ export function makeMascots(THREE, h) {
     for (const sx of [-1, 1]) Cy(sg, 'sign_post', 0.012, 0.012, 0.9, mat(0x5a3a22, 0.8), sx * 0.4, -0.98, -0.02, 8);
     const T = 0.08;
     const d = babyDragon(g, 'lotus', 1.25); d.position.set(0, T, 0.02);
-    const w = wolf(g, 0.95); w.position.set(-0.37, T, 0.05); w.rotation.y = 0.35;
+    const w = wolf(g, 0.95); w.position.set(-0.41, T, 0.05); w.rotation.y = 0.35;
     const e = elephant(g, 0.95); e.position.set(0.37, T, 0.02); e.rotation.y = -0.35;
     const pc = peacock(g, 0.95); pc.position.set(0.73, T, -0.02); pc.rotation.y = -0.4;
     const j = lotusJar(g, 1); j.position.set(-0.68, T, -0.12);
