@@ -36,9 +36,9 @@ const VAI = {
   cmo: { nhan: { vi: 'CMO', en: 'CMO' }, ten: 'Mạnh Chi' }, coo: { nhan: { vi: 'COO', en: 'COO' }, ten: 'Bảo Ngọc' },
   sec: { nhan: { vi: 'Thư ký', en: 'Secretary' }, ten: 'Gia Hân' },
 };
-// Nhãn chính sách theo trang Chính sách (đặc tả 013): Gói Khám phá (Arcade, Bến Phù Sa) miễn phí; các game còn lại cần mã lớp từ 02/12/2026.
+// Nhãn chính sách theo trang Chính sách (đặc tả 013): Gói Khám phá (Arcade, Bến Phù Sa) không cần mã; các game còn lại cần mã lớp từ 02/12/2026.
 // Game trang Chính sách chưa nói rõ thì không ghi nhãn.
-const MIEN_PHI = { vi: 'Miễn phí', en: 'Free' }, MA_LOP = { vi: 'Cần mã lớp', en: 'Class code' };
+const MIEN_PHI = { vi: 'Không cần mã', en: 'No code needed' }, MA_LOP = { vi: 'Cần mã lớp', en: 'Class code' };
 const HOI = { vi: 'Hỏi', en: 'Ask' };
 // x, z: chỗ đứng kích hoạt thẻ (trên bờ hoặc cầu tàu); mx, mz: vị trí hình trong cảnh (để nhân vật quay mặt về và đặt bảng tên)
 const NOI = [

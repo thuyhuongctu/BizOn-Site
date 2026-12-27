@@ -147,12 +147,12 @@ window.BZ_FAQ = [
    {
     "id": "giay-phep-1",
     "vi": {
-     "q": "BizOn có miễn phí không?",
-     "a": "Miễn phí tại bizonland.com, không cần tài khoản: BizOn Arcade, Bến Phù Sa (mọi phiên bản), video và trailer, các trang Bằng chứng và Học thuật, CVP Lab, Bản đồ tiên quyết, cùng các trang giới thiệu (trang chủ, Bến BizOn 3D, Văn phòng đội)."
+     "q": "Phần nào của BizOn chơi được ngay, không cần mã lớp?",
+     "a": "Mở sẵn tại bizonland.com, không cần tài khoản hay mã lớp: BizOn Arcade, Bến Phù Sa (mọi phiên bản), video và trailer, các trang Bằng chứng và Học thuật, CVP Lab, Bản đồ tiên quyết, cùng các trang giới thiệu (trang chủ, Bến BizOn 3D, Văn phòng đội)."
     },
     "en": {
-     "q": "Is BizOn free?",
-     "a": "Free at bizonland.com, no account needed: BizOn Arcade, Bến Phù Sa (all versions), videos and trailers, the Evidence and Academic pages, CVP Lab, the Prerequisite Map, and the introductory pages (home page, BizOn Wharf 3D, team offices)."
+     "q": "Which parts of BizOn can I use without a class code?",
+     "a": "Open at bizonland.com, no account or class code needed: BizOn Arcade, Bến Phù Sa (all versions), videos and trailers, the Evidence and Academic pages, CVP Lab, the Prerequisite Map, and the introductory pages (home page, BizOn Wharf 3D, team offices)."
     },
     "nguon": "chinh-sach.html#shtt"
    },

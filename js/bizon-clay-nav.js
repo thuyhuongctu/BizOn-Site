@@ -54,13 +54,14 @@
         { href:'doi-ngu.html',    vi:'Đội ngũ & sứ mệnh', en:'Team & mission', dvi:'Ai làm BizOn và vì sao', den:'Who builds BizOn and why' },
         { href:'bao-chi.html',    vi:'Báo chí', en:'Press', dvi:'BizOn và đội ngũ trên báo', den:'BizOn and the team in the press' },
         { href:'tuyen-dung.html', vi:'Tuyển dụng', en:'Careers', dvi:'Cùng làm BizOn', den:'Work with us' },
-        { href:'chinh-sach.html', vi:'Giấy phép & quyền riêng tư', en:'Licence & privacy', dvi:'Gói Khám phá miễn phí, mã lớp, dữ liệu người học', den:'Free Discovery Pack, class codes, learner data' },
+        { href:'chinh-sach.html', vi:'Giấy phép & quyền riêng tư', en:'Licence & privacy', dvi:'Gói Khám phá, mã lớp, dữ liệu người học', den:'Discovery Pack, class codes, learner data' },
         { href:'tai-khoan.html',  vi:'Đăng nhập, tạo tài khoản', en:'Sign in, create an account', dvi:'Sinh viên nộp bài, giảng viên mở lớp', den:'Students submit work, instructors set up classes' },
         { href:'lien-he.html',    vi:'Liên hệ & hợp tác', en:'Contact & partnerships', dvi:'Đặt lịch, hỏi giấy phép, hợp tác', den:'Book a call, ask about licences, partner' }
       ]}
     ],
-    /* Nút chính (chị chọn 02/12/2026): «Chơi thử miễn phí» – Bến Phù Sa thuộc Gói Khám phá miễn phí (đặc tả 013); 26/12/2026 chị chọn mở bản 3D */
-    cta: { href:'ben-phu-sa-3d.html', vi:'Chơi thử miễn phí', en:'Try it free', svi:'Chơi thử', sen:'Try free' },
+    /* Nút chính (chị chọn 02/12/2026): Bến Phù Sa thuộc Gói Khám phá, không cần mã (đặc tả 013); 26/12/2026 chị chọn mở bản 3D;
+       27/12/2026 chị dặn chữ «miễn phí» chỉ dùng cho mã dùng thử một lớp, một học kỳ */
+    cta: { href:'ben-phu-sa-3d.html', vi:'Chơi thử ngay', en:'Try it now', svi:'Chơi thử', sen:'Try now' },
     /* Hàng pháp lý cuối chân trang (đặc tả 017, PR 2). 02/12/2026 (chị chọn): bỏ «Sơ đồ trang» khỏi hàng này cho gọn;
        trang so-do-trang.html vẫn còn, vẫn có trong sitemap.xml */
     legal: [

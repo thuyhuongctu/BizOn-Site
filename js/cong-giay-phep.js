@@ -11,7 +11,7 @@
  * - 24/12/2026: QUAN_TRI đã đăng nhập Trang Giảng viên (máy chủ xác nhận phiên) thì vào thẳng; người khác cần mã lớp.
  *   Không ghi mã lớp nào đang dùng vào tệp này: tệp JS nằm công khai trên web.
  * - Máy chủ chưa có hàm: coi như trước ngày bật. Lỗi mạng: báo, cho thử lại. App Android: không hiện giá, không đường mua.
- * - 26/12/2026: thêm dòng «Thầy cô: xin mã dùng thử miễn phí» trên dòng xem gói (không hiện trong app Android).
+ * - 26/12/2026: thêm dòng «Thầy cô: xin mã dùng thử» trên dòng xem gói (không hiện trong app Android).
  * - Máy thử (127.0.0.1, localhost): cổng chỉ chạy khi có ?cong_ngay=YYYY-MM-DD. «Khóa cửa lịch sự»: bảo vệ thật ở máy chủ và LICENSE.
  */
 (function (root) {
@@ -83,8 +83,8 @@
         moDau: [ten + ' dành cho lớp học có giấy phép BizOn. Nhập mã lớp thầy cô đã gửi để vào chơi.', ten.charAt(0).toUpperCase() + ten.slice(1) + ' is for classes with a BizOn licence. Enter the class code your instructor gave you.'],
         oNhap: ['Mã lớp, ví dụ KT330H-HK2', 'Class code, e.g. KT330H-HK2'],
         nut: ['Mở game', 'Open game'], thuLai: ['Thử lại', 'Try again'], dangKiem: ['Đang kiểm tra mã lớp…', 'Checking the class code…'],
-        xinMa: ['🔑 Thầy cô: xin mã dùng thử miễn phí →', '🔑 Instructors: request a free trial code →'],
-        mienPhi: ['🛶 Chơi Bến Phù Sa miễn phí', '🛶 Play Bến Phù Sa for free'], goi: ['Thầy cô: xem gói cho nhà trường →', 'Instructors: see packages for institutions →'],
+        xinMa: ['🔑 Thầy cô: xin mã dùng thử (miễn phí 1 lớp, 1 học kỳ) →', '🔑 Instructors: request a trial code (free for 1 class, 1 semester) →'],
+        mienPhi: ['🛶 Chơi Bến Phù Sa, không cần mã', '🛶 Play Bến Phù Sa, no code needed'], goi: ['Thầy cô: xem gói cho nhà trường →', 'Instructors: see packages for institutions →'],
         taiKhoan: ['👤 Đăng nhập / Tạo tài khoản →', '👤 Sign in / Create an account →'],
         app: ['Nhập mã lớp do trường cấp.', 'Enter the class code from your school.'],
         khong_co: ['Không tìm thấy mã lớp này. Kiểm tra lại chữ và số, hoặc hỏi thầy cô.', 'This class code was not found. Check it again or ask your instructor.'],
@@ -94,7 +94,7 @@
         khong_mo_game: ['Mã lớp này không mở ' + ten + '. Hỏi thầy cô game của lớp.', 'This class code does not unlock ' + ten + '. Ask your instructor which game your class uses.'],
         mang: ['Không kết nối được máy chủ. Lần đầu xác nhận mã lớp cần có mạng.', 'Could not reach the server. The first check of a class code needs a connection.'],
         trong: ['Hãy nhập mã lớp.', 'Please enter a class code.'],
-        sapKhoa: ['Từ ' + ngay + ', ' + ten + ' cần mã lớp của thầy cô. Gói Khám phá (Bến Phù Sa, Arcade, CVP Lab) vẫn miễn phí.', 'From ' + ngay + ', ' + ten + ' needs a class code from your instructor. The Discovery Pack (Bến Phù Sa, Arcade, CVP Lab) stays free.']
+        sapKhoa: ['Từ ' + ngay + ', ' + ten + ' cần mã lớp của thầy cô. Gói Khám phá (Bến Phù Sa, Arcade, CVP Lab) vẫn không cần mã.', 'From ' + ngay + ', ' + ten + ' needs a class code from your instructor. The Discovery Pack (Bến Phù Sa, Arcade, CVP Lab) still needs no code.']
       };
       return (T[key] || ['', ''])[en ? 1 : 0];
     },
