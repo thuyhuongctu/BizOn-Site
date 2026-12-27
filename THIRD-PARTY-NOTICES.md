@@ -105,6 +105,8 @@ Lệnh `cartoon-3d-short` và `captions` (`.claude/skills/cartoon-3d-short/`, `.
 
 **Spec Kit** (`.specify/`, các lệnh `speckit-*` trong `.claude/skills/`) lấy nguyên từ **github/spec-kit** bản 0.9.5.dev0 (© GitHub, Inc., giấy phép **MIT**), cài qua bản sao `thuyhuongctu/spec-kit`; chỉ phần hiến chương `.specify/memory/constitution.md` là viết riêng cho BizOn. Lệnh `dac-ta` (`.claude/skills/dac-ta/`) là lối vào tiếng Việt viết riêng cho BizOn, phỏng theo quy trình của Spec Kit, gọi lại các lệnh `speckit-*` chứ không chép mẫu. Đây là công cụ phát triển, không chạy trên trang web.
 
+Bộ vẽ đất sét 3D trong `scripts/video/ba-be/dat-nan/` (thêm 27/12/2026) chép nguyên bốn tệp `studio.hpp`, `atelier.hpp`, `nib.hpp`, `lens.hpp` của **petergpt/cpp-3d-styles** (<https://github.com/petergpt/cpp-3d-styles>, commit `21d98c1`, giấy phép **MIT**, toàn văn trong `LICENSE` cùng thư mục); cảnh `dat-nan.cpp` (sáu lớp chi phí, đồng xu, đế gốm) viết riêng cho BizOn. Chỉ chạy lúc dựng phim, trang web chỉ có ảnh đã vẽ xong.
+
 ## 7 · Nội dung được tạo với sự hỗ trợ của công cụ AI
 
 Một phần tài sản nghe nhìn của BizOn được dựng với công cụ AI rồi do nhóm tác giả biên tập, chọn lọc và tích hợp; nhóm **không** kê các phần máy tạo thuần tuý là tác phẩm của mình (phương án A, Mục F1 hồ sơ SHTT). Ghi ở đây để minh bạch với người dùng và cơ quan thẩm định:

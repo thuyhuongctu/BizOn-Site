@@ -31,7 +31,7 @@ export function makeMascots(THREE, h) {
   function glasses(p, x, y, z, w = 0.045, r = 0.02) { for (const sx of [-1, 1]) mesh(p, 'glasses_rim', new THREE.TorusGeometry(r, 0.0032, 8, 24), K.gold, x + sx * w, y, z); limb(p, 'glasses_bridge', [x - w + r, y, z + 0.004], [x + w - r, y, z + 0.004], 0.0025, K.gold); }
 
   // ---------- Đội Rồng Xanh: baby dragon (pose: lotus | cheer | think | surprised | wave)
-  function babyDragon(p, pose = 'lotus', s = 1) {
+  function khoiRong(p, pose = 'lotus', s = 1) {
     const g = G('mascot_dragon_' + pose, p); g.scale.setScalar(s);
     const gr = mat(0x6fae5e, 0.72), grL = mat(0x9fd08a, 0.72), bel = mat(0xece2b8, 0.78);
     sp(g, 'body', 0.11, gr, 0, 0.125, 0, 1, 1.06, 0.92);
@@ -72,7 +72,7 @@ export function makeMascots(THREE, h) {
   }
 
   // ---------- Alpha Dynamics: sói xanh cầm loa
-  function wolf(p, s = 1) {
+  function khoiSoi(p, s = 1) {
     const g = G('mascot_wolf_alpha', p); g.scale.setScalar(s);
     const bl = mat(0x4b5f92, 0.8), gy = mat(0x93a0bb, 0.82), org = mat(0xe07b33, 0.6);
     sp(g, 'body', 0.1, bl, 0, 0.13, 0, 1, 1.15, 0.9); sp(g, 'chest_fur', 0.075, gy, 0, 0.16, 0.05, 0.92, 1.12, 0.6);
@@ -100,8 +100,8 @@ export function makeMascots(THREE, h) {
     return g;
   }
 
-  // ---------- Mekong Ventures: voi xanh ngọc đeo kính, khăn rƱ1n, bông lúa
-  function elephant(p, s = 1) {
+  // ---------- Mekong Ventures: voi xanh ngọc đeo kính, khăn rằn, bông lúa
+  function khoiVoi(p, s = 1) {
     const g = G('mascot_elephant_mekong', p); g.scale.setScalar(s);
     const tl = mat(0x3aa39a, 0.78), tlL = mat(0x68c1b6, 0.8);
     sp(g, 'body', 0.12, tl, 0, 0.17, -0.02, 1, 0.9, 1.2);
@@ -121,7 +121,7 @@ export function makeMascots(THREE, h) {
   }
 
   // ---------- Star Clay Co.: công tím ôm cúp vàng
-  function peacock(p, s = 1) {
+  function khoiCong(p, s = 1) {
     const g = G('mascot_peacock_star', p); g.scale.setScalar(s);
     const pu = mat(0x6a3aa0, 0.6), puL = mat(0x9a6ad0, 0.6), tq = mat(0x4ab8c8, 0.55);
     Cy(g, 'base', 0.1, 0.11, 0.02, mat(0xb07ac0, 0.7), 0, 0, 0, 36);
@@ -137,6 +137,38 @@ export function makeMascots(THREE, h) {
     const cp = goldCup(g, 0.9); cp.position.set(0, 0.07, 0.08);
     return g;
   }
+
+  // ---------- tượng linh vật (27/12/2026): tranh nhân vật dựng đứng trên đế gốm, luôn quay về máy quay như năm vai đội
+  // (bizon-characters.js). Bốn con vật ghép khối ở trên chỉ còn là bản dự phòng khi ảnh tải hỏng.
+  const NOI_ANH = ((typeof window !== 'undefined' && window.BIZON_ART_BASE) || 'assets/character/') + 'linh-vat/', TL = new THREE.TextureLoader(), khoAnh = {};
+  const DANG = { lotus: 'rong-ngoi', cheer: 'rong-mung', think: 'rong-nghi', surprised: 'rong-ngac-nhien', wave: 'rong-chao' };
+  const layAnh = (ten, xong, hong) => {
+    const k = khoAnh[ten] || (khoAnh[ten] = { cho: [] });
+    if (k.hong) return hong(); if (k.t) return xong(k.t);
+    k.cho.push([xong, hong]);
+    if (k.cho.length === 1) TL.load(NOI_ANH + ten + '.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = (typeof window !== 'undefined' && window.__MAXANISO) || 8; k.t = t; k.cho.forEach(c => c[0](t)); }, undefined, () => { k.hong = true; k.cho.forEach(c => c[1]()); });
+  };
+  function tuong(p, ten, anh, cao, s, duPhong, coDe = true) {
+    const g = G(ten, p), y = coDe ? 0.03 : 0; g.scale.setScalar(s);
+    const than = G('tuong', g);
+    if (coDe) { Cy(than, 'de_gom', 0.142, 0.15, 0.024, K.terra, 0, 0, 0, 40); Cy(than, 'mat_de', 0.124, 0.13, 0.008, mat(0xe0a67c, 0.85), 0, 0.023, 0, 40); }
+    const tr = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: false, alphaTest: 0.5, depthWrite: true, toneMapped: false }));
+    // Tranh ngả theo máy quay nhìn từ trên xuống, nên phần đầu lọt ra sau lá cờ, cột đứng cạnh. Tính chiều sâu như tượng đứng thẳng.
+    tr.material.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <logdepthbuf_vertex>', 'vec4 dungThang = projectionMatrix * viewMatrix * vec4(modelMatrix[3].xyz + vec3(0.0, alignedPosition.y, 0.0), 1.0);\n  gl_Position.z = dungThang.z / dungThang.w * gl_Position.w;\n  #include <logdepthbuf_vertex>'); };
+    tr.material.customProgramCacheKey = () => 'linhVatDungThang';
+    tr.name = 'tranh_linh_vat'; tr.center.set(0.5, 0); tr.position.set(0, y, 0); tr.scale.set(cao * 0.8, cao, 1); tr.visible = false; than.add(tr);
+    layAnh(anh, t => { tr.material.map = t; tr.material.needsUpdate = true; tr.scale.set(cao * t.image.width / t.image.height, cao, 1); tr.visible = true; }, () => { g.remove(than); duPhong(g); });
+    return g;
+  }
+  function babyDragon(p, pose = 'lotus', s = 1) {
+    const g = tuong(p, 'mascot_dragon_' + pose, DANG[pose], pose === 'cheer' ? 0.5 : 0.46, s, q => khoiRong(q, pose), pose !== 'wave');
+    if (pose === 'lotus') lotusBloom(g.getObjectByName('tuong'), 0.85).position.set(0.075, 0.036, 0.105);
+    if (pose === 'cheer') vnFlag(g.getObjectByName('tuong'), -0.125, 0.03, 0.04);
+    return g;
+  }
+  const wolf = (p, s = 1) => tuong(p, 'mascot_wolf_alpha', 'soi', 0.47, s, q => khoiSoi(q));
+  const elephant = (p, s = 1) => tuong(p, 'mascot_elephant_mekong', 'voi', 0.46, s, q => khoiVoi(q));
+  const peacock = (p, s = 1) => tuong(p, 'mascot_peacock_star', 'cong', 0.48, s, q => khoiCong(q));
 
   // ---------- gốm đi kèm & kệ trưng bày
   function lotusJar(p, s = 1) {
@@ -156,9 +188,9 @@ export function makeMascots(THREE, h) {
     for (const sx of [-1, 1]) Cy(sg, 'sign_post', 0.012, 0.012, 0.9, mat(0x5a3a22, 0.8), sx * 0.4, -0.98, -0.02, 8);
     const T = 0.08;
     const d = babyDragon(g, 'lotus', 1.25); d.position.set(0, T, 0.02);
-    const w = wolf(g, 0.95); w.position.set(-0.42, T, 0.05); w.rotation.y = 0.35;
-    const e = elephant(g, 0.95); e.position.set(0.42, T, 0.02); e.rotation.y = -0.35;
-    const pc = peacock(g, 0.95); pc.position.set(0.66, T, -0.12); pc.rotation.y = -0.4;
+    const w = wolf(g, 0.95); w.position.set(-0.37, T, 0.05); w.rotation.y = 0.35;
+    const e = elephant(g, 0.95); e.position.set(0.37, T, 0.02); e.rotation.y = -0.35;
+    const pc = peacock(g, 0.95); pc.position.set(0.73, T, -0.02); pc.rotation.y = -0.4;
     const j = lotusJar(g, 1); j.position.set(-0.68, T, -0.12);
     const c1 = teaCup(g); c1.position.set(-0.22, T, 0.2); const c2 = teaCup(g); c2.position.set(0.22, T, 0.2);
     const f = babyDragon(g, 'cheer', 0.5); f.position.set(-0.66, T, 0.16); f.rotation.y = 0.3;
@@ -169,13 +201,13 @@ export function makeMascots(THREE, h) {
   const items = [
     I('mascotCollection', 'Bộ sưu tập linh vật 4 đội', mascotCollection),
     I('mascotDragon', 'Linh vật Rồng Xanh ôm sen', one(g => babyDragon(g, 'lotus', 1.4), 'Rồng Xanh ôm sen', 'Linh vật Đội Rồng Xanh')),
-    I('mascotDragonCheer', 'Rồng Xanh mừng chiến thắng', one(g => babyDragon(g, 'cheer', 1.4), 'Rồng Xanh mừng chiến thắng', 'Cờ đỏ sao vàng & huy chương')),
-    I('mascotDragonThink', 'Rồng Xanh suy tư', one(g => babyDragon(g, 'think', 1.4), 'Rồng Xanh suy tư', 'Đeo kính, tay chống cằm')),
+    I('mascotDragonCheer', 'Rồng Xanh mừng chiến thắng', one(g => babyDragon(g, 'cheer', 1.4), 'Rồng Xanh mừng chiến thắng', 'Cờ đỏ sao vàng & cúp vàng')),
+    I('mascotDragonThink', 'Rồng Xanh suy tư', one(g => babyDragon(g, 'think', 1.4), 'Rồng Xanh suy tư', 'Tay chống cằm')),
     I('mascotDragonWow', 'Rồng Xanh ngạc nhiên', one(g => babyDragon(g, 'surprised', 1.4), 'Rồng Xanh ngạc nhiên', 'Biến cố thị trường!')),
-    I('mascotWolf', 'Sói Alpha Dynamics', one(g => wolf(g, 1.4), 'Sói Alpha Dynamics', 'Đối thủ AI · Giá rλ tốc chiến')),
+    I('mascotWolf', 'Sói Alpha Dynamics', one(g => wolf(g, 1.4), 'Sói Alpha Dynamics', 'Đối thủ AI · Giá rẻ, tốc chiến')),
     I('mascotElephant', 'Voi Mekong Ventures', one(g => elephant(g, 1.4), 'Voi Mekong Ventures', 'Đối thủ AI · Cân bằng chắc chắn')),
     I('mascotPeacock', 'Công Star Clay Co.', one(g => peacock(g, 1.4), 'Công Star Clay Co.', 'Đối thủ AI · Cao cấp thương hiệu')),
-    I('lotusJar', 'HŹ gốm sen & rồng con', one(g => lotusJar(g, 1.5), 'HŹ gốm sen & rồng con', 'Nắp hŹ có rồng con nằm')),
+    I('lotusJar', 'Hũ gốm sen & rồng con', one(g => lotusJar(g, 1.5), 'Hũ gốm sen & rồng con', 'Nắp hũ có rồng con nằm')),
   ];
   return { babyDragon, wolf, elephant, peacock, lotusPod, lotusBloom, lotusJar, teaCup, items };
 }
