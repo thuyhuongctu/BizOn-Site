@@ -85,6 +85,10 @@
   /* Menu điện thoại một tầng (28/11/2026, rà UX trang chủ): ≤ 820 px bỏ hàng menu thứ hai, thay bằng nút ☰ mở bảng danh sách trang */
   var MENU_ARIA = { vi:'Mở menu', en:'Open menu' }, MENU_DONG = { vi:'Đóng menu', en:'Close menu' };
   var PANEL_RELOAD = { vi:'⟳ Làm mới trang', en:'⟳ Reload page' };
+  /* 27/12/2026: nút sáng/tối trên thanh dùng nét vẽ cùng bộ với hình ngôi nhà, thay emoji */
+  var HINH = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">';
+  var HINH_TRANG = HINH + '<path d="M20 14.4A8.3 8.3 0 1 1 9.6 4a6.6 6.6 0 0 0 10.4 10.4z"/></svg>';
+  var HINH_TROI = HINH + '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M5.4 18.6l1.4-1.4M17.2 6.8l1.4-1.4"/></svg>';
   var PANEL_THEME = { vi:'🌙 Sáng / tối', en:'🌙 Light / dark' }, PANEL_APP = { vi:'Tải app BizOn', en:'Get the BizOn app' };
   var hasTheme = typeof window.clayToggleTheme === 'function';
   /* Đặc tả 020: bộ chọn bảng màu «Giao diện: Aqua / Đất sét». js/bizon-boot.js lo việc gắn data-bang-mau trước khi vẽ;
@@ -180,7 +184,7 @@
         + '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9h4.2v-5.2h3.6V19H18v-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
       + groupsHtml() + '</div>'
     + '<div class="cn-right">'
-      + (hasTheme ? '<button type="button" class="cn-theme" aria-pressed="false" aria-label="'+esc(THEME_ARIA.vi)+'" data-en-aria="'+esc(THEME_ARIA.en)+'">🌙</button>' : '')
+      + (hasTheme ? '<button type="button" class="cn-theme" aria-pressed="false" aria-label="'+esc(THEME_ARIA.vi)+'" data-en-aria="'+esc(THEME_ARIA.en)+'">'+HINH_TRANG+'</button>' : '')
       + '<div class="cn-dlwrap">'
         + '<button type="button" class="cn-dl" aria-haspopup="true" aria-expanded="false" aria-label="'+esc(DL_ARIA.vi)+'" data-en-aria="'+esc(DL_ARIA.en)+'">⬇</button>'
         + '<div class="cn-dlmenu" hidden>' + dlMenuHtml() + '</div>'
@@ -309,7 +313,7 @@
   function syncTheme(){
     if(!themeBtn) return;
     var dark = window.clayCurrentTheme && window.clayCurrentTheme() === 'dark';
-    themeBtn.textContent = dark ? '☀️' : '🌙';
+    themeBtn.innerHTML = dark ? HINH_TROI : HINH_TRANG;
     themeBtn.setAttribute('aria-pressed', String(!!dark));
   }
   if(themeBtn){
