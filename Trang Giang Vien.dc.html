@@ -58,6 +58,10 @@ input,select,textarea,button{font-family:inherit}
     </sc-if>
   </header>
 
+  <sc-if value="{{ demoNote }}" hint-placeholder-val="{{ false }}">
+    <div role="note" id="gv-dang-dung-thu" style="padding:10px 22px;background:#ffe3b8;color:#5a3206;border-bottom:3px solid #e8a35a;font-size:14px;line-height:1.5;text-wrap:pretty"><b>{{ demoNote }}</b> {{ demoNote2 }} <a href="{{ demoHref }}" style="color:#1f4a55;font-weight:800;display:inline-block;padding:2px 0">{{ demoLink }}</a></div>
+  </sc-if>
+
   <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
     <div style="margin:14px 22px 0;padding:10px 14px;border-radius:12px;background:#fde4e1;color:#9c2f26;font-weight:600;font-size:14px">{{ error }}</div>
   </sc-if>
@@ -270,6 +274,7 @@ input,select,textarea,button{font-family:inherit}
             <div style="font:800 19px 'Baloo 2',sans-serif">{{ L.k52 }}</div>
             <div style="font-size:13px;color:#5a6b74">{{ L.k28 }}</div>
             <select value="{{ fEvent }}" onChange="{{ onEvent }}" style="padding:10px;border-radius:12px;border:2px solid #e6d6bf;background:#fff;font-weight:600">
+              <option value="">{{ evKhong }}</option>
               <sc-for list="{{ eventOpts }}" as="o" hint-placeholder-count="7"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
             </select>
             <input type="text" value="{{ fMsg }}" onChange="{{ onMsg }}" placeholder="{{ L.a08 }}" style="padding:10px 12px;border-radius:12px;border:2px solid #e6d6bf"></input>
@@ -298,6 +303,7 @@ input,select,textarea,button{font-family:inherit}
               <option value="*">{{ L.k08 }}</option>
               <sc-for list="{{ teamOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
             </select>
+            <div id="gv-cap-von-ghi-chu" style="font-size:13px;color:#5a6b74;text-wrap:pretty">{{ gNote }}</div>
             <div style="display:flex;gap:8px"><input value="{{ gAmt }}" onChange="{{ onGAmt }}" type="number" placeholder="{{ L.a09 }}" style="flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:2px solid #e6d6bf"></input><input type="text" value="{{ gReason }}" onChange="{{ onGReason }}" placeholder="{{ L.a03 }}" style="flex:1.4;min-width:0;padding:10px 12px;border-radius:12px;border:2px solid #e6d6bf"></input></div>
             <button type="button" onClick="{{ doGrant }}" style="border:0;background:#2f8a8c;color:#fff;border-radius:14px;padding:10px;font:800 15px 'Baloo 2',sans-serif;box-shadow:0 4px 0 #1b5a5a;cursor:pointer">{{ L.k12 }}</button>
             <div style="display:flex;flex-direction:column;gap:4px;max-height:160px;overflow:auto;font-size:13px">
@@ -998,6 +1004,10 @@ class Component extends DCLogic {
       tForgot: tr('Quên mật khẩu?', 'Forgot password?'), tBack: tr('← Quay lại đăng nhập', '← Back to sign-in'), tDemo: tr('👀 Dùng thử với lớp mẫu DEMO-2026', '👀 Try the DEMO-2026 sample class'),
       setVi: () => this.setLang('vi'), setEn: () => this.setLang('en'), viOn: s.lang !== 'en' ? 'true' : 'false', enOn: s.lang === 'en' ? 'true' : 'false',
       viBg: s.lang !== 'en' ? '#1f4a55' : 'transparent', viFg: s.lang !== 'en' ? '#fff' : '#1f4a55', enBg: s.lang === 'en' ? '#1f4a55' : 'transparent', enFg: s.lang === 'en' ? '#fff' : '#1f4a55',
+      // Bản dùng thử (chị Hương, 27/12/2026): có người tưởng lớp tạo ở đây là lớp thật
+      demoNote: signedIn && A.demo ? tr('Đang dùng thử, dữ liệu không lưu.', 'Trial mode: nothing is saved.') : '',
+      demoNote2: tr('Lớp tạo ở đây chỉ để xem thử, sinh viên không vào được. Dạy thật thì cần tài khoản giảng viên đã được duyệt.', 'Classes created here are for preview only, and students cannot join them. To teach a real class you need an approved instructor account.'),
+      demoLink: tr('Xin mã dùng thử cho lớp thật', 'Ask for a trial code for a real class'), demoHref: 'lien-he.html?y=dung-thu' + (s.lang === 'en' ? '&lang=en' : ''),
       migNote: ok && inClass && !A.demo && A.needsMigration ? A.migrationNote : '',
       signedIn, email: ok && A.email, isAdmin: ok && A.isAdmin, inClass, showBackNav: inClass || inAdmin, showLogin: v === 'login', showClasses: v === 'classes', showAdmin: inAdmin, error: s.err,
       loginTitle: s.mode === 'up' ? tr('Tạo tài khoản giảng viên', 'Create an instructor account') : s.mode === 'forgot' ? tr('Đặt lại mật khẩu', 'Reset password') : s.mode === 'newpass' ? tr('Đặt mật khẩu mới', 'Set a new password') : tr('Đăng nhập giảng viên', 'Instructor sign-in'),
@@ -1064,7 +1074,9 @@ class Component extends DCLogic {
       exportCt: () => this.exportCaseTasks(), exportPack: () => this.exportResearchPack(),
       jpHead: this.tr('Hộ chiếu đã đồng bộ lên lớp: ', 'Passports synced to this class: ') + ((s.jp || []).length) + (((s.jp || []).length) ? '' : this.tr(' (sinh viên bấm «Đồng bộ ngay» trên trang Hành trình)', ' (students press “Sync now” on the Journey page)')),
       jpRows: (s.jp || []).slice(0, 300).map(r => { const tiers = (r.passport && r.passport.tiers) || {}; return { team: r.team_name, email: r.student_email || '—', tiers: ['t1', 't2', 't3'].map((k, i) => 'B' + (i + 1) + (tiers[k] && tiers[k].status === 'done' ? '✓' : '·')).join(' '), when: r.updated_at ? new Date(r.updated_at).toLocaleDateString('vi-VN') : '' }; }),
-      eventOpts: ok ? P.EVENTS.map(([v, l]) => ({ v, l: this.state.lang === 'en' ? (GV_EVENT_EN[v] || l) : l })) : [], fEvent: s.fEvent, onEvent: e => this.setState({ fEvent: e.target.value }), fMsg: s.fMsg, onMsg: e => this.setState({ fMsg: e.target.value }), saveEvent: () => this.saveEvent(),
+      evKhong: this.tr('Theo kịch bản (không can thiệp)', GV_EVENT_EN['']), eventOpts: ok ? P.EVENTS.filter(([v]) => v).map(([v, l]) => ({ v, l: this.state.lang === 'en' ? (GV_EVENT_EN[v] || l) : l })) : [], fEvent: s.fEvent, onEvent: e => this.setState({ fEvent: e.target.value }), fMsg: s.fMsg, onMsg: e => this.setState({ fMsg: e.target.value }), saveEvent: () => this.saveEvent(),
+      gNote: !T.length ? this.tr('Lớp chưa có đội nộp bài nên chỉ có «Cả lớp»: mọi đội vào lớp đều nhận. Đội nộp xong vòng đầu sẽ có tên ở đây.', 'No team has submitted yet, so only “Whole class” is listed: every team in the class receives it. A team appears here after its first submission.')
+        : s.gTeam === '*' ? this.tr('«Cả lớp»: mọi đội trong lớp đều nhận. Muốn cấp riêng thì chọn tên đội.', '“Whole class”: every team receives it. Pick a team name to grant to one team only.') : this.tr('Chỉ đội này nhận.', 'Only this team receives it.'),
       gTeam: s.gTeam, onGTeam: e => this.setState({ gTeam: e.target.value }), gAmt: s.gAmt, onGAmt: e => this.setState({ gAmt: e.target.value }), gReason: s.gReason, onGReason: e => this.setState({ gReason: e.target.value }), doGrant: () => this.doGrant(),
       grants: ((s.st && s.st.grants) || []).slice(0, 200).map(g => ({ team: g.team_name === '*' ? 'Cả lớp' : g.team_name, reason: g.reason || '—', amt: (g.amount > 0 ? '+' : '') + g.amount + ' tr₫', color: g.amount >= 0 ? '#3f8a44' : '#c0443a' })),
       gradeHead: [this.tr('Đội', 'Team'), this.tr('B1 Xếp hạng /2', 'B1 Rank /2'), this.tr('B2 Thị phần /2', 'B2 Share /2'), this.tr('B3 Vận hành /2', 'B3 Operations /2'), this.tr('B4 Thành tựu /1,5', 'B4 Achievements /1.5'), this.tr('B5 Đóng góp /1,5', 'B5 Contribution /1.5'), this.tr('B6 Ứng biến /1', 'B6 Resilience /1'), this.tr('Tổng /10', 'Total /10'), this.tr('Điểm chữ', 'Letter'), this.tr('Nhận xét', 'Comment'), ''],
