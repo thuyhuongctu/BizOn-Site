@@ -560,7 +560,8 @@
     $('bi-signup')?.addEventListener('click', signUp);
     $('bi-signin')?.addEventListener('click', signIn);
     $('bi-connect')?.addEventListener('click', connectClass);
-    $('bi-demo')?.addEventListener('click', runDemo);
+    // Bảng mẫu không cần đăng nhập chỉ còn trên máy thử (chị Hương, 27/12/2026)
+    if (/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname)) { $('bi-demo-khoi')?.removeAttribute('hidden'); $('bi-demo')?.addEventListener('click', runDemo); }
     $('bi-refresh')?.addEventListener('click', () => refreshWithStatus());
     $('bi-load-survey')?.addEventListener('click', loadSurveys);
     $('bi-export-leaderboard')?.addEventListener('click', exportLeaderboard);

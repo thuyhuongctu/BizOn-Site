@@ -8,8 +8,8 @@
  * - Trước ngày bật (máy chủ trả ngày_bat_khoa, mặc định 02/12/2026): một dòng báo không chặn, tự ẩn sau 8 giây, 7 ngày một lần.
  * - Từ ngày bật: quyền nhớ còn hạn (≤ 10 ngày, ≤ hạn giấy phép, đúng game) thì vào thẳng, làm mới ngầm; không thì thử ?lop= và
  *   các mã đã lưu (khóa *-class) qua bizon_kiem_quyen; vẫn không được thì phủ màn «Cần mã lớp» (Shadow DOM).
- * - 24/12/2026: QUAN_TRI đã đăng nhập Trang Giảng viên (máy chủ xác nhận phiên) thì vào thẳng; người khác cần mã lớp (mã chung
- *   BIZONLAND2026 là lớp của quản trị trên máy chủ, migration 20261224000000; mã lớp riêng vẫn dùng).
+ * - 24/12/2026: QUAN_TRI đã đăng nhập Trang Giảng viên (máy chủ xác nhận phiên) thì vào thẳng; người khác cần mã lớp.
+ *   Không ghi mã lớp nào đang dùng vào tệp này: tệp JS nằm công khai trên web.
  * - Máy chủ chưa có hàm: coi như trước ngày bật. Lỗi mạng: báo, cho thử lại. App Android: không hiện giá, không đường mua.
  * - 26/12/2026: thêm dòng «Thầy cô: xin mã dùng thử miễn phí» trên dòng xem gói (không hiện trong app Android).
  * - Máy thử (127.0.0.1, localhost): cổng chỉ chạy khi có ?cong_ngay=YYYY-MM-DD. «Khóa cửa lịch sự»: bảo vệ thật ở máy chủ và LICENSE.
@@ -113,6 +113,7 @@
   var LS = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    xoa: function (k) { try { localStorage.removeItem(k); } catch (e) {} },
     entries: function () { var o = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); o.push([k, localStorage.getItem(k)]); } } catch (e) {} return o; }
   };
   var en = function () { try { return (localStorage.getItem('bizon-lang') || doc.documentElement.lang || 'vi').slice(0, 2) === 'en'; } catch (e) { return false; } };
@@ -230,7 +231,7 @@
     if (homNay < ngayBat) { baoSapKhoa(); return; }
     var q = LS.get(KHOA_QUYEN), ds = core.maUngVien(location.search, LS.entries());
     if (core.quyenHopLe(q, game, homNay, hanNho, la3d) && (!ds.length || ds[0] === q.ma)) {
-      xong('vao'); hoi(q.ma).then(function (kq) { if (kq && kq !== 'thieu-ham' && kq.hop_le) luu(q.ma, kq); });   // làm mới ngầm
+      xong('vao'); hoi(q.ma).then(function (kq) { if (kq && kq !== 'thieu-ham') { if (kq.hop_le) luu(q.ma, kq); else if (kq.ly_do === 'het_han' || kq.ly_do === 'khong_co') LS.xoa(KHOA_QUYEN); } });   // làm mới ngầm; mã đã tắt trên máy chủ thì bỏ quyền nhớ, lần mở sau gặp cổng
       return;
     }
     if (q && q.ma && ds.indexOf(q.ma) < 0) ds.push(q.ma);

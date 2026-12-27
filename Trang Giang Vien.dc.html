@@ -99,7 +99,10 @@ input,select,textarea,button{font-family:inherit}
         </sc-if>
         <sc-if value="{{ showDemoBlock }}" hint-placeholder-val="{{ true }}">
           <div style="border-top:2px dashed #e6d6bf;padding-top:12px;display:flex;flex-direction:column;gap:6px">
-            <button type="button" onClick="{{ tryDemo }}" style="border:2px solid #cbb797;background:#fff;border-radius:14px;padding:11px;font-weight:700;color:#1f4a55;cursor:pointer">{{ tDemo }}</button>
+            <sc-if value="{{ mayThu }}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{ tryDemo }}" style="border:2px solid #cbb797;background:#fff;border-radius:14px;padding:11px;font-weight:700;color:#1f4a55;cursor:pointer">{{ tDemo }}</button>
+            </sc-if>
+            <a id="gv-xin-dung-thu" href="{{ demoHref }}" style="border:2px solid #cbb797;background:#fff;border-radius:14px;padding:11px;font-weight:700;color:#1f4a55;text-align:center;text-decoration:none">{{ tXin }}</a>
             <div style="font-size:12px;color:#5a6b74;text-align:center">{{ backendNote }}</div>
           </div>
         </sc-if>
@@ -1001,7 +1004,8 @@ class Component extends DCLogic {
       tHead: tr('BizOn · Giảng viên', 'BizOn · Instructors'), tSignOut: tr('Đăng xuất', 'Sign out'),
       tAuthNote: tr('Tài khoản giảng viên dùng Supabase Auth. Mỗi mã lớp chỉ thuộc về một giảng viên.', 'Instructor accounts use Supabase Auth. Each class code belongs to one instructor.'),
       tEmailPh: tr('giangvien@truong.edu.vn', 'instructor@university.edu'), tPass: tr('Mật khẩu', 'Password'), tNewPass: tr('Mật khẩu mới', 'New password'), tPassPh: tr('Tối thiểu 8 ký tự', 'At least 8 characters'),
-      tForgot: tr('Quên mật khẩu?', 'Forgot password?'), tBack: tr('← Quay lại đăng nhập', '← Back to sign-in'), tDemo: tr('👀 Dùng thử với lớp mẫu DEMO-2026', '👀 Try the DEMO-2026 sample class'),
+      tForgot: tr('Quên mật khẩu?', 'Forgot password?'), tBack: tr('← Quay lại đăng nhập', '← Back to sign-in'), tDemo: tr('👀 Dùng thử với lớp mẫu DEMO-2026', '👀 Try the DEMO-2026 sample class'), tXin: tr('Xin tài khoản dùng thử', 'Ask for a trial account'),
+      mayThu: !!(ok && A.choThu),
       setVi: () => this.setLang('vi'), setEn: () => this.setLang('en'), viOn: s.lang !== 'en' ? 'true' : 'false', enOn: s.lang === 'en' ? 'true' : 'false',
       viBg: s.lang !== 'en' ? '#1f4a55' : 'transparent', viFg: s.lang !== 'en' ? '#fff' : '#1f4a55', enBg: s.lang === 'en' ? '#1f4a55' : 'transparent', enFg: s.lang === 'en' ? '#fff' : '#1f4a55',
       // Bản dùng thử (chị Hương, 27/12/2026): có người tưởng lớp tạo ở đây là lớp thật
@@ -1013,7 +1017,7 @@ class Component extends DCLogic {
       loginTitle: s.mode === 'up' ? tr('Tạo tài khoản giảng viên', 'Create an instructor account') : s.mode === 'forgot' ? tr('Đặt lại mật khẩu', 'Reset password') : s.mode === 'newpass' ? tr('Đặt mật khẩu mới', 'Set a new password') : tr('Đăng nhập giảng viên', 'Instructor sign-in'),
       loginBtn: s.mode === 'up' ? tr('Tạo tài khoản', 'Create account') : s.mode === 'forgot' ? tr('Gửi email đặt lại', 'Send reset email') : s.mode === 'newpass' ? tr('Lưu mật khẩu mới', 'Save new password') : tr('Đăng nhập', 'Sign in'),
       modeLink: s.mode === 'up' ? tr('Đã có tài khoản? Đăng nhập', 'Already have an account? Sign in') : tr('Chưa có tài khoản? Tạo mới', 'No account yet? Create one'),
-      backendNote: ok && A.backendOn ? tr('Đang kết nối Supabase của dự án.', 'Connected to the project Supabase.') : tr('Máy chủ chưa bật – chỉ dùng được lớp mẫu.', 'Server is off – only the sample class is available.'),
+      backendNote: ok && A.backendOn ? tr('Đang kết nối Supabase của dự án.', 'Connected to the project Supabase.') : tr('Máy chủ chưa bật.', 'Server is off.'),
       showEmailField: s.mode === 'in' || s.mode === 'up' || s.mode === 'forgot', showPassField: s.mode === 'in' || s.mode === 'up', showNewPassField: s.mode === 'newpass',
       showForgotLink: s.mode === 'in', showModeLink: s.mode === 'in' || s.mode === 'up', showBackLink: s.mode === 'forgot' || s.mode === 'newpass', showDemoBlock: s.mode === 'in' || s.mode === 'up',
       fEmail: s.fEmail, fPass: s.fPass, fNewPass: s.fNewPass, fCode: s.fCode,
@@ -1021,7 +1025,7 @@ class Component extends DCLogic {
       submitLogin: () => s.mode === 'forgot' ? this.requestReset() : s.mode === 'newpass' ? this.submitNewPassword() : this.login(),
       toggleMode: () => this.setState({ mode: s.mode === 'up' ? 'in' : 'up', err: '' }),
       forgotLink: () => this.setState({ mode: 'forgot', err: '' }), backToLogin: () => this.setState({ mode: 'in', err: '' }),
-      tryDemo: () => { A.useDemo(); this.loadClasses(); }, signOut: () => { A.signOut(); this.setState({ view: 'login', classes: [], code: '' }); },
+      tryDemo: () => { if (A.useDemo()) this.loadClasses(); }, signOut: () => { A.signOut(); this.setState({ view: 'login', classes: [], code: '' }); },
       backToClasses: () => this.setState({ view: 'classes', board: false }), claim: () => this.claim(), openAdmin: () => this.loadAdmin(),
       noClasses: !(s.classes || []).length, noAdminClasses: !(s.adminClasses || []).length,
       gpTitle: tr('🔑 Giấy phép và mã dùng thử', '🔑 Licences and trial codes'),

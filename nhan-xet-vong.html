@@ -80,7 +80,7 @@ textarea{width:100%;min-height:96px;padding:10px 12px;border-radius:14px;border:
   <div>
     <h2 id="gateT">Cần đăng nhập giảng viên</h2>
     <p>Trang này đọc kết quả lớp của chị/anh. Đăng nhập ở Trang Giảng viên rồi mở lại trang này trên cùng trình duyệt.</p>
-    <div class="nut"><a href="Trang%20Giang%20Vien.dc.html">Mở Trang Giảng viên</a><button type="button" id="nx-thu">Xem dữ liệu minh họa</button></div>
+    <div class="nut"><a href="Trang%20Giang%20Vien.dc.html">Mở Trang Giảng viên</a><a href="lien-he.html?y=dung-thu">Xin tài khoản dùng thử</a><button type="button" id="nx-thu" hidden>Xem dữ liệu minh họa</button></div>
   </div>
 </div>
 <script src="js/backend-config.js"></script>
@@ -232,7 +232,8 @@ textarea{width:100%;min-height:96px;padding:10px 12px;border-radius:14px;border:
   $('nx-chon-lop').addEventListener('change', e => {
     lop = e.target.value; const u = new URL(location.href); u.searchParams.set('lop', lop); history.replaceState(null, '', u); tai();
   });
-  $('nx-thu').addEventListener('click', () => { demo = true; $('gate').classList.remove('on'); start(); });
+  $('nx-thu').hidden = !I.choThu;   // dữ liệu minh họa chỉ mở trên máy thử (chị Hương, 27/12/2026)
+  $('nx-thu').addEventListener('click', () => { if (!I.choThu) return; demo = true; $('gate').classList.remove('on'); start(); });
 
   async function start() {
     if (demo) { I.useDemo(); lop = 'DEMO-2026'; }

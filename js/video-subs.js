@@ -5,7 +5,7 @@
 (function(){
   var AUDIO = {
     'bizon-intro-en-v3': 'en', 'bizon-intro-vi-v4': 'vi', 'bizon-intro-en-v5': 'en', 'bizon-intro-vi-v5': 'vi', 'bizon-intro-en-v6': 'en',
-    'ben-phu-sa-trailer-v2': 'en', 'bizon-trailer-v3': 'en', 'bp-trailer-v2': 'en', 'srp-trailer': 'en', 'gravity-lab-trailer': 'en'
+    'ben-phu-sa-trailer-v2': 'en', 'ben-phu-sa-trailer-v3': 'en', 'bizon-trailer-v3': 'en', 'bp-trailer-v2': 'en', 'srp-trailer': 'en', 'gravity-lab-trailer': 'en'
   };
   var LABEL = { vi: 'Tiếng Việt', en: 'English' };
   function attach(v, mp4, ui){

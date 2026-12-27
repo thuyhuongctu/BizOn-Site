@@ -73,7 +73,9 @@
     get signedIn() { return demo || !!session; },
     get backendOn() { return !!(cfg().enabled && cfg().url && cfg().anonKey); },
     get isAdmin() { return ADMIN_EMAILS.includes(String(api.email || '').toLowerCase()); },
-    useDemo() { demo = true; },
+    // Lớp mẫu không cần đăng nhập chỉ còn trên máy thử (chị Hương, 27/12/2026): trên web phải có tài khoản được duyệt.
+    get choThu() { return typeof location === 'undefined' || !location.hostname || /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname); },
+    useDemo() { if (api.choThu) demo = true; return demo; },
     async signIn(email, password) { demo = false; keep(await auth('token?grant_type=password', { email, password })); },
     async signUp(email, password) { const j = await auth('signup', { email, password }); if (j.access_token) keep(j); return !!j.access_token; },
     signOut() { demo = false; saveS(null); },
