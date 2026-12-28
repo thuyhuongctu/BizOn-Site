@@ -40,6 +40,7 @@
         + '<figcaption style="margin-top:10px;font-size:14px;line-height:1.6;color:var(--clay-sub)">'+esc(v.cap)+' <a href="'+esc(v.link[1])+'" style="font-weight:800;text-decoration:underline;text-underline-offset:2px">'+esc(v.link[0])+' →</a></figcaption></figure>';
     }
     if(s.dlTop) h += '<a href="'+esc(s.dlTop[1])+'" style="display:inline-flex;margin-top:14px;padding:10px 16px;border-radius:999px;background:var(--clay-teal);color:#fff;font-size:13px;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)">↓ '+esc(s.dlTop[0])+'</a>';
+    if(s.lk) h += '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">'+s.lk.map(function(l){ return '<a href="'+esc(l[1])+'" style="padding:10px 16px;border-radius:999px;background:var(--clay-teal);color:#fff;font-size:13px;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)">'+esc(l[0])+' →</a>'; }).join('')+'</div>';
     (s.tables||[]).forEach(function(tb){ h += tableHtml(tb); });
     if(s.note) h += '<p style="margin:12px 0 0;font-size:13px;font-style:italic;line-height:1.6;color:var(--clay-sub)">'+esc(s.note)+'</p>';
     (s.list||[]).forEach(function(l){

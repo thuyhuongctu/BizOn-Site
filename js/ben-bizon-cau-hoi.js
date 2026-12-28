@@ -11,12 +11,12 @@ export const CAU_HOI = {
   'ben-phu-sa': {
     hoi: { vi: 'Ở Bến Phù Sa, bạn sẽ làm gì?', en: 'What will you do at Bến Phù Sa?' },
     chon: [
-      { vi: 'Bậc 1: khởi sự kinh doanh trên ghe chợ nổi trong 5 tuần', en: 'Tier 1: start a business on a floating-market boat in 5 weeks' },
-      { vi: 'Bậc 2: điều hành công ty tại trụ sở qua sáu vòng', en: 'Tier 2: run a company from its head office over six rounds' },
-      { vi: 'Bậc 3: đưa thương hiệu Việt ra bảy thị trường', en: 'Tier 3: take a Vietnamese brand to seven markets' },
+      { vi: 'Bậc 1: khởi sự kinh doanh trên ghe chợ nổi trong 5 tuần', en: 'Level 1: start a business on a floating-market boat in 5 weeks' },
+      { vi: 'Bậc 2: điều hành công ty tại trụ sở qua sáu vòng', en: 'Level 2: run a company from its head office over six rounds' },
+      { vi: 'Bậc 3: đưa thương hiệu Việt ra bảy thị trường', en: 'Level 3: take a Vietnamese brand to seven markets' },
     ],
     dung: 0,
-    goiY: { vi: 'Gợi ý: thẻ ghi bậc mấy, và nhắc tới loại ghe nào?', en: 'Hint: which tier does the card name, and what kind of boat?' },
+    goiY: { vi: 'Gợi ý: thẻ ghi bậc mấy, và nhắc tới loại ghe nào?', en: 'Hint: which level does the card name, and what kind of boat?' },
   },
   'bat-nghiep': {
     hoi: { vi: 'Ở Bật Nghiệp, ai cùng điều hành doanh nghiệp, và qua bao nhiêu vòng?', en: 'In Bật Nghiệp, who runs the company, and for how many rounds?' },
@@ -39,14 +39,14 @@ export const CAU_HOI = {
     goiY: { vi: 'Gợi ý: con số nằm ngay trong dòng mô tả «con tàu ra khơi».', en: 'Hint: the number is right in the line about «the outbound ship».' },
   },
   'hc-sau-rieng': {
-    hoi: { vi: 'Hộ Chiếu Sầu Riêng thuộc bậc nào trong Hành trình 3 bậc?', en: 'Which tier of the 3-tier journey is Durian Passport?' },
+    hoi: { vi: 'Hộ Chiếu Sầu Riêng thuộc bậc nào trong Hành trình 3 bậc?', en: 'Which level of the 3-level journey is Durian Passport?' },
     chon: [
-      { vi: 'Bậc 1: khởi sự kinh doanh', en: 'Tier 1: starting a business' },
-      { vi: 'Bậc 2: điều hành doanh nghiệp', en: 'Tier 2: running a company' },
-      { vi: 'Bậc 3: xuất khẩu ra thế giới', en: 'Tier 3: exporting to the world' },
+      { vi: 'Bậc 1: khởi sự kinh doanh', en: 'Level 1: starting a business' },
+      { vi: 'Bậc 2: điều hành doanh nghiệp', en: 'Level 2: running a company' },
+      { vi: 'Bậc 3: xuất khẩu ra thế giới', en: 'Level 3: exporting to the world' },
     ],
     dung: 2,
-    goiY: { vi: 'Gợi ý: trái sầu riêng được đưa đi đâu? Bậc được ghi ở đầu dòng mô tả.', en: 'Hint: where does the durian go? The tier is named at the start of the card\'s line.' },
+    goiY: { vi: 'Gợi ý: trái sầu riêng được đưa đi đâu? Bậc được ghi ở đầu dòng mô tả.', en: 'Hint: where does the durian go? The level is named at the start of the card\'s line.' },
   },
   'arcade': {
     hoi: { vi: 'Mỗi trò chơi ở BizOn Arcade kéo dài khoảng bao lâu?', en: 'About how long does each BizOn Arcade game last?' },
@@ -59,7 +59,7 @@ export const CAU_HOI = {
     goiY: { vi: 'Gợi ý: đây là nhà sàn của các trò chơi nhỏ.', en: 'Hint: this stilt house is home to mini games.' },
   },
   'hanh-trinh': {
-    hoi: { vi: 'Hành trình 3 bậc đi theo thứ tự nào?', en: 'In what order does the 3-tier journey go?' },
+    hoi: { vi: 'Hành trình 3 bậc đi theo thứ tự nào?', en: 'In what order does the 3-level journey go?' },
     chon: [
       { vi: 'Thế giới → Bật Nghiệp → Phù Sa', en: 'The world → Bật Nghiệp → Phù Sa' },
       { vi: 'Phù Sa → Bật Nghiệp → Thế giới', en: 'Phù Sa → Bật Nghiệp → the world' },

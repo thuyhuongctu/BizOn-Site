@@ -19,11 +19,11 @@ export const NHIEM_VU = [{
   viec: [
     { id: 'hoi-lumina', noi: 'lumina', khi: ['thoai'], nhan: { vi: 'Hỏi đường Lumina', en: 'Ask Lumina the way' } },
     { id: 'doc-bang-tin', noi: 'bang-tin', khi: ['thoai'], nhan: { vi: 'Đọc Bảng tin', en: 'Read the notice board' } },
-    { id: 'ghe-hanh-trinh', noi: 'hanh-trinh', khi: ['gan', 'vao'], url: 'hanh-trinh.html', nhan: { vi: 'Ghé Hành trình 3 bậc', en: 'Stop by the 3-tier journey' } },
+    { id: 'ghe-hanh-trinh', noi: 'hanh-trinh', khi: ['gan', 'vao'], url: 'hanh-trinh.html', nhan: { vi: 'Ghé Hành trình 3 bậc', en: 'Stop by the 3-level journey' } },
     { id: 'hoi-thay-tu', noi: 'thay-tu', khi: ['thoai'], nhan: { vi: 'Hỏi thầy Tu Phan game dựng trên mô hình nào', en: 'Ask Tu Phan which models the games are built on' } },
     { id: 'xem-thanh-tich', noi: 'thanh-tich', khi: ['xem'], nhan: { vi: 'Xem Bảng thành tích', en: 'Look at the achievement board' } },
   ],
-  chuc: { vi: '🎉 Bạn đã làm quen xong Bến BizOn! Bước tiếp theo: Bậc 1, Bến Phù Sa.', en: '🎉 You know your way around BizOn Wharf! Next step: Tier 1, Bến Phù Sa.' },
+  chuc: { vi: '🎉 Bạn đã làm quen xong Bến BizOn! Bước tiếp theo: Bậc 1, Bến Phù Sa.', en: '🎉 You know your way around BizOn Wharf! Next step: Level 1, Bến Phù Sa.' },
   tiep: { noi: 'ben-phu-sa', nhan: { vi: '🛶 Tới Bến Phù Sa', en: '🛶 Go to Bến Phù Sa' } },
 }, {
   id: 'vong-quanh',
@@ -34,9 +34,9 @@ export const NHIEM_VU = [{
     { id: 'cau-hc-thuong-hieu', noi: 'hc-thuong-hieu', khi: ['cau-hoi'], nhan: { vi: 'Câu hỏi nhanh: Hộ Chiếu Thương Hiệu', en: 'Quick quiz: Brand Passport' } },
     { id: 'cau-hc-sau-rieng', noi: 'hc-sau-rieng', khi: ['cau-hoi'], nhan: { vi: 'Câu hỏi nhanh: Hộ Chiếu Sầu Riêng', en: 'Quick quiz: Durian Passport' } },
     { id: 'cau-arcade', noi: 'arcade', khi: ['cau-hoi'], nhan: { vi: 'Câu hỏi nhanh: BizOn Arcade', en: 'Quick quiz: BizOn Arcade' } },
-    { id: 'cau-hanh-trinh', noi: 'hanh-trinh', khi: ['cau-hoi'], nhan: { vi: 'Câu hỏi nhanh: Hành trình 3 bậc', en: 'Quick quiz: The 3-tier journey' } },
+    { id: 'cau-hanh-trinh', noi: 'hanh-trinh', khi: ['cau-hoi'], nhan: { vi: 'Câu hỏi nhanh: Hành trình 3 bậc', en: 'Quick quiz: The 3-level journey' } },
   ],
-  chuc: { vi: '🎉 Bạn đã đi một vòng quanh bến! Chọn game đúng bậc của buổi học rồi bấm «Vào».', en: '🎉 You have done a lap of the wharf! Pick the game for today\'s tier and press «Enter».' },
+  chuc: { vi: '🎉 Bạn đã đi một vòng quanh bến! Chọn game đúng bậc của buổi học rồi bấm «Vào».', en: '🎉 You have done a lap of the wharf! Pick the game for today\'s level and press «Enter».' },
 }];
 
 const CHU = {

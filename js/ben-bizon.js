@@ -43,15 +43,15 @@ const HOI = { vi: 'Hỏi', en: 'Ask' };
 // x, z: chỗ đứng kích hoạt thẻ (trên bờ hoặc cầu tàu); mx, mz: vị trí hình trong cảnh (để nhân vật quay mặt về và đặt bảng tên)
 const NOI = [
   { id: 'hanh-trinh', bieuTuong: '🧭', x: 1.9, z: -1.6, tam: 2.1, mx: 3.3, mz: -1.2, my: 2.5, url: 'hanh-trinh.html', nhan: MA_LOP,
-    ten: { vi: 'Hành trình 3 bậc', en: 'The 3-tier journey' }, moTa: { vi: 'Từ Phù Sa ra Thế giới: xem ba bậc và cuốn hộ chiếu của bạn.', en: 'From the delta to the world: see the three tiers and your passport.' } },
+    ten: { vi: 'Hành trình 3 bậc', en: 'The 3-level journey' }, moTa: { vi: 'Từ Phù Sa ra Thế giới: xem ba bậc và cuốn hộ chiếu của bạn.', en: 'From the delta to the world: see the three levels and your passport.' } },
   { id: 'ben-phu-sa', bieuTuong: '🛶', x: -0.9, z: 5.5, tam: 1.7, mx: -3.5, mz: 5.5, my: 3.3, url: 'ben-phu-sa-3d.html', nhan: MIEN_PHI,
-    ten: { vi: 'Bến Phù Sa', en: 'Bến Phù Sa' }, moTa: { vi: 'Bậc 1 · Ghe chợ nổi: khởi sự kinh doanh trên sông trong 5 tuần.', en: 'Tier 1 · The floating-market boat: start a business on the river in 5 weeks.' } },
+    ten: { vi: 'Bến Phù Sa', en: 'Bến Phù Sa' }, moTa: { vi: 'Bậc 1 · Ghe chợ nổi: khởi sự kinh doanh trên sông trong 5 tuần.', en: 'Level 1 · The floating-market boat: start a business on the river in 5 weeks.' } },
   { id: 'hc-thuong-hieu', bieuTuong: '🚢', x: 0, z: 12.4, tam: 1.8, mx: 0, mz: 17.4, my: 5.2, url: 'Ho Chieu Thuong Hieu 3D.html', nhan: MA_LOP,
-    ten: { vi: 'Hộ Chiếu Thương Hiệu', en: 'Brand Passport' }, moTa: { vi: 'Bậc 3 · Con tàu ra khơi: đưa thương hiệu Việt tới bảy thị trường.', en: 'Tier 3 · The outbound ship: take a Vietnamese brand to seven markets.' } },
+    ten: { vi: 'Hộ Chiếu Thương Hiệu', en: 'Brand Passport' }, moTa: { vi: 'Bậc 3 · Con tàu ra khơi: đưa thương hiệu Việt tới bảy thị trường.', en: 'Level 3 · The outbound ship: take a Vietnamese brand to seven markets.' } },
   { id: 'bat-nghiep', bieuTuong: '🏢', x: -10, z: -5.2, tam: 2.2, mx: -10, mz: -10.4, my: 4.4, url: 'BizOn Game 3D.html', nhan: MA_LOP,
-    ten: { vi: 'Bật Nghiệp', en: 'Bật Nghiệp' }, moTa: { vi: 'Bậc 2 · Trụ sở Cần Thơ: năm vai điều hành doanh nghiệp qua sáu vòng.', en: 'Tier 2 · The Cần Thơ head office: five roles run a company over six rounds.' } },
+    ten: { vi: 'Bật Nghiệp', en: 'Bật Nghiệp' }, moTa: { vi: 'Bậc 2 · Trụ sở Cần Thơ: năm vai điều hành doanh nghiệp qua sáu vòng.', en: 'Level 2 · The Cần Thơ head office: five roles run a company over six rounds.' } },
   { id: 'hc-sau-rieng', bieuTuong: '🌳', x: 10.5, z: -5.4, tam: 2.2, mx: 10.5, mz: -9.6, my: 3.6, url: 'lab/ho-chieu-sau-rieng-3d.html', nhan: MA_LOP,
-    ten: { vi: 'Hộ Chiếu Sầu Riêng', en: 'Durian Passport' }, moTa: { vi: 'Bậc 3 · Vườn sầu riêng: đưa trái sầu riêng đi xuất khẩu qua sáu vụ.', en: 'Tier 3 · The durian orchard: export durian over six seasons.' } },
+    ten: { vi: 'Hộ Chiếu Sầu Riêng', en: 'Durian Passport' }, moTa: { vi: 'Bậc 3 · Vườn sầu riêng: đưa trái sầu riêng đi xuất khẩu qua sáu vụ.', en: 'Level 3 · The durian orchard: export durian over six seasons.' } },
   { id: 'arcade', bieuTuong: '🏮', x: -14.4, z: -2.7, tam: 1.9, mx: -18.6, mz: -2.7, my: 4.3, url: 'games.html', nhan: MIEN_PHI,
     ten: { vi: 'BizOn Arcade', en: 'BizOn Arcade' }, moTa: { vi: 'Nhà sàn trò chơi nhỏ: mỗi trò vài phút.', en: 'The stilt house of mini games: a few minutes each.' } },
   { id: 'lumina', bieuTuong: '💡', x: -2.4, z: -4.6, tam: 1.6, mx: -3.3, mz: -4.6, my: 1.75, thoai: 'lumina', nut: HOI,
@@ -73,11 +73,11 @@ NOI.forEach(p => { if (p.thoai === 'lumina' || p.thoai === 'tu') p.huongMay = p.
 const GAME = NOI.filter(p => p.url);
 
 const THOAI = {
-  lumina: { anh: 'assets/character/lumina-ao-dai-wave.webp', ten: { vi: 'Lumina', en: 'Lumina' }, cta: { nhan: { vi: '🧭 Xem Hành trình 3 bậc', en: '🧭 See the 3-tier journey' }, url: 'hanh-trinh.html' },
+  lumina: { anh: 'assets/character/lumina-ao-dai-wave.webp', ten: { vi: 'Lumina', en: 'Lumina' }, cta: { nhan: { vi: '🧭 Xem Hành trình 3 bậc', en: '🧭 See the 3-level journey' }, url: 'hanh-trinh.html' },
     cau: [
       { vi: 'Chào bạn! Mình là Lumina, cố vấn học tập của BizOn. Đây là Bến BizOn. 👋', en: 'Hi! I’m Lumina, BizOn’s learning advisor. This is BizOn Wharf. 👋' },
       { vi: 'Mỗi game là một điểm trên bến: ghe chợ nổi, trụ sở, con tàu, vườn sầu riêng. Tới gần rồi bấm «Vào».', en: 'Each game is a spot on the wharf: the market boat, the head office, the ship, the durian orchard. Walk up and press “Enter”.' },
-      { vi: 'Chưa biết bắt đầu từ đâu? Cột mốc ở đầu cầu tàu kể về hành trình ba bậc. Chọn bậc nào là việc của bạn.', en: 'Not sure where to start? The milestone at the head of the pier tells the three-tier journey. Which tier to pick is up to you.' },
+      { vi: 'Chưa biết bắt đầu từ đâu? Cột mốc ở đầu cầu tàu kể về hành trình ba bậc. Chọn bậc nào là việc của bạn.', en: 'Not sure where to start? The milestone at the head of the pier tells the three-level journey. Which level to pick is up to you.' },
     ] },
   tu: { anh: 'assets/character/anh-tu-ao-dai-explain-cut.webp', ten: { vi: 'Thầy Tu Phan', en: 'Tu Phan' }, cta: { nhan: { vi: '🎓 Xem Nền tảng học thuật', en: '🎓 See the academic foundation' }, url: 'truong-hoc-thuat.html' },
     cau: [
@@ -88,7 +88,7 @@ const THOAI = {
   bang: { anh: 'assets/icons/icon-192.png', ten: { vi: '📋 Bảng tin', en: '📋 Notice board' }, cta: null,
     cau: [
       { vi: 'Bến BizOn là lối vào bằng 3D tới các game của BizOn. Trang đang thử nghiệm.', en: 'BizOn Wharf is a 3D way into the BizOn games. This page is experimental.' },
-      { vi: 'Trên bến có: Bến Phù Sa, Bật Nghiệp, Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng, BizOn Arcade và Hành trình 3 bậc.', en: 'On the wharf: Bến Phù Sa, Bật Nghiệp, Brand Passport, Durian Passport, BizOn Arcade and the 3-tier journey.' },
+      { vi: 'Trên bến có: Bến Phù Sa, Bật Nghiệp, Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng, BizOn Arcade và Hành trình 3 bậc.', en: 'On the wharf: Bến Phù Sa, Bật Nghiệp, Brand Passport, Durian Passport, BizOn Arcade and the 3-level journey.' },
       { vi: 'Không muốn đi bộ? Bấm «Đi tới…» ở góc phải trên để chọn thẳng một nơi.', en: 'Rather not walk? Press “Go to…” at the top right to jump straight to a place.' },
     ] },
 };

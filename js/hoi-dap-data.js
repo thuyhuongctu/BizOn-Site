@@ -14,11 +14,11 @@ window.BZ_FAQ = [
     "id": "sinh-vien-1",
     "vi": {
      "q": "Có đổi được độ khó giữa chừng không?",
-     "a": "Trong ván tính điểm (có mã lớp) – không, nó khóa sau khi bạn khóa vòng 1. Muốn đổi, dùng Chơi lại (Reset) trong Cài đặt rồi đăng nhập lại. Ở chế độ chơi tự do không mã lớp thì đổi lúc nào cũng được."
+     "a": "Trong ván tính điểm (có mã lớp) thì không: ván luôn ở mức Thường để các đội cùng lớp công bằng. Chơi thử không có mã lớp thì chọn Dễ / Thường / Khó, đổi lúc nào cũng được."
     },
     "en": {
      "q": "Can we change the difficulty in the middle of a game?",
-     "a": "In a graded game (with a class code) – no, it locks after you commit round 1. To change it, use Restart (Reset) in Settings and log in again. In free-play with no class code, you can change it any time."
+     "a": "Not in a graded game (with a class code): it always runs at Normal so teams in the class stay comparable. In a trial game without a class code, pick Easy / Normal / Hard and change it any time."
     },
     "nguon": "huong-dan.html#faq"
    },
@@ -26,11 +26,11 @@ window.BZ_FAQ = [
     "id": "sinh-vien-2",
     "vi": {
      "q": "Đóng tab thì có lưu tiến trình không?",
-     "a": "Có – tiến trình tự lưu trên thiết bị. Đội có mã lớp còn được khôi phục từ máy chủ, nên bạn có thể chơi tiếp trên máy phòng lab khác bằng cách đăng nhập cùng tên đội và mã lớp."
+     "a": "Có – tiến trình tự lưu trên thiết bị. Đội chơi bằng mã lớp muốn sang máy khác thì đăng nhập lại bằng email trường, bấm «Tham gia đội» với cùng mã lớp và tên đội là tiếp tục ván cũ. Ván chơi thử chỉ nằm trên máy đang chơi, không chuyển sang máy khác được."
     },
     "en": {
      "q": "Is our progress saved if we close the tab?",
-     "a": "Yes – progress is saved on your device automatically. Teams with a class code also resume from the server, so you can continue on another shared-lab computer by logging in with the same team name and class code."
+     "a": "Yes – progress is saved on your device automatically. To continue a class game on another computer, sign in again with your school email and tap «Join team» with the same class code and team name. A trial game stays on the device and cannot be moved."
     },
     "nguon": "huong-dan.html#faq"
    },
@@ -38,11 +38,11 @@ window.BZ_FAQ = [
     "id": "sinh-vien-3",
     "vi": {
      "q": "Làm sao chơi lại từ đầu?",
-     "a": "Mở Cài đặt → Chơi lại từ đầu (Reset). Nó xóa tiến trình hiện tại và về màn đăng nhập."
+     "a": "Ván chơi thử: mở Cài đặt → Chơi lại từ đầu (Reset), tiến trình hiện tại bị xóa và game về màn đăng nhập. Ván có mã lớp thì không chơi lại được, vì kết quả mỗi vòng đã gửi về giảng viên; gặp lỗi kẹt màn hình thì báo giảng viên."
     },
     "en": {
      "q": "How do we start over?",
-     "a": "Open Settings → Restart (Reset). It clears the current progress and returns to the login screen."
+     "a": "In a trial game, open Settings → Restart (Reset): it clears the current progress and returns to the login screen. A game with a class code cannot be restarted, because each round has already gone to the instructor; if the screen is stuck, tell your instructor."
     },
     "nguon": "huong-dan.html#faq"
    },
@@ -227,11 +227,11 @@ window.BZ_FAQ = [
     "id": "ky-thuat-2",
     "vi": {
      "q": "BizOn gửi dữ liệu gì lên máy chủ?",
-     "a": "Tiến trình học được lưu trên thiết bị của người dùng. Chơi không có mã lớp thì không gửi gì. Khi đã nhập mã lớp, kết quả được gửi lên máy chủ lớp học (Bật Nghiệp: tự động cuối mỗi vòng)."
+     "a": "Tiến trình học được lưu trên thiết bị của người dùng. Chơi không có mã lớp thì không có kết quả chơi nào được gửi đi; trang chỉ gửi nhật ký lỗi kỹ thuật và đếm lượt xem ẩn danh. Khi đã nhập mã lớp, kết quả được gửi lên máy chủ lớp học (Bật Nghiệp: tự động cuối mỗi vòng)."
     },
     "en": {
      "q": "What data does BizOn send to the server?",
-     "a": "Learning progress is stored on the user's device. Nothing is sent while playing without a class code. Once a class code is entered, results are sent to the class server (Bật Nghiệp: automatically at the end of each round)."
+     "a": "Learning progress is stored on the user's device. While playing without a class code, no game results are sent; the site only sends technical error logs and counts anonymous page views. Once a class code is entered, results are sent to the class server (Bật Nghiệp: automatically at the end of each round)."
     },
     "nguon": "chinh-sach.html#nguyen-tac"
    },
@@ -239,11 +239,11 @@ window.BZ_FAQ = [
     "id": "ky-thuat-3",
     "vi": {
      "q": "Có phải khai họ tên, email không?",
-     "a": "Không bắt buộc danh tính: người học có thể chơi mà không cung cấp họ tên, email hay số điện thoại. Email chỉ được ghi nhận khi người học tạo tài khoản hoặc tự nguyện nhập ở chế độ lớp học (có mã lớp); ở chế độ lớp học, email và kết quả được gửi đến máy chủ lớp học để giảng viên đánh giá. Mã đội được băm (hash); nhật ký lỗi kỹ thuật không chứa thông tin định danh. Thời hạn lưu trữ: kết quả lớp học 12 tháng, khảo sát 24 tháng, tiến trình đội 90 ngày kể từ lần dùng cuối."
+     "a": "Chơi không có mã lớp thì không cần họ tên, email hay số điện thoại. Muốn kết quả về lớp thì phải đăng nhập bằng email trường; email và kết quả được gửi đến máy chủ lớp học để giảng viên đánh giá (riêng Bến Phù Sa nộp được bằng mã lớp và biệt danh, không cần email). Mã đội được băm (hash); nhật ký lỗi kỹ thuật không chứa thông tin định danh. Thời hạn lưu trữ: kết quả lớp học 12 tháng, khảo sát 24 tháng, tiến trình đội 90 ngày kể từ lần dùng cuối."
     },
     "en": {
      "q": "Do I have to give my name or email?",
-     "a": "No identity required: learners can play without giving a name, email or phone number. An email is recorded only if a learner creates an account or voluntarily enters it in classroom mode (with a class code); in classroom mode it is sent with the results to the class server for instructor assessment. Team codes are hashed; technical error logs contain no personal identifiers. Retention: classroom results 12 months, surveys 24 months, team progress 90 days after last use."
+     "a": "Playing without a class code needs no name, email or phone number. To send results to a class, learners must sign in with a school email; the email and results go to the class server for instructor assessment (Bến Phù Sa is the exception: a class code and a nickname are enough). Team codes are hashed; technical error logs contain no personal identifiers. Retention: classroom results 12 months, surveys 24 months, team progress 90 days after last use."
     },
     "nguon": "chinh-sach.html#nguyen-tac"
    },

@@ -33,10 +33,10 @@
     social: [ { id:'youtube', href:'https://www.youtube.com/@jemappellehuong', vi:'Kênh YouTube BizOnland', en:'BizOnland on YouTube' } ] };
   var GAMES_3D = [
     { href:'hub-3d.html', vi:'🧭 Bến BizOn 3D', en:'🧭 BizOn Wharf 3D' },
-    { href:'ben-phu-sa-3d.html', vi:'Bến Phù Sa 3D · Bậc 1', en:'Bến Phù Sa 3D · Tier 1' },
-    { href:'BizOn%20Game%203D.html', vi:'Bật Nghiệp 3D · Bậc 2', en:'Bật Nghiệp 3D · Tier 2' },
-    { href:'Ho%20Chieu%20Thuong%20Hieu%203D.html', vi:'Hộ Chiếu Thương Hiệu 3D · Bậc 3', en:'Brand Passport 3D · Tier 3' },
-    { href:'lab/ho-chieu-sau-rieng-3d.html', vi:'Hộ Chiếu Sầu Riêng 3D · Bậc 3', en:'Durian Passport 3D · Tier 3' }
+    { href:'ben-phu-sa-3d.html', vi:'Bến Phù Sa 3D · Bậc 1', en:'Bến Phù Sa 3D · Level 1' },
+    { href:'BizOn%20Game%203D.html', vi:'Bật Nghiệp 3D · Bậc 2', en:'Bật Nghiệp 3D · Level 2' },
+    { href:'Ho%20Chieu%20Thuong%20Hieu%203D.html', vi:'Hộ Chiếu Thương Hiệu 3D · Bậc 3', en:'Brand Passport 3D · Level 3' },
+    { href:'lab/ho-chieu-sau-rieng-3d.html', vi:'Hộ Chiếu Sầu Riêng 3D · Bậc 3', en:'Durian Passport 3D · Level 3' }
   ];
   /* Trò chơi nhỏ 2D (BizOn Arcade) đặt ở cột «Tài nguyên», như cột «Sáng tạo» trước đây */
   var EXTRA = { 'tai-nguyen': [ { href:'games.html', vi:'BizOn Arcade', en:'BizOn Arcade' } ] };

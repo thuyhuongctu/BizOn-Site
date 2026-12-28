@@ -430,7 +430,9 @@
   .hp-people-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
 
   /* Gọn thêm (đặc tả 017, PR 3): mô tả game 3 dòng; điện thoại: ảnh thẻ game thấp hơn, trailer 2 cột */
-  .hp-game p{-webkit-line-clamp:3}
+  .hp-game p{-webkit-line-clamp:3;flex:0 0 auto}   /* flex:1 kéo thẻ p cao hơn 3 dòng, lộ nửa dòng thứ tư */
+  .hp-game-body .hp-game-cta{margin-top:auto}
+  @media (min-width:1024px) and (max-width:1500px){.hp-game-tr{gap:6px;padding:0 10px 0 5px;font-size:12.5px}.hp-game-tr span:first-child{width:28px;height:28px}.hp-game-lv{gap:6px;padding:5px 10px 5px 5px}.hp-game-lv b{width:28px;height:28px}}
   @media (max-width:560px){
     .hp-game-media{aspect-ratio:2/1}
     .hp-game p{-webkit-line-clamp:2}
@@ -654,7 +656,7 @@
       <div class="dps-tam" aria-hidden="true">
         <div class="dps-so" data-buoc="1"><b data-so="game">4</b><span data-en="games · 3 levels">game · 3 bậc</span></div>
         <div class="dps-so" data-buoc="2"><b data-so="vai">5</b><span data-en="roles in one team · 6 rounds">vai trong một đội · 6 vòng</span></div>
-        <div class="dps-so" data-buoc="3"><b data-so="thiTruong">7</b><span data-en="fictional host markets · 6 quarters, from Viet Nam as home country">thị trường mục tiêu giả tưởng · 6 quý, xuất phát từ Việt Nam là home country</span></div>
+        <div class="dps-so" data-buoc="3"><b data-so="thiTruong">7</b><span data-en="fictional host markets · 6 quarters, from Viet Nam as home country">thị trường mục tiêu giả tưởng · 6 quý, xuất phát từ Việt Nam, nước nhà của thương hiệu</span></div>
       </div>
       <!-- tượng đất sét có sẵn của BizOn (Lumina, thầy Tú), mỗi chặng một dáng; js/dong-phu-sa.js đặt chỗ, bản tĩnh không hiện -->
       <div class="dps-tuong" aria-hidden="true"><img data-buoc="0" src="assets/character/lumina-ao-dai-wave-cut.webp" width="268" height="700" alt="" loading="lazy" decoding="async"><img data-buoc="1" src="assets/character/lumina-ao-dai-present-cut.webp" width="374" height="805" alt="" loading="lazy" decoding="async"><img data-buoc="2" src="assets/character/anh-tu-ao-dai-welcome-cut-v3.webp" width="484" height="1047" alt="" loading="lazy" decoding="async"><img data-buoc="3" src="assets/character/lumina-ao-dai-alert-cut.webp" width="359" height="780" alt="" loading="lazy" decoding="async"><img data-buoc="4" src="assets/character/lumina-cheer-cut-v3.webp" width="632" height="1373" alt="" loading="lazy" decoding="async"></div>
@@ -676,9 +678,9 @@
       <p data-en="In Bật Nghiệp each team runs one firm with five roles over 6 rounds. Teams compete; roles cooperate. Combining competition with collaboration was more effective for behavioural learning outcomes than competition alone (Sailer &amp; Homner, 2020).">Trong Bật Nghiệp, mỗi đội điều hành một doanh nghiệp với năm vai qua 6 vòng. Các đội cạnh tranh, các vai hợp tác. Kết hợp cạnh tranh với hợp tác hiệu quả hơn chỉ cạnh tranh đối với kết quả học tập hành vi (Sailer &amp; Homner, 2020).</p>
     </div></div>
     <div class="dps-buoc" data-buoc="3" data-mau="nau"><div class="dps-the">
-      <span class="dps-k">Home country → host country</span>
+      <span class="dps-k" data-en="Home country → host country">Nước nhà → nước sở tại</span>
       <h3 data-en="From Viet Nam to seven target markets">Từ Việt Nam ra bảy thị trường mục tiêu</h3>
-      <p data-en="In Brand Passport, Viet Nam is the brand's home country. Teams pick host countries among 7 fictional markets with hidden profiles of demand, institutions and competition, then enter and adapt over 6 quarters.">Trong Hộ Chiếu Thương Hiệu, Việt Nam là home country của thương hiệu. Đội chọn host country trong 7 thị trường giả tưởng có hồ sơ ẩn về cầu, thể chế và cạnh tranh, rồi thâm nhập và thích ứng qua 6 quý.</p>
+      <p data-en="In Brand Passport, Viet Nam is the brand's home country. Teams pick host countries among 7 fictional markets with hidden profiles of demand, institutions and competition, then enter and adapt over 6 quarters.">Trong Hộ Chiếu Thương Hiệu, Việt Nam là nước nhà (home country) của thương hiệu. Đội chọn nước sở tại (host country) trong 7 thị trường giả tưởng có hồ sơ ẩn về cầu, thể chế và cạnh tranh, rồi thâm nhập và thích ứng qua 6 quý.</p>
     </div></div>
     <div class="dps-buoc" data-buoc="4" data-mau="song"><div class="dps-the">
       <span class="dps-k" data-en="Bến Phù Sa · Cần Thơ">Bến Phù Sa · Cần Thơ</span>
@@ -831,7 +833,7 @@
         <div style="margin-top:6px;display:inline-block;padding:4px 12px;border-radius:999px;background:var(--clay-teal);color:#fff;font-family:var(--clay-head);font-size:15px;font-weight:800" data-en="Đại Việt’s first international trading port">Thương cảng ngoại thương đầu tiên của Đại Việt</div>
         <div style="margin-top:10px;font-size:15px;line-height:1.55;color:var(--clay-sub)" data-en="In 1149, nearly 900 years ago, merchant ships from Java, Lộ Lạc and Siam came to Hải Đông asking to stay and trade, and the Lý court founded the estate of Vân Đồn for them (Complete Annals of Đại Việt). In the game you set the port tax, choose the goods and welcome ships from every sea: international business, Lý-dynasty style.">Năm 1149, cách nay gần 900 năm, thuyền buôn Trảo Oa, Lộ Lạc, Xiêm La vào Hải Đông xin ở lại buôn bán; triều Lý cho lập trang Vân Đồn để giao thương (theo «Đại Việt sử ký toàn thư»). Trong game, bạn định thuế cảng, chọn mặt hàng, đón thuyền buôn bốn phương: kinh doanh quốc tế kiểu thời Lý.</div>
         <div style="margin-top:10px;padding:10px 14px;border-left:4px solid var(--clay-teal);border-radius:12px;background:var(--clay-tray);font-size:15px;line-height:1.5;font-weight:600" data-en="Two sites, one journey: at Vân Đồn you see how Đại Việt traded with the world in 1149; in BizOn you take a Vietnamese product to world markets yourself.">Hai trang, một hành trình: ở Vân Đồn, bạn thấy người Việt năm 1149 buôn bán với thế giới; vào BizOn, bạn tự đưa sản phẩm Việt ra thị trường quốc tế.</div>
-        <div style="margin-top:6px;font-size:14px;line-height:1.5;color:var(--clay-sub)" data-en="Plus Bắc Hải Đảo 1780 and the Chợ Nổi floating market. Play in the browser, no sign-up.">Thêm Bắc Hải Đảo 1780 và Chợ Nổi miền Tây. Chơi ngay trên trình duyệt, không cần tài khoản.</div>
+        <div style="margin-top:6px;font-size:14px;line-height:1.5;color:var(--clay-sub)" data-en="Plus Bắc Hải Đảo 1780 and the Chợ Nổi floating market. Play in the browser, no sign-up. For players aged 18 and over.">Thêm Bắc Hải Đảo 1780 và Chợ Nổi miền Tây. Chơi ngay trên trình duyệt, không cần tài khoản. Dành cho người từ 18 tuổi.</div>
         <div class="hp-sv-nut"><a class="hp-sv-mo" href="https://games.jemappellehuong.com/" target="_blank" rel="noopener" data-en="Open the portal, sail to Vân Đồn ↗">Mở cổng, ra bến Vân Đồn ↗</a>
           <a class="hp-sv-ms" href="https://apps.microsoft.com/detail/9NG29ZK443DG" target="_blank" rel="noopener" data-en="Get it from Microsoft Store">Tải trên Microsoft Store</a></div>
       </div>

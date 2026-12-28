@@ -237,7 +237,7 @@ function paint(data) {
   }));
   if (!top.length) { const li = document.createElement('li'); li.textContent = T('Chưa có kết quả nào được nộp.', 'No results submitted yet.'); $('rank').append(li); }
   $('note').textContent = (L.count ? LIVE_NOTE : NOTES[game]) + (data.teams.length > 10 ? T(' Sa bàn và bảng hiện 10 ' + noun() + ' đầu trên ', ' The model and table show the top 10 of ') + data.teams.length + ' ' + noun() + '.' : '');
-  const chips = game === 'hcsr' ? (data.playing && data.playing.length ? [T('Đang chơi Bậc 3: ', 'Playing Tier 3: ') + data.playing.slice(0, 6).join(', ') + (data.playing.length > 6 ? '…' : '')] : [])
+  const chips = game === 'hcsr' ? (data.playing && data.playing.length ? [T('Đang chơi Bậc 3: ', 'Playing Level 3: ') + data.playing.slice(0, 6).join(', ') + (data.playing.length > 6 ? '…' : '')] : [])
     : [];
   $('strip').replaceChildren(...chips.map(c => { const d = document.createElement('div'); d.textContent = c; return d; }));
   paintHelp(data);
