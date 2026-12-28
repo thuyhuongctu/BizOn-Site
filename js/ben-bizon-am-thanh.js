@@ -1,4 +1,4 @@
-/* Bến BizOn – âm thanh bến sông (26/11/2026): bước chân, gió, chim hót, nước vỗ bến.
+/* Bến BizOn – âm thanh sông nước (26/11/2026): bước chân, gió, chim hót, nước vỗ bến.
  * Mọi âm thanh tổng hợp ngay trong trình duyệt bằng Web Audio (tiếng ồn lọc, sóng sin quét tần số): không tải tệp, không gọi mạng,
  * không có bản quyền của bên thứ ba. Chỉ chạy sau một thao tác của người chơi (trình duyệt chặn tự phát âm thanh).
  *   - Gió: tiếng ồn hồng qua bộ lọc thông dải, cường độ và tần số trôi chậm.

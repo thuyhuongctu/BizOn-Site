@@ -62,7 +62,7 @@ window.BZ_MUSIC = {
       ['«Stamps Beyond Borders» – mở rộng', '4:43', 'stamps-beyond-borders-extended', '«Stamps Beyond Borders» – extended', '4:43'],
       ['«Golden Silt Route»', 'Con đường phù sa vàng', 'golden-silt-route', '«Golden Silt Route»', 'The golden-silt road']
     ], 'Brand Passport theme · from the Vàm Thịnh estuary to the open sea', '«Brand Passport»'],
-    ['«Hộ Chiếu Thương Hiệu» – tổ khúc ba phần', 'covers/ho-chieu-thuong-hieu-3d-v2.webp', 'Hành trình từ bến sông quê ra thế giới', [
+    ['«Hộ Chiếu Thương Hiệu» – tổ khúc ba phần', 'covers/ho-chieu-thuong-hieu-3d-v2.webp', 'Hành trình từ bến phù sa quê nhà ra thế giới', [
       ['Phần I – «Từ dòng Mekong»', '3:56', 'ho-chieu-p1-tu-dong-mekong', 'Part I – «From the Mekong»', '3:56'],
       ['Phần I – bản remix', '3:51', 'ho-chieu-p1-remix', 'Part I – remix', '3:51'],
       ['Phần I – bản remix 2', '4:07', 'ho-chieu-p1-remix2', 'Part I – remix 2', '4:07'],

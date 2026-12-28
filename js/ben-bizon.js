@@ -1,4 +1,4 @@
-/* BizOn – «Bến BizOn» (hub-3d.html): lối vào 3D tới các game, dựng thành một bến sông miền Tây bằng đất sét.
+/* BizOn – «Bến BizOn» (hub-3d.html): lối vào 3D tới các game, dựng thành một bến phù sa miền Tây bằng đất sét.
  * © 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền.
  *
  * Đặc tả: specs/002-ben-bizon-3d (câu chuyện 1). Người chơi chọn 1 trong 5 vai đội, đi bộ trên bờ và cầu tàu; mỗi game là
@@ -97,7 +97,7 @@ const CHU = {
   tranh: { vi: 'Chưa tải được mô hình 3D, đang dùng tranh nhân vật.', en: 'The 3D model has not loaded; using the character art instead.' },
   mang: { vi: 'Đang mất mạng: dùng tranh nhân vật cho tới khi có mạng lại.', en: 'You are offline: using the character art until you are back online.' },
   toanBat: { vi: '🗺️ Toàn cảnh Bến BizOn · bấm 🗺️ lần nữa để quay lại', en: '🗺️ BizOn Wharf overview · press 🗺️ again to go back' }, toanTat: { vi: 'Đã về góc máy cũ', en: 'Back to your view' },
-  amBat: { vi: '🔊 Bật tiếng bến sông: bước chân, gió, chim, nước', en: '🔊 River sounds on: footsteps, wind, birds, water' }, amTat: { vi: '🔇 Đã tắt tiếng bến sông', en: '🔇 River sounds off' },
+  amBat: { vi: '🔊 Bật tiếng sông nước: bước chân, gió, chim, nước', en: '🔊 River sounds on: footsteps, wind, birds, water' }, amTat: { vi: '🔇 Đã tắt tiếng sông nước', en: '🔇 River sounds off' },
   tiep: { vi: 'Tiếp tục ▸', en: 'Continue ▸' }, dong: { vi: 'Đóng', en: 'Close' },
   daGhe: { vi: 'Bạn đã ghé {n}/{m} điểm game trên bến.', en: 'You have visited {n} of {m} game spots on the wharf.' },
 };
@@ -656,9 +656,9 @@ function datNhip(m) {
 }
 if (nutChay) { datNhip(nhip); nutChay.addEventListener('click', () => datNhip(nhip === 'chay' ? 'tu-dong' : 'chay')); }
 
-// Âm thanh bến sông (26/11/2026): bước chân, gió, chim hót, nước vỗ bến – tổng hợp bằng Web Audio (js/ben-bizon-am-thanh.js). Nút 🔊 bật/tắt, nhớ lựa chọn.
+// Âm thanh sông nước (26/11/2026): bước chân, gió, chim hót, nước vỗ bến – tổng hợp bằng Web Audio (js/ben-bizon-am-thanh.js). Nút 🔊 bật/tắt, nhớ lựa chọn.
 const am = taoAmThanh({ dangTat: () => !document.documentElement.classList.contains('bb-play') });
-// Máy hát: chọn bài có lời, không lời hay âm thanh thư giãn; có nhạc thì tiếng bến sông nhỏ lại, bảng mở thì đứng yên
+// Máy hát: chọn bài có lời, không lời hay âm thanh thư giãn; có nhạc thì tiếng sông nước nhỏ lại, bảng mở thì đứng yên
 const mayHat = taoMayHat({ L, khiDoi: dang => am.nhac(dang), khiMo: mo => { if (dc) dc.dung(mo); }, bao: chu => datNote(chu, 2600) });
 const nutAm = $('bb-am');
 function veNutAm() {

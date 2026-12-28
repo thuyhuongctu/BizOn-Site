@@ -6,7 +6,7 @@
  *     sóng alpha, sóng theta (hai tai lệch nhau 10 Hz / 6 Hz, nên đeo tai nghe), mưa nhẹ. Chỉ để nghỉ ngơi:
  *     KHÔNG nói là chữa đau đầu hay điều trị gì; trang có ghi chú rõ điều này.
  *   - Viên «đang phát» (#bb-mh-chip) ở góc trái dưới: bấm để dừng nhạc ở bất cứ đâu trên bến.
- * Mô-đun chỉ lo phát nhạc và vẽ bảng; ben-bizon.js lo mở bảng, dừng di chuyển, giảm tiếng bến sông khi có nhạc. */
+ * Mô-đun chỉ lo phát nhạc và vẽ bảng; ben-bizon.js lo mở bảng, dừng di chuyển, giảm tiếng sông nước khi có nhạc. */
 export const NHOM = [
   { id: 'loi', ten: { vi: '🎤 Có lời', en: '🎤 With lyrics' } },
   { id: 'khong', ten: { vi: '🎼 Không lời', en: '🎼 Instrumental' } },

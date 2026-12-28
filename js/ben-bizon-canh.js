@@ -1,6 +1,6 @@
 /* BizOn – «Bến BizOn»: lớp chi tiết của cảnh (bản thử). © 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền.
  *
- * Làm cho bến sông «đầy» hơn mà vẫn nhẹ: nền cỏ có lối mòn và đá lát (một ảnh vẽ bằng canvas), bụi cỏ, hoa dại, đá cuội,
+ * Làm cho bến phù sa «đầy» hơn mà vẫn nhẹ: nền cỏ có lối mòn và đá lát (một ảnh vẽ bằng canvas), bụi cỏ, hoa dại, đá cuội,
  * hàng rào tre, luống rau, lu nước, đống củi, bếp lửa có khói, dây phơi, bụi chuối, thúng trái cây, gà trên sân, vịt dưới sông.
  * Mọi thứ dựng bằng khối cơ bản của three.js và số ngẫu nhiên có hạt giống cố định (cảnh lần nào cũng giống nhau);
  * không nạp tệp ngoài, không gọi mạng. Vật nhỏ lặp nhiều dùng InstancedMesh để ít lệnh vẽ. Máy yếu (nhe) thì giảm số lượng.
