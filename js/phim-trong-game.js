@@ -36,7 +36,8 @@
     bn(19, 'Nhờ đâu mà đông khách?', 'What brought the customers?', 'Đổi giá và quảng cáo cùng lúc thì khó biết thứ nào kéo khách. Chạy thử riêng từng thứ, thứ kia giữ nguyên, sản lượng theo số khách, rồi so tiền lời.', 'Change price and ads together and you cannot tell which one brought the customers. Test each on its own, keep the other the same, match output to demand, then compare profit.'),
     bn(20, 'Điểm mười mà sao lỗ?', 'Ten out of ten, so why the loss?', 'Trước khi khóa vòng, cả đội cùng trả lời: khách chừng bao nhiêu, xưởng làm được mấy cái, ví còn bao nhiêu? Ai sửa số nào thì nói cho cả đội biết; mỗi người một máy thì gửi đề xuất cho CEO.', 'Before you lock the round, answer together: how many customers, how many units can you make, how much money is left? Whoever changes a number tells the whole team; on separate devices, send your proposal to the CEO.'),
     bn(21, 'Biết trước rồi mà!', 'I knew it!', 'Trước khi khóa vòng, ghi ra giấy: đoán bao nhiêu khách, vì sao. Có kết quả rồi thì so, coi trật bao nhiêu và lý do nào sai.', 'Before you lock the round, write on paper how many customers you expect, and why. When the results come in, compare: how far off were you, and which reason was wrong?'),
-    bn(22, 'Kẹt ở chỗ nào?', 'Where is it stuck?', 'Khách có, hàng có mà đơn vẫn chưa giao đủ thì lần theo món hàng, tìm khâu hẹp nhất. Chi thêm tiền vào khâu khác chỉ làm dồn thêm.', 'If you have the customers and the goods but orders still go undelivered, follow one item along the way and find the narrowest step. Spending more on the other steps only adds to the pile.')
+    bn(22, 'Kẹt ở chỗ nào?', 'Where is it stuck?', 'Khách có, hàng có mà đơn vẫn chưa giao đủ thì lần theo món hàng, tìm khâu hẹp nhất. Chi thêm tiền vào khâu khác chỉ làm dồn thêm.', 'If you have the customers and the goods but orders still go undelivered, follow one item along the way and find the narrowest step. Spending more on the other steps only adds to the pile.'),
+    bn(23, 'Gật thiệt hay gật theo?', 'Nodding along?', 'Trước khi khóa vòng, mỗi người tự ghi ra giấy mình chọn số nào và vì sao, rồi lật lên cùng lúc. Nghe lý do, đừng nghe ai nói lớn nhất. Mỗi người một máy thì CMO, COO, CFO gửi đề xuất phần mình cho CEO trước khi bàn.', 'Before you lock the round, each write down the number you would choose and why, then flip the cards over together. Listen to the reasons, not the loudest voice. On separate devices, the CMO, COO and CFO send their own numbers to the CEO before you talk.')
   ];
   function bp(so, neo, vi, en, nhoVi, nhoEn, tep) { return { id: 'bp' + so, neo: neo, ten: { vi: vi, en: en }, nho: { vi: nhoVi, en: nhoEn }, tep: tep }; }
   var BP = [
@@ -104,6 +105,8 @@
   /* Họp đội: vòng 1 gợi tập 1 (năm cái ghế), từ vòng 2 gợi tập 20 (bàn chung rồi mới khóa), vòng 5 gợi tập 21 (ghi lại số đoán), vòng 6 gợi tập 22 để nhìn lại vụ hàng kẹt.
    * Tập 22 cho thấy một cách xử lý ở cảng nên KHÔNG gợi trong vòng 5: ô chọn ở Cái Mép để cả đội tự bàn (specs/005-cang-cai-mep, FR-008). */
   function tapHop() { var s = trangThai(), v = s ? s.round : 1; return v >= 6 ? 'bn22' : v >= 5 ? 'bn21' : v >= 2 ? 'bn20' : 'bn1'; }
+  /* Khung «Ghi nhận đóng góp» gợi tập 23 (tự ghi ý mình trước rồi mới bàn). Phim cho thấy giá nào đỡ lỗ hơn ở vòng 4 nên chỉ gợi từ vòng 5; khung trống (đã khóa vòng) thì ẩn. */
+  function tapGop() { var s = trangThai(), e = document.getElementById('member-panel'); return s && s.round >= 5 && e && e.firstElementChild ? 'bn23' : ''; }
   function goiYBN() {
     var s = trangThai(); if (!s) return 'bn4';
     if (s.round >= 6) return 'bn14';
@@ -132,7 +135,7 @@
     ['vay', function (d) { var e = d.getElementById('fund-loan'); e = e && e.parentNode; var n = e && e.nextElementSibling; return n && n.tagName === 'P' ? n : e; }, 'sau', 'bn5'],
     ['rd', moTa('in-rd'), 'sau', function () { var s = trangThai(); return s && s.round >= 6 ? 'bn14' : 'bn6'; }],
     ['nt', function (d) { var e = d.getElementById('whatif-result'); return e && e.previousElementSibling; }, 'truoc', tapNT], ['tin', theoId('event-banner'), 'sau', 'bn9'], ['doi-thu', theoId('opponents-card'), 'sau', 'bn11'],
-    ['hop', theoId('team-meeting'), 'truoc', tapHop], ['tiem', theoId('shop-list'), 'truoc', 'bn12'],
+    ['hop', theoId('team-meeting'), 'truoc', tapHop], ['gop', theoId('member-panel'), 'sau', tapGop], ['tiem', theoId('shop-list'), 'truoc', 'bn12'],
     // Bật Nghiệp 3D (thẻ trong phòng và thẻ sự kiện)
     ['r-qd', hang('dcMeet'), 'truoc', goiYBN], ['r-mua', function (d) { var h = d.querySelector('#rmCard h3'); return h && /khiên|shield/i.test(h.textContent) ? d.getElementById('rmBuy') : null; }, 'truoc', 'bn12'],
     ['e-tin', theoId('evGo'), 'truoc', 'bn9'], ['e-hop', theoId('tmClose'), 'truoc', tapHop], ['e-kq', theoId('rsGo'), 'truoc', 'bn8'],
