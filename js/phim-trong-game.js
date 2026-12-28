@@ -31,7 +31,8 @@
     bn(14, 'Còn mấy vòng nữa?', 'How many rounds are left?', 'Đầu tư cho sau này thì hỏi trước: còn mấy vòng để hưởng?', 'Before you invest for later, ask how many rounds are left to enjoy it.'),
     bn(15, 'Ai hạng nhất?', 'Who comes first?', 'Xếp hạng trong game đếm cờ trước, bằng cờ mới so tiền lời. Chọn vòng nào đáng giành, vòng nào nên nhường.', 'The game ranks teams by flags first; profit only breaks a tie. Choose which rounds are worth fighting for and which to let go.'),
     bn(16, 'Bán mấy cái mới hết lỗ?', 'How many to break even?', 'Cộng các khoản phải trả, nhớ cả khấu hao máy, rồi chia cho phần mỗi món góp vào (giá bán trừ giá vốn).', 'Add up the costs you must pay, machine depreciation included, then divide by what each unit brings in (price minus unit cost).'),
-    bn(17, 'Tăng giá được không?', 'Can we raise the price?', 'Tìm dòng «Độ nhạy giá của khách» trong tin. Tăng giá thì chạy thử với sản lượng ít lại, rồi so tiền lời và thị phần.', 'Find the “Customer price sensitivity” line in the news. If you raise the price, test it with less output, then compare profit and market share.')
+    bn(17, 'Tăng giá được không?', 'Can we raise the price?', 'Tìm dòng «Độ nhạy giá của khách» trong tin. Tăng giá thì chạy thử với sản lượng ít lại, rồi so tiền lời và thị phần.', 'Find the “Customer price sensitivity” line in the news. If you raise the price, test it with less output, then compare profit and market share.'),
+    bn(18, 'Lỡ mua rồi thì sao?', 'We already bought it!', 'Khấu hao máy như nhau, chạy nhiều hay ít. Đừng chạy hết cỡ chỉ vì máy đã mua: làm thêm một món tốn bao nhiêu, có ai mua không?', 'Machine depreciation is the same, busy or idle. Do not run flat out just because you own the machine: what does one more unit cost, and will anyone buy it?')
   ];
   function bp(so, neo, vi, en, nhoVi, nhoEn, tep) { return { id: 'bp' + so, neo: neo, ten: { vi: vi, en: en }, nho: { vi: nhoVi, en: nhoEn }, tep: tep }; }
   var BP = [
@@ -92,6 +93,8 @@
   function tapMay() { return !vuotMay() ? '' : trangThai().round >= 6 ? 'bn14' : 'bn13'; }
   /* Vòng nào tin có dòng «Độ nhạy giá của khách» (thường là vòng 3 và 6; lớp có thể đổi sự kiện của vòng) thì gợi tập 17. */
   function tapGia() { var s = trangThai(), e = null; try { e = s && currentEvent(s); } catch (x) {} return e && (e.impacts || []).some(function (i) { return /độ nhạy giá|price sensitivity/i.test(i.label); }) ? 'bn17' : 'bn4'; }
+  /* Từ vòng 3, sản lượng thật (người làm nổi bao nhiêu thì tính bấy nhiêu) sát công suất của chiếc máy đã nới, từ 95% trở lên, thì gợi tập 18; còn lại gợi tập 3. */
+  function tapSL() { var s = trangThai(), m = s && s.machineCapacity || 0, nguoi = so('in-workers') || so('bn2-workers'), q = Math.min(so('in-prod') || so('bn2-production') || 0, nguoi ? nguoi * 70 : 1e9); return s && s.round >= 3 && m > 1500 && q >= .95 * m && q <= m ? 'bn18' : 'bn3'; }
   function goiYBN() {
     var s = trangThai(); if (!s) return 'bn4';
     if (s.round >= 6) return 'bn14';
@@ -115,7 +118,7 @@
   var CHO = [
     // Bật Nghiệp 2D (game.html)
     ['gia', moTa('in-price'), 'sau', tapGia], ['mkt', moTa('in-mkt'), 'sau', 'bn6'], ['co', theoId('mf-verdict'), 'sau', 'bn8'], ['hv', theoId('fc-be'), 'sau', 'bn16'],
-    ['sl', moTa('in-prod'), 'sau', 'bn3'], ['may', chon('.ptg[data-cho=sl]'), 'sau', tapMay],
+    ['sl', moTa('in-prod'), 'sau', tapSL], ['may', chon('.ptg[data-cho=sl]'), 'sau', tapMay],
     ['nguoi', moTa('in-workers'), 'sau', 'bn7'], ['han', moTa('in-term'), 'sau', 'bn10'],
     ['vay', function (d) { var e = d.getElementById('fund-loan'); e = e && e.parentNode; var n = e && e.nextElementSibling; return n && n.tagName === 'P' ? n : e; }, 'sau', 'bn5'],
     ['rd', moTa('in-rd'), 'sau', function () { var s = trangThai(); return s && s.round >= 6 ? 'bn14' : 'bn6'; }],
@@ -125,7 +128,7 @@
     ['r-qd', hang('dcMeet'), 'truoc', goiYBN], ['r-mua', function (d) { var h = d.querySelector('#rmCard h3'); return h && /khiên|shield/i.test(h.textContent) ? d.getElementById('rmBuy') : null; }, 'truoc', 'bn12'],
     ['e-tin', theoId('evGo'), 'truoc', 'bn9'], ['e-hop', theoId('tmClose'), 'truoc', 'bn1'], ['e-kq', theoId('rsGo'), 'truoc', 'bn8'],
     // Bật Nghiệp bản gọn (bat-nghiep-v2.html)
-    ['g-gia', theoId('bn2-h-price'), 'sau', tapGia], ['g-mkt', theoId('bn2-h-marketing'), 'sau', 'bn6'], ['g-sl', theoId('bn2-h-production'), 'sau', 'bn3'], ['g-may', chon('.ptg[data-cho=g-sl]'), 'sau', tapMay],
+    ['g-gia', theoId('bn2-h-price'), 'sau', tapGia], ['g-mkt', theoId('bn2-h-marketing'), 'sau', 'bn6'], ['g-sl', theoId('bn2-h-production'), 'sau', tapSL], ['g-may', chon('.ptg[data-cho=g-sl]'), 'sau', tapMay],
     ['g-nguoi', theoId('bn2-h-workers'), 'sau', 'bn7'], ['g-han', theoId('bn2-term'), 'sau', 'bn10'], ['g-tin', chon('.bn2-event'), 'sau', 'bn9'],
     ['g-vay', function (d) { var e = d.querySelector('[data-act=fund]'); return e && e.parentNode; }, 'sau', 'bn5'],
     // Bến Phù Sa 2D, v8, 3D
