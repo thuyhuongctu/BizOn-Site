@@ -29,7 +29,8 @@
     bn(12, 'Bật khiên chưa?', 'Is the shield on?', 'Khiên chỉ đỡ được ở vòng ghi «Cảnh báo khẩn cấp». Đọc tin rồi mới bật.', 'The shield only works in a round marked “Urgent warning”. Read the news, then switch it on.'),
     bn(13, 'Máy to cỡ nào?', 'How big a machine?', 'Sản lượng vượt công suất là mua máy to hơn. Khấu hao trả ở mọi vòng sau, đông hay vắng khách.', 'Output above capacity buys a bigger machine. You pay its depreciation every round after, busy or not.'),
     bn(14, 'Còn mấy vòng nữa?', 'How many rounds are left?', 'Đầu tư cho sau này thì hỏi trước: còn mấy vòng để hưởng?', 'Before you invest for later, ask how many rounds are left to enjoy it.'),
-    bn(15, 'Ai hạng nhất?', 'Who comes first?', 'Xếp hạng trong game đếm cờ trước, bằng cờ mới so tiền lời. Chọn vòng nào đáng giành, vòng nào nên nhường.', 'The game ranks teams by flags first; profit only breaks a tie. Choose which rounds are worth fighting for and which to let go.')
+    bn(15, 'Ai hạng nhất?', 'Who comes first?', 'Xếp hạng trong game đếm cờ trước, bằng cờ mới so tiền lời. Chọn vòng nào đáng giành, vòng nào nên nhường.', 'The game ranks teams by flags first; profit only breaks a tie. Choose which rounds are worth fighting for and which to let go.'),
+    bn(16, 'Bán mấy cái mới hết lỗ?', 'How many to break even?', 'Cộng các khoản phải trả, nhớ cả khấu hao máy, rồi chia cho phần mỗi món góp vào (giá bán trừ giá vốn).', 'Add up the costs you must pay, machine depreciation included, then divide by what each unit brings in (price minus unit cost).')
   ];
   function bp(so, neo, vi, en, nhoVi, nhoEn, tep) { return { id: 'bp' + so, neo: neo, ten: { vi: vi, en: en }, nho: { vi: nhoVi, en: nhoEn }, tep: tep }; }
   var BP = [
@@ -110,7 +111,7 @@
   function hang(id) { return function (d) { var e = d.getElementById(id); return e && e.closest('.row') || e; }; }
   var CHO = [
     // Bật Nghiệp 2D (game.html)
-    ['gia', moTa('in-price'), 'sau', 'bn4'], ['mkt', moTa('in-mkt'), 'sau', 'bn6'], ['co', theoId('mf-verdict'), 'sau', 'bn8'],
+    ['gia', moTa('in-price'), 'sau', 'bn4'], ['mkt', moTa('in-mkt'), 'sau', 'bn6'], ['co', theoId('mf-verdict'), 'sau', 'bn8'], ['hv', theoId('fc-be'), 'sau', 'bn16'],
     ['sl', moTa('in-prod'), 'sau', 'bn3'], ['may', chon('.ptg[data-cho=sl]'), 'sau', tapMay],
     ['nguoi', moTa('in-workers'), 'sau', 'bn7'], ['han', moTa('in-term'), 'sau', 'bn10'],
     ['vay', function (d) { var e = d.getElementById('fund-loan'); e = e && e.parentNode; var n = e && e.nextElementSibling; return n && n.tagName === 'P' ? n : e; }, 'sau', 'bn5'],
