@@ -34,7 +34,9 @@
     bn(17, 'Tăng giá được không?', 'Can we raise the price?', 'Tìm dòng «Độ nhạy giá của khách» trong tin. Tăng giá thì chạy thử với sản lượng ít lại, rồi so tiền lời và thị phần.', 'Find the “Customer price sensitivity” line in the news. If you raise the price, test it with less output, then compare profit and market share.'),
     bn(18, 'Lỡ mua rồi thì sao?', 'We already bought it!', 'Khấu hao máy như nhau, chạy nhiều hay ít. Đừng chạy hết cỡ chỉ vì máy đã mua: làm thêm một món tốn bao nhiêu, có ai mua không?', 'Machine depreciation is the same, busy or idle. Do not run flat out just because you own the machine: what does one more unit cost, and will anyone buy it?'),
     bn(19, 'Nhờ đâu mà đông khách?', 'What brought the customers?', 'Đổi giá và quảng cáo cùng lúc thì khó biết thứ nào kéo khách. Chạy thử riêng từng thứ, thứ kia giữ nguyên, sản lượng theo số khách, rồi so tiền lời.', 'Change price and ads together and you cannot tell which one brought the customers. Test each on its own, keep the other the same, match output to demand, then compare profit.'),
-    bn(20, 'Điểm mười mà sao lỗ?', 'Ten out of ten, so why the loss?', 'Trước khi khóa vòng, cả đội cùng trả lời: khách chừng bao nhiêu, xưởng làm được mấy cái, ví còn bao nhiêu? Ai sửa số nào thì nói cho cả đội biết; mỗi người một máy thì gửi đề xuất cho CEO.', 'Before you lock the round, answer together: how many customers, how many units can you make, how much money is left? Whoever changes a number tells the whole team; on separate devices, send your proposal to the CEO.')
+    bn(20, 'Điểm mười mà sao lỗ?', 'Ten out of ten, so why the loss?', 'Trước khi khóa vòng, cả đội cùng trả lời: khách chừng bao nhiêu, xưởng làm được mấy cái, ví còn bao nhiêu? Ai sửa số nào thì nói cho cả đội biết; mỗi người một máy thì gửi đề xuất cho CEO.', 'Before you lock the round, answer together: how many customers, how many units can you make, how much money is left? Whoever changes a number tells the whole team; on separate devices, send your proposal to the CEO.'),
+    bn(21, 'Biết trước rồi mà!', 'I knew it!', 'Trước khi khóa vòng, ghi ra giấy: đoán bao nhiêu khách, vì sao. Có kết quả rồi thì so, coi trật bao nhiêu và lý do nào sai.', 'Before you lock the round, write on paper how many customers you expect, and why. When the results come in, compare: how far off were you, and which reason was wrong?'),
+    bn(22, 'Kẹt ở chỗ nào?', 'Where is it stuck?', 'Khách có, hàng có mà đơn vẫn chưa giao đủ thì lần theo món hàng, tìm khâu hẹp nhất. Chi thêm tiền vào khâu khác chỉ làm dồn thêm.', 'If you have the customers and the goods but orders still go undelivered, follow one item along the way and find the narrowest step. Spending more on the other steps only adds to the pile.')
   ];
   function bp(so, neo, vi, en, nhoVi, nhoEn, tep) { return { id: 'bp' + so, neo: neo, ten: { vi: vi, en: en }, nho: { vi: nhoVi, en: nhoEn }, tep: tep }; }
   var BP = [
@@ -99,8 +101,9 @@
   function tapSL() { var s = trangThai(), m = s && s.machineCapacity || 0, nguoi = so('in-workers') || so('bn2-workers'), q = Math.min(so('in-prod') || so('bn2-production') || 0, nguoi ? nguoi * 70 : 1e9); return s && s.round >= 3 && m > 1500 && q >= .95 * m && q <= m ? 'bn18' : 'bn3'; }
   /* Từ vòng 2, đội đổi cả giá lẫn quảng cáo so với vòng trước thì chỗ Nếu–Thì gợi tập 19; còn lại gợi tập 2. */
   function tapNT() { var s = trangThai(), h = s && s.history || [], d = h.length && h[h.length - 1].decisions; return d && so('in-price') !== +d.price && so('in-mkt') !== +d.marketing ? 'bn19' : 'bn2'; }
-  /* Họp đội: vòng 1 gợi tập 1 (năm cái ghế), từ vòng 2 gợi tập 20 (bàn chung rồi mới khóa). */
-  function tapHop() { var s = trangThai(); return s && s.round >= 2 ? 'bn20' : 'bn1'; }
+  /* Họp đội: vòng 1 gợi tập 1 (năm cái ghế), từ vòng 2 gợi tập 20 (bàn chung rồi mới khóa), vòng 5 gợi tập 21 (ghi lại số đoán), vòng 6 gợi tập 22 để nhìn lại vụ hàng kẹt.
+   * Tập 22 cho thấy một cách xử lý ở cảng nên KHÔNG gợi trong vòng 5: ô chọn ở Cái Mép để cả đội tự bàn (specs/005-cang-cai-mep, FR-008). */
+  function tapHop() { var s = trangThai(), v = s ? s.round : 1; return v >= 6 ? 'bn22' : v >= 5 ? 'bn21' : v >= 2 ? 'bn20' : 'bn1'; }
   function goiYBN() {
     var s = trangThai(); if (!s) return 'bn4';
     if (s.round >= 6) return 'bn14';
