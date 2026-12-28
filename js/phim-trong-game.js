@@ -33,7 +33,8 @@
     bn(16, 'Bán mấy cái mới hết lỗ?', 'How many to break even?', 'Cộng các khoản phải trả, nhớ cả khấu hao máy, rồi chia cho phần mỗi món góp vào (giá bán trừ giá vốn).', 'Add up the costs you must pay, machine depreciation included, then divide by what each unit brings in (price minus unit cost).'),
     bn(17, 'Tăng giá được không?', 'Can we raise the price?', 'Tìm dòng «Độ nhạy giá của khách» trong tin. Tăng giá thì chạy thử với sản lượng ít lại, rồi so tiền lời và thị phần.', 'Find the “Customer price sensitivity” line in the news. If you raise the price, test it with less output, then compare profit and market share.'),
     bn(18, 'Lỡ mua rồi thì sao?', 'We already bought it!', 'Khấu hao máy như nhau, chạy nhiều hay ít. Đừng chạy hết cỡ chỉ vì máy đã mua: làm thêm một món tốn bao nhiêu, có ai mua không?', 'Machine depreciation is the same, busy or idle. Do not run flat out just because you own the machine: what does one more unit cost, and will anyone buy it?'),
-    bn(19, 'Nhờ đâu mà đông khách?', 'What brought the customers?', 'Đổi giá và quảng cáo cùng lúc thì khó biết thứ nào kéo khách. Chạy thử riêng từng thứ, thứ kia giữ nguyên, sản lượng theo số khách, rồi so tiền lời.', 'Change price and ads together and you cannot tell which one brought the customers. Test each on its own, keep the other the same, match output to demand, then compare profit.')
+    bn(19, 'Nhờ đâu mà đông khách?', 'What brought the customers?', 'Đổi giá và quảng cáo cùng lúc thì khó biết thứ nào kéo khách. Chạy thử riêng từng thứ, thứ kia giữ nguyên, sản lượng theo số khách, rồi so tiền lời.', 'Change price and ads together and you cannot tell which one brought the customers. Test each on its own, keep the other the same, match output to demand, then compare profit.'),
+    bn(20, 'Điểm mười mà sao lỗ?', 'Ten out of ten, so why the loss?', 'Trước khi khóa vòng, cả đội cùng trả lời: khách chừng bao nhiêu, xưởng làm được mấy cái, ví còn bao nhiêu? Ai sửa số nào thì nói cho cả đội biết; mỗi người một máy thì gửi đề xuất cho CEO.', 'Before you lock the round, answer together: how many customers, how many units can you make, how much money is left? Whoever changes a number tells the whole team; on separate devices, send your proposal to the CEO.')
   ];
   function bp(so, neo, vi, en, nhoVi, nhoEn, tep) { return { id: 'bp' + so, neo: neo, ten: { vi: vi, en: en }, nho: { vi: nhoVi, en: nhoEn }, tep: tep }; }
   var BP = [
@@ -98,6 +99,8 @@
   function tapSL() { var s = trangThai(), m = s && s.machineCapacity || 0, nguoi = so('in-workers') || so('bn2-workers'), q = Math.min(so('in-prod') || so('bn2-production') || 0, nguoi ? nguoi * 70 : 1e9); return s && s.round >= 3 && m > 1500 && q >= .95 * m && q <= m ? 'bn18' : 'bn3'; }
   /* Từ vòng 2, đội đổi cả giá lẫn quảng cáo so với vòng trước thì chỗ Nếu–Thì gợi tập 19; còn lại gợi tập 2. */
   function tapNT() { var s = trangThai(), h = s && s.history || [], d = h.length && h[h.length - 1].decisions; return d && so('in-price') !== +d.price && so('in-mkt') !== +d.marketing ? 'bn19' : 'bn2'; }
+  /* Họp đội: vòng 1 gợi tập 1 (năm cái ghế), từ vòng 2 gợi tập 20 (bàn chung rồi mới khóa). */
+  function tapHop() { var s = trangThai(); return s && s.round >= 2 ? 'bn20' : 'bn1'; }
   function goiYBN() {
     var s = trangThai(); if (!s) return 'bn4';
     if (s.round >= 6) return 'bn14';
@@ -126,10 +129,10 @@
     ['vay', function (d) { var e = d.getElementById('fund-loan'); e = e && e.parentNode; var n = e && e.nextElementSibling; return n && n.tagName === 'P' ? n : e; }, 'sau', 'bn5'],
     ['rd', moTa('in-rd'), 'sau', function () { var s = trangThai(); return s && s.round >= 6 ? 'bn14' : 'bn6'; }],
     ['nt', function (d) { var e = d.getElementById('whatif-result'); return e && e.previousElementSibling; }, 'truoc', tapNT], ['tin', theoId('event-banner'), 'sau', 'bn9'], ['doi-thu', theoId('opponents-card'), 'sau', 'bn11'],
-    ['hop', theoId('team-meeting'), 'truoc', 'bn1'], ['tiem', theoId('shop-list'), 'truoc', 'bn12'],
+    ['hop', theoId('team-meeting'), 'truoc', tapHop], ['tiem', theoId('shop-list'), 'truoc', 'bn12'],
     // Bật Nghiệp 3D (thẻ trong phòng và thẻ sự kiện)
     ['r-qd', hang('dcMeet'), 'truoc', goiYBN], ['r-mua', function (d) { var h = d.querySelector('#rmCard h3'); return h && /khiên|shield/i.test(h.textContent) ? d.getElementById('rmBuy') : null; }, 'truoc', 'bn12'],
-    ['e-tin', theoId('evGo'), 'truoc', 'bn9'], ['e-hop', theoId('tmClose'), 'truoc', 'bn1'], ['e-kq', theoId('rsGo'), 'truoc', 'bn8'],
+    ['e-tin', theoId('evGo'), 'truoc', 'bn9'], ['e-hop', theoId('tmClose'), 'truoc', tapHop], ['e-kq', theoId('rsGo'), 'truoc', 'bn8'],
     // Bật Nghiệp bản gọn (bat-nghiep-v2.html)
     ['g-gia', theoId('bn2-h-price'), 'sau', tapGia], ['g-mkt', theoId('bn2-h-marketing'), 'sau', 'bn6'], ['g-sl', theoId('bn2-h-production'), 'sau', tapSL], ['g-may', chon('.ptg[data-cho=g-sl]'), 'sau', tapMay],
     ['g-nguoi', theoId('bn2-h-workers'), 'sau', 'bn7'], ['g-han', theoId('bn2-term'), 'sau', 'bn10'], ['g-tin', chon('.bn2-event'), 'sau', 'bn9'],
