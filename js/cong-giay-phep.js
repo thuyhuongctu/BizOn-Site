@@ -83,7 +83,7 @@
         moDau: [ten + ' dành cho lớp học có giấy phép BizOn. Nhập mã lớp thầy cô đã gửi để vào chơi.', ten.charAt(0).toUpperCase() + ten.slice(1) + ' is for classes with a BizOn licence. Enter the class code your instructor gave you.'],
         oNhap: ['Mã lớp, ví dụ KT330H-HK2', 'Class code, e.g. KT330H-HK2'],
         nut: ['Mở game', 'Open game'], thuLai: ['Thử lại', 'Try again'], dangKiem: ['Đang kiểm tra mã lớp…', 'Checking the class code…'],
-        xinMa: ['🔑 Thầy cô: xin mã dùng thử (miễn phí 1 lớp, 1 học kỳ) →', '🔑 Instructors: request a trial code (free for 1 class, 1 semester) →'],
+        xinMa: ['🔑 Thầy cô: xin mã dùng thử (1 lớp, 1 học kỳ) →', '🔑 Instructors: request a trial code (1 class, 1 semester) →'],
         mienPhi: ['🛶 Chơi Bến Phù Sa, không cần mã', '🛶 Play Bến Phù Sa, no code needed'], goi: ['Thầy cô: xem gói cho nhà trường →', 'Instructors: see packages for institutions →'],
         taiKhoan: ['👤 Đăng nhập / Tạo tài khoản →', '👤 Sign in / Create an account →'],
         app: ['Nhập mã lớp do trường cấp.', 'Enter the class code from your school.'],
