@@ -71,6 +71,10 @@
 @media (prefers-reduced-motion:reduce){#chub .npc img{animation:none}#chub .dust{display:none}}
 @media (max-width:640px){#chub .dlg{flex-direction:column;align-items:center;padding:12px}#chub .dlg .av{height:96px}#chub .npc img{height:150px}#chub .pl img{height:165px}#chub .pl .pt{height:165px}#chub .hint{left:156px;max-width:none}}`;
 
+  /* Tệp này có thể bị chạy hai lần trên một trang: bộ khung x-dc (support.js) dựng lại các thẻ <script> của trang .dc.html.
+   * Lần chạy sau không được thay ClayHub của lần trước, nếu không thì sảnh đang mở mất chủ: ClayHub mới không đóng được nó,
+   * mở lại thì chồng hai sảnh, và state() trả null. */
+  if (window.ClayHub) return;
   let activeClose = null, debugState = () => null;
 
   function open(cfg) {
@@ -180,6 +184,7 @@
       if (done) return; done = true; closeDlg(); cancelAnimationFrame(raf); root.remove(); activeClose = null;
       window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku);
       window.__clayHubOpen = false;
+      debugState = () => null;
       cfg.onClose && cfg.onClose();
     }
     activeClose = finish;
