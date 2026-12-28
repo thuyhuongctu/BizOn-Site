@@ -9,6 +9,10 @@
       VI nên khi sẽ ra EN thì đặt sẵn lang="en" và tạm ẩn chữ trong <body> (class
       clay-lang-wait) tới khi bizon-clay-i18n.js dịch xong. Hạn chót an toàn
       1,5 giây: i18n lỗi hay không tải được thì chữ vẫn hiện.
+      Từ 28/12/2026 còn dịch sớm chữ (data-en, data-en-html) ngay khi trình
+      duyệt đọc tới từng thẻ, trước lần vẽ đầu: bizon-clay-i18n.js nạp kiểu defer
+      nên trên máy chậm trang đã vẽ chữ VI rồi mới đổi sang EN, đoạn EN dài hơn
+      một dòng là đẩy cả trang xuống (tin-tuc.html ở 390 px: CLS 0,165).
    ========================================================================== */
 (function(){
   if(window.__bizonBoot) return; window.__bizonBoot = true;
@@ -53,15 +57,76 @@
   if (bang() === 'dat-set') root.setAttribute('data-bang-mau', 'dat-set');
   window.addEventListener('storage', function(e){ if (e.key === BKEY || e.key === null) veBang(bang()); });
 
+  /* ---------- Dịch sớm sang EN trong lúc trình duyệt còn đọc HTML ----------
+     Cùng cách ghi với bizon-clay-i18n.js (data-vi / data-vi-html giữ chữ gốc) nên bước dịch chính chạy lại sau đó
+     không đổi gì thêm, và nút VI/EN vẫn trả được chữ Việt. Chỉ dịch thẻ đã ĐÓNG: thẻ còn nằm trên nhánh cuối cùng
+     của cây (chưa có gì theo sau nó hay theo sau các thẻ bọc nó) có thể mới đọc được nửa chữ, dịch lúc ấy thì phần
+     chữ Việt còn lại sẽ nối vào sau chữ Anh. Thẻ như vậy chờ lượt sau. Thuộc tính (placeholder, aria-label, alt…)
+     không đổi bố cục nên để bizon-clay-i18n.js lo. Dừng khi HTML đọc xong hoặc khi bước dịch chính đã chạy. */
+  function dichSom(){
+    var cho = [], da = [], n = 0, mo;
+    if(typeof MutationObserver !== 'function') return function(){ return false; };
+    /* Còn có thể đang đọc dở: nằm trên nhánh cuối của cây. Không tính nút đứng sau ở tầng con của <body> và <html>:
+       script hay gắn thêm nút vào đó giữa lúc đọc (document.body.appendChild, lớp che của capture-guard.js, tiện ích
+       trình duyệt), nên có nút đứng sau ở hai tầng ấy chưa chắc là thẻ đã đóng. */
+    function conMo(el){
+      for(var e = el; e && e !== root && e !== document.body && e.parentNode !== document.body; e = e.parentNode) if(e.nextSibling) return false;
+      return true;
+    }
+    /* Lưới an toàn: thẻ đã dịch mà trình duyệt còn nối thêm chữ Việt vào sau (vẫn bị coi nhầm là đã đóng) thì chuyển
+       phần đuôi ấy về data-vi và đặt lại chữ Anh, để chữ Việt gốc không bị cụt khi khách bấm VI. */
+    function soatLai(){
+      for(var i = 0; i < da.length; i++){
+        var el = da[i], en = el.dataset.en, t = el.textContent;
+        if(el.isConnected && !el.children.length && t !== en && t.indexOf(en) === 0){ el.dataset.vi += t.slice(en.length); el.textContent = en; }
+      }
+    }
+    function dich(el){
+      if(!el.isConnected) return true;
+      if(conMo(el)) return false;
+      if(el.hasAttribute('data-en-html')){
+        if(el.dataset.viHtml == null){ el.dataset.viHtml = el.innerHTML; el.innerHTML = el.dataset.enHtml; n++; }
+      } else if(el.dataset.vi == null){
+        for(var i = 0; i < el.children.length; i++) if(!el.children[i].classList.contains('clay-go')) return true;
+        el.dataset.vi = el.textContent; el.textContent = el.dataset.en; n++; da.push(el);
+      }
+      return true;
+    }
+    function chay(ds){
+      var con = [];
+      for(var i = 0; i < ds.length; i++) if(!dich(ds[i])) con.push(ds[i]);
+      return con;
+    }
+    function dung(){ if(mo){ soatLai(); mo.disconnect(); mo = null; cho = []; da = []; } }
+    mo = new MutationObserver(function(rs){
+      if(window.__bizonLang){ dung(); return; }
+      var moi = cho; cho = [];
+      for(var i = 0; i < rs.length; i++) for(var j = 0; j < rs[i].addedNodes.length; j++){
+        var nd = rs[i].addedNodes[j];
+        if(nd.nodeType !== 1) continue;
+        if(nd.hasAttribute('data-en') || nd.hasAttribute('data-en-html')) moi.push(nd);
+        var trong = nd.querySelectorAll('[data-en],[data-en-html]');
+        for(var k = 0; k < trong.length; k++) moi.push(trong[k]);
+      }
+      soatLai();
+      cho = chay(moi);
+      if(n) root.lang = 'en';   /* chữ đã là tiếng Anh thì lang phải là en, kể cả khi hạn 1,5 giây đã trả lang về vi */
+    });
+    mo.observe(root, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', dung);
+    return function(){ return n > 0; };
+  }
+
   /* ---------- Ngôn ngữ (cùng quy tắc với bizon-clay-i18n.js) ---------- */
   var l = get('bizon-lang');
   if(l !== 'en' && l !== 'vi') l = root.getAttribute('data-default-lang') === 'vi' ? 'vi' : 'en';
   if(l === 'en'){
     root.lang = 'en';
     root.classList.add('clay-lang-wait');
+    var daDich = dichSom();
     setTimeout(function(){
       root.classList.remove('clay-lang-wait');
-      if(!window.__bizonLang) root.lang = 'vi'; /* i18n chưa chạy: chữ vẫn là VI gốc */
+      if(!window.__bizonLang && !daDich()) root.lang = 'vi'; /* i18n chưa chạy và chưa dịch sớm được gì: chữ vẫn là VI gốc */
     }, 1500);
   }
 })();
