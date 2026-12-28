@@ -246,6 +246,12 @@
     #room .rb{flex:none;flex-direction:column;flex-wrap:nowrap;gap:4px} #room .rb .btn{font-size:12px;padding:4px 9px;min-height:40px;justify-content:center}
     #room #rmCard{left:auto;right:8px;bottom:8px;width:min(380px,46vw);border-radius:24px;border-width:4px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
   }
+  /* 28/12/2026 – máy tính bảng dọc (768×1024): hai nút của phòng lên cùng hàng với tiêu đề thay vì chiếm riêng một hàng bên dưới. Thẻ Bàn ra quyết định cao thêm ~52px
+     khi có nút phim hướng dẫn, dải cảnh giữa tiêu đề và thẻ chỉ còn 298px nên bàn thu còn 392px bề ngang; bớt một hàng ở tiêu đề thì cảnh lấy lại chỗ.
+     Chỉ áp cho máy tính bảng dọc (761–1023px): màn dọc rộng hơn thì tiêu đề và nút vốn đã chung hàng. Ô tiêu đề co được nhưng không giãn (phòng tên ngắn không che thêm cảnh);
+     phụ đề dài quá hai dòng thì cắt bằng «…», để tin thị trường dài không đẩy tiêu đề cao lại như cũ. */
+  @media (min-width:761px) and (max-width:1023px) and (orientation:portrait){ #room .rh{flex-wrap:nowrap} #room .rt{flex:0 1 auto;min-width:0} #room .rb{flex:none;flex-wrap:nowrap}
+    #room .rt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden} }
   #room .rh{z-index:2;position:absolute} #rmLabs{position:absolute;inset:0;z-index:1;pointer-events:none} #rmCard{z-index:3}  /* nhãn núm 3D không đè lên tiêu đề phòng và thẻ thông tin */
   /* Thông báo của game (iframe thường bị ẩn) chuyển lên khung 3D: toast, đồng hồ thi, cảnh báo chưa gửi được */
   #toast3d{position:fixed;z-index:120;left:50%;top:14px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(560px,calc(100vw - 24px))}
