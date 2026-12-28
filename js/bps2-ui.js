@@ -259,6 +259,7 @@ const BPS2 = (() => {
     ui.screen = 'play'; ui.view = 'decide'; render();
   }
   function start() {
+    var ph = document.createElement('script'); ph.src = 'js/phim-trong-game.js'; document.head.appendChild(ph);   // nút «🎬 Phim: …» cạnh mỗi quyết định (28/12/2026)
     document.addEventListener('click', onClick); document.addEventListener('submit', onSubmit); document.addEventListener('input', onInput);
     render(); mountEngine();
   }

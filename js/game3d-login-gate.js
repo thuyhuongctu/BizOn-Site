@@ -24,6 +24,8 @@
     var ns = opts.ns;
     if (!ns) { console.warn('Game3DGate.mount: thiếu ns'); return; }
     var introId = opts.introId;
+    // 28/12/2026: Bến Phù Sa có nút «🎬 Phim: …» cạnh mỗi quyết định (js/phim-trong-game.js); nạp ở đây vì các trang game thuộc hồ sơ, không sửa.
+    if (ns === 'bps' && !window.BizonPhim) { var ph = document.createElement('script'); ph.src = 'js/phim-trong-game.js'; document.head.appendChild(ph); }
     // titleEn/subtitleEn (tuỳ chọn): bản tiếng Anh của title/subtitle – thiếu thì dùng lại bản gốc.
     function title() { return opts.title ? T(opts.title, opts.titleEn || opts.title) : T('Chào mừng!', 'Welcome!'); }
     function subtitle() { return opts.subtitle ? T(opts.subtitle, opts.subtitleEn || opts.subtitle) : ''; }

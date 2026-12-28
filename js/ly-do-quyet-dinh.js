@@ -30,6 +30,8 @@
   var api = { REASONS: REASONS, MAX: MAX, label: label };
   window.BizonLyDo = api;
   if (typeof document === 'undefined' || !document.createElement) return;   // nạp trong Node (test, bảng giảng viên chỉ cần danh sách)
+  /* 28/12/2026: nút «🎬 Phim: …» cạnh mỗi quyết định (js/phim-trong-game.js). Nạp ở đây vì game.html thuộc hồ sơ, không sửa. */
+  if (document.getElementById('app-shell')) { var ph = document.createElement('script'); ph.src = 'js/phim-trong-game.js'; document.head.appendChild(ph); }
 
   function isEn() {
     try { if (typeof window.T === 'function') return window.T('vi', 'en') === 'en'; } catch (e) {}

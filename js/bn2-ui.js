@@ -436,6 +436,7 @@ const BN2 = (() => {
   }
 
   function start() {
+    var ph = document.createElement('script'); ph.src = 'js/phim-trong-game.js'; document.head.appendChild(ph);   // nút «🎬 Phim: …» cạnh mỗi quyết định (28/12/2026)
     ui.journey = window.BizOnJourneyLink ? BizOnJourneyLink.attach('t2') : null;   // hành trình 3 bậc (?journey=)
     document.addEventListener('click', onClick);
     document.addEventListener('input', onInput);
