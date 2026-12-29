@@ -144,6 +144,8 @@
     lots: { vi: 'Gửi theo 3 lô', en: 'Ship in 3 lots' },
     full: { vi: 'Đã gửi đủ 3 lô. Rút lô vừa gửi để đổi.', en: 'All 3 lots shipped. Recall the last lot to change.' },
     over: { vi: 'vượt hạn mức, phần vượt về nội địa', en: 'over the cap; the excess goes domestic' },
+    // Chính ngạch không có hạn mức: phần dư là trái chưa có mã vùng trồng
+    overCN: { vi: 'chưa có mã vùng trồng, phần ấy về nội địa', en: 'has no area code; that part goes domestic' },
     returned: { vi: 'Cửa vừa đóng vụ này, lô đã gửi vào đó trả về chợ:', en: 'Gate closed this season; lots sent there returned to the market:' },
     cap: { vi: 'tối đa', en: 'max' },
     t: { vi: 't', en: 't' }
@@ -160,7 +162,7 @@
       if (!g.open) return `<button type="button" class="durian-gate lock" disabled data-gate="${g.id}"><span>${esc(g.emoji)} ${esc(pick(g, lang))}</span><small>🔒 ${esc(pick(g.reason, lang))}</small></button>`;
       return `<button type="button" class="durian-gate" data-lot-send="${g.id}" data-act="lot-send" data-v="${g.id}" ${v.full ? 'disabled' : ''} aria-label="${esc(pick(T.send, lang))} → ${esc(pick(g, lang))}"><span>${esc(g.emoji)} ${esc(pick(g, lang))}${g.count ? ` <b class="cnt">×${g.count}</b>` : ''}</span><small>${esc(pick(T.send, lang))}${capTxt}</small></button>`;
     }).join('');
-    const over = v.tons.over.map(x => `<p class="durian-lot-warn" data-over="${x.id}">⚠ ${name(x.id)}: ${num(x.t, lang)} t ${esc(pick(T.over, lang))}</p>`).join('');
+    const over = v.tons.over.map(x => `<p class="durian-lot-warn" data-over="${x.id}">⚠ ${name(x.id)}: ${num(x.t, lang)} t ${esc(pick(x.id === 'CN' ? T.overCN : T.over, lang))}</p>`).join('');
     const ret = v.returned.length ? `<p class="durian-lot-note" role="status">${esc(pick(T.returned, lang))} ${v.returned.map(name).join(', ')}</p>` : '';
     return `<section class="durian-lots" aria-label="${esc(pick(T.title, lang))}">`
       + `<div class="durian-lots-hd"><h3>📦 ${esc(pick(T.title, lang))}</h3>${o.noToggle ? '' : `<button type="button" class="durian-lot-mode" data-lot-mode="chitiet" data-act="lot-mode" data-v="chitiet">${esc(pick(T.detail, lang))}<small> · ${esc(pick(T.detailHint, lang))}</small></button>`}</div>`

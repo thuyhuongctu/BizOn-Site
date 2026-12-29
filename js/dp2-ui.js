@@ -7,7 +7,9 @@
  *   đầy đủ, chứng nhận, CSV/JSON cuối ván mở ở bản lớp học);
  * - vẽ mỗi vụ thành MỘT thẻ đi từng bước: biến cố → ① ưu tiên đầu tư → ② nguồn hàng → ③ chia kênh (mua tin trong
  *   «Nâng cao»), có dự báo của engine trước khi chốt, rồi một thẻ kết quả vụ với nhật ký rút gọn – theo khuôn bat-nghiep-v2.
- * Phiếu quyết định rút gọn: mục tiêu + một dòng «giả định và lý do» (ghi vào cả hai ô assume/ceo của phiếu đầy đủ).
+ * Từ 29/12/2026 (đặc tả 029): ván mới chơi theo hai màn Chọn và Kết quả của lab/ho-chieu-sau-rieng-choi.js, nhãn «lean-2» trong
+ * ván lưu; lý do ghép bằng thẻ. Ván lưu trước ngày ấy (không có nhãn) chơi tiếp theo kiểu cũ; ?kieu=cu mở ván mới kiểu cũ.
+ * Phiếu quyết định rút gọn (kiểu cũ): mục tiêu + một dòng «giả định và lý do» (ghi vào cả hai ô assume/ceo của phiếu đầy đủ).
  */
 const DP2 = (() => {
   const E = window.DurianEngine, D = window.DurianData, C = window.DurianCore;
@@ -30,6 +32,7 @@ const DP2 = (() => {
   const sgnMoney = x => (x > 0 ? '+' : '') + money(x);
   const IMG = p => '../assets/character/' + p;
   const CH_IDS = D.channels.map(c => c.id);
+  const { LUAT, VAI } = window.DurianPlay;
   const seasonLabel = s => s.label.replace(/chính vụ|nghịch vụ/, m => T(m, m === 'chính vụ' ? 'main season' : 'off-season'));
   const fact = k => { const f = D.facts[k]; return f ? `${esc(nm(f))} <span class="src">[${esc(f.src)}]</span>` : ''; };
   const NEED = () => ({ area: T('mã vùng trồng', 'area code'), pack: T('mã đóng gói', 'packing code'), freezer: T('cấp đông', 'freezer'), test: T('kiểm nghiệm', 'testing') });
@@ -37,9 +40,11 @@ const DP2 = (() => {
     fake_origin: T('Dính giả xuất xứ', 'Fake origin involved'), exhausted_trees: T('Vườn kiệt sức', 'Exhausted orchard') });
 
   let APP = null, RIVALS = null;
-  const ui = { view: 'decide', adv: false, help: false, model: false, err: '', setup: { cls: '', team: '', roleId: 'exporter' } };
+  const ui = { view: 'decide', adv: false, help: false, model: false, err: '', setup: { cls: '', team: '', roleId: 'htx' }, vai: false };
+  const KIEU_CU = /[?&]kieu=cu\b/.test(location.search);
   // Gửi theo 3 lô (đặc tả 014): chế độ nhập theo máy, không lưu vào ván. prev giữ thứ tự gửi lô; note báo khi tự chuyển chế độ.
   const Lo = window.DurianLots;
+  const Play = Lo && window.DurianPlay && window.DurianReason && window.DurianWhy ? window.DurianPlay : null;
   const LOT = { mode: Lo ? Lo.getMode() : 'chitiet', prev: null, note: '', v: null };
 
   /* ---------- ván: cùng khoá và cùng cấu trúc với bản lớp học ---------- */
@@ -57,7 +62,7 @@ const DP2 = (() => {
   }
   const logEv = (type, o, n, committed) => C.logEv(APP, D, type, o, n, committed);
   function newGame(setup) {
-    const cls = (setup.cls || '').trim(), team = (setup.team || '').trim(), roleId = D.roles[setup.roleId] ? setup.roleId : 'exporter';
+    const cls = (setup.cls || '').trim(), team = (setup.team || '').trim(), roleId = D.roles[setup.roleId] ? setup.roleId : 'htx';
     if (window.BizOnExplain) BizOnExplain.init({ classCode: cls });   // nhánh hộp đen (R1)
     const seed = cls ? E.seedFrom(cls + '|' + roleId) : (Date.now() >>> 0);
     boot({
@@ -66,7 +71,9 @@ const DP2 = (() => {
       session: 'S' + (Date.now() >>> 0).toString(36).toUpperCase(), roundStart: Date.now(),
       events: [], whatifs: {}, lumina: {}, sheets: {}, journals: {}, debriefs: {}, flags: [], timing: {}
     });
-    logEv('LOGIN', '', JSON.stringify({ role: roleId, avatar: 'basaulanh', timer: 0, edition: 'lean' }));
+    if (Play && !KIEU_CU) { APP.edition = Play.BAN; APP.dec = Object.assign(APP.dec, { priority: 'finance', option: null, intel: [], alloc: Lo.lotsToAlloc(D, [null, null, null]) });
+      const thu = C.thuTuUrl && C.thuTuUrl(D); if (thu && E.eligible(D, APP.game, D.channels.find(c => c.id === thu))) { APP.sheets[1] = { lots: [thu, thu, thu] }; APP.dec.alloc = Lo.lotsToAlloc(D, [thu, thu, thu]); } }   // khối «Thử 30 giây» ở trang chủ: ba lô và tỷ trọng kênh đi cùng nhau, để bản đồ trong «Xem thêm» nói giống màn chính
+    logEv('LOGIN', '', JSON.stringify({ role: roleId, avatar: 'basaulanh', timer: 0, edition: APP.edition || 'lean' }));
     save();
   }
   const phase = () => (!APP ? 'start' : C.pendingJournal(APP) ? 'result' : APP.game.n > D.seasons.length ? 'end' : 'decide');
@@ -92,13 +99,18 @@ const DP2 = (() => {
     save();
   }
   function setSheet(patch) { Object.assign(sheet(), patch); save(); }
+  function baoLop() {
+    if (!window.BizOnLive) return;
+    const h = g().history.length, tot = D.seasons.length;   // Màn hình lớp học: tiến độ từng vụ
+    BizOnLive.report({ game: 'hcsr', round: h, roundsTotal: tot, score: E.summary(D, g()).total, stage: Math.min(7, Math.round(h / tot * 7)), finished: h >= tot, team: APP.team, classCode: APP.cls });
+  }
   function commit() {
     const n = g().n, sh = sheet();
-    if (!C.sheetComplete(sh)) { ui.err = T('Thiếu ghi chú trước khi chốt: chọn mục tiêu và viết giả định, lý do (từ 10 ký tự).', 'Add the note before committing: pick a goal and write your assumption and reason (10+ characters).'); logEv('COMMIT_REJECTED', '', 'SHEET_INCOMPLETE'); save(); render(); return false; }
+    if (!C.sheetComplete(sh)) { ui.err = T('Thiếu ghi chú trước khi chốt: chọn mục tiêu và viết giả định, lý do (từ 10 ký tự).', 'Add the note before committing: pick a goal and write your assumption and reason (10+ characters).'); logEv('COMMIT_REJECTED', '', 'SHEET_INCOMPLETE'); save(); render();
+      const o = !sh.goal ? document.querySelector('[data-act=goal]') : $('dp2-why'); if (o) { o.focus({ preventScroll: true }); o.scrollIntoView({ block: 'center' }); } return false; }
     ui.err = '';
     C.commitSeason(APP, D, E, RIVALS, n, sh);
-    if (window.BizOnLive) { const h = g().history.length, tot = D.seasons.length;   // Màn hình lớp học: tiến độ từng vụ
-      BizOnLive.report({ game: 'hcsr', round: h, roundsTotal: tot, score: E.summary(D, g()).total, stage: Math.min(7, Math.round(h / tot * 7)), finished: h >= tot, team: APP.team, classCode: APP.cls }); }
+    baoLop();
     save(); ui.view = 'result'; ui.adv = false; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
     return true;
   }
@@ -115,6 +127,50 @@ const DP2 = (() => {
     return true;
   }
 
+  /* ---------- hai màn Chọn và Kết quả (ván «lean-2») ---------- */
+  const moi = () => !!(Play && APP && APP.edition === Play.BAN);
+  let choi = null;
+  const chu = {
+    lang,
+    doc: () => ({ st: g(), qd: dec(), vu: APP.sheets, pha: phase() === 'result' ? 'ketqua' : phase() === 'end' ? 'het' : 'chon' }),
+    ghi(qd, n, p) {
+      const d = dec(), TEN = { priority: 'CHANGE_PRIORITY', option: 'CHOOSE_OPTION', induce: 'CHANGE_INDUCE', linked: 'CHANGE_LINKED', intel: 'CHANGE_INTEL', alloc: 'CHANGE_ALLOC' };
+      if (phase() === 'decide') Object.keys(TEN).forEach(k => { if (k in qd && JSON.stringify(d[k]) !== JSON.stringify(qd[k])) { logEv(TEN[k], d[k], qd[k]); d[k] = qd[k]; } });
+      const ly = p.ly || {}, cu = (APP.sheets[n] || {}).ly || {};
+      ['can', 'doi', 'nn'].forEach(k => { if (ly[k] && ly[k] !== cu[k]) logEv('PICK_REASON', k, ly[k]); });
+      APP.sheets[n] = p; save(); choi.ve();
+    },
+    chot(n, qd, p) {
+      Object.assign(dec(), qd);
+      APP.sheets[n] = Object.assign(p, Play.phieuCu(p, T));
+      C.commitSeason(APP, D, E, RIVALS, n, APP.sheets[n]);
+      Object.assign(dec(), { priority: 'finance', option: null, intel: [] });
+      baoLop(); save(); render();
+    },
+    tiep(n, p) {
+      const r = g().history[n - 1], sh = APP.sheets[n];
+      APP.journals[n] = Object.assign({ deviation: r.profit - (sh.forecastFinal || 0) }, Play.nhatKyCu(p, r, T));
+      logEv('WRITE_JOURNAL', '', JSON.stringify({ cause: APP.journals[n].cause, reason: (p.ly || {}).nn || '' }));
+      APP.roundStart = Date.now(); save(); render(); window.scrollTo(0, 0);
+      // màn tổng kết vẽ bằng innerHTML, không qua choi.ve(): tự đưa tiêu điểm bàn phím tới tiêu đề, như sau các vụ khác
+      if (phase() === 'end') { const h = document.querySelector('#dp2-main h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+    },
+    hang(n) { return C.cumFlag(RIVALS, g().history, n); },
+    them(pha, n) {
+      if (pha === 'chon') return `<div class="bn2-grid" style="margin-top:8px"><section class="bn2-card"><div id="dp2-atlas">${atlasBlock()}</div></section>${viewSide()}</div>`;
+      const r = g().history[n - 1], b = C.bangTangGiam((APP.tangGiam || {})[n], n, T, TGF);
+      return `<div style="margin-top:8px">${b ? `<h3 style="font-size:17px;margin:8px 0 2px">${T('Vụ này thay đổi gì', 'What this season changed')}</h3>${b}` : ''}
+        ${window.DurianChain ? (window.DurianChain.injectCss(), window.DurianChain.journeyHtml(D, r, g().roleId, lang())) : ''}
+        <h3 style="font-size:17px;margin:16px 0 6px">${T('Đấu trường: lợi nhuận vụ', 'Arena: season profit')}</h3>${arena(n)}</div>`;
+    }
+  };
+  function arena(n) {
+    const rv = id => D.rivals.find(x => x.id === id), r = g().history[n - 1];
+    const rows = [{ name: APP.team || T('Đội của bạn', 'Your team'), p: r.profit, me: true }].concat(RIVALS.map(x => ({ name: nm(rv(x.id)), p: x.state.history[n - 1].profit })));
+    const mx = Math.max(...rows.map(x => Math.abs(x.p)), 0.01);
+    return `<div class="dp2-arena">${rows.map(x => `<div class="row ${x.me ? 'me' : ''}"><span>${x.me ? '⭐ <b>' + esc(x.name) + '</b>' : esc(x.name)}</span><div class="bar"><i style="width:${Math.max(2, 100 * Math.abs(x.p) / mx)}%"></i></div><b class="${x.p >= 0 ? 'pos' : 'neg'}">${money(x.p)}</b></div>`).join('')}</div>`;
+  }
+
   /* ---------- màn mở đầu ---------- */
   function viewStart() {
     const saved = load(), su = ui.setup;
@@ -127,27 +183,26 @@ const DP2 = (() => {
       <div class="bn2-row" style="margin-top:14px;align-items:center"><img class="dp2-badge" src="../assets/brand/durian-passport-badge.webp" alt="">
         <div><p class="bn2-eyebrow" style="margin:0">${T('Bậc 3 · Quốc tế hoá · bản gọn', 'Level 3 · Internationalisation · lean version')}</p>
         <h1 style="font-size:32px;margin:4px 0 0">Hộ Chiếu Sầu Riêng</h1></div></div>
-      <p class="bn2-muted" style="margin-top:10px">${T('Sáu vụ đưa sầu riêng Việt Nam ra thế giới, từ ngày Trung Quốc mở cửa chính ngạch (7/2022), đấu với 3 đối thủ ảo. Mỗi vụ chỉ ba bước: chọn một ưu tiên đầu tư, chọn nguồn hàng, chia sản lượng cho các kênh – có dự báo trước khi chốt. Cùng engine, cùng đối thủ và cùng ván lưu với bản lớp học.',
-        'Six seasons taking Vietnamese durian to the world, from the day China opened official trade (July 2022), against 3 virtual rivals. Each season is three steps: pick one investment priority, choose your sourcing, split output across channels – with a forecast before you commit. Same engine, rivals and saved game as the classroom edition.')}</p>
+      <ul class="dp2-luat">${LUAT(T).map(x => `<li>${x}</li>`).join('')}</ul>
       ${saved ? `<div class="bn2-sunk" style="margin-top:14px"><p class="bn2-small" style="margin:0"><b>${T('Ván đang dở', 'Game in progress')}</b> · ${esc(saved.cls || '—')} · ${esc(saved.team || '—')} · ${esc(nm(D.roles[saved.roleId]))} · ${T('vụ', 'season')} ${Math.min(saved.game.n, D.seasons.length)}/${D.seasons.length}${saved.game.n > D.seasons.length ? ' · ' + T('đã xong', 'finished') : ''}</p>
         <div class="bn2-row" style="margin-top:8px"><button type="button" class="bn2-btn pri" data-act="resume">${T('Tiếp tục ván', 'Resume')}</button><button type="button" class="bn2-btn ghost" data-act="discard">${T('Xoá ván cũ', 'Discard')}</button></div></div>` : ''}
       <form id="dp2-login" style="margin-top:16px">
-        <label class="bn2-small"><b>${T('Mã lớp', 'Class ID')}</b> <span class="bn2-muted">${T('(tuỳ chọn – cùng mã lớp và doanh nghiệp thì cùng biến cố và đối thủ; cần cho chứng nhận)', '(optional – same class and firm give the same events and rivals; needed for certificates)')}</span>
+        <p class="bn2-small" style="margin:12px 0 6px"><b>${T('Đội chơi vai nào?', 'Which firm will you play?')}</b></p>
+        <div class="dp2-firms">${Object.entries(D.roles).map(([id, r]) => `<button type="button" class="bp2-opt ${su.roleId === id ? 'on' : ''}" data-act="role" data-v="${id}" aria-pressed="${su.roleId === id}"><span class="ic">${r.emoji}</span><span>${esc(nm(r))}${id === 'htx' ? ` <em class="de">${T('dễ nhất', 'easiest')}</em>` : ''}<small>${esc(T(...VAI[id]))}</small></span></button>`).join('')}</div>
+        <div class="dp2-ma"><label class="bn2-small"><b>${T('Mã lớp', 'Class ID')}</b> <span class="bn2-muted">${T('(nếu có)', '(if any)')}</span>
           <input class="bn2-input" name="cls" maxlength="24" autocomplete="off" value="${esc(su.cls)}" placeholder="KT330H-F1"></label>
-        <label class="bn2-small" style="display:block;margin-top:10px"><b>${T('Mã đội', 'Team code')}</b> <span class="bn2-muted">${T('(không nhập họ tên)', '(no personal names)')}</span>
-          <input class="bn2-input" name="team" maxlength="16" autocomplete="off" value="${esc(su.team)}" placeholder="TEAM_03"></label>
-        <p class="bn2-small" style="margin:12px 0 0"><b>${T('Doanh nghiệp của đội', 'Your firm')}</b> <span class="bn2-muted">${T('– mỗi vai khác nhau về quy mô, vốn và mã số; có vai nhiều vốn nhưng chưa có mã nào', '– roles differ in scale, capital and codes; some have plenty of capital but no codes yet')}</span></p>
-        <div class="dp2-firms">${Object.entries(D.roles).map(([id, r]) => `<button type="button" class="bp2-opt ${su.roleId === id ? 'on' : ''}" data-act="role" data-v="${id}" aria-pressed="${su.roleId === id}"><span class="ic">${r.emoji}</span><span>${esc(nm(r))}<span class="sc">${esc(lang() === 'en' ? r.scaleEn : r.scaleVi)}</span><small>${esc(lang() === 'en' ? r.descEn : r.descVi)}</small></span></button>`).join('')}</div>
-        <button class="bn2-btn pri block" style="margin-top:16px" type="submit">${T('Bắt đầu 6 vụ', 'Start the 6 seasons')}</button>
+        <label class="bn2-small"><b>${T('Mã đội', 'Team code')}</b> <span class="bn2-muted">${T('(không ghi họ tên)', '(no personal names)')}</span>
+          <input class="bn2-input" name="team" maxlength="16" autocomplete="off" value="${esc(su.team)}" placeholder="TEAM_03"></label></div>
+        <button class="bn2-btn pri block" style="margin-top:16px" type="submit">${T('Chơi vụ 1', 'Play season 1')}</button>
       </form>
-      <p class="bn2-small bn2-muted" style="margin-top:14px">${T('Muốn bản đầy đủ (họp đội 5 vai, Nếu – Thì, hỏi Lumina, phiếu và nhật ký chi tiết, chứng nhận)?', 'Want the full version (5-role meeting, what-ifs, Lumina, full sheet and journal, certificates)?')} <a href="ho-chieu-sau-rieng.html">${T('Bản lớp học →', 'Classroom edition →')}</a> · <a href="ho-chieu-sau-rieng-3d.html">${T('Bản 3D →', '3D version →')}</a></p>
+      <p class="bn2-small bn2-muted" style="margin-top:14px">${T('Bản khác:', 'Other editions:')} <a href="ho-chieu-sau-rieng.html">${T('bản lớp học, họp đội 5 vai →', 'classroom edition with 5 team roles →')}</a> · <a href="ho-chieu-sau-rieng-3d.html">${T('bản 3D →', '3D version →')}</a></p>
     </div></main>`;
   }
 
   /* ---------- thanh trên, cột phải ---------- */
   function dots() {
     const n = g().n, done = g().history.length;
-    return `<div class="dp2-dots" aria-label="${T('Tiến trình 6 vụ', '6-season progress')}">${D.seasons.map((s, i) => { const f = APP.flags[i]; const cls = f ? (f.win ? 'win' : 'lose') : (i + 1 === n && done < D.seasons.length ? 'cur' : ''); return `<span class="${cls}" title="${T('Vụ', 'Season')} ${i + 1}">${f ? (f.win ? '✓' : '✗') : i + 1}</span>`; }).join('')}</div>`;
+    return `<div class="dp2-dots" aria-label="${T('Tiến trình 6 vụ', '6-season progress')}">${D.seasons.map((s, i) => { const r = g().history[i], f = moi() ? r && { win: r.profit >= 0 } : APP.flags[i]; const cls = f ? (f.win ? 'win' : 'lose') : (i + 1 === n && done < D.seasons.length && !(moi() && phase() === 'result') ? 'cur' : ''); return `<span class="${cls}" title="${T('Vụ', 'Season')} ${i + 1}${moi() && f ? (f.win ? T(': lãi', ': profit') : T(': lỗ', ': loss')) : ''}">${f ? (f.win ? '✓' : '✗') : i + 1}</span>`; }).join('')}</div>`;
   }
   function viewTop() {
     return `<header class="bn2-top"><div class="bn2-wrap">
@@ -175,7 +230,7 @@ const DP2 = (() => {
     return `<section class="bn2-card"><h2 style="font-size:20px">${T('Bảng xếp hạng', 'Standings')}</h2>
       <p class="bn2-small bn2-muted" style="margin:4px 0 0">${upto ? T('Lợi nhuận lũy kế sau vụ', 'Cumulative profit after season') + ' ' + upto : T('Đối thủ đã chơi xong; so sánh từng vụ.', 'Rivals have already played; compare season by season.')}</p>
       ${standings(upto)}
-      ${cum ? `<div class="dp2-flags"><span class="${cum.win ? 'cum' : ''}">${cum.win ? '🏁 ' : ''}${T('Lũy kế: hạng', 'Cumulative: rank')} ${cum.rank}/${cum.of}</span><span>🟩 ${APP.flags.filter(f => f && f.win).length}/${upto} ${T('cờ vụ', 'season flags')}</span></div>` : ''}
+      ${cum ? `<div class="dp2-flags"><span class="${cum.win ? 'cum' : ''}">${cum.win ? '🏁 ' : ''}${T('Lũy kế: hạng', 'Cumulative: rank')} ${cum.rank}/${cum.of}</span>${moi() ? '' : `<span>🟩 ${APP.flags.filter(f => f && f.win).length}/${upto} ${T('cờ vụ', 'season flags')}</span>`}</div>` : ''}
     </section>
     <section class="bn2-card"><h2 style="font-size:20px">${T('Hồ sơ của đội', 'Team credentials')}</h2>
       <div class="dp2-chips">${creds}</div>
@@ -209,7 +264,7 @@ const DP2 = (() => {
     const sig = E.intelSignals(D, G, d.intel);
     const f = E.forecast(D, G, JSON.parse(JSON.stringify(d)));
     const coded = codedShare(), warnCN = ok.includes('CN') && (nz.CN || 0) > coded + 1e-9;
-    const goals = C.goals(T), complete = C.sheetComplete(sh);
+    const goals = C.goals(T);
     const nd = NEED();
     return `${C.theViSao(APP, D, n - 1, T, TGF)}<section class="bn2-card" aria-labelledby="dp2-dec-h">
       <p class="bn2-eyebrow">${T('Vụ', 'Season')} ${n}/${D.seasons.length} · ${esc(seasonLabel(s))}</p>
@@ -254,7 +309,7 @@ const DP2 = (() => {
       ${(() => { const H = C.sheetHints ? C.sheetHints(D, E, g(), dec(), sh.goal, T) : {}, list = (H.why || []).concat((H.assume || []).slice(0, 2)), cur = sh.ceo || '';
         return list.length ? `<p class="bn2-small bn2-muted" style="margin:6px 0 4px">${T('Gợi ý · bấm để thêm vào ô, bấm lại để bỏ', 'Suggestions · tap to add, tap again to remove')}</p><div class="dp2-chips dp2-hints">${list.map((h, i) => `<button type="button" class="${cur.includes(h) ? 'on' : ''}" data-act="hint" data-v="${i}" aria-pressed="${cur.includes(h)}">${cur.includes(h) ? '✓ ' : ''}${esc(h)}</button>`).join('')}</div>` : ''; })()}
       ${ui.err ? `<p class="dp2-err">${esc(ui.err)}</p>` : ''}
-      <button type="button" class="bn2-btn pri block" style="margin-top:14px" data-act="commit" id="dp2-commit" ${complete ? '' : 'disabled'}>${T('Chốt vụ', 'Commit season')} ${n} →</button>
+      <button type="button" class="bn2-btn pri block" style="margin-top:14px" data-act="commit" id="dp2-commit">${T('Chốt vụ', 'Commit season')} ${n} →</button>
     </section>`;
   }
 
@@ -262,9 +317,6 @@ const DP2 = (() => {
   function viewResult() {
     const G = g(), n = G.history.length, r = G.history[n - 1], s = D.seasons[n - 1], sh = APP.sheets[n] || {}, fl = APP.flags[n - 1] || {}, d = draft();
     const fc = sh.forecastWhatIf != null ? sh.forecastWhatIf : (sh.forecastFinal || 0);
-    const rv = id => D.rivals.find(x => x.id === id);
-    const rows = [{ name: APP.team || T('Đội của bạn', 'Your team'), p: r.profit, me: true }].concat(RIVALS.map(x => ({ name: nm(rv(x.id)), p: x.state.history[n - 1].profit })));
-    const mx = Math.max(...rows.map(x => Math.abs(x.p)), 0.01);
     const ST = { ok: '✓', blocked: T('Bị chặn, bán nội địa giá rớt', 'Blocked, sold at home as rejects'), destroyed: T('Bị tiêu hủy', 'Destroyed') };
     const AUDIT = { pass: T('Đạt kiểm tra của Hải quan Trung Quốc', 'Passed the China Customs audit'), fail: T('Không đạt kiểm tra: mã bị tạm dừng vụ sau', 'Failed the audit: codes suspended next season'), na: T('Không đi chính ngạch nên không bị kiểm tra', 'No official trade, so no audit') };
     const NOTES = { fraud_exposed: T('Vụ dán nhãn Thái bị phát hiện: uy tín sụp đổ, mã bị tạm dừng.', 'The Thai relabelling was exposed: reputation collapses and codes are suspended.'), fraud_hidden: T('Vụ dán nhãn chưa bị phát hiện, nhưng đội đã chấp nhận rủi ro đạo đức.', 'The relabelling was not exposed, but the team accepted an ethical risk.'), over_credit: T('Vượt hạn mức vay: lãi 15 % phần vượt và −3 uy tín.', 'Over the credit limit: 15 % interest on the excess and −3 reputation.') };
@@ -281,7 +333,7 @@ const DP2 = (() => {
       ${r.audit ? `<div class="bp2-note">${AUDIT[r.audit] || ''}</div>` : ''}${(r.notes || []).map(x => NOTES[x] ? `<div class="bp2-note">${NOTES[x]}</div>` : '').join('')}
       ${window.DurianChain ? (window.DurianChain.injectCss(), window.DurianChain.journeyHtml(D, r, G.roleId, lang())) : ''}
       <h3 style="font-size:17px;margin:16px 0 6px">${T('Đấu trường: lợi nhuận vụ', 'Arena: season profit')}</h3>
-      <div class="dp2-arena">${rows.map(x => `<div class="row ${x.me ? 'me' : ''}"><span>${x.me ? '⭐ <b>' + esc(x.name) + '</b>' : esc(x.name)}</span><div class="bar"><i style="width:${Math.max(2, 100 * Math.abs(x.p) / mx)}%"></i></div><b class="${x.p >= 0 ? 'pos' : 'neg'}">${money(x.p)}</b></div>`).join('')}</div>
+      ${arena(n)}
       <div class="dp2-kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><span>${T('Dự báo', 'Forecast')}</span><b>${money(fc)}</b></div><div><span>${T('Thực tế', 'Actual')}</span><b>${money(r.profit)}</b></div><div><span>${T('Sai lệch', 'Gap')}</span><b class="${r.profit - fc >= 0 ? 'pos' : 'neg'}">${sgnMoney(r.profit - fc)}</b></div></div>
       <p class="bn2-small bn2-muted" style="margin:6px 0 0">${T('Giá vựa thực tế', 'Actual depot price')} ${nf(r.depot)} ${T('nghìn đ/kg', 'VND k/kg')}${r.blockedCN ? ' · ' + T('lô chính ngạch bị chặn', 'official lot blocked') : ''}.</p>
 
@@ -301,9 +353,11 @@ const DP2 = (() => {
     const part = { profit: T('Lợi nhuận', 'Profit'), reputation: T('Uy tín', 'Reputation'), capability: T('Năng lực', 'Capability'), adaptation: T('Ứng phó biến cố', 'Shock response'), sustainability: T('Bền vững', 'Sustainability') };
     const rv = id => D.rivals.find(x => x.id === id);
     const board = [{ name: APP.team || T('Đội của bạn', 'Your team'), me: true, S }].concat(RIVALS.map(x => ({ name: nm(rv(x.id)) + ' ' + (rv(x.id).flag || ''), img: IMG(rv(x.id).img), S: E.summary(D, x.state) }))).sort((a, b) => b.S.total - a.S.total);
-    return `${C.theViSao(APP, D, G.history.length, T, TGF)}<section class="bn2-card" style="text-align:center"><p class="bn2-eyebrow">${T('Hết 6 vụ', 'Six seasons are over')}</p>
+    if (moi() && !choi) choi = Play.tao(chu);
+    const bangLy = moi() ? choi.bangCuoi() : ''; if (bangLy) Play.injectCss();
+    return `${moi() ? '' : C.theViSao(APP, D, G.history.length, T, TGF)}<section class="bn2-card" style="text-align:center"><p class="bn2-eyebrow">${T('Hết 6 vụ', 'Six seasons are over')}</p>
       <h1 style="font-size:30px;margin:6px 0">${esc(APP.team || T('Đội của bạn', 'Your team'))} · ${nf(S.total)}/100</h1>
-      <p class="bn2-muted" style="margin:6px 0 0">${T(`Đội cắm ${won}/${D.seasons.length} cờ vụ. Tổng lợi nhuận ${money(S.profit)} (mốc của vai: ${money(S.bench)}).`, `Your team planted ${won}/${D.seasons.length} season flags. Total profit ${money(S.profit)} (role benchmark: ${money(S.bench)}).`)}</p>
+      <p class="bn2-muted" style="margin:6px 0 0">${moi() ? T(`Lãi ${G.history.filter(r => r.profit >= 0).length}/${D.seasons.length} vụ, tổng lợi nhuận ${money(S.profit)}.`, `Profit in ${G.history.filter(r => r.profit >= 0).length} of ${D.seasons.length} seasons, ${money(S.profit)} in total.`) : T(`Đội cắm ${won}/${D.seasons.length} cờ vụ. Tổng lợi nhuận ${money(S.profit)} (mốc của vai: ${money(S.bench)}).`, `Your team planted ${won}/${D.seasons.length} season flags. Total profit ${money(S.profit)} (role benchmark: ${money(S.bench)}).`)}</p>
       <div class="dp2-score" style="text-align:left">${Object.keys(D.scoreWeights).map(k => `<div class="row"><span>${part[k]} (${D.scoreWeights[k]}%)</span><div class="bar"><i style="width:${Math.max(0, Math.min(100, S.parts[k]))}%"></i></div><b>${nf(S.parts[k])}</b></div>`).join('')}</div>
       ${S.badges.length ? `<div class="dp2-badges" style="justify-content:center">${S.badges.map(b => `<span class="${/fake|exhaust/.test(b) ? 'bad' : ''}">${esc(B[b] || b)}</span>`).join('')}</div>` : ''}
       <h3 style="font-size:17px;margin:16px 0 6px">${T('Bảng xếp hạng cuối', 'Final leaderboard')}</h3>
@@ -311,7 +365,7 @@ const DP2 = (() => {
       <p class="bn2-small bn2-muted" style="margin-top:10px">${T('Đối thủ dùng chiến lược cố định; so sánh để thảo luận lối đi nào bền vững.', 'Rivals use fixed strategies; compare them to discuss which path is sustainable.')}</p>
       <div class="bn2-row" style="justify-content:center;margin-top:14px"><a class="bn2-btn pri" href="ho-chieu-sau-rieng.html?resume=1">📄 ${T('Báo cáo đầy đủ, chứng nhận, xuất dữ liệu →', 'Full report, certificates, data export →')}</a><button type="button" class="bn2-btn ghost" data-act="again">🔄 ${T('Chơi ván mới', 'Play a new game')}</button></div>
       <p class="bn2-small bn2-muted" style="margin-top:8px">${T('Ván này đã lưu trên máy; bản lớp học mở đúng ván này (dấu vết quyết định, câu hỏi thảo luận, CSV/JSON, hai chứng nhận cho ván có Mã lớp).', 'This game is saved on the device; the classroom edition opens the same game (decision trail, discussion questions, CSV/JSON, two certificates for games with a Class ID).')}</p>
-    </section>${window.BizOnJourneyLink && ui.journey ? BizOnJourneyLink.endHtml(ui.journey) : ''}`;
+    ${bangLy ? `<div class="dp2-ly">${bangLy}</div>` : ''}</section>${window.BizOnJourneyLink && ui.journey ? BizOnJourneyLink.endHtml(ui.journey) : ''}`;
   }
   // Thẻ «Mô hình hoạt động thế nào?»: nội dung chung ở DurianCore.modelCard; cả nút lẫn hộp thoại mang .bz-explain (ẩn ở lớp hộp đen).
   function viewModel() {
@@ -326,13 +380,13 @@ const DP2 = (() => {
     const rvs = RIVALS ? RIVALS.map(r => C.rivalCard(D, D.rivals.find(x => x.id === r.id), T)) : [];
     return `<div class="bn2-modal" role="dialog" aria-modal="true" aria-labelledby="dp2-help-h"><div class="bn2-card bp2-help">
       <h2 id="dp2-help-h" style="font-size:24px">❓ ${T('Cách chơi trong 1 phút', 'How to play in 1 minute')}</h2>
-      <ol><li><b>${T('Ba bước mỗi vụ', 'Three steps each season')}:</b> ${T('một ưu tiên đầu tư, nguồn hàng (vùng có mã hay thương lái), chia sản lượng cho các kênh đang mở; rồi ghi mục tiêu và lý do, chốt.', 'one investment priority, sourcing (coded areas or traders), split output across open channels; then note your goal and reason, and commit.')}</li>
+      ${moi() ? `<ol>${Play.huongDan(T)[0].lines.map(([a, b]) => `<li><b>${a}.</b> ${b}</li>`).join('')}</ol>` : `<ol><li><b>${T('Ba bước mỗi vụ', 'Three steps each season')}:</b> ${T('một ưu tiên đầu tư, nguồn hàng (vùng có mã hay thương lái), chia sản lượng cho các kênh đang mở; rồi ghi mục tiêu và lý do, chốt.', 'one investment priority, sourcing (coded areas or traders), split output across open channels; then note your goal and reason, and commit.')}</li>
         <li><b>${T('Mã số mở kênh', 'Codes unlock channels')}:</b> ${T('chính ngạch cần mã vùng trồng + mã đóng gói (từ vụ sau khi đầu tư); đông lạnh cần kho cấp đông; Nhật Bản cần kiểm nghiệm. Tiểu ngạch bị siết dần qua 6 vụ.', 'official trade needs an area code + packing code (from the season after you invest); frozen needs a freezer; Japan needs testing. Border trade tightens over the 6 seasons.')}</li>
         <li><b>${T('Biến cố', 'Events')}:</b> ${T('mỗi vụ một biến cố thật có trích nguồn; mỗi phương án đổi tiền, sản lượng, uy tín, bền vững.', 'one sourced real event per season; each response trades cash, volume, reputation and sustainability.')}</li>
         <li><b>${T('Dự báo', 'Forecast')}:</b> ${T('engine ước lợi nhuận từ giá vựa công khai hoặc tin đã mua; thực tế còn tuỳ giá thật và kiểm dịch.', 'the engine estimates profit from the public depot price or bought information; reality also depends on the real price and inspections.')}</li>
-        <li><b>${T('Cờ và điểm', 'Flags and score')}:</b> ${T('cờ 🟩 khi lãi vụ bằng hoặc hơn đối thủ cao nhất; điểm 0–100 = lợi nhuận, uy tín, năng lực, ứng phó biến cố, bền vững.', '🟩 flag when season profit matches or beats the best rival; score 0–100 = profit, reputation, capability, shock response, sustainability.')}</li></ol>
+        <li><b>${T('Cờ và điểm', 'Flags and score')}:</b> ${T('cờ 🟩 khi lãi vụ bằng hoặc hơn đối thủ cao nhất; điểm 0–100 = lợi nhuận, uy tín, năng lực, ứng phó biến cố, bền vững.', '🟩 flag when season profit matches or beats the best rival; score 0–100 = profit, reputation, capability, shock response, sustainability.')}</li></ol>`}
       ${rvs.length ? `<h3 style="font-size:16px;margin:14px 0 4px">${T('Ba đối thủ của ván này', 'The three rivals in this game')}</h3><div class="dp2-rvs">${rvs.map(c => `<div class="rv"><img src="${IMG(c.img)}" alt=""><div><b>${esc(c.name)} ${c.flag}</b><small>CEO ${esc(c.ceo)} · ${esc(c.group)} · ${esc(c.style)}</small><small>${esc(c.planText)}</small><small>${esc(c.alloc)} · ${esc(c.linked)}</small></div></div>`).join('')}</div><p class="bn2-small bn2-muted" style="margin-top:8px">${esc(C.rivalNote(T))}</p>` : ''}
-      <div class="bp2-rules">${C.howToPlay(D, T).map(sec => `<h3>${esc(sec.title)}</h3><ul>${sec.lines.map(([k, v]) => `<li><b>${esc(k)}</b> – ${esc(v)}</li>`).join('')}</ul>`).join('')}</div>
+      ${moi() ? '' : `<div class="bp2-rules">${C.howToPlay(D, T).map(sec => `<h3>${esc(sec.title)}</h3><ul>${sec.lines.map(([k, v]) => `<li><b>${esc(k)}</b> – ${esc(v)}</li>`).join('')}</ul>`).join('')}</div>`}
       <button type="button" class="bn2-btn pri block" style="margin-top:14px" data-act="closehelp">${T('Đã hiểu, chơi tiếp', 'Got it, back to the game')}</button></div></div>`;
   }
 
@@ -343,6 +397,12 @@ const DP2 = (() => {
     const ph = phase();
     if (ph === 'start') { el.innerHTML = viewStart(); return; }
     if (ph === 'end' && window.BizOnJourneyLink && ui.journey && ui.journey.active) BizOnJourneyLink.finish(ui.journey, durianResult(), { variant: 'durian', roleId: APP.roleId, appVersion: 'bizon-srp-v2' });   // hành trình 3 bậc: ghi Bậc 3 một lần
+    if (moi() && (ph === 'decide' || (ph === 'result' && (APP.sheets[g().history.length] || {}).g))) {
+      Play.injectCss();
+      el.innerHTML = viewTop() + `<main id="dp2-main" class="bn2-wrap dp2-hep"><div class="bn2-card dp2-choi" id="dp2-choi"></div></main>` + (ui.help ? viewHelp() : '') + (ui.model ? viewModel() : '');
+      if (!choi) choi = Play.tao(chu);
+      choi.ve($('dp2-choi')); return;
+    }
     const main = ph === 'end' ? viewEnd() : ph === 'result' ? viewResult() : viewDecide();
     el.innerHTML = viewTop() + `<main id="dp2-main" class="bn2-wrap"><div class="bn2-grid main"><div class="bn2-grid">${main}</div><div class="bn2-grid">${viewSide()}</div></div></main>` + (ui.help ? viewHelp() : '') + (ui.model ? viewModel() : '');
   }
@@ -394,7 +454,7 @@ const DP2 = (() => {
       const nz = norm(); okIds().forEach(id => { const o = $('dp2-pct-' + id); if (o) o.textContent = pct(nz[id] || 0); });
       const box = $('dp2-atlas'); if (box) box.innerHTML = atlasBlock();
     } else if (el.dataset.field === 'linked') { dec().linked = +el.value / 100; const o = $('dp2-linked-v'); if (o) o.textContent = pct(dec().linked); }
-    else if (el.dataset.field === 'why') { setSheet({ assume: el.value, ceo: el.value }); const btn = $('dp2-commit'); if (btn) btn.disabled = !C.sheetComplete(sheet()); }
+    else if (el.dataset.field === 'why') { setSheet({ assume: el.value, ceo: el.value }); }
     else if (el.dataset.field === 'next') { draft().next = el.value; }
     else if (el.name === 'cls') ui.setup.cls = el.value;
     else if (el.name === 'team') ui.setup.team = el.value;
@@ -441,6 +501,6 @@ const DP2 = (() => {
   }
   /* API chỉ đọc + vài hành động, dùng cho kiểm thử và cho giảng viên soi ván */
   return { start, render, phase, ui, app: () => APP, rivals: () => RIVALS, dec, newGame, resume: () => { const s = load(); if (s) { boot(s); render(); } return !!s; },
-    setDec, setSheet, setJournal: patch => { Object.assign(draft(), patch); save(); }, commit, journalDone, forecast: () => E.forecast(D, g(), JSON.parse(JSON.stringify(dec()))), okIds, norm, SAVE_KEY };
+    setDec, setSheet, setJournal: patch => { Object.assign(draft(), patch); save(); }, commit, journalDone, choi: () => choi, forecast: () => E.forecast(D, g(), JSON.parse(JSON.stringify(dec()))), okIds, norm, SAVE_KEY };
 })();
 window.DP2 = DP2;

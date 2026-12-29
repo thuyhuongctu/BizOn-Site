@@ -71,3 +71,15 @@
 .dp2-flags span{border-radius:999px;padding:4px 9px;background:#fff;font-weight:700}
 .dp2-flags span.cum{background:var(--clay-c2)}
 .dp2-done{font-size:12px;color:var(--clay-sub);margin-top:6px}
+
+/* Đặc tả 029: ván mới một cột, mỗi lúc một việc */
+.dp2-hep{max-width:720px}
+.dp2-choi{padding:16px 16px 12px}
+@media(max-width:480px){.dp2-choi{padding:12px}}
+.dp2-choi a{color:var(--clay-teal)}
+.dp2-luat{margin:12px 0 0;padding-left:20px;font-size:15px;line-height:1.5}
+.dp2-luat li{margin:3px 0}
+.dp2-ma{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;align-items:end}
+.dp2-firms .de{font:800 12px var(--clay-sans);background:#1D6B45;color:#fff;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.dp2-ly{text-align:left;margin-top:18px;padding-top:14px;border-top:2px solid var(--clay-tray)}
+#dp2-main h1[tabindex="-1"]:focus{outline:none}

@@ -111,7 +111,7 @@
     // lý do của CEO (≥ 10 ký tự)
     if (opt) out.why.push(L(`Chọn «${nm(opt)}» để ${why}.`, `Chose «${nm(opt)}» to ${why}.`));
     if (pri) out.why.push(L(`Ưu tiên «${nm(pri)}» vì mục tiêu vụ này là ${why}.`, `Prioritised «${nm(pri)}» because this season's goal is to ${why}.`));
-    if (mix.length) out.why.push(L(`Chia kênh ${mix.map(x => short(x.c) + ' ' + x.p + '%').join(' · ')} để cân bằng giá và rủi ro.`, `Split channels ${mix.map(x => short(x.c) + ' ' + x.p + '%').join(' · ')} to balance price and risk.`));
+    if (mix.length > 1) out.why.push(L(`Chia kênh ${mix.map(x => short(x.c) + ' ' + x.p + '%').join(' · ')} để cân bằng giá và rủi ro.`, `Split channels ${mix.map(x => short(x.c) + ' ' + x.p + '%').join(' · ')} to balance price and risk.`));
     if (intel.length) out.why.push(L(`Mua tin ${intel.map(nm).join(' và ')} để dự báo bớt mù mờ.`, `Bought ${intel.map(nm).join(' and ')} to make the forecast less blind.`));
     Object.keys(out).forEach(k => { out[k] = out[k].slice(0, 4); });
     return out;

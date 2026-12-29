@@ -291,6 +291,10 @@ footer{color:var(--faint)}
 <script src="ho-chieu-sau-rieng-atlas.js"></script>
 <script src="ho-chieu-sau-rieng-lo.js"></script>
 <script src="ho-chieu-sau-rieng-chuoi.js"></script>
+<!-- Đặc tả 029: đọc lý do ghép thẻ của ván «lean-2» (bản gọn) để ghi vào tệp dữ liệu của giảng viên -->
+<script src="ho-chieu-sau-rieng-vi-sao.js"></script>
+<script src="ho-chieu-sau-rieng-ly-do.js"></script>
+<script src="ho-chieu-sau-rieng-choi.js"></script>
 <script src="../js/durian-voice.js"></script>
 <script src="../js/backend-config.js"></script>
 <script src="../js/official-cert.js"></script>
@@ -1077,6 +1081,8 @@ footer{color:var(--faint)}
         profit: r.profit, blocked_cn: r.blockedCN ? 1 : 0, audit: r.audit || '', flag_win: fl.win ? 1 : 0,
         journal_cause: j.cause, deviation: j.deviation, adaptation_index: n > 1 ? adaptationIndex(APP.game.history, n) : ''
       };
+      // Đặc tả 029: lý do ghép thẻ của ván «lean-2»; ván kiểu cũ thì để trống
+      if (window.DurianPlay) Object.assign(row, DurianPlay.cot(sh, r, L), { edition: APP.edition || (APP.lean ? 'lean' : 'class') });
       CH_IDS.forEach(id => { const c = r.byChannel.find(x => x.id === id); row['qty_' + id] = c ? c.qty : 0; row['status_' + id] = c ? c.status : ''; });
       RIVALS.forEach(rv => { const h = rv.state.history[n - 1]; row['rival_' + rv.id + '_profit'] = h.profit; row['rival_' + rv.id + '_blocked'] = h.blockedCN ? 1 : 0; });
       Object.keys(row).forEach(k => { if (typeof row[k] === 'number' && !Number.isInteger(row[k])) row[k] = Math.round(row[k] * 10000) / 10000; });
