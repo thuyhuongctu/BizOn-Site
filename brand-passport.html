@@ -401,6 +401,22 @@
     gsap.fromTo(kids, { opacity: 0, y: 12 },
       { opacity: 1, y: 0, duration: .36, ease: 'power2.out', stagger: { each: .045, from: 'start' }, clearProps: 'opacity,transform' });
   }
+  // Màn Kết thúc: huy chương nảy vào rồi năm thanh điểm lần lượt dài ra từ trái. Một dòng thời gian GSAP,
+  // chỉ đổi transform (không đổi width nên không dàn lại trang). Bọc trong gsap.matchMedia(): máy bật «giảm
+  // chuyển động» thì không chạy gì, màn hiện ngay trạng thái cuối. Chỉ gọi khi ván vừa kết thúc, không gọi khi
+  // vẽ lại màn lúc đổi ngôn ngữ. Lần gọi sau hoàn tác lần trước (revert) để không còn tween cũ treo lại.
+  var endMM = null;
+  function endReveal() {
+    if (typeof gsap === 'undefined' || !gsap.matchMedia) return;
+    if (endMM) endMM.revert();
+    endMM = gsap.matchMedia();
+    endMM.add('(prefers-reduced-motion: no-preference)', function () {
+      var bars = document.querySelectorAll('#bp-breakdown .bp-bar i');
+      gsap.timeline({ delay: .15, defaults: { ease: 'power2.out' } })
+        .from('#bp-medal', { scale: .4, rotation: -12, duration: .5, ease: 'back.out(1.7)', clearProps: 'transform' })
+        .from(bars, { scaleX: 0, transformOrigin: 'left center', duration: .5, stagger: .08, clearProps: 'transform,transformOrigin' }, '-=.2');
+    });
+  }
   function createConfetti() {
     if (reduceMotion) return;
     var colors = ['#006687', '#00c4ff', '#fda127', '#e85d75', '#7bd389'];
@@ -1568,6 +1584,7 @@
     if (evOut !== undefined) lastEvOut = evOut;
     fadeIn('bp-end');
     renderResultsScreen();
+    endReveal();
     // Hành trình 3 bậc: ghi Bậc 3 vào hộ chiếu một lần + khối «Xem tổng kết hành trình» trước hàng nút cuối.
     if (window.BizOnJourneyLink && window.__bpJourney) BizOnJourneyLink.complete(window.__bpJourney, { total: scores().total, entered: S.entered, cash: S.cash, rep: S.rep }, { variant: 'brand', appVersion: 'bizon-bp-v2' }, { host: 'bp-end', before: '.flex.gap-3.mt-6' });
   }
