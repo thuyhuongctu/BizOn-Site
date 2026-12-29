@@ -2,14 +2,18 @@
  *
  * - Bật Nghiệp (game.html, bản 3D, bản gọn): nạp từ js/ly-do-quyet-dinh.js và js/bn2-ui.js. Bến Phù Sa (2D, v8, 3D, bản gọn):
  *   nạp từ js/game3d-login-gate.js (ns 'bps') và js/bps2-ui.js. Các tệp thuộc hồ sơ quyền tác giả không đổi.
+ *   Hộ Chiếu Sầu Riêng (2D, bản gọn, 3D): ba trang trong lab/ tự nạp bằng thẻ script.
  * - Chỉ là lời gợi ý: không đọc, không ghi điểm số, không đổi quyết định, không tự phát. Video chỉ tải khi người chơi bấm xem.
  * - Không hiện: lớp «hộp đen» (BizOnExplain.hidden, xem docs/architecture/NHANH-HOP-DEN.md), lúc đang trong giờ thi của lớp,
  *   và bản hồ sơ ?giao-dien=goc. Trang không có mô-đun thi (các bản gọn, Bến Phù Sa 2D) không biết giờ thi nên vẫn hiện.
- * - Thêm tập mới: thêm một dòng vào BN hoặc BP, và một dòng vào CHO nếu có chỗ gắn riêng.
+ * - Thêm tập mới: thêm một dòng vào BN, BP hoặc SR, và một dòng vào CHO nếu có chỗ gắn riêng.
  * © 2026 Đỗ Thùy Hương & Phan Anh Tú. */
 (function () {
   'use strict';
-  var V = 'assets/video/';
+  /* Trang Hộ Chiếu Sầu Riêng nằm trong lab/: lấy gốc trang từ địa chỉ của chính tệp này. */
+  var TU = '', LA_SR = false;
+  try { LA_SR = /\/ho-chieu-sau-rieng/.test(location.pathname); if (LA_SR) TU = document.currentScript.src.replace(/js\/phim-trong-game\.js.*$/, ''); } catch (e) {}
+  var V = TU + 'assets/video/';
   function f(ten, hau, bia) { return { v: V + ten + hau + '-720p.mp4', p: V + ten + (bia || '') + '-poster.webp' }; }
   function bn(so, vi, en, nhoVi, nhoEn) { var s = 'bat-nghiep-tap-' + (so < 10 ? '0' : '') + so, h = so === 1 || so === 3 ? '-v2' : '';
     return { id: 'bn' + so, neo: 'tap-' + (so + 4), ten: { vi: vi, en: en }, nho: { vi: nhoVi, en: nhoEn }, tep: { vi: f(s + '-vi', h), en: f(s + '-en', h) } }; }
@@ -47,14 +51,28 @@
     bp(3, 'tap-3', 'Cuốn sổ mùa trước', 'Last season’s notebook', 'Sổ cũ kể chuyện mùa trước. Nghe khách tuần này rồi hãy tin.', 'The old notebook tells last season’s story. Listen to this week’s customers before you trust it.', { vi: f('ba-be-tap-03-vi', '-v2'), en: f('ba-be-tap-03-en', '-v2') }),
     bp(4, 'tap-4', 'Mã lớp của Tèo', 'Tèo’s class code', 'Chép mã lớp đúng từng ký tự. Coi kỹ số 0 và chữ O.', 'Copy the class code character by character. Watch for the digit 0 and the letter O.', { vi: f('ba-be-tap-04-vi', ''), en: f('ba-be-tap-04-en', '') })
   ];
-  var MOI = {}; BN.concat(BP).forEach(function (t) { MOI[t.id] = t; });
-  var api = { BN: BN, BP: BP };
+  /* Hộ Chiếu Sầu Riêng: tập 24 cho thấy nên xin hai mã sớm, nên chỉ gợi từ vụ 2, khi đội đã tự chọn ưu tiên một lần. */
+  var SR = [
+    { id: 'sr1', neo: 'tap-28', ten: { vi: 'Trái sầu riêng có số báo danh', en: 'The durian with an ID number' },
+      nho: { vi: 'Cửa chính ngạch đòi đủ hai mã. Coi vai của đội mình đang có mã nào, còn thiếu mã nào. Xin vụ này thì vụ sau mới dùng được, nên phải tính trước một vụ.', en: 'The official gate asks for both codes. Check which codes your role already holds and which one is missing. A code you apply for this season only works next season, so plan one season ahead.' },
+      tep: { vi: f('trai-sau-rieng-so-bao-danh-vi', ''), en: f('trai-sau-rieng-so-bao-danh-en', '') } }
+  ];
+  var MOI = {}; BN.concat(BP, SR).forEach(function (t) { MOI[t.id] = t; });
+  var api = { BN: BN, BP: BP, SR: SR };
   if (typeof window === 'undefined') { if (typeof module !== 'undefined') module.exports = api; return; }
   if (window.BizonPhim) return;
   window.BizonPhim = api;
   if (typeof document === 'undefined' || !document.createElement) return;
 
-  function isEn() { try { return localStorage.getItem('bizon-lang') === 'en'; } catch (e) { return false; } }
+  /* Ván Sầu Riêng đang lưu: { ma: mã lớp, vu: vụ mấy, en }. Bản 2D và bản gọn dùng chung một khóa, bản 3D khóa riêng. */
+  var SR3D = /ho-chieu-sau-rieng-3d/.test(location.pathname);
+  function vanSR() {
+    try {
+      var k = /[?&]test=1/.test(location.search) ? 'hsr3d_test_' : 'hsr3d_', j = JSON.parse(localStorage.getItem(SR3D ? k + 'save_v1' : 'durian_class_v2') || 'null') || {}, g = (SR3D ? j.st : j.game) || {};
+      return { ma: (SR3D ? j.classCode : j.cls) || '', vu: g.n || 0, en: SR3D && localStorage.getItem(k + 'lang') };
+    } catch (e) { return { ma: '', vu: 0 }; }
+  }
+  function isEn() { try { return (localStorage.getItem('bizon-lang') || LA_SR && vanSR().en) === 'en'; } catch (e) { return false; } }
   function L(vi, en) { return isEn() ? en : vi; }
   function chu(o) { return isEn() ? o.en : o.vi; }
   function trangThai() { try { return typeof S !== 'undefined' && S && S.round ? S : null; } catch (e) { return null; } }   // biến toàn cục `let S` của Bật Nghiệp
@@ -75,14 +93,14 @@
   }
   /* Cờ lớp «hộp đen»: chờ đọc xong cờ rồi mới gắn nút, để lớp hộp đen không thấy nút lóe lên. Bến Phù Sa đọc cờ lúc tải trang,
      còn mã lớp gõ ở cổng vào sau đó, nên ở đây đọc lại khi mã đổi; trang nào chưa có js/explain-mode.js thì nạp thêm. */
-  var BPS = !document.getElementById('app-shell') && !document.getElementById('bn2-app'), lop = null, docCo = null, xong = false, nap = false;
+  var BPS = !LA_SR && !document.getElementById('app-shell') && !document.getElementById('bn2-app'), lop = null, docCo = null, xong = false, nap = false;
   function hopDen() {
     var x = window.BizOnExplain;
     if (!x) {
-      if (!nap) { nap = true; var s = document.createElement('script'); s.src = 'js/explain-mode.js'; s.onload = gan; s.onerror = function () { xong = true; docCo = 0; gan(); }; document.head.appendChild(s); }
+      if (!nap) { nap = true; var s = document.createElement('script'); s.src = TU + 'js/explain-mode.js'; s.onload = gan; s.onerror = function () { xong = true; docCo = 0; gan(); }; document.head.appendChild(s); }
       return docCo !== 0;
     }
-    if (BPS) { var c = ''; try { c = localStorage.getItem('bps-class') || ''; } catch (e) {} if (c !== lop) { if (lop !== null || c) x.init({ classCode: c }); lop = c; } }
+    if (BPS || LA_SR) { var c = ''; try { c = LA_SR ? vanSR().ma : localStorage.getItem('bps-class') || ''; } catch (e) {} if (c !== lop) { if (lop !== null || c) x.init({ classCode: c }); lop = c; } }
     var p = x.ready();
     if (p !== docCo) { docCo = p; xong = false; var het = function () { if (docCo === p) { xong = true; gan(); } }; Promise.resolve(p).then(het, het); }
     return !xong || x.hidden;
@@ -121,6 +139,8 @@
   }
   function goiYBP() { if (window.BPS2 && BPS2.engine && BPS2.engine()) docTuan(BPS2.engine().ftTest); if (!tuan) return 'bp1'; return tuan.m === 2 ? 'bp3' : tuan.clash > 0 ? 'bp2' : 'bp1'; }
 
+  function tapSR() { return vanSR().vu >= 2 ? 'sr1' : ''; }
+
   /* ---- Chỗ gắn: [chọn phần tử, trước hay sau, mã tập hoặc hàm] ----
      Gắn làm ANH EM của phần tử (không chèn vào trong), nên game vẽ lại nội dung bên trong thì nút vẫn còn. */
   function moTa(id) { return function (d) { var e = d.getElementById(id); if (!e) return null; var n = e.nextElementSibling; return n && n.tagName === 'P' ? n : e; }; }
@@ -147,7 +167,9 @@
     ['b-cach', theoId('ft-methods'), 'sau', 'bp1'], ['b-cho', theoId('bps3d-pick'), 'truoc', 'bp2'], ['b-cho2', theoId('ft-matrix'), 'sau', 'bp2'],
     ['b-kq', theoId('ft-log'), 'sau', function () { return tuan ? goiYBP() : ''; }], ['b-ma', theoId('g3d-class'), 'sau', 'bp4'],
     // Bến Phù Sa bản gọn (ben-phu-sa-v2.html)
-    ['v-cach', chon('.bps2-methods'), 'sau', 'bp1'], ['v-cho', chon('.bps2-locs'), 'sau', 'bp2'], ['v-kq', chon('.bps2-result [data-act=next]'), 'truoc', goiYBP]
+    ['v-cach', chon('.bps2-methods'), 'sau', 'bp1'], ['v-cho', chon('.bps2-locs'), 'sau', 'bp2'], ['v-kq', chon('.bps2-result [data-act=next]'), 'truoc', goiYBP],
+    // Hộ Chiếu Sầu Riêng 2D và bản gọn: cạnh ô «Một ưu tiên đầu tư». Bản 3D tự vẽ nút trong khung của nó (api.nut3d)
+    ['s-uu-tien', chon('#app [data-pri]'), 'truoc', tapSR], ['s-gon', chon('#dp2-app .dp2-pri'), 'sau', tapSR]
   ];
 
   var CSS = 'button.ptg{display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;min-height:40px;margin:8px 0 2px;padding:6px 14px;border:2px solid #f3cf9a;border-radius:999px;background:#fff6e6;color:#7a3f00;font:700 13px/1.25 "Be Vietnam Pro","Plus Jakarta Sans",system-ui,sans-serif;text-align:left;cursor:pointer}' +
@@ -178,7 +200,6 @@
           if (!dung) {
             if (cu) cu.remove(); css(d);
             cu = d.createElement('button'); cu.type = 'button'; cu.className = 'ptg bz-explain'; cu.dataset.cho = c[0];
-            cu.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); mo(this.dataset.tap); });
             capNhat(cu, id); neo.parentNode.insertBefore(cu, c[2] === 'sau' ? neo.nextSibling : neo);
           } else capNhat(cu, id);
         });
@@ -197,7 +218,7 @@
   function dong() { if (hop && hop.open) hop.close(); }
   function mo(id) {
     var t = MOI[id]; if (!t || an()) return; css(H);
-    var ds = id.slice(0, 2) === 'bn' ? BN : BP;
+    var ds = { bn: BN, bp: BP, sr: SR }[id.slice(0, 2)];
     if (!hop) {
       hop = H.createElement('dialog'); hop.id = 'ptg-hop'; hop.setAttribute('aria-labelledby', 'ptg-ten');
       hop.addEventListener('click', function (e) { if (e.target === hop) hop.close(); });
@@ -214,19 +235,25 @@
     var nhan = the('label', { for: 'ptg-chon' }, L('Xem phim khác', 'Watch another film')), sel = the('select', { id: 'ptg-chon' });
     ds.forEach(function (k) { var o = the('option', { value: k.id }, chu(k.ten)); o.selected = k === t; sel.appendChild(o); });
     sel.onchange = function () { mo(sel.value); };
-    var a = the('a', { href: 'phim-ba-be.html#' + t.neo, target: '_blank', rel: 'noopener' }, L('Mở trang phim, có câu hỏi thảo luận ↗', 'Open the film page, with discussion questions ↗'));
+    var a = the('a', { href: TU + 'phim-ba-be.html#' + t.neo, target: '_blank', rel: 'noopener' }, L('Mở trang phim, có câu hỏi thảo luận ↗', 'Open the film page, with discussion questions ↗'));
     var ve = the('button', { type: 'button', class: 'chinh' }, L('Quay lại ván chơi', 'Back to the game')); ve.onclick = dong;
-    hop.append(dau, v, the('p', { class: 'nho' }, '💡 ' + chu(t.nho)), nhan, sel, a, ve);
+    hop.append(dau, v, the('p', { class: 'nho' }, '💡 ' + chu(t.nho))); if (ds.length > 1) hop.append(nhan, sel); hop.append(a, ve);
     if (!hop.open) hop.showModal(); hop.scrollTop = 0; x.focus({ preventScroll: true });
   }
+  /* Bản 3D của Hộ Chiếu Sầu Riêng: React quản lý khung, chèn nút từ ngoài vào thì có lúc React báo «removeChild … not a child» rồi sập cả trang
+     (đo 29/12/2026). Nên khung tự vẽ nút, ở đây chỉ trả chữ; chuỗi rỗng là không vẽ. */
+  api.nut3d = function (vu, ng) { if (vu < 2 || an()) return ''; css(document); return (ng === 'en' ? '🎬 Film: ' : '🎬 Phim: ') + SR[0].ten[ng === 'en' ? 'en' : 'vi']; };
   api.mo = mo; api.gan = gan; api.dong = dong; api.goiY = function () { return trangThai() ? goiYBN() : goiYBP(); };
 
   /* ---- Theo dõi ---- */
   function theoDoi(d) {
-    ['rmCard', 'evc', 'bn2-app', 'bps2-app'].forEach(function (id) { var e = d.getElementById(id); if (e && !e.__ptg) { e.__ptg = 1; new d.defaultView.MutationObserver(gan).observe(e, { childList: true, subtree: true }); } });
+    /* Bắt cú bấm ở cấp trang: dùng chung cho nút mô-đun gắn và nút bản 3D tự vẽ. */
+    if (!d.__ptgBam) { d.__ptgBam = 1; d.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('button.ptg'); if (!b) return; e.preventDefault(); e.stopPropagation(); mo(b.dataset.tap); }, true); }
+    ['rmCard', 'evc', 'bn2-app', 'bps2-app'].concat(LA_SR ? ['app', 'dp2-app'] : []).forEach(function (id) { var e = d.getElementById(id); if (e && !e.__ptg) { e.__ptg = 1; new d.defaultView.MutationObserver(gan).observe(e, { childList: true, subtree: true }); } });
   }
   function nhip() { theoDoi(document); if (H !== document) theoDoi(H); gan(); }
   document.addEventListener('input', function (e) { if (e.target && /^(in-|bn2-)/.test(e.target.id || '')) gan(); });
+  if (LA_SR) document.addEventListener('click', function () { setTimeout(gan, 80); });   // bản 3D: đổi thẻ, sang vụ mới
   document.addEventListener('bizon:explain', gan);
   window.addEventListener('bizon:langchange', gan);
   window.addEventListener('bps-result', function (e) { tuan = e.detail || null; gan(); });
