@@ -547,20 +547,34 @@
     gsap.fromTo(kids, { opacity: 0, y: 12 },
       { opacity: 1, y: 0, duration: .36, ease: 'power2.out', stagger: { each: .045, from: 'start' }, clearProps: 'opacity,transform' });
   }
-  // Màn Kết thúc: huy chương nảy vào rồi năm thanh điểm lần lượt dài ra từ trái. Một dòng thời gian GSAP,
-  // chỉ đổi transform (không đổi width nên không dàn lại trang). Bọc trong gsap.matchMedia(): máy bật «giảm
-  // chuyển động» thì không chạy gì, màn hiện ngay trạng thái cuối. Chỉ gọi khi ván vừa kết thúc, không gọi khi
-  // vẽ lại màn lúc đổi ngôn ngữ. Lần gọi sau hoàn tác lần trước (revert) để không còn tween cũ treo lại.
+  // Màn Kết thúc: huy chương nảy vào, rồi mỗi thanh điểm dài ra từ trái KHI NÓ LỌT VÀO KHUNG NHÌN (thanh nào đang
+  // thấy thì chạy ngay sau huy chương, thanh nào còn ở dưới mép thì chờ người chơi cuộn tới). Chỉ đổi transform (không
+  // đổi width nên không dàn lại trang). Bọc trong gsap.matchMedia(): máy bật «giảm chuyển động» thì không chạy gì, màn
+  // hiện ngay trạng thái cuối. Chỉ gọi khi ván vừa kết thúc, không gọi khi vẽ lại màn lúc đổi ngôn ngữ. Lần gọi sau
+  // hoàn tác lần trước (revert) để không còn tween hay bộ quan sát cũ treo lại.
   var endMM = null;
   function endReveal() {
     if (typeof gsap === 'undefined' || !gsap.matchMedia) return;
     if (endMM) endMM.revert();
     endMM = gsap.matchMedia();
     endMM.add('(prefers-reduced-motion: no-preference)', function () {
-      var bars = document.querySelectorAll('#bp-breakdown .bp-bar i');
-      gsap.timeline({ delay: .15, defaults: { ease: 'power2.out' } })
-        .from('#bp-medal', { scale: .4, rotation: -12, duration: .5, ease: 'back.out(1.7)', clearProps: 'transform' })
-        .from(bars, { scaleX: 0, transformOrigin: 'left center', duration: .5, stagger: .08, clearProps: 'transform,transformOrigin' }, '-=.2');
+      var tracks = Array.prototype.slice.call(document.querySelectorAll('#bp-breakdown .bp-bar'));
+      var fills = tracks.map(function (t) { return t.firstElementChild; });
+      var t0 = Date.now();
+      gsap.from('#bp-medal', { scale: .4, rotation: -12, duration: .5, delay: .15, ease: 'back.out(1.7)', clearProps: 'transform' });
+      gsap.set(fills, { scaleX: 0, transformOrigin: 'left center' });
+      function grow(list) {
+        var wait = Math.max(0, .45 - (Date.now() - t0) / 1000);
+        gsap.to(list, { scaleX: 1, duration: .5, ease: 'power2.out', delay: wait, stagger: .08, clearProps: 'transform,transformOrigin' });
+      }
+      if (typeof IntersectionObserver === 'undefined') { grow(fills); return; }
+      var io = new IntersectionObserver(function (entries) {
+        var seen = [];
+        entries.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); seen.push(e.target.firstElementChild); } });
+        if (seen.length) grow(seen);
+      }, { threshold: .6 });
+      tracks.forEach(function (t) { io.observe(t); });
+      return function () { io.disconnect(); };
     });
   }
   function createConfetti() {
@@ -1289,7 +1303,25 @@
   stageObs = (function (f) { return function () { var r = f.apply(this, arguments); toStageTop('bp-play'); return r; }; })(stageObs);
   stageDecide = (function (f) { return function () { var r = f.apply(this, arguments); toStageTop('bp-stage'); return r; }; })(stageDecide);
   stageEvent = (function (f) { return function () { var r = f.apply(this, arguments); toStageTop('bp-stage'); return r; }; })(stageEvent);
-  bpEnd = (function (f) { return function () { var r = f.apply(this, arguments); toStageTop('bp-end'); return r; }; })(bpEnd);
+  // Màn Kết thúc: toStageTop() không cuộn khi đầu màn đã nằm trong 60% khung nhìn, và ở bản 3D trên điện thoại thì
+  // trang không cuộn bằng cửa sổ mà bằng khung #bp3d-col (cố định ở nửa dưới màn hình). Nên năm thanh điểm rơi xuống dưới
+  // mép khung. Cuộn đúng phần tử cuộn, vừa đủ để thanh cuối lọt vào khung, nhưng không đẩy tên danh hiệu và điểm tổng ra
+  // khỏi mép trên (huy chương thì có thể trôi lên: nó chỉ để trang trí). Khung quá thấp (360×640: khung 320px) thì không
+  // thể thấy hết cùng lúc; thanh nào còn dưới mép sẽ tự dài ra khi người chơi cuộn tới (xem endReveal).
+  function endBarsInView() {
+    if (document.documentElement.classList.contains('bp-embed')) return;
+    var el = $('bp-end'), bars = document.querySelectorAll('#bp-breakdown .bp-bar');
+    if (!el || el.classList.contains('hidden') || !bars.length) return;
+    var box = el.parentElement;
+    while (box && box !== document.body && !(/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight + 1)) box = box.parentElement;
+    var own = box && box !== document.body;
+    var rect = own ? box.getBoundingClientRect() : { top: 64, bottom: window.innerHeight };
+    var over = bars[bars.length - 1].getBoundingClientRect().bottom + 28 - rect.bottom;
+    var room = ($('bp-title') || el).getBoundingClientRect().top - rect.top - 8;
+    if (over <= 0 || room <= 0) return;
+    if (own) box.scrollTop += Math.min(over, room); else window.scrollBy(0, Math.min(over, room));
+  }
+  bpEnd = (function (f) { return function () { var r = f.apply(this, arguments); toStageTop('bp-end'); endBarsInView(); return r; }; })(bpEnd);
 
   function renderCast() {
     var el = $('bp-cast');
