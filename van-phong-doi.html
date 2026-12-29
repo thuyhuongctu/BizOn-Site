@@ -48,8 +48,12 @@
       <a class="clay-btn clay-btn-pill" href="#ceo" data-en="Meet them one by one">Gặp từng người</a>
     </div>
     <div class="dn-sa" id="sa-dau">
-      <canvas aria-label="Sa bàn văn phòng 3D: bảy phòng nối về trạm Lumina ở giữa. Bấm vào một phòng để đến phần giới thiệu người ấy." data-en-aria="3D office model: seven rooms linked to the Lumina hub in the middle. Click a room to jump to that person."></canvas>
-      <p class="goi" data-en="Drag to turn · click a room to meet who works there">Kéo để xoay · bấm vào một phòng để gặp người làm ở đó</p>
+      <canvas aria-label="Văn phòng 3D hình chữ O như công tắc trong logo BizOn: sáu phòng quanh hồ sen, trạm Lumina là núm công tắc. Bấm vào một phòng để đến phần giới thiệu người ấy." data-en-aria="3D office shaped like the O-switch in the BizOn logo: six rooms around a lotus pond, with the Lumina hub as the switch knob. Click a room to jump to that person."></canvas>
+      <button type="button" class="md-bo" hidden data-en="Skip ›">Bỏ qua ›</button>
+      <div class="md-dai">
+        <p class="goi" data-en="Drag to turn · click a room to meet who works there">Kéo để xoay · bấm vào một phòng để gặp người làm ở đó</p>
+        <button type="button" class="md-xem" hidden data-en="Switch the office off and on again">Tắt rồi bật lại văn phòng</button>
+      </div>
       <p class="du" data-en="This browser can't show the 3D office. The team is introduced below.">Trình duyệt này chưa hiện được văn phòng 3D. Cả đội được giới thiệu ngay bên dưới.</p>
     </div>
   </section>
@@ -188,6 +192,7 @@
 </main>
 
 <script src="js/vendor/three.min.js" defer></script>
+<script src="js/van-phong-bat-nghiep.js" defer></script>
 <script src="js/van-phong-doi-3d.js" defer></script>
 <script src="js/van-phong-trang.js"></script>
 <script src="js/bizon-clay-i18n.js" defer></script>

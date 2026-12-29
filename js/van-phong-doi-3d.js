@@ -4,7 +4,9 @@
  * Nhân vật là ẢNH GỐC trong game (assets/character/solid/*-tex.webp) dựng đứng, luôn quay về máy quay; không dựng mô hình mới.
  * Cần js/vendor/three.min.js (THREE toàn cục). Dùng: BizOnVanPhong.mount(canvas, { onPick(id) {} }) → { dispose() }.
  * Bấm vào một phòng gọi onPick(id). Kéo ngang để xoay. prefers-reduced-motion: đứng yên, không tự xoay, chấm sáng không chạy.
- * Chỉ vẽ khi canvas đang trong khung nhìn và thẻ đang mở. */
+ * Chỉ vẽ khi canvas đang trong khung nhìn và thẻ đang mở.
+ * 29/12/2026: riêng đội Bật Nghiệp có tòa văn phòng vẽ lại ở js/van-phong-bat-nghiep.js (tệp ấy thiếu thì vẽ kiểu cũ) và màn mở đầu
+ * «logo công tắc bật lên thành văn phòng»: mount(canvas, { moDau: true, onMoDau(dangChay) {} }) → { xemMoDau(), boMoDau() }. */
 (function () {
   'use strict';
   const IMG = id => 'assets/character/solid/' + id + '.webp';
@@ -121,7 +123,9 @@
   function mount(canvas, opts) {
     opts = opts || {};
     if (!window.THREE) throw new Error('Thiếu three.js');
-    const DS = opts.phong ? opts.phong.map(p => Object.assign({}, p)) : PHONG, LO = opts.phong ? sapXep(DS) : LOI;
+    const NHA = !opts.phong && window.BizOnNhaBatNghiep;
+    const DS = (opts.phong || PHONG).map(p => Object.assign({}, p, NHA && NHA.CHO[p.id])), LO = opts.phong ? sapXep(DS) : NHA ? NHA.LOI : LOI;
+    const SAN = NHA ? NHA.SAN : .5;   // độ cao mặt sàn, chỗ chân nhân vật chạm
     // khung sàn và tâm máy quay theo đúng phạm vi các phòng
     const bien = DS.reduce((b, p) => [Math.min(b[0], p.x - p.w / 2), Math.max(b[1], p.x + p.w / 2), Math.min(b[2], p.z - p.d / 2), Math.max(b[3], p.z + p.d / 2)], [0, 0, 0, 0]);
     const tamX = (bien[0] + bien[1]) / 2, tamZ = (bien[2] + bien[3]) / 2, coSan = Math.max(1, (bien[1] - bien[0]) / 31.5, (bien[3] - bien[2]) / 23);
@@ -130,6 +134,7 @@
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    if (NHA) { renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; }
     renderer.autoClear = false;   // mỗi khung vẽ hai lượt: cảnh 3D rồi lớp bảng tên (25/12/2026)
     const scene = new THREE.Scene();
     const CD = CHU_DE[opts.chuDe] || CHU_DE['van-phong'];
@@ -142,8 +147,10 @@
     const cam = new THREE.PerspectiveCamera(30, 1, 1, 300);
     // lớp bảng tên: cảnh riêng, máy quay trực giao tính theo điểm ảnh CSS của canvas (gốc ở góc dưới trái)
     const lop = new THREE.Scene(), camLop = new THREE.OrthographicCamera(0, 1, 1, 0, -1, 1);
-    scene.add(new THREE.HemisphereLight(CD.troiSang, CD.datSang, 1.1));
-    const nang = new THREE.DirectionalLight(0xFFF1DC, 1.6); nang.position.set(-18, 30, 14); scene.add(nang);
+    if (!NHA) {
+      scene.add(new THREE.HemisphereLight(CD.troiSang, CD.datSang, 1.1));
+      const nang = new THREE.DirectionalLight(0xFFF1DC, 1.6); nang.position.set(-18, 30, 14); scene.add(nang);
+    }
 
     const hinh = [], vatLieu = [], tex = [troiTex], dong = [];
     const giu = (o) => { if (o.geometry) hinh.push(o.geometry); if (o.material) vatLieu.push(o.material); return o; };
@@ -164,7 +171,9 @@
     // Sàn chung + lưới mờ
     const sanW = Math.max(46, bien[1] - bien[0] + 14), sanD = Math.max(32, bien[3] - bien[2] + 10);
     let nuoc = null;
-    if (CD.san === 'luoi') {
+    const nha = NHA ? NHA.dung({ THREE, scene, nho: Math.min(innerWidth, innerHeight) < 600 }) : null;
+    if (nha) { scene.background = new THREE.Color(nha.nenTroi); scene.fog = null; }   // sàn, tường, đồ đạc đã dựng trong js/van-phong-bat-nghiep.js
+    else if (CD.san === 'luoi') {
       hop(sanW, .4, sanD, std(CD.sanMau), tamX, -.21, tamZ);
       const luoi = new THREE.GridHelper(Math.max(sanW, sanD), Math.round(Math.max(sanW, sanD)), 0x1F5560, 0x174750); luoi.position.set(tamX, .001, tamZ); scene.add(luoi); hinh.push(luoi.geometry); vatLieu.push(luoi.material);
     } else if (CD.san === 'nuoc' || CD.san === 'bien') {
@@ -186,8 +195,8 @@
     // Lối đi + vạch sáng giữa lối + đường cho chấm sáng chạy
     const duong = [];
     LO.forEach(ds => {
-      const pts = ds.map(([x, z]) => new THREE.Vector3(x, CD.san === 'nuoc' ? .45 : .14, z));
-      for (let i = 0; i < ds.length - 1; i++) {
+      const pts = ds.map(([x, z]) => new THREE.Vector3(x, NHA ? SAN + .06 : CD.san === 'nuoc' ? .45 : .14, z));
+      if (!NHA) for (let i = 0; i < ds.length - 1; i++) {
         const [x1, z1] = ds[i], [x2, z2] = ds[i + 1], dai = Math.hypot(x2 - x1, z2 - z1), ngang = Math.abs(x2 - x1) > Math.abs(z2 - z1);
         const mx = (x1 + x2) / 2, mz = (z1 + z2) / 2, W = ngang ? dai + 1.6 : 1.6, D = ngang ? 1.6 : dai + 1.6;
         if (CD.loi !== null) hop(W, CD.san === 'nuoc' ? .14 : .12, D, std(CD.loi), mx, CD.san === 'nuoc' ? .25 : .06, mz);
@@ -206,13 +215,13 @@
       duong.push(cong);
     });
     const cham = [];
-    const chamG = new THREE.SphereGeometry(.22, 12, 8); hinh.push(chamG);
-    duong.forEach((c, i) => { for (let k = 0; k < 2; k++) { const m = new THREE.Mesh(chamG, sang(CD.cham[k])); scene.add(m); cham.push({ m, c, t: (i * .17 + k * .5) % 1, v: .09 + (i % 3) * .02 }); } });
+    const chamG = nha ? nha.thuyen() : new THREE.SphereGeometry(.22, 12, 8); hinh.push(chamG);
+    duong.forEach((c, i) => { for (let k = 0; k < 2; k++) { const m = new THREE.Mesh(chamG, sang(NHA ? [0xFFFFFF, 0xFFE08A][k] : CD.cham[k])); scene.add(m); cham.push({ m, c, t: (i * .17 + k * .5) % 1, v: .09 + (i % 3) * .02 }); } });
 
     // Phòng: nền tôn cao, viền sáng, hai vách thấp phía sau, bảng tên, nhân vật
     const loader = new THREE.TextureLoader();
-    const chon = [], nv = [], bang = [];
-    DS.forEach(p => {
+    const chon = nha ? nha.chon : [], nv = [], bang = [];
+    function nenPhong(p) {
       if (CD.nen === 'be') {          // bè gỗ trên cọc
         phien(p.w + .5, .3, p.d + .5, .5, std(0xA8784E), p.x, -.05, p.z);
         [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => tru(.14, 1.2, std(0x7A5A44), p.x + a * (p.w / 2 + .05), -.2, p.z + b * (p.d / 2 + .05), 10));
@@ -232,6 +241,9 @@
         hop(p.w, .06, .24, v, p.x, 1.62, p.z - dz + .1);
       }
       doDac(p);
+    }
+    DS.forEach(p => {
+      if (!nha) nenPhong(p);
       // nhân vật: ảnh gốc dựng đứng, chân chạm sàn phòng
       const t = loader.load(p.anh.includes('/') ? p.anh : IMG(p.anh)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; tex.push(t);
       // 25/12/2026: tấm ảnh luôn quay về máy quay nên phần đầu ngả ra sau gần 3 đơn vị, xuyên qua đồ đặt sau lưng (bảng biểu đồ,
@@ -239,8 +251,8 @@
       const mat = new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: .35, depthTest: false, depthWrite: false }); vatLieu.push(mat);
       const s = new THREE.Sprite(mat); const cao = p.cao || 4.0; s.renderOrder = 2;
       s.center.set(.5, 0); s.scale.set(cao * p.tl, cao, 1);
-      const ox = p.giua ? 0 : -p.w * .18, oz = .6;
-      s.position.set(p.x + ox, .5, p.z + oz); s.userData.phong = p.id; scene.add(s); chon.push(s);
+      const cho = p.dung || [p.x + (p.giua ? 0 : -p.w * .18), p.z + .6];   // chỗ đứng
+      s.position.set(cho[0], cho[2] || SAN, cho[1]); s.userData.phong = p.id; scene.add(s); chon.push(s);
       // viền tối mờ quanh người để tách nhân vật khỏi sàn phòng sáng màu (áo dài trắng trên sàn kem)
       const vm = new THREE.SpriteMaterial({ map: t, color: 0x0B2E33, transparent: true, opacity: .5, depthTest: false, depthWrite: false }); vatLieu.push(vm);
       const vien = new THREE.Sprite(vm); vien.center.set(.5, .02); vien.scale.set(cao * p.tl * 1.09, cao * 1.05, 1);
@@ -257,10 +269,10 @@
       // bóng tròn dưới chân
       const bg = new THREE.CircleGeometry(.7, 24); hinh.push(bg);
       const bm = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .22, depthWrite: false }); vatLieu.push(bm);
-      const bong = new THREE.Mesh(bg, bm); bong.rotation.x = -Math.PI / 2; bong.position.set(s.position.x, .51, s.position.z); scene.add(bong);
+      const bong = new THREE.Mesh(bg, bm); bong.rotation.x = -Math.PI / 2; bong.position.set(s.position.x, s.position.y + (NHA ? .08 : .01), s.position.z); scene.add(bong); s.userData.bong = bong;
       // bảng tên: sprite ở lớp phủ, vẽ chữ trong veNhan(), đặt chỗ từng khung hình trong datNhan()
       const n = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false })); lop.add(n); vatLieu.push(n.material);
-      nv.push({ s, n, p, y0: .5, pha: Math.random() * 6.28, nh: null, hop: { x: 0, y: 0, w: 1, h: 1 }, nvHop: { x: 0, y: 0, w: 1, h: 1 }, gx: 0, gy: 0, neX: 0, neY: 0 });
+      nv.push({ s, n, p, y0: s.position.y, pha: Math.random() * 6.28, nh: null, hop: { x: 0, y: 0, w: 1, h: 1 }, nvHop: { x: 0, y: 0, w: 1, h: 1 }, gx: 0, gy: 0, neX: 0, neY: 0 });
     });
 
     function datKhung(td) { const j = td.j, n = khungCua(j, Math.floor(td.dem)), cot = n % j.cot, hang = Math.floor(n / j.cot); td.t.offset.set(cot / j.cot, 1 - (hang + 1) / j.hang); }
@@ -366,7 +378,9 @@
     datDong(0);
 
     // Máy quay: nghiêng nhìn xuống, tự lắc nhẹ; kéo ngang để xoay
-    const GOC0 = -.35, KEO_TOI_DA = .5;
+    const GOC0 = nha ? -.14 : -.35, KEO_TOI_DA = .5;
+    // tòa chữ O: xoay quá ±.4 thì ba người đứng dồn một cột, bảng tên không còn chỗ; giữ máy quay trong khoảng này
+    const GOC_NHO = nha ? -.4 : GOC0 - KEO_TOI_DA, GOC_LON = nha ? .4 : GOC0 + KEO_TOI_DA, trongKhoang = g => (nha ? Math.max(GOC_NHO, Math.min(GOC_LON, g)) : g);
     let goc = GOC0, keo = null, rong = 1, cao = 1, gon = false, tiLe = 0;
     // khung dọc (điện thoại) cần lùi xa hơn để thấy đủ bảy phòng
     const luiXa = () => 46 * coSan * Math.max(1, 1.32 / Math.min(cam.aspect, 1.32));
@@ -376,13 +390,16 @@
       if (o.n.material.map) o.n.material.map.dispose();
       o.n.material.map = t; o.n.material.needsUpdate = true; o.n.scale.set(k.w, k.h, 1); o.nh = k;
     }
+    function datCoNv() {
+      const kn = cam.aspect < 1 ? 1.3 : 1;
+      nv.forEach(o => { const [cw, ch] = o.s.userData.co; o.s.scale.set(cw * kn, ch * kn, 1); o.s.userData.vien.scale.set(cw * kn * 1.09, ch * kn * 1.05, 1); });
+    }
     function khung() {
       const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, rongCu = rong;
       rong = w; cao = h; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
       camLop.right = w; camLop.top = h; camLop.updateProjectionMatrix();
       // khung dọc: máy quay lùi xa nên phóng người lên cho dễ nhìn (viền phóng theo)
-      const kn = cam.aspect < 1 ? 1.3 : 1;
-      nv.forEach(o => { const [cw, ch] = o.s.userData.co; o.s.scale.set(cw * kn, ch * kn, 1); o.s.userData.vien.scale.set(cw * kn * 1.09, ch * kn * 1.05, 1); });
+      datCoNv();
       // cảnh nhỏ (dưới 15 điểm ảnh cho một đơn vị cảnh: điện thoại dọc hay xoay ngang) thì bảng tên gọn lại còn dòng tên;
       // đổi kiểu bảng, đổi mật độ điểm ảnh hay đổi bề ngang (bảng gọn ngắt dòng theo bề ngang) thì vẽ lại chữ
       const g2 = h / (2 * luiXa() * Math.tan(Math.PI / 12)) < 15, pr = renderer.getPixelRatio();
@@ -401,7 +418,7 @@
     const LE = 4, HO = 2;   // lề bảng tên tới mép canvas, khe giữa bảng tên và đỉnh đầu
     function datMay(t) {
       const lac = thongKe.lac == null ? Math.sin(t * .00012) : thongKe.lac;
-      const a = goc + (tinh || keo ? 0 : lac * (cam.aspect < 1.2 ? .1 : .28)), sa = Math.sin(a), ca = Math.cos(a);
+      const a = trongKhoang(goc + (tinh || keo ? 0 : lac * (cam.aspect < 1.2 ? .1 : .28))), sa = Math.sin(a), ca = Math.cos(a);
       // khung dọc còn thừa chỗ trên dưới: máy quay nhìn chúc xuống hơn (51° → 62°) cho các hàng phòng giãn ra, bảng tên của
       // hàng dưới bớt lấn vào chân người hàng trên
       const doc = Math.max(0, Math.min(1, (1.32 - cam.aspect) / .37)), xa = .62 - .16 * doc, len0 = .78 + .105 * doc;
@@ -429,13 +446,38 @@
      * (vẫn ở trên đầu chủ của nó); hai bảng chạm nhau thì bảng trên nhích lên hoặc hai bảng tách sang hai bên, chọn hướng
      * phải dời ít hơn. Phần dời đi vì né thì lướt dần, để lúc máy quay lắc làm đổi cách né bảng không nhảy cóc.
      * Ghi lại hộp của bảng và của nhân vật để bấm chọn và để test đo. */
+    /* Riêng tòa chữ O: mọi người đứng thành vòng, hay có người ngay sau lưng nhau, đẩy từng bảng không đủ chỗ. Bảng luôn ở phía trên chủ, chỉ lệch ngang hay
+     * lên cao, để không ai bị đọc nhầm tên; lần lượt đổi từng bảng sang chỗ rẻ nhất cho tới khi yên. Giá: che nửa trên người khác, nằm trên đầu người khác, đè chủ, đè bảng khác, xa chỗ
+     * thường, và một ít cho việc rời chỗ đang đứng để bảng không nhảy qua nhảy lại khi máy quay lắc. */
+    function xepNhan() {
+      const de = (h, x, y, bx, by, bw, bh, le) => { const u = Math.min(x + h.w, bx + bw) - Math.max(x, bx) + le, v = Math.min(y + h.h, by + bh) - Math.max(y, by) + le; return u > 0 && v > 0 ? u * v + 40 : 0; };
+      const ds = nv.map(o => {
+        const h = o.hop, n = o.nvHop, cx = n.x + n.w / 2, cho = [];
+        const them = (x, y, gia) => { x = Math.max(LE, Math.min(rong - LE - h.w, x)); y = Math.max(LE, Math.min(cao - LE - h.h, y));
+          let g = gia; nv.forEach(q => { const m = q.nvHop; g += q === o ? 4 * de(h, x, y, m.x, m.y, m.w, m.h, 0) : 4 * de(h, x, y, m.x + m.w * .2, m.y, m.w * .6, m.h * .5, 1) + 1.2 * de(h, x, y, m.x + m.w * .3, m.y - HO - h.h, m.w * .4, h.h + HO, 0) + .15 * de(h, x, y, m.x + m.w * .2, m.y + m.h * .5, m.w * .6, m.h * .5, 0); });
+          cho.push([x, y, g]); };
+        [[0, 0], [.55, 40], [1.15, 90]].forEach(([cao1, g]) => [.5, .38, .62, .26, .74, .15, .85, .06, .94].forEach(k => them(cx - h.w * k, n.y - HO - h.h * (1 + cao1), g + Math.abs(k - .5) * 90)));
+        return { o, h, cho };
+      });
+      const cu = ds.map(d => d.o.cho || 0);
+      const gia = (c, i, k) => { const [x, y, g] = ds[i].cho[k]; let t = g + (k === cu[i] ? 0 : 25); ds.forEach((e, j) => { if (j !== i) { const b = e.cho[c[j]]; t += 3 * de(ds[i].h, x, y, b[0], b[1], e.h.w, e.h.h, 2); } }); return t; };
+      const xep = (c, khoa, luot) => {   // khoa: bảng đang bị ép ở chỗ thử, không dời
+        for (let lan = 0; lan < luot; lan++) { let doi = false; ds.forEach((d, i) => { if (i === khoa) return; let nho = gia(c, i, c[i]); d.cho.forEach((_, k) => { const t = gia(c, i, k); if (t < nho - .5) { nho = t; c[i] = k; doi = true; } }); }); if (!doi) break; }
+        return { c, t: ds.reduce((t, d, i) => t + gia(c, i, c[i]), 0) };
+      };
+      let tot = xep(cu.slice(), -1, 6);
+      // còn vướng: ép bảng đang vướng sang từng chỗ khác, cho các bảng kia dời theo, giữ tổ hợp rẻ nhất
+      ds.map((d, i) => [gia(tot.c, i, tot.c[i]), i]).filter(v => v[0] > 200).sort((a, b) => b[0] - a[0]).slice(0, 3).forEach(([, i]) => ds[i].cho.forEach((_, k) => { const c = tot.c.slice(); c[i] = k; const r = xep(c, i, 3); if (r.t < tot.t - 1) tot = r; }));
+      const c = tot.c;
+      ds.forEach((d, i) => { d.o.cho = c[i]; d.h.x = d.cho[c[i]][0]; d.h.y = d.cho[c[i]][1]; });
+    }
     function datNhan(dt) {
       const kep = h => { h.x = Math.max(LE, Math.min(rong - LE - h.w, h.x)); h.y = Math.max(LE, Math.min(cao - LE - h.h, h.y)); };
       nv.forEach(o => {
         const q = hopNv(o.s), h = o.hop; o.nvHop = { x: q[0], y: q[1], w: q[2] - q[0], h: q[3] - q[1] };
         h.w = o.nh.w; h.h = o.nh.h; h.x = (q[0] + q[2]) / 2 - h.w / 2; h.y = q[1] - HO - h.h; kep(h); o.gx = h.x; o.gy = h.y;
       });
-      nv.forEach(o => {
+      if (!nha) nv.forEach(o => {
         const h = o.hop, giua = o.nvHop.x + o.nvHop.w / 2, min = Math.max(LE, giua + 12 - h.w), max = Math.min(rong - LE - h.w, giua - 12);
         nv.forEach(q => {
           if (q === o) return;
@@ -445,7 +487,7 @@
           if (duocP && (!duocT || sangPhai - h.x <= h.x - sangTrai)) h.x = sangPhai; else if (duocT) h.x = sangTrai;
         });
       });
-      for (let lan = 0; lan < 8; lan++) {
+      for (let lan = nha ? 8 : 0; lan < 8; lan++) {
         let cham = false;
         for (let i = 0; i < nv.length; i++) for (let j = i + 1; j < nv.length; j++) {
           const a = nv[i].hop, b = nv[j].hop;
@@ -460,13 +502,39 @@
         }
         if (!cham) break;
       }
+      if (nha) xepNhan();
       const muot = dt == null || tinh ? 1 : 1 - Math.exp(-dt * 10);
       nv.forEach(o => {
         const h = o.hop; o.neX += (h.x - o.gx - o.neX) * muot; o.neY += (h.y - o.gy - o.neY) * muot;
         h.x = Math.round((o.gx + o.neX) * tiLe) / tiLe; h.y = Math.round((o.gy + o.neY) * tiLe) / tiLe; o.n.position.set(h.x + h.w / 2, cao - h.y - h.h / 2, 0);
       });
     }
-    function veCanh() { renderer.clear(); renderer.render(scene, cam); thongKe.lanVe++; thongKe.tamGiac = renderer.info.render.triangles; renderer.render(lop, camLop); }
+    /* Màn mở đầu (29/12/2026, chỉ tòa Bật Nghiệp): máy quay nhìn thẳng xuống, tòa nhà là chữ O công tắc của logo BizOn đang tắt. Núm trượt sang
+     * bên bật, làn sáng tỏa ra, vòng trắng mở thành sáu phòng, máy quay nghiêng về đúng chỗ thường của nó rồi cả đội hiện ra. md = giây đang chạy;
+     * null: không có màn mở đầu. Trang vẫn cuộn được; chạm vào cảnh là bỏ qua. Mỗi khung datMay() vẫn tính chỗ đứng thường, datMoDau() chỉ trộn dần tới chỗ ấy. */
+    let md = null, mdCho = false, mdYen = false, mdEp = opts.moDau === 'ep', mdCham = 0, mdDem = 0;
+    const dich = new THREE.Vector3(), huong = new THREE.Vector3();
+    function datMoDau() {
+      const { em, nay } = NHA, k = em((md - 1.7) / 3.6), [W, H] = nha.KHUNG, tg = Math.tan(Math.PI / 12);
+      nha.datMoDau(md); renderer.shadowMap.needsUpdate = true;
+      cam.getWorldDirection(huong); dich.copy(cam.position).addScaledVector(huong, -cam.position.y / huong.y);   // điểm đang nhìn trên mặt sàn
+      const lech = cam.position.clone().sub(dich), R = lech.length(), ngua = Math.asin(lech.y / R), xoay = Math.atan2(lech.x, lech.z);
+      const R0 = Math.max(H, W / cam.aspect) / 2 / tg;
+      const r = (R0 + (R - R0) * k) * (1 + .1 * Math.sin(k * Math.PI)), n = 1.5705 + (ngua - 1.5705) * k, x = xoay * k;   // giữa đoạn lùi ra một chút để mép nhà không bị cắt
+      dich.lerpVectors(new THREE.Vector3(), dich, k);
+      cam.position.set(dich.x + Math.sin(x) * Math.cos(n) * r, dich.y + Math.sin(n) * r, dich.z + Math.cos(x) * Math.cos(n) * r); cam.lookAt(dich); cam.updateMatrixWorld();
+      nv.forEach((o, i) => { const s = nay((md - nha.NGUOI - i * .15) / .6), [cw, ch] = o.s.userData.co, kn = (cam.aspect < 1 ? 1.3 : 1) * Math.max(s, .001), v = o.s.userData.vien;
+        o.s.visible = v.visible = o.s.userData.bong.visible = s > .001; o.s.scale.set(cw * kn, ch * kn, 1); v.scale.set(cw * kn * 1.09, ch * kn * 1.05, 1); o.s.userData.bong.scale.setScalar(Math.max(s, .001));
+        o.n.material.opacity = em((md - nha.CHU) / .8); });
+      cham.forEach(c => { c.m.visible = md > nha.NGUOI; });
+    }
+    function hetMoDau() {
+      if (md === null) return; md = null; mdCho = mdYen = false; nha.datMoDau(99); renderer.shadowMap.needsUpdate = true;
+      nv.forEach(o => { o.s.visible = o.s.userData.vien.visible = o.s.userData.bong.visible = true; o.s.userData.bong.scale.setScalar(1); o.n.material.opacity = 1; });
+      cham.forEach(c => { c.m.visible = true; }); khung(); if (opts.onMoDau) opts.onMoDau(false);
+    }
+    function xemMoDau() { if (!nha || tinh) return false; md = 0; mdCho = mdEp = true; mdYen = false; mdCham = mdDem = 0; goc = GOC0; if (opts.onMoDau) opts.onMoDau(true); return true; }
+    function veCanh() { renderer.clear(); renderer.render(scene, cam); thongKe.lanVe++; thongKe.tamGiac = renderer.info.render.triangles; thongKe.luotVe = renderer.info.render.calls; renderer.render(lop, camLop); }
     const ray = new THREE.Raycaster(), chuot = new THREE.Vector2();
     function trung(e) {
       const r = canvas.getBoundingClientRect(); chuot.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -475,34 +543,47 @@
       if (tn) return tn.p.id;
       ray.setFromCamera(chuot, cam); const h = ray.intersectObjects(chon, false)[0]; return h ? h.object.userData.phong : null;
     }
-    const down = e => { keo = { x: e.clientX, px: e.clientX, dx: 0 }; };
+    const down = e => { keo = { x: e.clientX, px: e.clientX, dx: 0, md: md !== null }; };
     const move = e => {
       // 25/12/2026: chỉ xoay trong khoảng nửa radian quanh hướng nhìn mặc định. Vách phòng, chỗ đứng của nhân vật và độ lùi
       // của máy quay chỉ dựng cho hướng ấy; xoay cả vòng thì phòng trượt khỏi khung và nhân vật đứng sau vách phòng mình.
       // Góc cộng dồn theo từng bước di chuyển (px: chỗ ngón tay ở bước trước), không tính từ điểm đặt tay: kéo quá giới hạn rồi kéo ngược
       // lại thì cảnh xoay lại ngay, không đứng im cho tới khi tay về gần điểm bắt đầu. dx (tổng quãng kéo) chỉ để phân biệt bấm với kéo.
-      if (keo) { keo.dx = e.clientX - keo.x; goc = Math.max(GOC0 - KEO_TOI_DA, Math.min(GOC0 + KEO_TOI_DA, goc - (e.clientX - keo.px) / Math.max(rong, 1) * 2.2)); keo.px = e.clientX; }
-      else canvas.style.cursor = trung(e) ? 'pointer' : 'grab';
+      if (keo) { keo.dx = e.clientX - keo.x; if (md === null) goc = Math.max(GOC_NHO, Math.min(GOC_LON, goc - (e.clientX - keo.px) / Math.max(rong, 1) * 2.2)); keo.px = e.clientX; }
+      else if (md === null) canvas.style.cursor = trung(e) ? 'pointer' : 'grab';
     };
-    const up = e => { const k = keo; keo = null; if (k && Math.abs(k.dx) < 6) { const id = trung(e); if (id && opts.onPick) opts.onPick(id); } };
-    canvas.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up);
+    const huy = () => { keo = null; };   // ngón tay đang cuộn trang: trình duyệt huỷ thao tác, không tính là bấm hay kéo
+    const up = e => { const k = keo; keo = null; if (k && k.md) { if (Math.abs(k.dx) < 6) hetMoDau(); }   // bấm từ lúc đang mở đầu: chỉ bỏ qua, không chọn phòng
+      else if (k && Math.abs(k.dx) < 6) { const id = trung(e); if (id && opts.onPick) opts.onPick(id); } };
+    canvas.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', huy);
+    const bongLai = () => { renderer.shadowMap.needsUpdate = true; }; canvas.addEventListener('webglcontextrestored', bongLai);   // bóng đổ chỉ vẽ khi cần: mất rồi có lại ngữ cảnh WebGL thì vẽ lại
 
     // CurvePath.getPointAt trả null khi t sát 1 do làm tròn số thực: kẹp lại và bỏ qua khung ấy
-    const datCham = c => { const q = c.c.getPointAt(Math.min(c.t, .999)); if (q) c.m.position.copy(q); };
+    const datCham = c => { const q = c.c.getPointAt(Math.min(c.t, .999)); if (!q) return; c.m.position.copy(q); if (nha) { const h = c.c.getTangentAt(Math.min(c.t, .999)); c.m.rotation.y = Math.atan2(-h.z, h.x); c.m.scale.setScalar(Math.max(.001, Math.min(1, 7 * Math.min(c.t - .08, 1 - c.t)))); } };
     // số liệu cho test: đã vẽ bao nhiêu khung, khung cuối có bao nhiêu tam giác
     // lac: test đặt -1…1 để giữ máy quay ở một điểm của nhịp tự lắc (null: lắc theo thời gian); goc: góc đang xoay;
     // nhan: hộp bảng tên và hộp nhân vật theo điểm ảnh CSS của canvas, cỡ chữ từng dòng (thêm 25/12/2026)
     const thongKe = canvas.__vanPhong = { lanVe: 0, tamGiac: 0, lac: null,
-      get goc() { return goc; },
+      get goc() { return goc; }, khoang: [GOC_NHO, GOC_LON],
+      get nguoi() { return nv.map(o => ({ id: o.p.id, hien: o.s.visible, ten: o.n.material.opacity })); },
+      get moDau() { return md; }, set moDau(v) { if (nha) { md = v; mdYen = true; } },   // test đặt giây để xem khung đứng yên
       get nhan() { return nv.map(o => ({ id: o.p.id, x: o.hop.x, y: o.hop.y, w: o.hop.w, h: o.hop.h, co: Math.min.apply(null, o.nh.dong.filter(d => !d.phu).map(d => d.co)),
         phu: (o.nh.dong.find(d => d.phu) || { co: 0 }).co, dong: o.nh.dong, nv: o.nvHop, sau: !o.s.material.depthTest && o.s.renderOrder > 0 })); },
       get tranhDong() { return nv.filter(o => o.s.userData.td).map(o => ({ id: o.p.id, khung: Math.floor(o.s.userData.td.dem), ox: o.s.userData.td.t.offset.x, oy: o.s.userData.td.t.offset.y })); } };
     let chay = false, raf = 0, t0 = performance.now(), truoc = t0;
     function ve(t) {
       raf = chay ? requestAnimationFrame(ve) : 0;
-      const dt = Math.min(.05, (t - truoc) / 1000); truoc = t;
+      const tho = (t - truoc) / 1000, dt = Math.min(.05, tho); truoc = t;
       if (canvas.clientWidth !== rong || canvas.clientHeight !== cao) khung();
+      if (md !== null) datCoNv();   // máy quay tính chỗ đứng theo người đủ cỡ, không theo người đang hiện dần
       datMay(t);
+      if (md !== null && mdYen) datMoDau();
+      else if (md !== null) {
+        // chỉ chạy khi cảnh đã vào khung nhìn chừng một nửa; trước đó để yên logo đang tắt
+        if (mdCho) { const r = canvas.getBoundingClientRect(), thay = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); if (thay > Math.min(r.height * .55, innerHeight * .6)) { mdCho = false; if (opts.onMoDau) opts.onMoDau(true); } }
+        else { md += Math.min(tho, .25); if (++mdDem > 4 && mdDem < 30 && tho > .11) mdCham += Math.min(4, Math.max(1, tho * 4)); }
+        if (md >= nha.DAI || (!mdEp && mdCham > 14)) hetMoDau(); else datMoDau();   // máy quá chậm thì vào thẳng
+      }
       if (!tinh) {
         cham.forEach(c => { c.t = (c.t + c.v * dt) % 1; datCham(c); });
         bang.forEach(b => {
@@ -519,6 +600,11 @@
           pa.needsUpdate = true; nuoc.geometry.computeVertexNormals();
         }
         datDong(t);
+        if (nha) nha.dong.forEach(b => {
+          if (b.xoay || b.quay) b.m.rotation.y += dt * (b.xoay || b.quay);
+          else if (b.cot) { const k = .78 + .22 * Math.sin(t * .0015 + b.pha); b.m.scale.y = k; b.m.position.y = b.y0 + b.cot * k / 2; }
+          else { b.chay = (b.chay + dt * .1) % 1; b.m.position.x = b.x0 + b.chay * b.dai; b.m.scale.setScalar(Math.min(1, 8 * Math.min(b.chay, 1 - b.chay))); }
+        });
       } else cham.forEach(datCham);
       datNhan(dt); veCanh();
     }
@@ -528,24 +614,26 @@
     const vis = () => (document.hidden ? tat() : (canvas.getBoundingClientRect().bottom > 0 && bat()));
     document.addEventListener('visibilitychange', vis);
     // đổi ngôn ngữ thì vẽ lại bảng tên
-    const mo = new MutationObserver(() => nv.forEach(veNhan));
+    const mo = new MutationObserver(() => { nv.forEach(veNhan); if (nha) nha.veNen(); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    khung(); datMay(0); datNhan(); veCanh(); thongKe.lanVe = 0;
+    if (opts.moDau && nha && !tinh) { md = 0; mdCho = true; }
+    if (nha && tinh) nha.dong.forEach(b => { if (b.chay != null) b.m.position.x = b.x0 + b.chay * b.dai + .3; });
+    khung(); datMay(0); if (md !== null) datMoDau(); datNhan(); veCanh(); thongKe.lanVe = 0;
     // phông chữ tải xong sau lúc dựng cảnh thì vẽ lại bảng tên cho đúng phông và đúng bề rộng
     // 25/12/2026: lệnh chờ phải kèm chính chữ của các bảng tên (cả VI lẫn EN). Phông chia tệp theo unicode-range; không kèm chữ thì trình duyệt
     // chỉ chờ tệp «latin», tệp «vietnamese» và «latin-ext» về sau đó không ai vẽ lại, bảng tên giữ chữ lẫn hai phông. Một độ đậm tải hỏng
     // (ngoại tuyến, tệp chưa có trong bộ nhớ đệm) thì vẫn vẽ lại bằng độ đậm kia.
     let daBo = false;
     const chuNhan = nv.map(o => [o.p.ten.vi, o.p.ten.en, o.p.vai.vi, o.p.vai.en].join('')).join('');
-    if (document.fonts && document.fonts.load) Promise.all(['800 14px ', '600 12px '].map(k => document.fonts.load(k + KIEU_CHU, chuNhan).catch(() => {}))).then(() => { if (!daBo) nv.forEach(veNhan); });
+    if (document.fonts && document.fonts.load) Promise.all(['800 14px ', '600 12px '].concat(NHA ? ['800 30px '] : []).map(k => document.fonts.load(k + KIEU_CHU, chuNhan).catch(() => {}))).then(() => { if (daBo) return; nv.forEach(veNhan); if (nha) nha.veNen(); });
 
     return {
-      phong: DS.map(p => p.id),
+      phong: DS.map(p => p.id), coMoDau: !!nha && !tinh, xemMoDau, boMoDau: hetMoDau,
       dispose() {
         daBo = true; tat(); io.disconnect(); mo.disconnect(); document.removeEventListener('visibilitychange', vis);
-        canvas.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+        canvas.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', huy); canvas.removeEventListener('webglcontextrestored', bongLai);
         nv.forEach(o => o.n.material.map.dispose());
-        hinh.forEach(g => g.dispose()); vatLieu.forEach(m => m.dispose()); tex.forEach(t => t && t.dispose()); renderer.dispose();
+        hinh.forEach(g => g.dispose()); vatLieu.forEach(m => m.dispose()); tex.forEach(t => t && t.dispose()); if (nha) nha.dispose(); renderer.dispose();
       },
     };
   }

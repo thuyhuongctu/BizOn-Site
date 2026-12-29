@@ -31,7 +31,20 @@ addEventListener('DOMContentLoaded', function () {
     var o = document.getElementById(id), cv = o.querySelector('canvas'), xong = false;
     var nhin = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting || xong) return; xong = true; nhin.disconnect();
-      try { window.BizOnVanPhong.mount(cv, { phong: window.VP_PHONG, chuDe: window.VP_CHUDE, onPick: function (p) { var d = document.getElementById(p); if (d) d.scrollIntoView({ behavior: tinh ? 'auto' : 'smooth' }); } }); }
+      try {
+        // Màn mở đầu «logo công tắc bật lên thành văn phòng» (chỉ trang có nút .md-bo): tự chạy một lần cho mỗi máy; ?modau=1 luôn chạy, ?modau=0 không chạy
+        var bo = o.querySelector('.md-bo'), xem = o.querySelector('.md-xem'), hoi = /[?&]modau=([01])/.exec(location.search), daXem = false;
+        try { daXem = localStorage.getItem('bizon-vp-modau') === '1'; } catch (e) { /* chế độ riêng tư */ }
+        var vp = window.BizOnVanPhong.mount(cv, { moDau: !!bo && (hoi ? hoi[1] === '1' && 'ep' : !daXem), onMoDau: function (chay) {
+          var dangO = document.activeElement; bo.hidden = !chay; if (xem) xem.style.visibility = chay ? 'hidden' : '';   // ẩn mà giữ chỗ, chữ bên dưới không giật
+          if (chay && dangO === xem) bo.focus({ preventScroll: true }); if (!chay && dangO === bo && xem) xem.focus({ preventScroll: true });
+          if (!chay) try { localStorage.setItem('bizon-vp-modau', '1'); } catch (e) { /* chế độ riêng tư */ }
+        }, phong: window.VP_PHONG, chuDe: window.VP_CHUDE, onPick: function (p) { var d = document.getElementById(p); if (d) d.scrollIntoView({ behavior: tinh ? 'auto' : 'smooth' }); } });
+        if (bo && vp.coMoDau) {
+          // giữ phím Enter: lần bấm lặp không được bấm luôn nút vừa nhận tiêu điểm
+          [bo, xem].forEach(function (n) { if (n) n.onkeydown = function (e) { if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(); }; });
+          bo.onclick = vp.boMoDau; if (xem) { xem.hidden = false; xem.onclick = function () { vp.xemMoDau(); o.scrollIntoView({ behavior: 'smooth', block: o.offsetHeight + 200 > innerHeight ? 'start' : 'center' }); }; } }
+      }
       catch (err) { o.classList.add('loi'); }
     }, { rootMargin: '200px' });
     nhin.observe(o);
