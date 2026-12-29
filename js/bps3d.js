@@ -144,7 +144,8 @@ const NV_TRANH = !/[?&]nv=3d\b/.test(location.search);
 const GIAM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
 const TRANH = [];
 // Tờ nén lại cho nhẹ (16/11/2026): bản «-v2» WebP chất lượng 80, khung giữ nguyên; tờ gốc giữ trong kho.
-const TO_NEN = { 'tu-ganh-dung': 'tu-ganh-dung-v2', 'huong-phusa-dung': 'huong-phusa-dung-v2' };
+// Tờ cô Hương «-v3» (29/12/2026): vẽ đủ tấm bảng sáng, trước đó tách nền cắt mất nửa phải nên thành hình tam giác.
+const TO_NEN = { 'tu-ganh-dung': 'tu-ganh-dung-v2', 'huong-phusa-dung': 'huong-phusa-dung-v3' };
 function tranhDong(ten, tinh, h, x) {
   const tep = 'assets/character/tranh-dong/' + (TO_NEN[ten] || ten);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, alphaTest: 0.5 })); s.visible = false; s.position.set(x, h / 2 + 0.2, 0); dock.add(s);
@@ -161,7 +162,7 @@ function datKhung(tr, k) {   // khung thứ k, tờ «quaLai» đi 0…K−1 r�
   tr.s.material.map.offset.set((n % j.cot) / j.cot, 1 - (Math.floor(n / j.cot) + 1) / j.hang); tr.khung = n;
 }
 const sTu = tranhDong('tu-ganh-dung', 'assets/character/phu-sa/tu-new.png', 3.25, -1.05);
-const sHg = tranhDong('huong-phusa-dung', 'assets/character/phu-sa/huong-new-v5.webp', 3.25, 1.0);
+const sHg = tranhDong('huong-phusa-dung', 'assets/character/phu-sa/huong-new-v6.webp', 3.25, 1.0);
 window.__bps3dTranh = () => [sTu, sHg].map(t => ({ ten: t.ten, sanSang: !!t.j && t.s.visible, hong: t.hong, khung: t.khung }));
 const RIMG = ['assets/character/rivals/alpha.webp', 'assets/character/rivals/mekong.webp', 'assets/character/rivals/star-v2.webp'];
 const RC = [0x7a7f8a, 0x9a8a78, 0x3f8a44];
