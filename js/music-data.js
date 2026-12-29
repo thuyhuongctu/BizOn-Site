@@ -11,6 +11,9 @@ window.BZ_MUSIC = {
     ['«BizOn – L’Esprit du Mékong»', 'illustrations/globe-trade.webp', 'Bài hát chính của BizOn · Pháp–Anh–Việt · 5:13', [
       ['Bản gốc ⭐', 'Đỗ Thùy Hương & Phan Anh Tú · lời Pháp–Anh–Việt · 5:13', 'bizon-lesprit-du-mekong', 'Original ⭐', 'Đỗ Thùy Hương & Phan Anh Tú · French–English–Vietnamese lyrics · 5:13']
     ], "BizOn's main song · French–English–Vietnamese · 5:13"],
+    ['«Trước ánh bình minh» · Before the First Light', 'covers/truoc-anh-binh-minh.webp', 'Bài hát đón năm mới · lời Việt – Anh – Pháp · 6:38', [
+      ['Bản gốc ⭐', 'Đỗ Thùy Hương & Phan Anh Tú · piano, dàn dây, hợp xướng · lời Việt – Anh – Pháp · 6:38', 'truoc-anh-binh-minh', 'Original ⭐', 'Đỗ Thùy Hương & Phan Anh Tú · piano, strings, choir · Vietnamese–English–French lyrics · 6:38']
+    ], 'A song for the New Year · Vietnamese–English–French · 6:38'],
     ['«Ngọn hải đăng soi đường» · The Northern Shield', 'character/advisors/lumina-nghe-nhac-dung-cut.webp', 'Bài hát tri ân Người Thầy 20/11 · bản Việt 4:23 và bản Anh – Pháp 4:37', [
       ['Bản gốc ⭐', 'Tri ân Người Thầy 20/11 · 4:23', 'bizonland-the-northern-shield', 'Original ⭐', 'Thank you, teachers · 20 November · 4:23'],
       ["BizOnland'The Northern Shield ⭐", 'Bản Anh – Pháp · song ca từ Bến Phù Sa lên phương Bắc · 4:37', 'bizonland-northern-shield-anh-phap', "BizOnland'The Northern Shield ⭐", 'English–French version · a duet from Bến Phù Sa to the North · 4:37']

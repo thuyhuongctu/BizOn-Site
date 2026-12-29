@@ -13,10 +13,15 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'truoc-anh-binh-minh', ngay:'2026-12-29', loai:'am-nhac', href:'am-nhac.html#truoc-anh-binh-minh', tu:'2026-12-29', den:'2027-02-12',
+      vi:{ t:'Bài hát đón năm mới «Trước ánh bình minh»',
+           s:'«Before the First Light»: bài hát cho phút giao thừa, lời Việt, Anh, Pháp, có đoạn đếm ngược từ mười về một. Nghe trong Kho Âm nhạc, có kèm toàn bộ lời.' },
+      en:{ t:'New Year song «Trước ánh bình minh»',
+           s:'«Before the First Light»: a song for the turn of the year in Vietnamese, English and French, with a countdown from ten to one. Play it in the Music Library, with the full lyrics.' } },
     { id:'phim-ba-be-youtube', ngay:'2026-12-28', loai:'bao-chi', href:'https://www.youtube.com/playlist?list=PLA9Q8BIdWoaM',
       vi:{ t:'«Wait, Let Khéo Count!»: 22 phim hoạt hình ngắn về kinh doanh đã có trên YouTube',
            s:'Khi doanh thu tăng gấp ba, vì sao vẫn thua lỗ? Chuỗi phim hoạt hình ngắn này là học liệu số về kinh doanh và khởi nghiệp, lấy bối cảnh miền Tây Nam Bộ. Mỗi tập mở ra từ một tình huống cụ thể về chi phí, địa điểm, tồn kho hay vay vốn, phù hợp để khởi động bài giảng và thảo luận. Tập «Gõ mã lớp ba lần vẫn sai?» đạt 805 lượt xem sau khoảng một giờ lên YouTube. Danh sách phát có 22 tập tiếng Việt; bản tiếng Anh xem ở trang Phim hoạt hình.' },
-      en:{ t:'«Wait, Let Khéo Count!»: 22 animated shorts about business are now on YouTube',
+      en:{ t:'«Wait, Let Khéo Count!»: 22 animated shorts on YouTube',
            s:'When sales triple, why is there still a loss? These short animated films are digital learning materials on business and entrepreneurship, set in the Mekong Delta. Each episode opens with a concrete problem on costs, location, inventory or borrowing, suitable for lectures and class discussion. One episode, about a class code that fails three times, had 805 views about one hour after its release. The playlist has 22 episodes in Vietnamese; the English versions are on the Animated films page.' } },
     { id:'cham-microsoft-store', ngay:'2026-12-27', loai:'tinh-nang', href:'https://apps.microsoft.com/detail/9PFB7G1X0M0C',
       vi:{ t:'CHAM đã có trên Microsoft Store',
@@ -108,7 +113,7 @@
            s:'Menu gom thành 5 nhóm: Trò chơi, Giải pháp, Nghiên cứu, Tài nguyên, Giới thiệu. Chân trang có Điều khoản sử dụng, Chính sách dữ liệu và Tuyên bố tiếp cận.' },
       en:{ t:'A tidier website: a 5-group menu, a new footer, a Terms page',
            s:'The menu now has 5 groups: Games, Solutions, Research, Resources, About. The footer links to the Terms of Use, the Data policy and the Accessibility statement.' } },
-    { id:'symphony-of-decisions', ngay:'2026-12-01', loai:'am-nhac', href:'am-nhac.html#symphony-of-decisions', tu:'2026-12-01', den:'2027-01-31',
+    { id:'symphony-of-decisions', ngay:'2026-12-01', loai:'am-nhac', href:'am-nhac.html#symphony-of-decisions', tu:'2026-12-01', den:'2026-12-28',
       vi:{ t:'Bài hát mới «The Symphony of Decisions»',
            s:'Bài hát chủ đề BizOn Land, có MV 3D và lời bài hát. Nghe trong Kho Âm nhạc hoặc ở máy hát của Bến BizOn 3D.' },
       en:{ t:'New song: «The Symphony of Decisions»',

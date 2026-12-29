@@ -37,7 +37,7 @@
     return 'url(\''+esc(art(p))+'\') 50% 50%/cover no-repeat';
   }
   // Bản nghe trên web nén 128 kbps (tệp «-v2», 16/11/2026); nút tải về vẫn đưa bản gốc chất lượng cao.
-  var LIGHT = ['bai-hat-ben-phu-sa', 'bizonland-fjord-moonlight', 'symphony-of-decisions', 'bizonland-the-northern-shield', 'bizonland-northern-shield-anh-phap', 'bat-nghiep-mekong-sunfire-rise-2', 'bat-nghiep-mekong-sunfire-rise', 'bat-nghiep-thap-den-ben-song', 'bizon-lesprit-du-mekong', 'brand-passport-remix-25', 'durian-passport', 'ho-chieu-p3-en-remix', 'ho-chieu-p3-en-remix2', 'ho-chieu-p3-remix', 'ho-chieu-p3-remix2', 'ho-chieu-p3-remix3', 'ho-chieu-p3-viet-nam-ra-the-gioi', 'ho-chieu-p3-vietnam-to-the-world-en', 'huong-ngot-phu-sa', 'huong-ngot-que-minh', 'stamps-beyond-borders-extended'];
+  var LIGHT = ['bai-hat-ben-phu-sa', 'truoc-anh-binh-minh', 'bizonland-fjord-moonlight', 'symphony-of-decisions', 'bizonland-the-northern-shield', 'bizonland-northern-shield-anh-phap', 'bat-nghiep-mekong-sunfire-rise-2', 'bat-nghiep-mekong-sunfire-rise', 'bat-nghiep-thap-den-ben-song', 'bizon-lesprit-du-mekong', 'brand-passport-remix-25', 'durian-passport', 'ho-chieu-p3-en-remix', 'ho-chieu-p3-en-remix2', 'ho-chieu-p3-remix', 'ho-chieu-p3-remix2', 'ho-chieu-p3-remix3', 'ho-chieu-p3-viet-nam-ra-the-gioi', 'ho-chieu-p3-vietnam-to-the-world-en', 'huong-ngot-phu-sa', 'huong-ngot-que-minh', 'stamps-beyond-borders-extended'];
   function url(id){ return 'assets/audio/' + id + (LIGHT.indexOf(id) >= 0 ? '-v2' : '') + '.mp3'; }
   function urlGoc(id){ return 'assets/audio/' + id + '.mp3'; }
   function mm(x){ x = Math.floor(x||0); return Math.floor(x/60) + ':' + String(x%60).padStart(2,'0'); }
@@ -93,12 +93,16 @@
 
   /* ---- Trình phát ---- */
   // Bấm phát MV (js/am-mv.js) thì dừng bài đang phát trên bàn xoay, không để hai tiếng chồng nhau.
-  window.addEventListener('bizon:mv-play', function(){ if(A && !A.paused) A.pause(); });
+  window.addEventListener('bizon:mv-play', function(){ if(A && !A.paused) A.pause(); dungMayTrang(); });
+  // 29/12/2026: mục bài hát có máy phát gắn sẵn (<audio controls> trong .am-sec). Máy ấy, bàn xoay và MV không phát chồng nhau:
+  // máy trong trang phát thì bàn xoay dừng; bàn xoay hay MV phát thì máy trong trang dừng.
+  function dungMayTrang(){ Array.prototype.forEach.call(document.querySelectorAll('.am-sec audio'), function(a){ if(!a.paused) a.pause(); }); }
+  document.addEventListener('play', function(e){ var t = e.target; if(t && t.tagName === 'AUDIO' && t.closest && t.closest('.am-sec') && A && !A.paused) A.pause(); }, true);
   function playFile(f, q){
     if(cur === f && A){ if(A.paused) A.play().catch(function(){}); else A.pause(); return; }
     if(A){ A.pause(); A.ontimeupdate = A.onended = A.onplay = A.onpause = null; }
     A = new Audio(url(f)); A.volume = .7;
-    A.onplay = function(){ on = true; paint(); };
+    A.onplay = function(){ on = true; dungMayTrang(); paint(); };
     A.onpause = function(){ on = false; paint(); };
     A.ontimeupdate = function(){ if(A.duration){ pos = A.currentTime; dur = A.duration; paintProgress(); } };
     A.onended = function(){

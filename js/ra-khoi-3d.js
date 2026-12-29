@@ -71,8 +71,12 @@ sea.geometry.rotateX(-Math.PI / 2); sea.receiveShadow = true; scene.add(sea);
   sea.geometry.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
 const sea0 = sea.geometry.attributes.position.array.slice();
 const far = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), clay('#1f6f94', { roughness: .3 })); far.rotation.x = -Math.PI / 2; far.position.y = -1.6; scene.add(far);
-const song = (x, z, t) => .3 * (Math.sin(x * .07 + t * .9) * .6 + Math.sin(z * .09 - t * 1.1) * .5 + Math.sin((x + z) * .15 + t * 1.7) * .25) - .15;
-function veSong(t) { const p = sea.geometry.attributes.position, a = p.array; for (let i = 0; i < p.count; i++) a[i * 3 + 1] = song(sea0[i * 3], sea0[i * 3 + 2], t); p.needsUpdate = true; sea.geometry.computeVertexNormals(); }
+// 29/12/2026: người bật «giảm chuyển động» thì sóng thấp còn một phần ba và thuyền lắc ít hơn (LAC); thuyền vẫn nổi đúng trên mặt sóng
+const GIAM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), LAC = GIAM ? .3 : 1;
+const song = (x, z, t) => (.3 * (Math.sin(x * .07 + t * .9) * .6 + Math.sin(z * .09 - t * 1.1) * .5 + Math.sin((x + z) * .15 + t * 1.7) * .25) - .15) * (GIAM ? .34 : 1);
+// Không gọi computeVertexNormals(): vật liệu biển là flatShading, three tự tính pháp tuyến từng mặt ngay trong shader,
+// nên tính lại pháp tuyến đỉnh mỗi khung (tốn gấp ba vòng lặp sóng, lại tải thêm một bộ đệm) không đổi gì trên hình.
+function veSong(t) { const p = sea.geometry.attributes.position, a = p.array; for (let i = 0; i < p.count; i++) a[i * 3 + 1] = song(sea0[i * 3], sea0[i * 3 + 2], t); p.needsUpdate = true; }
 
 // địa hình
 const nhieu = (x, z) => Math.sin(x * .9 + z * .3) * .5 + Math.sin(z * 1.1 - x * .5) * .5 + Math.sin((x - z) * 1.9) * .25;
@@ -352,7 +356,7 @@ function vong(now) {
     DAO.forEach(o => { const dx = toi.x - o.x, dz = toi.z - o.z, d = Math.hypot(dx, dz), m = o.r + 1.6; if (d < m) { toi.x = o.x + dx / d * m; toi.z = o.z + dz / d * m; toi.v *= .6; } });
     const dd = Math.hypot(toi.x, toi.z); if (dd > 150) { toi.x *= 150 / dd; toi.z *= 150 / dd; }
     const y = song(toi.x, toi.z, t);
-    toi.g.position.set(toi.x, y, toi.z); toi.g.rotation.set(Math.sin(t * 1.3) * .03, toi.h, Math.sin(t * 1.7) * .04 - re * Math.min(1, Math.abs(toi.v) / 8) * .08);
+    toi.g.position.set(toi.x, y, toi.z); toi.g.rotation.set(Math.sin(t * 1.3) * .03 * LAC, toi.h, Math.sin(t * 1.7) * .04 * LAC - re * Math.min(1, Math.abs(toi.v) / 8) * .08);
     // camera bám phía sau
     camPos.lerp(tmp.set(toi.x - Math.sin(toi.h) * 17, 8.5, toi.z - Math.cos(toi.h) * 17), Math.min(1, dt * 2.4));
     camNhin.lerp(tmp.set(toi.x + Math.sin(toi.h) * 6, 2, toi.z + Math.cos(toi.h) * 6), Math.min(1, dt * 3));
@@ -368,11 +372,11 @@ function vong(now) {
   for (const [, b] of ban) { const m = b.mau; if (!m.length) continue; let a = m[0], c = m[m.length - 1];
     for (let i = 0; i < m.length - 1; i++) if (m[i].t <= tr && m[i + 1].t >= tr) { a = m[i]; c = m[i + 1]; break; }
     const k = c.t > a.t ? clamp((tr - a.t) / (c.t - a.t), 0, 1) : 1; let dh = c.h - a.h; dh = Math.atan2(Math.sin(dh), Math.cos(dh));
-    const x = a.x + (c.x - a.x) * k, z = a.z + (c.z - a.z) * k; b.g.position.set(x, song(x, z, t), z); b.g.rotation.set(Math.sin(t * 1.3) * .03, a.h + dh * k, Math.sin(t * 1.7) * .04);
+    const x = a.x + (c.x - a.x) * k, z = a.z + (c.z - a.z) * k; b.g.position.set(x, song(x, z, t), z); b.g.rotation.set(Math.sin(t * 1.3) * .03 * LAC, a.h + dh * k, Math.sin(t * 1.7) * .04 * LAC);
     b.g.userData.tag.material.opacity = ss(8, 15, Math.hypot(camPos.x - x, camPos.y - 4.6, camPos.z - z)); }   // 25/12/2026: thuyền lọt sát máy quay thì bảng tên (cao 4,6) mờ dần, khỏi phóng to che cả màn hình
   // hình nhà sáng lập trên boong: đúng tỉ lệ ảnh khi ảnh đã nạp
   NV_DS.forEach(o => { const a = anhCty[o.userData.cty]; o.userData.nv.scale.set(2.3 * a.ratio, 2.3, 1); });
-  NHA_NOI.forEach((b, k) => { b.position.y = song(b.position.x, b.position.z, t) * .7; b.rotation.z = Math.sin(t * 1.1 + k) * .025; });
+  NHA_NOI.forEach((b, k) => { b.position.y = song(b.position.x, b.position.z, t) * .7; b.rotation.z = Math.sin(t * 1.1 + k) * .025 * LAC; });
   chayHieu(now);
   cam.position.copy(camPos); cam.lookAt(camNhin);
   sun.target.position.copy(camNhin); sun.position.copy(camNhin).addScaledVector(huongNang, 140);

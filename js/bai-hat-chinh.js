@@ -1,13 +1,27 @@
 /* BizOn – bài hát chính trên trang chủ: «BizOn – L'Esprit du Mékong».
  * © 2026 Đỗ Thùy Hương & Phan Anh Tú.
+ * Dịp năm mới (29/12/2026): trong khoảng ngày ghi trên thẻ «Bài hát mới» #hp-song-binh-minh (data-tu, data-den,
+ * ngày theo máy khách như đoạn script bật thẻ .hp-le), nút này phát bài đón năm mới «Trước ánh bình minh»;
+ * hết khoảng ấy tự trở lại bài hát chính. Chữ trên nút, trên thanh và trên nút lyric video có sẵn hai bản trong HTML
+ * (.bz-thuong, .bz-tet); tệp này chỉ bật bản hợp ngày.
  * Không tự phát: nhạc chỉ tải và chạy khi khách bấm nút ở phần đầu trang. Khi đã bật, một thanh nhỏ
  * nổi ở góc phải dưới để tạm dừng / phát tiếp hoặc tắt hẳn mà không phải cuộn lên. Mở video giới
  * thiệu hay MV thì nhạc tự dừng. */
 (function () {
-  var SRC = 'assets/audio/bizon-lesprit-du-mekong-v2.mp3';
   var nut = document.getElementById('bz-song');
   var thanh = document.getElementById('bz-song-bar');
   if (!nut || !thanh) return;
+  var the = document.getElementById('hp-song-binh-minh'), d = new Date();
+  var hom = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  var TET = !!the && hom >= the.dataset.tu && hom <= the.dataset.den;
+  var SRC = TET ? 'assets/audio/truoc-anh-binh-minh-v2.mp3' : 'assets/audio/bizon-lesprit-du-mekong-v2.mp3';
+  // Nút lyric video đứng cạnh là của «L'Esprit du Mékong»: trong dịp năm mới ghi rõ «lyric video BizOn» để khỏi hiểu là của bài đón năm mới.
+  [nut, thanh, document.getElementById('bz-lyric')].forEach(function (o) {
+    if (!o) return;
+    [].forEach.call(o.querySelectorAll('.bz-thuong'), function (x) { x.hidden = TET; });
+    [].forEach.call(o.querySelectorAll('.bz-tet'), function (x) { x.hidden = !TET; });
+  });
+  if (TET) thanh.setAttribute('aria-label', 'Trước ánh bình minh');
   var a = null, daBat = false;
   var en = function () { return (document.documentElement.lang || '').slice(0, 2) === 'en'; };
   var chu = {
