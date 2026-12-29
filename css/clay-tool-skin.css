@@ -40,6 +40,8 @@ html:not([data-theme="dark"]){background:var(--clay-bg,#FBF4E8)!important}
 body{font-family:var(--sans)}
 .font-display{font-family:"Plus Jakarta Sans","PJS Fallback",var(--sans)!important}
 html:not([data-theme="dark"]) .clay-card{background:var(--clay-card,#FFFBF4);border-radius:28px;box-shadow:inset 0 -8px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 22px 32px -24px rgba(110,70,30,.5)}
+/* 29/12/2026: thẻ «Trung tâm điều hành» của Bật Nghiệp chữ trắng; luật trên đè mất nền xanh nên chữ trắng nằm trên nền kem */
+html:not([data-theme="dark"]) .clay-card.from-primary.to-deep-teal{background:linear-gradient(to bottom right,var(--clay-teal,#006687),var(--clay-ink,#033337))}
 html:not([data-theme="dark"]) .clay-sunken{background:var(--clay-tray,#F3E6CF);box-shadow:inset 4px 5px 10px rgba(110,70,30,.16),inset -4px -4px 8px rgba(255,255,255,.7)}
 .clay-btn{border-radius:18px}
 

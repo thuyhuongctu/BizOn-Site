@@ -53,6 +53,11 @@ html[data-theme="dark"] .dps-buoc[data-mau="nau"]{--dps-muc:#F29A62}
   .dps-dung{top:70px;right:10px;padding:0 12px}
   .dps-dung .dps-nhan{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
+/* 29/12/2026: điện thoại, từ chặng thứ hai mỗi chặng thấp hơn cả màn, để trang chủ ngắn lại. Bớt tối đa 146 px (đệm dưới thẻ
+   64 px + thanh đầu trang 86 px, trừ hao 4 px): nhiều hơn thì thẻ cũ còn ló ra khi thẻ mới đã tới đáy. js/dong-phu-sa.js đo theo đáy từng chặng. */
+@media (max-width:860px){
+  .dps-buoc + .dps-buoc{min-height:max(84vh,calc(100vh - 146px));min-height:max(84svh,calc(100svh - 146px))}
+}
 /* mùa tuyết: nút «Ẩn tuyết» / ❄ của js/tuyet-roi.js đứng ở góc dưới phải, đáy 74px, cao tới 40px. Có nút thì nâng thẻ chữ
    lên trên nút, kẻo nút che dòng cuối của thẻ. js/dong-phu-sa.js đọc lại khoảng đệm này nên hình co theo. */
 @media (max-width:860px){

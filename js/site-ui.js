@@ -222,8 +222,8 @@
 "💲 Price"
 ],
 [
-"📣 Ngân sách Marketing",
-"📣 Marketing budget"
+"Ngân sách Marketing",
+"Marketing budget"
 ],
 [
 "🏭 Sản lượng",
@@ -4215,8 +4215,8 @@
 "/6 · Align with your whole team before locking in!"
 ],
 [
-"🎯 Cách thắng vòng này",
-"🎯 How to win this round"
+"Cách thắng vòng này",
+"How to win this round"
 ],
 [
 "Đạt",
@@ -4227,8 +4227,8 @@
 "the highest market share"
 ],
 [
-"so với 3 đối thủ để cắm cờ 🚩 lên bản đồ – và giữ",
-"among the 3 rivals to plant your flag 🚩 on the map – while keeping"
+"so với 3 đối thủ để cắm cờ lên bản đồ – và giữ",
+"among the 3 rivals to plant your flag on the map – while keeping"
 ],
 [
 "lợi nhuận dương",
@@ -4247,8 +4247,8 @@
 "Proposes price and marketing budget, reads the market-share forecast"
 ],
 [
-"💲 Giá bán / sản phẩm",
-"💲 Price / product"
+"Giá bán / sản phẩm",
+"Price / product"
 ],
 [
 "Giá cao → biên lợi nhuận tốt nhưng mất khách. Giá bán đề xuất thị trường: 150.000₫",
@@ -4259,8 +4259,8 @@
 "Marketing pulls more customers your way – but overspending eats your profit. Rivals spend 55–90m/round."
 ],
 [
-"🚩 Dự báo Thị phần – bạn có cắm được cờ?",
-"🚩 Market Share Forecast – can you plant the flag?"
+"Dự báo Thị phần – bạn có cắm được cờ?",
+"Market Share Forecast – can you plant the flag?"
 ],
 [
 "Ước tính theo thông số đang nhập, so với 3 đối thủ ảo",
@@ -4275,16 +4275,16 @@
 "Sets production volume, staffing, and training; watches productivity and cost"
 ],
 [
-"🏭 Sản lượng sản xuất",
-"🏭 Production volume"
+"Sản lượng sản xuất",
+"Production volume"
 ],
 [
 "Chi phí sản xuất: 60.000₫/sp + khấu hao máy móc theo công suất.",
 "Production cost: 60,000₫/unit + equipment depreciation based on capacity."
 ],
 [
-"👥 Quản trị Nhân sự",
-"👥 HR Management"
+"Quản trị Nhân sự",
+"HR Management"
 ],
 [
 "Số lượng nhân viên",
@@ -4315,20 +4315,20 @@
 "Chooses funding source, payment terms, R&D investment; monitors cash flow"
 ],
 [
-"🏦 Quản trị Tài chính",
-"🏦 Financial Management"
+"Quản trị Tài chính",
+"Financial Management"
 ],
 [
 "Cơ cấu nguồn vốn",
 "Funding structure"
 ],
 [
-"💼 Vốn tự có",
-"💼 Equity"
+"Vốn tự có",
+"Equity"
 ],
 [
-"🏦 Vay ngân hàng",
-"🏦 Bank loan"
+"Vay ngân hàng",
+"Bank loan"
 ],
 [
 "Vay ngân hàng: được chi vượt ví, lãi suất 8.5%/vòng trên phần thấu chi.",
@@ -4339,16 +4339,16 @@
 "Customer payment term"
 ],
 [
-"🔬 Đầu tư R&D",
-"🔬 R&D investment"
+"Đầu tư R&D",
+"R&D investment"
 ],
 [
 "R&D tích lũy giúp giảm giá thành và tăng giá trị thương hiệu.",
 "Cumulative R&D lowers unit cost and boosts brand value."
 ],
 [
-"📊 Dự báo Dòng tiền",
-"📊 Cash Flow Forecast"
+"Dự báo Dòng tiền",
+"Cash Flow Forecast"
 ],
 [
 "Ước tính theo thông số đang nhập (CVP)",
@@ -4383,12 +4383,12 @@
 "for this round on the Dashboard, and log why the team chose its approach – the most valuable material for the end-of-session presentation."
 ],
 [
-"📔 Mở Nhật ký đội",
-"📔 Open Team Journal"
+"Mở Nhật ký đội",
+"Open Team Journal"
 ],
 [
-"⚡ Xem biến cố vòng này",
-"⚡ View this round's event"
+"Xem biến cố vòng này",
+"View this round's event"
 ],
 [
 "CEO – Nhà lãnh đạo tầm nhìn",
@@ -4399,8 +4399,8 @@
 "Coordinates the team meeting, test-runs scenarios, finalizes and locks decisions"
 ],
 [
-"🔮 Mô phỏng \"Nếu – Thì\" trước khi Commit",
-"🔮 \"What-If\" simulation before Commit"
+"Mô phỏng \"Nếu – Thì\" trước khi Commit",
+"\"What-If\" simulation before Commit"
 ],
 [
 "Lumina chạy thử kịch bản với thông số bạn đang chọn (",
@@ -4411,20 +4411,20 @@
 "uses/round)."
 ],
 [
-"🧭 Chiến lược (CEO)",
-"🧭 Strategy (CEO)"
+"Chiến lược (CEO)",
+"Strategy (CEO)"
 ],
 [
-"💰 Tài chính (CFO)",
-"💰 Finance (CFO)"
+"Tài chính (CFO)",
+"Finance (CFO)"
 ],
 [
-"🔒 Commit – Khóa quyết định",
-"🔒 Commit – Lock in decisions"
+"Commit – Khóa quyết định",
+"Commit – Lock in decisions"
 ],
 [
-"Sau khi commit, quyết định được đưa vào hàng chờ mô phỏng và không thể sửa (ERR_ROUND_LOCKED).",
-"Once committed, decisions go into the simulation queue and can't be edited (ERR_ROUND_LOCKED)."
+"Sau khi commit, quyết định được đưa vào hàng chờ mô phỏng và không thể sửa.",
+"Once committed, decisions go into the simulation queue and can't be edited."
 ],
 [
 "Engine mô phỏng đang xử lý…",
@@ -4643,8 +4643,8 @@
 "🔒 Lock the current round"
 ],
 [
-"Đội sẽ không commit được (ERR_ROUND_LOCKED)",
-"Teams won't be able to commit (ERR_ROUND_LOCKED)"
+"Đội sẽ không commit được",
+"Teams won't be able to commit"
 ],
 [
 "Khóa",
@@ -4937,7 +4937,7 @@
 ]);
   // Bổ sung 16/11/2026 (rà soát bản tiếng Anh): nhãn trong game Bật Nghiệp còn sót tiếng Việt ở chế độ EN.
   // Chỉ thêm khi chưa có, không ghi đè bản dịch cũ.
-  [["Hành trình", "Journey"], ["🗺️ Hành trình", "🗺️ Journey"], ["Nhật ký, thành tích và tiến bộ của đội qua 6 vòng – tất cả ở một nơi.", "Your team's journal, achievements and progress across 6 rounds – all in one place."], ["Tiến bộ & thành tích", "Progress & achievements"], ["Timeline quyết định & bài học do SEC ghi – tư liệu cho bài trình bày cuối kỳ", "Decision timeline & lessons logged by the SEC – material for the final presentation"], ["Thành tựu & Chứng chỉ", "Achievements & Certificates"], ["🎮 Giải trí", "🎮 Fun & games"], ["· tuỳ chọn, không tính điểm", "· optional, not graded"], ["🎵 Nhạc nền (Mekong Sunfire)", "🎵 Music (Mekong Sunfire)"], ["🎚️ Độ khó đối thủ", "🎚️ Rival difficulty"], ["Dễ", "Easy"], ["Thường", "Normal"], ["Khó", "Hard"], ["📝 Chấm điểm & quản lý lớp (màn GV riêng)", "📝 Grading & class management (instructor screen)"], ["MỚI", "NEW"], ["🔑 Mã đồng bộ đội (chơi trên máy khác)", "🔑 Team sync code (play on another device)"], ["🔓 Đăng xuất (đổi sinh viên dùng máy này)", "🔓 Log out (hand this device to another student)"], ["Dùng khi hết giờ, cần nhường máy dùng chung cho bạn khác. Tiến trình đã lưu trên máy chủ (nếu có Mã lớp) – đăng nhập lại là chơi tiếp được, không mất gì.", "Use this when time is up and a shared device must go to a classmate. Progress is saved on the server (if you have a class code) – log in again to carry on, nothing is lost."], ["Chỉ dùng khi vòng chơi thật sự gặp lỗi – không phải vì không hài lòng kết quả. Phiên thi có mã lớp: không thể Reset vì kết quả mỗi vòng đã gửi về giảng viên.", "Only use this if a round genuinely breaks – not because you dislike the result. Graded sessions with a class code cannot be reset, because each round's results have already been sent to the instructor."], ["Sản xuất nhiều hơn bán được = tồn kho tốn chi phí; ít hơn = thiếu hàng, mất doanh thu. Xem \"Sản lượng hòa vốn · Bán dự kiến\" ở Dự báo Dòng tiền bên dưới.", "Producing more than you sell = inventory that costs money; producing less = stock-outs and lost revenue. See \"Break-even volume · Expected sales\" in the Cash Flow Forecast below."], ["🏭 Vận hành (COO)", "🏭 Operations (COO)"], ["📔 Pháp chế (SEC)", "📔 Legal (SEC)"], ["Nhập số liệu kinh doanh thật → nhận kịch bản \"Nếu – Thì\"", "Enter real business figures → get a \"What-If\" scenario"], ["🔇 Tắt", "🔇 Off"], ["🖼️ Bản đồ văn phòng", "🖼️ Office map"], ["Treo trên tường – bấm vào để xem lại cả Hành trình BizOn.", "Hangs on the wall – tap to replay the whole BizOn Journey."]].forEach(function (p) { if (!EN.has(p[0])) EN.set(p[0], p[1]); });
+  [["Hành trình", "Journey"], ["🗺️ Hành trình", "🗺️ Journey"], ["Nhật ký, thành tích và tiến bộ của đội qua 6 vòng – tất cả ở một nơi.", "Your team's journal, achievements and progress across 6 rounds – all in one place."], ["Tiến bộ & thành tích", "Progress & achievements"], ["Timeline quyết định & bài học do SEC ghi – tư liệu cho bài trình bày cuối kỳ", "Decision timeline & lessons logged by the SEC – material for the final presentation"], ["Thành tựu & Chứng chỉ", "Achievements & Certificates"], ["🎮 Giải trí", "🎮 Fun & games"], ["· tuỳ chọn, không tính điểm", "· optional, not graded"], ["🎵 Nhạc nền (Mekong Sunfire)", "🎵 Music (Mekong Sunfire)"], ["🎚️ Độ khó đối thủ", "🎚️ Rival difficulty"], ["Dễ", "Easy"], ["Thường", "Normal"], ["Khó", "Hard"], ["📝 Chấm điểm & quản lý lớp (màn GV riêng)", "📝 Grading & class management (instructor screen)"], ["MỚI", "NEW"], ["🔑 Mã đồng bộ đội (chơi trên máy khác)", "🔑 Team sync code (play on another device)"], ["🔓 Đăng xuất (đổi sinh viên dùng máy này)", "🔓 Log out (hand this device to another student)"], ["Dùng khi hết giờ, cần nhường máy dùng chung cho bạn khác. Tiến trình đã lưu trên máy chủ (nếu có Mã lớp) – đăng nhập lại là chơi tiếp được, không mất gì.", "Use this when time is up and a shared device must go to a classmate. Progress is saved on the server (if you have a class code) – log in again to carry on, nothing is lost."], ["Chỉ dùng khi vòng chơi thật sự gặp lỗi – không phải vì không hài lòng kết quả. Phiên thi có mã lớp: không thể Reset vì kết quả mỗi vòng đã gửi về giảng viên.", "Only use this if a round genuinely breaks – not because you dislike the result. Graded sessions with a class code cannot be reset, because each round's results have already been sent to the instructor."], ["Sản xuất nhiều hơn bán được = tồn kho tốn chi phí; ít hơn = thiếu hàng, mất doanh thu. Xem \"Sản lượng hòa vốn · Bán dự kiến\" ở Dự báo Dòng tiền bên dưới.", "Producing more than you sell = inventory that costs money; producing less = stock-outs and lost revenue. See \"Break-even volume · Expected sales\" in the Cash Flow Forecast below."], ["Vận hành (COO)", "Operations (COO)"], ["Pháp chế (SEC)", "Legal (SEC)"], ["Nhập số liệu kinh doanh thật → nhận kịch bản \"Nếu – Thì\"", "Enter real business figures → get a \"What-If\" scenario"], ["🔇 Tắt", "🔇 Off"], ["🖼️ Bản đồ văn phòng", "🖼️ Office map"], ["Treo trên tường – bấm vào để xem lại cả Hành trình BizOn.", "Hangs on the wall – tap to replay the whole BizOn Journey."]].forEach(function (p) { if (!EN.has(p[0])) EN.set(p[0], p[1]); });
   var SPECIAL = [
     { page: 'giai-phap', sel: '#gp-oss-note', en: "The Discovery Pack (Arcade, Bến Phù Sa, CVP Lab…) is open at the official URL, no account or class code needed; from 2 December 2026 the other games need a class code from a licensed instructor or a one-semester trial code. Commercial exploitation rights remain with BizOn (see <a href=\"https://github.com/thuyhuongctu/BizOn-nghien-cuu/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\" class=\"underline font-bold\">LICENSE</a>)." },
     { page: 'ben-phu-sa', sel: '#ft-end ol li:nth-child(3)', en: "How did you balance <b>learning</b> (street hawking) and <b>scaling</b> (river vendor boat)?" },

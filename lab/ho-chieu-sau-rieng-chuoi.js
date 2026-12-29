@@ -34,7 +34,7 @@
     BORDER: { ok: { vi: '{q} t qua tiểu ngạch: thương lái biên giới bán lại cho đầu mối Trung Quốc, không có nhà nhập chính thức; người ăn không biết trái từ Việt Nam.', en: '{q} t go through border trade: border traders resell to Chinese wholesalers with no official importer; the eater never knows the fruit is Vietnamese.' } },
     FROZEN: { ok: { vi: '{q} t đông lạnh vào kho lạnh, rồi thành kem, bánh và hàng siêu thị đông lạnh.', en: '{q} t of frozen fruit go into cold storage, then into ice cream, pastry and frozen-food aisles.' } },
     TW: { ok: { vi: '{q} t tới siêu thị Đài Loan, đứng cạnh sầu riêng Thái Lan trên cùng một kệ.', en: '{q} t reach Taiwanese supermarkets, side by side with Thai durian on the same shelf.' } },
-    JP: { ok: { vi: '{q} t tới quầy trái cây cao cấp ở Nhật Bản, nơi giá cao nhất trong các kênh.', en: '{q} t reach premium fruit counters in Japan, the highest price of any channel.' },
+    JP: { ok: { vi: '{q} t tới quầy trái cây cao cấp ở Nhật Bản.', en: '{q} t reach premium fruit counters in Japan.' },
       destroyed: { vi: '{q} t lô Nhật bị tiêu hủy tại cửa vì dư lượng: không ai ăn số trái này.', en: '{q} t of the Japan lot are destroyed at the border for residues: nobody eats this fruit.' } },
     DOM: { ok: { vi: '{q} t ở lại trong nước: chợ đầu mối TP.HCM rồi sạp chợ, cửa hàng trái cây các tỉnh.', en: '{q} t stay at home: the HCMC wholesale market, then market stalls and fruit shops in the provinces.' } }
   };

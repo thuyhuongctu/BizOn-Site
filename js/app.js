@@ -1474,8 +1474,8 @@ function syncDecisionLabels() {
   renderMarketForecast();
   const recap = $('commit-recap');
   if (recap) {
-    recap.innerHTML = T(`🧾 <b class="text-deep-teal">Xem lại trước khi chốt:</b> Giá <b>${(+$('in-price').value).toLocaleString('vi-VN')}k</b> · Marketing <b>${$('in-mkt').value}tr</b> · Sản xuất <b>${(+$('in-prod').value).toLocaleString('vi-VN')} sp</b> · Nhân công <b>${$('in-workers').value}</b> · R&D <b>${$('in-rd').value}tr</b>`,
-      `🧾 <b class="text-deep-teal">Review before locking in:</b> Price <b>${(+$('in-price').value).toLocaleString('en-US')}k</b> · Marketing <b>${$('in-mkt').value}m</b> · Production <b>${(+$('in-prod').value).toLocaleString('en-US')} units</b> · Workers <b>${$('in-workers').value}</b> · R&D <b>${$('in-rd').value}m</b>`) +
+    recap.innerHTML = T(`<b class="text-deep-teal">Xem lại trước khi chốt:</b> Giá <b>${(+$('in-price').value).toLocaleString('vi-VN')}k</b> · Marketing <b>${$('in-mkt').value}tr</b> · Sản xuất <b>${(+$('in-prod').value).toLocaleString('vi-VN')} sp</b> · Nhân công <b>${$('in-workers').value}</b> · R&D <b>${$('in-rd').value}tr</b>`,
+      `<b class="text-deep-teal">Review before locking in:</b> Price <b>${(+$('in-price').value).toLocaleString('en-US')}k</b> · Marketing <b>${$('in-mkt').value}m</b> · Production <b>${(+$('in-prod').value).toLocaleString('en-US')} units</b> · Workers <b>${$('in-workers').value}</b> · R&D <b>${$('in-rd').value}m</b>`) +
       (capped ? T(' · <span class="text-red-600 font-extrabold">⚠️ thiếu nhân sự cho sản lượng này</span>', ' · <span class="text-red-600 font-extrabold">⚠️ not enough staff for this output</span>') : '');
   }
 }
@@ -1619,7 +1619,7 @@ function renderTeamMeeting() {
   const sug = teamSuggestions();
   box.innerHTML = `<div class="clay-card p-4">
     <img src="assets/illustrations/team-holo-meeting.webp" alt="Đội ngũ nòng cốt họp chiến lược quanh bàn điều hành hologram" class="w-full h-28 object-cover rounded-2xl mb-3" style="object-position:50% 32%" loading="lazy">
-    <p class="font-display font-bold text-deep-teal text-sm mb-1">${T(`🗣️ Cuộc họp đội – vòng ${S.round}`, `🗣️ Team meeting – round ${S.round}`)}</p>
+    <p class="font-display font-bold text-deep-teal text-sm mb-1">${T(`Cuộc họp đội – vòng ${S.round}`, `Team meeting – round ${S.round}`)}</p>
     <p class="text-[10px] text-deep-teal/50 mb-3">${T(`4 thành viên đề xuất theo vai trò. Bạn là ${S.profile.role} – quyền quyết định cuối cùng vẫn thuộc về bạn.`, `4 members suggest a move for their role. You're the ${S.profile.role} – the final call is still yours.`)}</p>
     ${sug.map((m, i) => `
       <div class="clay-sunken rounded-2xl p-3 mb-2">
@@ -1643,8 +1643,8 @@ function setAdvDecisionsHidden(hide) {
   document.querySelectorAll('.adv-decisions').forEach(el => el.classList.toggle('hidden', hide));
   const btn = $('adv-toggle');
   if (btn) btn.textContent = hide
-    ? T('⚙️ Quyết định nâng cao (R&D · Tài chính · Nhân sự) ▾', '⚙️ Advanced decisions (R&D · Finance · HR) ▾')
-    : T('⚙️ Thu gọn quyết định nâng cao ▴', '⚙️ Collapse advanced decisions ▴');
+    ? T('Quyết định nâng cao (R&D · Tài chính · Nhân sự) ▾', 'Advanced decisions (R&D · Finance · HR) ▾')
+    : T('Thu gọn quyết định nâng cao ▴', 'Collapse advanced decisions ▴');
 }
 function toggleAdvDecisions() {
   advTouchedRound = S.round;
@@ -1669,11 +1669,11 @@ function renderDecisions() {
     btn.classList.add('opacity-50');
   } else if (S.committed) {
     btn.disabled = true;
-    btn.textContent = T('🔒 Đã commit (ERR_ALREADY_COMMITTED)', '🔒 Already committed (ERR_ALREADY_COMMITTED)');
+    btn.textContent = T('Đã commit', 'Already committed');
     btn.classList.add('opacity-50');
   } else {
     btn.disabled = false;
-    btn.textContent = T('🔒 Commit – Khóa quyết định', '🔒 Commit – Lock in decisions');
+    btn.textContent = T('Commit – Khóa quyết định', 'Commit – Lock in decisions');
     btn.classList.remove('opacity-50');
   }
 }
@@ -1681,7 +1681,7 @@ function renderDecisions() {
 function commitDecisions() {
   if (S.finished || S.committed) return;
   if (S.roundLocked) {
-    alert(T('ERR_ROUND_LOCKED – Giảng viên đã khóa vòng chơi này. Chờ mở khóa để tiếp tục.', 'ERR_ROUND_LOCKED – Your instructor has locked this round. Wait for it to unlock to continue.'));
+    alert(T('Giảng viên đã khóa vòng chơi này. Chờ mở khóa để tiếp tục.', 'Your instructor has locked this round. Wait for it to unlock to continue.'));
     return;
   }
   let d = currentDecisionInput();
@@ -1698,7 +1698,7 @@ function commitDecisions() {
       d = currentDecisionInput();
       cashNeeded = d.marketing + d.rd + d.production * UNIT_COST / 1000 + d.workers * WAGE_PER_WORKER + d.workers * d.training;
     } else {
-      alert(T('ERR_INSUFFICIENT_FUNDS – Kế hoạch chi vượt quá vốn tự có của đội. Hãy giảm ngân sách hoặc chuyển sang nguồn vốn "Vay ngân hàng" (lãi 8.5%/vòng).', 'ERR_INSUFFICIENT_FUNDS – The planned spend exceeds your team\'s equity. Reduce the budget or switch funding to "Bank loan" (8.5%/round interest).'));
+      alert(T('Kế hoạch chi vượt quá vốn tự có của đội. Hãy giảm ngân sách hoặc chuyển sang nguồn vốn "Vay ngân hàng" (lãi 8.5%/vòng).', 'The planned spend exceeds your team\'s equity. Reduce the budget or switch funding to "Bank loan" (8.5%/round interest).'));
       return;
     }
   }
@@ -2080,7 +2080,7 @@ function runWhatIf(role) {
     return;
   }
   if (S.whatIfUsed >= WHAT_IF_LIMIT) {
-    $('whatif-result').innerHTML = `<div class="clay-sunken rounded-2xl p-3 text-xs text-deep-teal/70 font-semibold">${T('ERR_AI_LIMIT_REACHED – Đã hết 2 lượt mô phỏng Nếu–Thì của vòng này. Lượt sẽ làm mới sau khi Commit.', "ERR_AI_LIMIT_REACHED – You've used all 2 What-If simulations for this round. The quota resets after Commit.")}</div>`;
+    $('whatif-result').innerHTML = `<div class="clay-sunken rounded-2xl p-3 text-xs text-deep-teal/70 font-semibold">${T('Đã hết 2 lượt mô phỏng Nếu–Thì của vòng này. Lượt sẽ làm mới sau khi Commit.', "You've used all 2 What-If simulations for this round. The quota resets after Commit.")}</div>`;
     return;
   }
   const d = currentDecisionInput();
@@ -2215,14 +2215,14 @@ function doCutCosts() {
     "Cost-cutting plan activated – fixed costs drop 15% next round. Be careful not to cut into long-term investments!") });
 }
 function doBrandingPremium() {
-  if (!brandingPremium(S)) { alert(T('ERR_INSUFFICIENT_FUNDS – Cần 120tr₫ để kích hoạt Branding Premium.', 'ERR_INSUFFICIENT_FUNDS – You need 120m₫ to activate Branding Premium.')); return; }
+  if (!brandingPremium(S)) { alert(T('Cần 120tr₫ để kích hoạt Branding Premium.', 'You need 120m₫ to activate Branding Premium.')); return; }
   save(); renderAll(); createConfetti();
   pushLumina({ risk: 'low', clip: 'chat-05', text: T('Branding Premium đã kích hoạt! Giá trị thương hiệu tăng – thị phần và Brand Loyalty sẽ cải thiện từ vòng sau. 🎉',
     'Branding Premium activated! Brand value is up – market share and Brand Loyalty will improve from next round. 🎉') });
 }
 function showReportFromAdvisor() { currentReport = 'energy'; showTab('reports'); }
 function doMaintainFromAdvisor() {
-  if (!doMaintenance(S)) { alert(T('ERR_INSUFFICIENT_FUNDS – Cần 60tr₫ trong ví để bảo trì.', 'ERR_INSUFFICIENT_FUNDS – You need 60m₫ in your wallet for maintenance.')); return; }
+  if (!doMaintenance(S)) { alert(T('Cần 60tr₫ trong ví để bảo trì.', 'You need 60m₫ in your wallet for maintenance.')); return; }
   save(); renderAll();
   pushLumina({ risk: 'low', clip: 'chat-06', text: T('Đã lên lịch bảo trì khẩn! OEE sẽ cải thiện +3% và tỷ lệ phế phẩm giảm ở vòng tới. 🔧',
     'Emergency maintenance scheduled! OEE will improve +3% and the defect rate will drop next round. 🔧') });
@@ -2351,7 +2351,7 @@ function sendChat() {
   if (!reply.free) {
     const quota = AI_QUOTA_PER_ROUND + (hasSkill(S, 'SK_AI1') ? 2 : 0);
     if (S.aiUsed >= quota) {
-      pushLumina({ risk: 'medium', log: false, clip: 'chat-07', text: T('ERR_AI_LIMIT_REACHED – Bạn đã dùng hết lượt tư vấn của vòng này. Lượt sẽ làm mới sau khi Commit quyết định nhé!', "ERR_AI_LIMIT_REACHED – You've used all your advisor turns this round. It resets after you Commit your decisions!") });
+      pushLumina({ risk: 'medium', log: false, clip: 'chat-07', text: T('Bạn đã dùng hết lượt tư vấn của vòng này. Lượt sẽ làm mới sau khi Commit quyết định nhé!', "You've used all your advisor turns this round. It resets after you Commit your decisions!") });
       return;
     }
     S.aiUsed++; S.aiAskedTotal++; save(); renderAdvisorIntro();
@@ -2362,7 +2362,7 @@ function sendChat() {
 function askLumina(topic) {
   const quota = AI_QUOTA_PER_ROUND + (hasSkill(S, 'SK_AI1') ? 2 : 0);
   if (S.aiUsed >= quota) {
-    pushLumina({ risk: 'medium', clip: 'chat-08', text: T('ERR_AI_LIMIT_REACHED – Lumina đang bận! Bạn đã dùng hết lượt tư vấn của vòng này. Lượt hỏi sẽ được làm mới sau khi commit quyết định.', "ERR_AI_LIMIT_REACHED – Lumina is busy! You've used all your advisor turns this round. Your quota refreshes after you commit decisions.") });
+    pushLumina({ risk: 'medium', clip: 'chat-08', text: T('Lumina đang bận! Bạn đã dùng hết lượt tư vấn của vòng này. Lượt hỏi sẽ được làm mới sau khi commit quyết định.', "Lumina is busy! You've used all your advisor turns this round. Your quota refreshes after you commit decisions.") });
     return;
   }
   S.aiUsed++;
@@ -3155,12 +3155,12 @@ function renderEnergyReport(body) {
 }
 
 function doOptimizeLine(idx) {
-  if (!optimizeLine(S, idx)) { alert(T('ERR_INSUFFICIENT_FUNDS – Cần 150tr₫ trong ví để nâng cấp dây chuyền.', 'ERR_INSUFFICIENT_FUNDS – You need 150m₫ in your wallet to upgrade the line.')); return; }
+  if (!optimizeLine(S, idx)) { alert(T('Cần 150tr₫ trong ví để nâng cấp dây chuyền.', 'You need 150m₫ in your wallet to upgrade the line.')); return; }
   save(); renderAll(); showReport('energy'); createConfetti();
 }
 
 function doMaintain() {
-  if (!doMaintenance(S)) { alert(T('ERR_INSUFFICIENT_FUNDS – Cần 60tr₫ trong ví để bảo trì.', 'ERR_INSUFFICIENT_FUNDS – You need 60m₫ in your wallet for maintenance.')); return; }
+  if (!doMaintenance(S)) { alert(T('Cần 60tr₫ trong ví để bảo trì.', 'You need 60m₫ in your wallet for maintenance.')); return; }
   save(); renderAll(); showReport('energy');
 }
 
@@ -3272,9 +3272,9 @@ function itemToast(text) {
 
 function buyItem(id) {
   const it = SHOP_ITEMS_LIST().find(x => x.id === id);
-  if (!it) { alert(T('ERR_ITEM_NOT_FOUND – Vật phẩm không tồn tại.', 'ERR_ITEM_NOT_FOUND – Item does not exist.')); return; }
+  if (!it) { alert(T('Vật phẩm không tồn tại.', 'Item does not exist.')); return; }
   const price = Math.round(it.price * skillEffect(S, 'shopMul', 1));
-  if (S.balance < price) { alert(T('ERR_INSUFFICIENT_FUNDS – Ví ảo của đội không đủ ' + price + 'tr₫.', "ERR_INSUFFICIENT_FUNDS – Your team's wallet doesn't have " + price + 'm₫.')); return; }
+  if (S.balance < price) { alert(T('Ví ảo của đội không đủ ' + price + 'tr₫.', "Your team's wallet doesn't have " + price + 'm₫.')); return; }
   S.balance -= price;
   S.items[id] = (S.items[id] || 0) + 1;
   S.itemsBought++;

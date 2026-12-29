@@ -15,7 +15,9 @@
  *   hang(n)               { rank, of } sau vụ n, hoặc null
  *   phim(n)               HTML nút phim gợi ý cạnh việc xin giấy (bản 3D tự vẽ), có thể thiếu
  *   batDau, xemVai, cuoi  chỉ cho pha 'dau' và 'het' của bản 3D
- *   them(cho, n)          HTML phụ: cho = 'chon' | 'ketqua' (gập trong «Xem thêm»), có thể rỗng
+ *   them(cho, n)          HTML phụ: cho = 'chon' | 'ketqua' (gập trong «Xem thêm»), có thể rỗng; tenThem(cho): tên khối ấy
+ *   dau(cho), nguoi(viec, k), vai(id), huyHieu(id), di(noi)   chỉ bản 3D: chuyện của vụ, người phụ trách, ảnh, đi xem trong cảnh
+ *                         (lab/ho-chieu-sau-rieng-ke-chuyen.js); thiếu thì phiếu vẽ như bản gọn
  */
 (function (root) {
   'use strict';
@@ -148,7 +150,7 @@
       const vai = ui.vai || k.vai || 'htx', nm = o => L(o.vi, o.en);
       return `<div class="hcc-dau"><h2 tabindex="-1" data-hc-h>${L('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</h2></div><ul class="hcc-luat">${LUAT(L).map(x => `<li>${x}</li>`).join('')}</ul>
         <h3 class="hcc-hoi">${L('Đội chơi vai nào?', 'Which firm will you play?')}</h3>
-        <div class="hcc-the mot">${Object.keys(D().roles).map(id => { const v = D().roles[id]; return nut('vai', id, `<span class="hang"><b>${v.emoji} ${esc(nm(v))}</b>${id === 'htx' ? `<i class="de">${L('dễ nhất', 'easiest')}</i>` : ''}</span><small>${esc(L(VAI[id][0], VAI[id][1]))}</small>`, `class="hcc-o" aria-pressed="${vai === id}"`); }).join('')}</div>
+        <div class="hcc-the mot">${Object.keys(D().roles).map(id => { const v = D().roles[id]; return nut('vai', id, `${host.vai ? host.vai(id) : ''}<span class="hang"><b>${v.emoji} ${esc(nm(v))}</b>${id === 'htx' ? `<i class="de">${L('dễ nhất', 'easiest')}</i>` : ''}</span><small>${esc(L(VAI[id][0], VAI[id][1]))}</small>`, `class="hcc-o" aria-pressed="${vai === id}"`); }).join('')}</div>
         <div class="hcc-ma"><label>${L('Mã lớp (nếu có)', 'Class ID (if any)')}<input data-hc-o="cls" maxlength="24" autocomplete="off" value="${esc(ui.cls == null ? k.cls : ui.cls)}"></label><label>${L('Mã đội (không ghi họ tên)', 'Team code (no names)')}<input data-hc-o="team" maxlength="16" autocomplete="off" value="${esc(ui.team == null ? k.team : ui.team)}"></label></div>
         <div class="hcc-chan">${nut('chinh', null, L('Chơi vụ 1', 'Play season 1') + ' →', 'class="hcc-chinh san" id="hcc-chinh"')}</div>`;
     }
@@ -202,7 +204,7 @@
       return `<div class="hcc-the">${ds.map(([v, t, s]) => nut('nguon', v, `${esc(t)} <small>${esc(s)}</small>`, `class="hcc-o" aria-pressed="${chon === v}"`)).join('')}</div>`;
     }
     function veGiay(k) {
-      return `<div class="hcc-the dp2-pri" data-phim="uu-tien">${giayConXin(k.st, k.p.som).map(id => nut('giay', id, `<span class="hang"><b>${esc(giay(id))}</b><i>${D().params.priorityCost[id] ? tien(D().params.priorityCost[id]) : L('0 đồng', 'free')}</i></span><small>${esc(L(GIAY[id][2], GIAY[id][3]))}</small>`, `class="hcc-o" aria-pressed="${!!k.p.da.giay && k.q.priority === id}"`)).join('')}</div>${host.phim ? host.phim(k.st.n) : ''}`;
+      return `<div class="hcc-the dp2-pri" data-phim="uu-tien">${giayConXin(k.st, k.p.som).map(id => nut('giay', id, `${host.huyHieu ? host.huyHieu(id) : ''}<span class="hang"><b>${esc(giay(id))}</b><i>${D().params.priorityCost[id] ? tien(D().params.priorityCost[id]) : L('0 đồng', 'free')}</i></span><small>${esc(L(GIAY[id][2], GIAY[id][3]))}</small>`, `class="hcc-o" aria-pressed="${!!k.p.da.giay && k.q.priority === id}"`)).join('')}</div>${host.phim ? host.phim(k.st.n) : ''}`;
     }
     const oTrong = (id, loai, k, moLoai) => nut('o', loai, id ? esc(Y().chu(loai, id, L)) : '…', `class="hcc-tr ${moLoai === loai ? 'dang' : ''}" aria-label="${esc((loai === 'can' ? L('Căn cứ', 'Ground') : L('Đánh đổi', 'Trade-off')) + (id ? ': ' + Y().chu(loai, id, L) : L(', chưa chọn', ', not chosen')))}"`);
     function veLyDo(k) {
@@ -256,7 +258,7 @@
       const n = k.st.n, s = D().seasons[n - 1], mo = dangMo(k), tong = k.viec.length;
       return `<div class="hcc-dau"><span>${L('Vụ', 'Season')} ${n}/${D().seasons.length} · ${s.season === 'off' ? L('nghịch vụ', 'off-season') : L('chính vụ', 'main season')}</span><h2 tabindex="-1" data-hc-h>${esc(L(s.vi, s.en).replace(/^NHIỆM VỤ · |^MISSION · /, ''))}</h2></div>
         ${loiKiemTra(k.st, L) ? `<p class="hcc-chu">${loiKiemTra(k.st, L)}</p>` : ''}
-        <ol class="hcc-viec">${k.viec.map((v, i) => v === mo ? `<li class="mo" data-viec="${v}"><h3><span>${i + 1}</span>${TEN_VIEC[v]()}</h3>${VE[v](k)}</li>`
+        <ol class="hcc-viec">${k.viec.map((v, i) => v === mo ? `<li class="mo" data-viec="${v}"><h3><span>${i + 1}</span>${TEN_VIEC[v]()}</h3>${host.nguoi ? host.nguoi(v, k) : ''}${VE[v](k)}</li>`
           : k.xong[v] ? `<li class="xong" data-viec="${v}"><p><b>✓ ${L(TOM[v][0], TOM[v][1])}:</b> ${esc(v === 'lydo' && mo ? L('đã ghép', 'done') : tomTat(v, k))}</p>${nut('mo', v, L('Đổi', 'Change'), `class="hcc-doi" aria-label="${esc(L('Đổi: ', 'Change: ') + TEN_VIEC[v]())}"`)}</li>` : '').join('')}</ol>
         ${!mo || (mo === 'lo' && k.p.lots.includes('CN')) ? datSan(k) : ''}
         <div class="hcc-chan">${ui.bao ? `<p class="hcc-bao" role="alert">${esc(ui.bao)}</p>` : ''}${nut('chinh', null, `${nhanNut(k, mo)}${mo ? ` <small>${k.viec.indexOf(mo) + 1}/${tong}</small>` : ' →'}`, `class="hcc-chinh ${mo ? '' : 'san'}" id="hcc-chinh"`)}</div>`;
@@ -380,8 +382,10 @@
       if (!el || !el.isConnected) return;
       const k = host.doc(), n = k.pha + (k.st ? k.st.n : ''); if (ui.n !== n) { ui.n = n; ui.mo = null; ui.o = null; ui.bao = ''; }
       const f = el.contains(document.activeElement) ? document.activeElement : null, khoa = f && f.dataset ? [f.dataset.hc, f.dataset.v] : null;
-      const them = host.them && k.st ? host.them(k.pha, k.st.history.length) : '', gap = el.querySelector('.hcc-them'), daGap = gap && gap.open;
-      el.innerHTML = `<section class="hcc" data-pha="${k.pha}">${html()}</section>${them ? `<details class="hcc-them"${daGap ? ' open' : ''}><summary>${k.pha === 'chon' ? L('Xem thêm: bản đồ, xếp hạng', 'More: map, standings') : L('Xem thêm: chỉ số, đối thủ', 'More: indicators, rivals')}</summary>${them}</details>` : ''}`;
+      const them = host.them && k.st ? host.them(k.pha, k.st.history.length) : '', gap = el.querySelector('.hcc-them'), daGap = gap && gap.open, giuMo = [...el.querySelectorAll('[data-giu]')].filter(x => x.open !== (x.dataset.md === '1')).map(x => [x.dataset.giu, x.open]);   // khối đọc thêm mà người chơi đã tự mở hay gập thì giữ nguyên
+      const dau = host.dau && k.st ? host.dau(k.pha) : '', duoi = k.pha === 'chon' && root.innerHeight <= 480;   // điện thoại xoay ngang: chuyện của vụ xuống dưới việc phải làm
+      el.innerHTML = `${duoi ? '' : dau}<section class="hcc" data-pha="${k.pha}">${html()}</section>${duoi ? dau : ''}${them ? `<details class="hcc-them"${daGap ? ' open' : ''}><summary>${host.tenThem ? host.tenThem(k.pha) : k.pha === 'chon' ? L('Xem thêm: bản đồ, xếp hạng', 'More: map, standings') : L('Xem thêm: chỉ số, đối thủ', 'More: indicators, rivals')}</summary>${them}</details>` : ''}`;
+      giuMo.forEach(([g, m]) => { const x = el.querySelector(`[data-giu="${g}"]`); if (x) x.open = m; });
       // việc đang mở (hoặc chỗ trống đang điền, hoặc màn) vừa đổi: ghi giờ để bat() bỏ qua lần bấm thừa của một cú bấm đúp
       const mo = el.querySelector('.hcc-viec .mo'), o = el.querySelector('.hcc-tr.dang'), d = [k.pha, k.st ? k.st.history.length : '', mo ? mo.dataset.viec : '', o ? o.dataset.v : ''].join('|');
       if (d !== dauMan) { dauMan = d; luc = Date.now(); }
@@ -390,6 +394,7 @@
     // Đưa tiêu điểm bàn phím và mắt nhìn tới chỗ vừa đổi
     function dua(khoa) {
       let d = null; const g = giu; giu = null;
+      if (!khoa && host.dangNoi && host.dangNoi()) return;   // đang chọn trong khung thoại của cảnh 3D: tiêu điểm ở lại khung thoại, kẻo Enter kế tiếp chốt vụ
       if (g === 'h') d = el.querySelector('[data-hc-h]');
       else if (g === 'viec') { const m = el.querySelector('.hcc-viec .mo h3'); if (m) { m.tabIndex = -1; d = m; } else d = el.querySelector('#hcc-chinh'); }
       else if (g) d = [...el.querySelectorAll(g)].find(x => x.getClientRects().length) || null;   // phần tử đang hiện đầu tiên: lớp hộp đen ẩn câu «Vì …», chỉ hiện dòng «Đã ghi lựa chọn»
@@ -397,7 +402,7 @@
       if (!d) return;
       if (!d.matches('button,[tabindex]')) d.tabIndex = -1;
       try { d.focus({ preventScroll: true }); } catch (e) { d.focus(); }
-      if (g) { const r = d.getBoundingClientRect(), hop = el.closest('[data-hc-cuon]'), tren = hop ? hop.getBoundingClientRect().top : 72; if (r.top < tren || r.bottom > innerHeight - 90) d.scrollIntoView({ block: g === 'h' ? 'start' : 'center' }); }
+      if (g) { const r = d.getBoundingClientRect(), hop = el.closest('[data-hc-cuon]'), tren = hop ? hop.getBoundingClientRect().top : 72; const thap = g === 'viec' && innerHeight <= 480 && d.tagName === 'H3'; if (thap || r.top < tren || r.bottom > innerHeight - 90) d.scrollIntoView({ block: g === 'h' || thap ? 'start' : 'center' }); }
     }
     // Ngay sau khi màn chuyển sang việc khác, lần bấm thứ hai của một cú bấm đúp rơi đúng vào thẻ vừa hiện ra ở chỗ ấy và máy
     // ghi luôn một lựa chọn đội chưa hề chọn. Bỏ qua: lần bấm hoặc chạm đầu chuỗi (detail = 1) trong 0,35 giây sau khi màn đổi, và
@@ -406,6 +411,7 @@
     function bat(e) {
       const gio = Date.now();
       if (e.detail === 1) { if (gio - luc < 350) return; chuoi = gio; } else if (e.detail > 1 && chuoi <= luc && gio - luc < 700) return;   // quá 0,7 giây thì nhận lại, người bấm đều tay không thấy trang đơ
+      const di = host.di && e.target.closest('[data-di]'); if (di) { host.di(di.dataset.di); return; }
       const b = e.target.closest('[data-hc]'); if (!b || !el.contains(b) || b.disabled) return; bam(b.dataset.hc, b.dataset.v);
     }
     return { ve, bam, doc, ui, bangCuoi, html };
