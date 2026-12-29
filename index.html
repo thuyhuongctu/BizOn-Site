@@ -358,9 +358,9 @@
   .hp-game-media{aspect-ratio:16/9;border-radius:20px}
   .hp-game-body{padding:14px 8px 6px;gap:8px}
   .hp-game h3{font-size:clamp(21px,1.9vw,25px)}
-  .hp-game p{font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+  .hp-game p{font-size:14.5px;line-height:1.55}
   .hp-game-cta{gap:10px 14px}
-  .hp-game-tr{right:10px;top:10px;padding:0 12px 0 6px}
+  .clay .hp-game-tr{right:10px;top:auto;bottom:10px;padding:0 12px 0 6px}   /* góc dưới: ở trên cùng thì đè nhãn «Bậc 2» khi thẻ hẹp */
   .hp-game-lv{left:10px;top:10px}
   .hp-more-ver{width:100%;font-size:14px;font-weight:700;color:var(--clay-sub)}
   .hp-more-ver summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
@@ -442,30 +442,28 @@
   @media (max-width:640px){ .hp-pt .hp-pt-l .hp-people-links{gap:7px;margin-top:10px} .hp-people-links a{min-height:44px;padding:3px 10px 5px 14px;line-height:1.25} .hp-more-bc{margin-top:10px} .hp-more-bc summary{padding:7px 14px 9px 18px} }   /* giữ độ dài trang chủ trên điện thoại trong mức đã duyệt */
   .hp-people-links a:hover,.hp-people-links a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 
-  /* Gọn thêm (đặc tả 017, PR 3): mô tả game 3 dòng; điện thoại: ảnh thẻ game thấp hơn, trailer 2 cột */
-  .hp-game p{-webkit-line-clamp:3;flex:0 0 auto}   /* flex:1 kéo thẻ p cao hơn 3 dòng, lộ nửa dòng thứ tư */
+  /* Gọn thêm (đặc tả 017, PR 3): mô tả game viết ngắn, hiện đủ, không cắt «…» (24/12/2026); điện thoại: ảnh thẻ game thấp hơn, trailer 2 cột */
   .hp-game-body .hp-game-cta{margin-top:auto}
   @media (min-width:1024px) and (max-width:1500px){.hp-game-tr{gap:6px;padding:0 10px 0 5px;font-size:12.5px}.hp-game-tr span:first-child{width:28px;height:28px}.hp-game-lv{gap:6px;padding:5px 10px 5px 5px}.hp-game-lv b{width:28px;height:28px}}
   @media (max-width:560px){
     .hp-game-media{aspect-ratio:2/1}
-    .hp-game p{-webkit-line-clamp:2}
     section[style*="--clay-ink"] div[style*="minmax(min(100%,200px)"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
     section[style*="--clay-ink"] div[style*="minmax(min(100%,200px)"] a{padding:8px !important;border-radius:20px !important;gap:8px !important}
     section[style*="--clay-ink"] div[style*="minmax(min(100%,200px)"] a > div:last-child > div:first-child{font-size:17px !important}
     section[style*="--clay-ink"] div[style*="minmax(min(100%,200px)"] a > div:last-child > div + div{display:none}
   }
 
-  /* Thẻ Cổng Trò Chơi Sử Việt gọn hơn trên trang chủ: đoạn kể chuyện 3 dòng, câu trích 2 dòng (chữ đầy đủ vẫn còn cho trình đọc màn hình) */
-  #hp-su-viet > div > div:nth-child(4){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-  #hp-su-viet > div > div:nth-child(6){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+  /* Thẻ Cổng Trò Chơi Sử Việt: chữ viết ngắn, hiện đủ, không cắt «…» (24/12/2026) */
   #hp-su-viet{margin-top:16px !important}
   /* Hai nút của thẻ (26/12/2026): .hp-sv-mo::after phủ cả thẻ nên bấm đâu cũng mở cổng như trước, nút Microsoft Store nằm trên lớp phủ ấy */
   .hp-sv-nut{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
   .hp-sv-nut a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 16px 10px;border-radius:999px;background:var(--clay-tray);color:var(--clay-ink);font-weight:800;font-size:14px;text-decoration:none;box-shadow:inset 0 -4px 0 rgba(110,70,30,.15)}
   .hp-sv-mo::after{content:"";position:absolute;inset:0;border-radius:32px}
   .hp-sv-nut a.hp-sv-ms{position:relative;z-index:1;background:#0F3034;color:#FFD58A;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3)}
-  #hp-su-viet > div > div:nth-child(5){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:0 !important;border-bottom:10px solid transparent}   /* nửa dòng thứ 3 không lộ ra vùng đệm dưới */
   #hp-su-viet img{max-height:180px !important}
+  /* cách trên/dưới của đoạn văn nay hiện đủ, nên đệm giữa các mục gọn lại để trang không dài thêm */
+  @media (max-width:560px){ .hp-sec{padding-top:18px;padding-bottom:16px} .hp-lead{margin-top:14px} .hp-games-lead{margin-top:12px} section[style*="--clay-teal-2"]{padding:22px 0 24px !important} #hp-su-viet{padding:14px 18px !important;gap:12px !important} }
+  @media (min-width:561px){ .hp-sec{padding-top:28px;padding-bottom:28px} }
 
   /* Dải Hành trình trên trang chủ chỉ giữ tên chặng; quy tắc mang hành trang sang bậc sau đọc đầy đủ ở hanh-trinh.html */
   .hp-journey-steps small{display:none}
@@ -577,7 +575,7 @@
   <!-- 06/12/2026: dải «Bến BizOn 3D: đội của bạn đã có mặt» đã bỏ theo ý chị, vì Bến BizOn giờ là nền của cả trang (.hp-nen).
        Lối vào hub-3d.html vẫn có ở menu «Trò chơi» và chân trang. -->
   <!-- NGHIÊN CỨU · HỢP TÁC (28/11/2026): sinh viên, giảng viên đã có lối vào ở màn đầu; mục này chỉ giữ hai nhóm chưa có -->
-  <section style="background:var(--clay-teal-2);padding:8px 0 44px">
+  <section style="background:var(--clay-teal-2);padding:24px 0 32px">
     <div style="max-width:1200px;margin:0 auto;padding:0 24px">
       <div class="hp-eyebrow" style="color:#FFFFFF" data-en="Research and partnerships">Nghiên cứu và hợp tác</div>
       <h2 class="hp-h2" style="max-width:18em;color:#fff" data-en="Here for research or a partnership?">Bạn đến để nghiên cứu hay hợp tác?</h2>
@@ -609,7 +607,7 @@
         <div class="hp-game-body">
           <div class="hp-game-kicker" data-en="LEVEL 1 · VENTURE START-UP">BẬC 1 · KHỞI SỰ KINH DOANH</div>
           <h3>Bến Phù Sa</h3>
-          <p data-en="A riverside street-vendor start-up on Bến Phù Sa's floating market: pick a Method, Product and Location each week, and learn when to test cheap and when to scale.">Khởi nghiệp gánh hàng rong trên sông nước Bến Phù Sa: mỗi tuần chọn Phương thức – Món hàng – Địa điểm, học khi nào nên thử nhanh và khi nào nên nhân rộng.</p>
+          <p data-en="A riverside street-vendor start-up on Bến Phù Sa's floating market: pick a Method, Product and Location each week.">Khởi nghiệp gánh hàng rong trên sông nước Bến Phù Sa: mỗi tuần chọn Phương thức – Món hàng – Địa điểm.</p>
           <ul class="hp-game-meta"><li data-en="5 weeks">5 tuần</li><li data-en="Solo or team">Một mình hoặc nhóm</li></ul><span class="hp-gia" data-gia="mien-phi" data-en="✓ No code needed">✓ Không cần mã</span>
           <div class="hp-game-cta"><a class="hp-play" href="ben-phu-sa-3d.html"><span data-en="Play in 3D">Chơi bản 3D</span><span aria-hidden="true">→</span></a><details class="hp-more-ver"><summary data-en="Other versions &amp; for classes">Bản khác &amp; cho lớp học</summary><div class="hp-alt"><span data-en="Other versions:">Bản khác:</span><a href="ben-phu-sa-v8.html" data-en="3D · team play">3D · chơi nhóm</a><a href="ben-phu-sa.html" data-en="2D">2D</a><a href="ben-phu-sa-v2.html" data-en="Lean 2D">Bản gọn</a></div><div class="hp-alt hp-lop"><span data-en="For class:">Cho lớp học:</span><a href="lop-hoc.html" data-en="Classroom playbook">Kịch bản lớp học</a><a href="van-phong-ben-phu-sa.html" data-en="🏢 Team office">🏢 Văn phòng đội</a></div></details></div>
         </div>
@@ -639,7 +637,7 @@
         <div class="hp-game-body">
           <div class="hp-game-kicker" data-en="LEVEL 3 · INTERNATIONALISATION">BẬC 3 · QUỐC TẾ HÓA</div>
           <h3 data-en="Durian Passport">Hộ Chiếu Sầu Riêng</h3>
-          <p data-en="Take Vietnamese durian to the world over 6 seasons on a walkable 3D map: planting-area codes, the China phytosanitary protocol, official vs border trade, frozen and premium markets. Teams of 5 roles compete against rule-based virtual rivals.">Đưa sầu riêng Việt ra thế giới qua 6 vụ trên bản đồ 3D đi lại được: mã số vùng trồng, nghị định thư kiểm dịch với Trung Quốc, chính ngạch – tiểu ngạch, đông lạnh và thị trường cao cấp. Đội 5 vai đấu với các đối thủ ảo theo luật tất định.</p>
+          <p data-en="Take Vietnamese durian to the world over 6 seasons on a 3D map: planting-area codes, quarantine, official vs border trade.">Đưa sầu riêng Việt ra thế giới qua 6 vụ trên bản đồ 3D: mã số vùng trồng, kiểm dịch, chính ngạch – tiểu ngạch.</p>
           <ul class="hp-game-meta"><li data-en="6 seasons">6 vụ</li><li data-en="Teams of 5 roles">Đội 5 vai</li></ul><span class="hp-gia" data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</span>
           <div class="hp-game-cta"><a class="hp-play" href="lab/ho-chieu-sau-rieng-3d.html"><span data-en="Play in 3D">Chơi bản 3D</span><span aria-hidden="true">→</span></a><details class="hp-more-ver"><summary data-en="Other versions &amp; for classes">Bản khác &amp; cho lớp học</summary><div class="hp-alt"><span data-en="Other versions:">Bản khác:</span><a href="lab/ho-chieu-sau-rieng.html" data-en="2D">2D</a><a href="lab/ho-chieu-sau-rieng-v2.html" data-en="Lean 2D">Bản gọn</a></div><div class="hp-alt hp-lop"><span data-en="For class:">Cho lớp học:</span><a href="lop-hoc.html" data-en="Classroom playbook">Kịch bản lớp học</a><a href="van-phong-hc-sau-rieng.html" data-en="🏢 Team office">🏢 Văn phòng đội</a></div></details></div>
         </div>
@@ -649,7 +647,7 @@
       <div class="hp-journey-body">
         <div class="hp-journey-kicker" data-en="PLAY ALL THREE LEVELS AS ONE STORY · ONE TEAM, ONE PASSPORT">CHƠI LIỀN MẠCH CẢ BA BẬC · MỘT ĐỘI, MỘT HỘ CHIẾU</div>
         <h3 data-en="Link the three levels into one journey: From the River Silt to the World">Nối ba bậc thành một hành trình: Từ Phù Sa ra Thế giới</h3>
-        <p data-en="For a class that walks the whole path: the same team plays Level 1, then Level 2, then a Passport. Each finished level leaves a capped, explained carry-over for the next, and the rules of every level stay unchanged.">Dành cho lớp đi hết lộ trình: cùng một đội chơi Bậc 1, rồi Bậc 2, rồi một Hộ chiếu. Mỗi bậc hoàn thành để lại hành trang có giới hạn, có giải thích cho bậc sau; luật của từng bậc giữ nguyên.</p>
+        <p data-en="For a class that walks the whole path: the same team plays Level 1, Level 2, then a Passport. Each level leaves a capped carry-over for the next.">Dành cho lớp đi hết lộ trình: cùng một đội chơi Bậc 1, Bậc 2, rồi một Hộ chiếu. Mỗi bậc để lại hành trang có giới hạn cho bậc sau.</p>
         <ul class="hp-journey-steps"><li><b>1</b><span data-en="Bến Phù Sa">Bến Phù Sa</span><small data-en="5 weeks · start up: test cheap, then scale">5 tuần · khởi sự: thử rẻ rồi mới mở rộng</small></li><li class="hp-jcarry"><span data-en="Carried to Level 2: up to +50m capital; brand ×1.05 if ranked 1–2">Mang sang Bậc 2: vốn tối đa +50 triệu; thương hiệu ×1,05 nếu hạng 1–2</span></li><li><b>2</b><span data-en="Bật Nghiệp">Bật Nghiệp</span><small data-en="6 rounds · operate: price, output, marketing, cash flow">6 vòng · vận hành: giá, sản lượng, marketing, dòng tiền</small></li><li class="hp-jcarry"><span data-en="Carried to Level 3: starting cash shifts at most ±15%; reputation up to +5">Mang sang Bậc 3: vốn khởi điểm lệch tối đa ±15 %; uy tín tối đa +5</span></li><li><b>3</b><span data-en="Brand or Durian Passport">Hộ Chiếu Thương Hiệu hoặc Sầu Riêng</span><small data-en="6 quarters or 6 seasons · go international">6 quý hoặc 6 vụ · quốc tế hóa</small></li></ul>
       </div>
       <span class="hp-gia" data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</span>
@@ -760,9 +758,9 @@
         <div class="hp-eyebrow" data-en="Evidence before marketing">Bằng chứng trước quảng bá</div>
         <h2 class="hp-h2" data-en="Learning that can be examined.">Việc học có thể được quan sát và kiểm tra.</h2>
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:26px">
-          <div style="display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--clay-sub)"><span style="width:14px;height:14px;border-radius:50%;background:var(--clay-gold);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)"></span><span data-en="Retrospective evidence from the predecessor model BizArena (n = 40)">Bằng chứng hồi cứu từ mô hình tiền thân BizArena (n = 40)</span></div>
-          <div style="display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--clay-sub)"><span style="width:14px;height:14px;border-radius:50%;background:var(--clay-gold);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)"></span><span data-en="Published model cards and equations">Model cards và phương trình công khai</span></div>
-          <div style="display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--clay-sub)"><span style="width:14px;height:14px;border-radius:50%;background:var(--clay-gold);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)"></span><span data-en="The Lumina advisor is rule-based; it never replaces scoring">Cố vấn Lumina chạy theo luật, không thay engine chấm điểm</span></div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--clay-sub)"><span style="flex:none;width:14px;height:14px;border-radius:50%;background:var(--clay-gold);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)"></span><span data-en="Retrospective evidence from the predecessor model BizArena (n = 40)">Bằng chứng hồi cứu từ mô hình tiền thân BizArena (n = 40)</span></div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--clay-sub)"><span style="flex:none;width:14px;height:14px;border-radius:50%;background:var(--clay-gold);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)"></span><span data-en="Published model cards and equations">Model cards và phương trình công khai</span></div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--clay-sub)"><span style="flex:none;width:14px;height:14px;border-radius:50%;background:var(--clay-gold);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)"></span><span data-en="The Lumina advisor is rule-based; it never replaces scoring">Cố vấn Lumina chạy theo luật, không thay engine chấm điểm</span></div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
           <a style="padding:13px 20px;border-radius:18px;background:var(--clay-card);color:var(--clay-ink);font-weight:800;font-size:14px;box-shadow:inset 0 -5px 0 rgba(110,70,30,.12),0 12px 20px -14px rgba(110,70,30,.5)" href="truong-hoc-thuat.html" data-en="View Academic Framework →">Xem khung học thuật →</a>
@@ -844,9 +842,9 @@
         <div style="font-family:var(--clay-head);font-size:16px;font-weight:700;color:var(--clay-teal)" data-en="Same author · Vân Đồn, a BizOn story from 1149">Cùng tác giả · Vân Đồn, câu chuyện BizOn từ năm 1149</div>
         <div style="margin-top:2px;font-family:var(--clay-head);font-size:30px;font-weight:800;line-height:1.14" data-en="Vietnamese History Game Portal">Cổng Trò Chơi Sử Việt</div>
         <div style="margin-top:6px;display:inline-block;padding:4px 12px;border-radius:999px;background:var(--clay-teal);color:#fff;font-family:var(--clay-head);font-size:15px;font-weight:800" data-en="Đại Việt’s first international trading port">Thương cảng ngoại thương đầu tiên của Đại Việt</div>
-        <div style="margin-top:10px;font-size:15px;line-height:1.55;color:var(--clay-sub)" data-en="In 1149, nearly 900 years ago, merchant ships from Java, Lộ Lạc and Siam came to Hải Đông asking to stay and trade, and the Lý court founded the estate of Vân Đồn for them (Complete Annals of Đại Việt). In the game you set the port tax, choose the goods and welcome ships from every sea: international business, Lý-dynasty style.">Năm 1149, cách nay gần 900 năm, thuyền buôn Trảo Oa, Lộ Lạc, Xiêm La vào Hải Đông xin ở lại buôn bán; triều Lý cho lập trang Vân Đồn để giao thương (theo «Đại Việt sử ký toàn thư»). Trong game, bạn định thuế cảng, chọn mặt hàng, đón thuyền buôn bốn phương: kinh doanh quốc tế kiểu thời Lý.</div>
-        <div style="margin-top:10px;padding:10px 14px;border-left:4px solid var(--clay-teal);border-radius:12px;background:var(--clay-tray);font-size:15px;line-height:1.5;font-weight:600" data-en="Two sites, one journey: at Vân Đồn you see how Đại Việt traded with the world in 1149; in BizOn you take a Vietnamese product to world markets yourself.">Hai trang, một hành trình: ở Vân Đồn, bạn thấy người Việt năm 1149 buôn bán với thế giới; vào BizOn, bạn tự đưa sản phẩm Việt ra thị trường quốc tế.</div>
-        <div style="margin-top:6px;font-size:14px;line-height:1.5;color:var(--clay-sub)" data-en="Plus Bắc Hải Đảo 1780 and the Chợ Nổi floating market. Play in the browser, no sign-up. For players aged 18 and over.">Thêm Bắc Hải Đảo 1780 và Chợ Nổi miền Tây. Chơi ngay trên trình duyệt, không cần tài khoản. Dành cho người từ 18 tuổi.</div>
+        <div style="margin-top:10px;font-size:15px;line-height:1.55;color:var(--clay-sub)" data-en="In 1149 the Lý court founded Vân Đồn for ships from Java, Lộ Lạc and Siam (Complete Annals of Đại Việt). You set the port tax and choose the goods.">Năm 1149, cách nay gần 900 năm, triều Lý lập trang Vân Đồn cho thuyền Trảo Oa, Lộ Lạc, Xiêm La vào buôn bán («Đại Việt sử ký toàn thư»). Bạn định thuế cảng, chọn mặt hàng.</div>
+        <div style="margin-top:10px;padding:10px 14px;border-left:4px solid var(--clay-teal);border-radius:12px;background:var(--clay-tray);font-size:15px;line-height:1.5;font-weight:600" data-en="Two sites, one journey: Vân Đồn in 1149, then world markets today with BizOn.">Hai trang, một hành trình: buôn bán như năm 1149 ở Vân Đồn, rồi đưa sản phẩm Việt ra thế giới ở BizOn.</div>
+        <div style="margin-top:6px;font-size:14px;line-height:1.5;color:var(--clay-sub)" data-en="Play in the browser, no sign-up. For players aged 18 and over.">Chơi ngay trên trình duyệt, không cần tài khoản. Dành cho người từ 18 tuổi.</div>
         <div class="hp-sv-nut"><a class="hp-sv-mo" href="https://games.jemappellehuong.com/" target="_blank" rel="noopener" data-en="Open the portal, sail to Vân Đồn ↗">Mở cổng, ra bến Vân Đồn ↗</a>
           <a class="hp-sv-ms" href="https://apps.microsoft.com/detail/9NG29ZK443DG" target="_blank" rel="noopener" data-en="Get it from Microsoft Store">Tải trên Microsoft Store</a></div>
       </div>
