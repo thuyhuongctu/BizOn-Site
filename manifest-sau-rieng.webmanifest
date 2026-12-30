@@ -1,0 +1,137 @@
+{
+  "id": "./ho-chieu-sau-rieng.html",
+  "name": "Hộ Chiếu Sầu Riêng",
+  "short_name": "Hộ Chiếu Sầu Riêng",
+  "description": "Trò chơi mô phỏng xuất khẩu sầu riêng Việt Nam: điều hành doanh nghiệp qua 6 vụ, lắp dây chuyền đóng gói, theo trái sầu riêng qua 8 chặng. Durian Passport: a simulation game about exporting Vietnamese durian.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./ho-chieu-sau-rieng.html?ung-dung=sau-rieng",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "categories": [
+    "games",
+    "education"
+  ],
+  "theme_color": "#0F3D2E",
+  "background_color": "#FFF4D6",
+  "shortcuts": [
+    {
+      "name": "Dây Chuyền Sầu Riêng · Durian Packing Line",
+      "short_name": "Dây Chuyền",
+      "url": "./lab/day-chuyen-sau-rieng.html?ung-dung=sau-rieng",
+      "icons": [
+        {
+          "src": "assets/icons/sau-rieng/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Hành Trình Một Trái Sầu Riêng · The Journey of One Durian",
+      "short_name": "Hành Trình",
+      "url": "./lab/hanh-trinh-sau-rieng.html?ung-dung=sau-rieng",
+      "icons": [
+        {
+          "src": "assets/icons/sau-rieng/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Hộ Chiếu Sầu Riêng · cảnh 3D · 3D scene",
+      "short_name": "Game chính",
+      "url": "./lab/ho-chieu-sau-rieng-3d.html?ung-dung=sau-rieng",
+      "icons": [
+        {
+          "src": "assets/icons/sau-rieng/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/store/sau-rieng/01-canh-3d-wide-1280x720.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Sa bàn 8 chặng xuất khẩu sầu riêng · The 8-stage durian export board"
+    },
+    {
+      "src": "assets/store/sau-rieng/02-trang-nha-wide-1280x720.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Cả bộ trò chơi về sầu riêng Việt Nam · The Durian Passport family"
+    },
+    {
+      "src": "assets/store/sau-rieng/03-day-chuyen-wide-1280x720.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Dây Chuyền Sầu Riêng: lắp dây chuyền đóng gói · Durian Packing Line"
+    },
+    {
+      "src": "assets/store/sau-rieng/04-hanh-trinh-wide-1280x720.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Hành Trình Một Trái Sầu Riêng: 8 chặng · The Journey of One Durian"
+    },
+    {
+      "src": "assets/store/sau-rieng/05-duong-ra-thi-truong-wide-1280x720.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Game chính: mỗi vụ gửi 3 lô tới các cửa bán · Main game: send 3 lots each season"
+    },
+    {
+      "src": "assets/store/sau-rieng/02-trang-nha-narrow-540x1200.webp",
+      "sizes": "540x1200",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Cả bộ trò chơi về sầu riêng Việt Nam · The Durian Passport family"
+    },
+    {
+      "src": "assets/store/sau-rieng/03-day-chuyen-narrow-540x1200.webp",
+      "sizes": "540x1200",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Dây Chuyền Sầu Riêng: lắp dây chuyền đóng gói · Durian Packing Line"
+    },
+    {
+      "src": "assets/store/sau-rieng/04-hanh-trinh-narrow-540x1200.webp",
+      "sizes": "540x1200",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Hành Trình Một Trái Sầu Riêng: 8 chặng · The Journey of One Durian"
+    }
+  ],
+  "icons": [
+    {
+      "src": "assets/icons/sau-rieng/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/sau-rieng/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/sau-rieng/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 /* BizOn Bật Nghiệp 2026 – Service Worker (offline app shell)
  * © 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền. */
 
-const CACHE = 'bizon-v1217-379cd6125f7a';
+const CACHE = 'bizon-v1217-24f78dad22d7';
 const SHELL = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const SHELL = [
   './ben-phu-sa.html',
   './ben-phu-sa-v2.html',
   './js/cong-giay-phep.js',
+  './js/ung-dung-sau-rieng.js',
   './js/bps2-ui.js',
   './hanh-trinh.html',
   './js/hanh-trinh.js',
@@ -324,6 +325,9 @@ const SHELL = [
   './vendor/react/react-dom.production.min.js',
   './css/bizon-fonts-v8.css',
   './manifest.webmanifest',
+  './manifest-sau-rieng.webmanifest',
+  './assets/icons/sau-rieng/icon-192.png',
+  './assets/icons/sau-rieng/icon-512.png',
   './manifest-brand-passport.webmanifest',
   // Ảnh (webp/png/jpg/svg) và PDF không nạp sẵn: tải lần đầu người chơi mở tới rồi
   // nằm trong IMG_CACHE (bên dưới), không bị xoá khi tăng CACHE.

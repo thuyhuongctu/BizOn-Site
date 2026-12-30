@@ -12,6 +12,8 @@
  *   Không ghi mã lớp nào đang dùng vào tệp này: tệp JS nằm công khai trên web.
  * - Máy chủ chưa có hàm: coi như trước ngày bật. Lỗi mạng: báo, cho thử lại. App Android: không hiện giá, không đường mua.
  * - 26/12/2026: thêm dòng «Thầy cô: xin mã dùng thử» trên dòng xem gói (không hiện trong app Android).
+ * - 30/12/2026 (đặc tả 032): trong ứng dụng Hộ Chiếu Sầu Riêng trên Microsoft Store, js/ung-dung-sau-rieng.js (nạp trước) cho biết đã mua game chính
+ *   chưa và vẽ nút mua; màn cổng khi đó không có lối sang Bảng giá hay xin mã (chính sách 10.8.1 của Store).
  * - Máy thử (127.0.0.1, localhost): cổng chỉ chạy khi có ?cong_ngay=YYYY-MM-DD. «Khóa cửa lịch sự»: bảo vệ thật ở máy chủ và LICENSE.
  */
 (function (root) {
@@ -141,12 +143,13 @@
     '.the{margin:auto;width:100%;max-width:420px;background:#FFFBF4;color:#123B2E;border-radius:24px;padding:22px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}' +
     'h2{margin:0 0 8px;font-size:22px;color:#033337}p{margin:0 0 12px;font-size:15px;line-height:1.5}' +
     'input{width:100%;min-height:48px;border:2px solid #9DB8B4;border-radius:14px;padding:10px 12px;font-size:17px;letter-spacing:.04em;text-transform:uppercase;background:#fff;color:#123B2E}' +
+    'button.lai{background:none;color:#0B5F66;margin-top:4px;text-decoration:underline}.o-mua{margin:0 0 16px;padding:0 0 16px;border-bottom:2px dashed #C9D9D4}.o-mua:empty{display:none}h3{margin:0 0 6px;font-size:18px}' +
     'input:focus,button:focus-visible,a:focus-visible{outline:3px solid #0E7C86;outline-offset:2px}' +
     'button{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;background:#0E7C86;color:#fff;font-size:17px;font-weight:800;cursor:pointer}button[disabled]{opacity:.6}' +
     '.loi{color:#9B2C1F;font-weight:700;min-height:1.4em;margin:8px 0 0;font-size:14px}' +
     'a{display:flex;align-items:center;min-height:44px;color:#0B5F66;font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}' +
     '.bao{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;margin:0 auto;max-width:560px;background:#033337;color:#fff;border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.45;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}' +
-    '@media (prefers-color-scheme:dark){.the{background:#10292B;color:#E8F2EF}h2{color:#fff}input{background:#0B1F21;color:#E8F2EF;border-color:#3D6763}a{color:#7FD3D9}.loi{color:#FFB4A6}}';
+    '@media (prefers-color-scheme:dark){.the{background:#10292B;color:#E8F2EF}h2{color:#fff}input{background:#0B1F21;color:#E8F2EF;border-color:#3D6763}a,button.lai{color:#7FD3D9}.loi{color:#FFB4A6}}';
   // Trang đóng gói (x-dc bundler) thay cả <html> sau khi tải: cổng tự gắn lại vào trang mới chừng nào còn mở.
   var giu = null, khoaCuon = false;
   function dung() {
@@ -165,10 +168,11 @@
     setTimeout(function () { d.remove(); if (!dlg) { clearInterval(giu); host.remove(); host = null; } }, 8000);
   }
 
+  function khoApp() { var u = root.BizOnUngDung; return u && u.trongApp() ? u : null; }
   function moCong(lyDoDau, het) {
-    dung(); var E = en(), app = core.laApp(doc.referrer, location.search);
+    dung(); var E = en(), kho = khoApp(), app = kho || core.laApp(doc.referrer, location.search);
     var phu = doc.createElement('div'); phu.className = 'phu';
-    phu.innerHTML = '<div class="the" role="dialog" aria-modal="true" aria-labelledby="t" aria-describedby="m"><h2 id="t"></h2><p id="m"></p>' +
+    phu.innerHTML = '<div class="the" role="dialog" aria-modal="true" aria-labelledby="t" aria-describedby="m"><h2 id="t"></h2><div class="o-mua" id="mua"></div><p id="m"></p>' +
       '<form novalidate><label for="o" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></label><input id="o" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><p class="loi" id="l" role="alert"></p><button type="submit" id="n"></button></form>' +
       '<a id="f"></a>' + (app ? '<p id="a"></p>' : '<a id="tk"></a><a id="x"></a><a id="g"></a>') + '</div>';
     var $ = function (id) { return phu.querySelector('#' + id); };
@@ -176,9 +180,10 @@
     $('o').placeholder = core.cau('oNhap', E, game); phu.querySelector('label').textContent = core.cau('oNhap', E, game);
     $('n').textContent = core.cau('nut', E, game);
     $('f').textContent = core.cau('mienPhi', E, game); $('f').href = goc + 'ben-phu-sa-3d.html';
+    if (kho) { $('f').textContent = kho.core.chu('dayChuyen', E); $('f').href = goc + 'lab/day-chuyen-sau-rieng.html'; }
     if (app) $('a').textContent = core.cau('app', E, game); else { $('tk').textContent = core.cau('taiKhoan', E, game); $('tk').href = goc + 'tai-khoan.html' + (E ? '?lang=en' : ''); $('x').textContent = core.cau('xinMa', E, game); $('x').href = goc + 'lien-he.html?y=dung-thu'; $('g').textContent = core.cau('goi', E, game); $('g').href = goc + 'giai-phap.html'; }
     if (lyDoDau) $('l').textContent = core.cau(lyDoDau, E, game, het);
-    sr.appendChild(phu); dlg = phu; xong('cong');
+    sr.appendChild(phu); dlg = phu; xong('cong'); if (kho && game === 'hcsr') kho.veMua($('mua'), E, function () { xong('da-mua'); dong(); });
     var cu = doc.documentElement.style.overflow; doc.documentElement.style.overflow = 'hidden'; khoaCuon = true;
     phu.querySelector('form').addEventListener('submit', function (ev) {
       ev.preventDefault(); var ma = core.normCode($('o').value);
@@ -197,7 +202,7 @@
       if (ev.shiftKey && i <= 0) { ev.preventDefault(); f[f.length - 1].focus(); } else if (!ev.shiftKey && i === f.length - 1) { ev.preventDefault(); f[0].focus(); }
     });
     setTimeout(function () { $('o').focus(); }, 30);
-    function dong() { phu.remove(); dlg = null; khoaCuon = false; doc.documentElement.style.overflow = cu; clearInterval(giu); host.remove(); host = null; }
+    function dong() { if (!host) return; phu.remove(); dlg = null; khoaCuon = false; doc.documentElement.style.overflow = cu; clearInterval(giu); host.remove(); host = null; }
   }
 
   // ---------- chạy ----------
@@ -210,7 +215,7 @@
       thuLan(ds, i + 1, lyDoCuoi && lyDoCuoi !== 'mang' ? lyDoCuoi : x.ly_do, x.het_han || het);
     });
   }
-  var daHoiNgay = false, daXetQT = false, KHOA_GV = 'bizon-instructor-session';
+  var daHoiNgay = false, daXetQT = false, daXetMua = false, KHOA_GV = 'bizon-instructor-session';
   // Phiên trên máy chỉ là lời khai: hỏi Supabase Auth phiên ấy của ai, email đã xác nhận chưa. Không tự làm mới phiên (làm mới
   // đổi refresh token, tab Trang Giảng viên đang mở còn giữ token cũ sẽ bị đăng xuất): hết hạn thì gặp cổng như mọi người.
   function xacQuanTri(ph) {
@@ -220,6 +225,7 @@
   }
   function chay() {
     if (core.moTuDo(game, homNay, null, location.pathname)) return xong('mo-tu-do');   // đợt mở tự do: vào thẳng
+    if (!daXetMua && game === 'hcsr' && khoApp()) { daXetMua = true; return khoApp().daMua().then(function (ok) { ok ? xong('da-mua') : chay(); }); }
     if (!daXetQT && core.laQuanTri(LS.get(KHOA_GV))) { daXetQT = true; return xacQuanTri(LS.get(KHOA_GV)).then(function (ok) { ok ? xong('quan-tri') : chay(); }); }
     // Ngày bật có thể đã đổi trên máy chủ: cấu hình cũ (core.cauHinhCu) thì hỏi máy chủ
     // TRƯỚC (bằng mã đang có, hoặc mã mẫu DEMO-2026 không ghi nhật ký mã sai), rồi mới xét.

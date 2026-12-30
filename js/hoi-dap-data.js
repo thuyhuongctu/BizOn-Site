@@ -148,11 +148,11 @@ window.BZ_FAQ = [
     "id": "giay-phep-1",
     "vi": {
      "q": "Phần nào của BizOn chơi được ngay, không cần mã lớp?",
-     "a": "Mở sẵn tại bizonland.com, không cần tài khoản hay mã lớp: BizOn Arcade, Bến Phù Sa (mọi phiên bản), video và trailer, các trang Bằng chứng và Học thuật, CVP Lab, Bản đồ tiên quyết, cùng các trang giới thiệu (trang chủ, Bến BizOn 3D, Văn phòng đội)."
+     "a": "Mở sẵn tại bizonland.com, không cần tài khoản hay mã lớp: BizOn Arcade, Bến Phù Sa (mọi phiên bản), video và trailer, các trang Bằng chứng và Học thuật, CVP Lab, Bản đồ tiên quyết, Dây Chuyền Sầu Riêng, Hành Trình Một Trái Sầu Riêng, cùng các trang giới thiệu (trang chủ, Bến BizOn 3D, Văn phòng đội)."
     },
     "en": {
      "q": "Which parts of BizOn can I use without a class code?",
-     "a": "Open at bizonland.com, no account or class code needed: BizOn Arcade, Bến Phù Sa (all versions), videos and trailers, the Evidence and Academic pages, CVP Lab, the Prerequisite Map, and the introductory pages (home page, BizOn Wharf 3D, team offices)."
+     "a": "Open at bizonland.com, no account or class code needed: BizOn Arcade, Bến Phù Sa (all versions), videos and trailers, the Evidence and Academic pages, CVP Lab, the Prerequisite Map, Durian Packing Line, The Journey of One Durian, and the introductory pages (home page, BizOn Wharf 3D, team offices)."
     },
     "nguon": "chinh-sach.html#shtt"
    },
@@ -160,11 +160,11 @@ window.BZ_FAQ = [
     "id": "giay-phep-2",
     "vi": {
      "q": "Phần nào cần mã lớp?",
-     "a": "Từ 02/12/2026: Bật Nghiệp (gồm Cảng Cái Mép), Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng, Hành trình 3 bậc, các Lab còn lại, Phòng luyện pitch và công cụ giảng viên. Sinh viên nhập mã lớp do giảng viên tạo; giảng viên đó thuộc trường có giấy phép (theo tên miền email) hoặc được cấp giấy phép riêng."
+     "a": "Từ 02/12/2026: Bật Nghiệp (gồm Cảng Cái Mép), Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng (game chính và bản lớp học), Hành trình 3 bậc, các Lab còn lại, Phòng luyện pitch và công cụ giảng viên. Sinh viên nhập mã lớp do giảng viên tạo; giảng viên đó thuộc trường có giấy phép (theo tên miền email) hoặc được cấp giấy phép riêng."
     },
     "en": {
      "q": "Which parts need a class code?",
-     "a": "From 2 December 2026: Bật Nghiệp (including the Cái Mép port), Brand Passport, Durian Passport, the 3-Level Journey, the other Labs, the Pitch Room and the instructor tools. Students enter a class code created by an instructor whose institution (by e-mail domain) or who personally holds a valid licence."
+     "a": "From 2 December 2026: Bật Nghiệp (including the Cái Mép port), Brand Passport, Durian Passport (main game and classroom edition), the 3-Level Journey, the other Labs, the Pitch Room and the instructor tools. Students enter a class code created by an instructor whose institution (by e-mail domain) or who personally holds a valid licence."
     },
     "nguon": "chinh-sach.html#shtt"
    },
