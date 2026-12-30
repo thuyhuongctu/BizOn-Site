@@ -211,7 +211,7 @@ const DP2 = (() => {
     const saved = load(), su = ui.setup, khac = V ? V.vanCat(saved) : []; hienCu = saved;
     return `<main id="dp2-main" class="bn2-hero"><div class="bn2-card">
       ${ui.journey && ui.journey.id && window.BizOnJourneyLink ? BizOnJourneyLink.bannerHtml(ui.journey) : ''}
-      <div class="dp2-ve"><a href="../ho-chieu-sau-rieng.html">← ${T('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</a><a href="../index.html">${T('Trang chủ', 'Home')}</a><span class="sp"></span>${langNut()}<span data-durian-voice></span></div>
+      <div class="dp2-ve"><a href="../ho-chieu-sau-rieng.html">← ${T('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</a><a href="../index.html">${T('Trang chủ', 'Home')}</a>${window.HcsrMoDau ? `<a href="?modau=1" data-modau>▶ ${T('Màn mở đầu', 'Opening')}</a>` : ''}<span class="sp"></span>${langNut()}<span data-durian-voice></span></div>
       <div class="bn2-row" style="margin-top:14px;align-items:center"><img class="dp2-badge" src="../assets/icons/sau-rieng/icon-192.png" alt="">
         <div><p class="bn2-eyebrow" style="margin:0">${T('Bậc 3 · Quốc tế hóa', 'Level 3 · Internationalisation')}</p>
         <h1 style="font-size:32px;margin:4px 0 0">${T('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</h1></div></div>
