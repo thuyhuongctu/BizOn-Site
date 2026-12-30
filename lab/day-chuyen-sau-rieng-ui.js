@@ -18,12 +18,19 @@
   // Nút 🔊/🔇 của durian-voice (khóa 'bizon-hcsr-voice') tắt cả hai.
   const GIONG = '../assets/voice/day-chuyen/';
   const THU_MUC = { vi: 'vi-v3', en: 'en-v2' };   // vi-v3: bộ tiếng Việt thu lại toàn bộ 06/11/2026; vi-v2 và vi/ giữ trong kho
-  // Câu đã đổi chữ sau khi ghi âm (30/12/2026, đặc tả 031): đọc bằng giọng máy cho khớp chữ trên trang, tới khi chị Hương thu lại.
-  // Thu xong câu nào thì bỏ tên câu ấy ở đây. test/day-chuyen-sau-rieng.test.js so chữ trên trang với kịch bản ghi âm.
-  const DOI_CHU = {
+  // 22 câu đổi chữ ngày 30/12/2026 (đặc tả 031), chị Hương thu lại 31/12/2026: lấy ở vi-v4/, en-v3/; tệp cùng tên ở bộ trên là lời cũ, không phát.
+  const THU_MUC_MOI = { vi: 'vi-v4', en: 'en-v3' };
+  const THU_LAI = {
     vi: ['mo-dau', 'don-1', 'tram-02-tiepNhan', 'tram-05-kiemMau', 'tram-08-capDong', 'tram-09-dongThung', 'tram-11-kiemDich', 'nut-choi-lai', 'hoi-choi-lai', 'chu-y-5'],
     en: ['mo-dau', 'don-1', 'tram-02-tiepNhan', 'tram-ngan-02-tiepNhan', 'loi-thieu-02-tiepNhan', 'tram-05-kiemMau', 'tram-08-capDong', 'tram-09-dongThung', 'tram-11-kiemDich', 'nut-choi-lai', 'hoi-choi-lai', 'chu-y-5']
   };
+  // Câu đổi chữ mà chưa thu lại thì ghi tên vào đây để đọc bằng giọng máy cho khớp chữ trên trang; thu xong thì bỏ ra.
+  // test/day-chuyen-sau-rieng.test.js so chữ trên trang với kịch bản ghi âm.
+  const DOI_CHU = {
+    vi: [],
+    en: []
+  };
+  const tepGiong = (l, f) => GIONG + (THU_LAI[l].includes(f) ? THU_MUC_MOI : THU_MUC)[l] + '/' + f + '.mp3';
   const coTep = (l, f) => !!f && !DOI_CHU[l].includes(f);
   const tatTieng = () => { try { return localStorage.getItem('bizon-hcsr-voice') === 'off'; } catch (e) { return false; } };
   let hangPhat = [], dangPhat = null;
@@ -56,7 +63,7 @@
       if (!m) { dangPhat = null; if (sau) sau(); return; }
       const may = () => { if (id === luot) { dangPhat = null; noiRoi(m.t, tiep); } };
       if (!coTep(l, m.f)) { may(); return; }
-      const a = new Audio(GIONG + THU_MUC[l] + '/' + m.f + '.mp3'); dangPhat = a;
+      const a = new Audio(tepGiong(l, m.f)); dangPhat = a;
       a.onended = () => { if (dangPhat === a) tiep(); };
       a.onerror = () => { if (dangPhat === a) may(); };
       try { const pr = a.play(); if (pr && pr.catch) pr.catch(() => { if (dangPhat === a) may(); }); } catch (e) { may(); }
