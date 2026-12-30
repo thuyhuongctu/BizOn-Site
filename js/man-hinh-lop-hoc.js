@@ -140,8 +140,8 @@ function buildHcth(ctx, data, night) {
 
 // ---------- hcsr: dòng phù sa 8 chặng ----------
 export const DURIAN_STAGES = [
-  ['chang-1-vuon-puc', 'Vườn có mã PUC', 'Orchard with PUC code'], ['chang-2-thu-hoach-brix', 'Thu hoạch đo Brix', 'Harvest, Brix check'], ['chang-3-rua-phan-loai-phc', 'Rửa, phân loại', 'Wash and grade'], ['chang-4-cap-dong-iqf', 'Cấp đông IQF', 'IQF freezing'],
-  ['chang-5-qr-kiem-dich', 'QR và kiểm dịch', 'QR and quarantine'], ['chang-6-xe-lanh-cao-toc', 'Xe lạnh cao tốc', 'Reefer truck, expressway'], ['chang-7-cang-hai-quan', 'Cảng, hải quan', 'Port and customs'], ['chang-8-ban-le-nem-thu', 'Bán lẻ, nếm thử', 'Retail tasting'],
+  ['chang-1-vuon-puc', 'Vườn có mã', 'Coded orchard'], ['chang-2-thu-hoach-brix', 'Thu hoạch', 'Harvest'], ['chang-3-rua-phan-loai-phc', 'Rửa và phân loại', 'Wash and grade'], ['chang-4-cap-dong-iqf', 'Cấp đông nhanh', 'Quick freezing'],
+  ['chang-5-qr-kiem-dich', 'Mã QR và kiểm dịch', 'QR and quarantine'], ['chang-6-xe-lanh-cao-toc', 'Xe lạnh', 'Reefer truck'], ['chang-7-cang-hai-quan', 'Cảng và cửa khẩu', 'Port and border'], ['chang-8-ban-le-nem-thu', 'Bán lẻ, nếm thử', 'Retail and tasting'],
 ];
 function buildHcsr(ctx, data, night) {
   const { scene, camera } = ctx;

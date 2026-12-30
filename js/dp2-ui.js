@@ -3,7 +3,7 @@
  *
  * Mô phỏng là ba mô-đun dùng chung với bản lớp học (ho-chieu-sau-rieng.html) và bản 3D: DurianEngine (lõi tất định),
  * DurianData (tham số, biến cố, nguồn), DurianCore (chốt vụ, nhật ký kiểm toán, cờ lũy kế, luật chơi). Tệp này chỉ:
- * - giữ APP cùng cấu trúc và cùng khoá lưu «durian_class_v2» với bản lớp học (ván dở mở tiếp được ở bản kia, báo cáo
+ * - giữ APP cùng cấu trúc và cùng khóa lưu «durian_class_v2» với bản lớp học (ván dở mở tiếp được ở bản kia, báo cáo
  *   đầy đủ, chứng nhận, CSV/JSON cuối ván mở ở bản lớp học);
  * - vẽ mỗi vụ thành MỘT thẻ đi từng bước: biến cố → ① ưu tiên đầu tư → ② nguồn hàng → ③ chia kênh (mua tin trong
  *   «Nâng cao»), có dự báo của engine trước khi chốt, rồi một thẻ kết quả vụ với nhật ký rút gọn – theo khuôn bat-nghiep-v2.
@@ -37,12 +37,12 @@ const DP2 = (() => {
   const { LUAT, VAI } = window.DurianPlay;
   const seasonLabel = s => s.label.replace(/chính vụ|nghịch vụ/, m => T(m, m === 'chính vụ' ? 'main season' : 'off-season'));
   const fact = k => { const f = D.facts[k]; return f ? `${esc(nm(f))} <span class="src">[${esc(f.src)}]</span>` : ''; };
-  const NEED = () => ({ area: T('mã vùng trồng', 'area code'), pack: T('mã đóng gói', 'packing code'), freezer: T('cấp đông', 'freezer'), test: T('kiểm nghiệm', 'testing') });
+  const NEED = () => ({ area: T('mã vùng trồng', 'area code'), pack: T('mã đóng gói', 'packing code'), freezer: T('kho cấp đông', 'freezer'), test: T('giấy kiểm nghiệm', 'test certificate') });
   const BADGE = () => ({ clean_official: T('Chính ngạch sạch', 'Clean official trade'), diversified: T('Đa dạng thị trường', 'Diversified markets'), resilient: T('Chống chịu: không vụ nào lỗ', 'Resilient: no losing season'),
     fake_origin: T('Dính giả xuất xứ', 'Fake origin involved'), exhausted_trees: T('Vườn kiệt sức', 'Exhausted orchard') });
 
   let APP = null, RIVALS = null, hienCu = null;   // hienCu: ván dở mà màn bắt đầu đang hiện
-  const ui = { view: 'decide', adv: false, help: false, model: false, err: '', setup: { cls: '', team: '', roleId: 'htx' }, vai: false };
+  const ui = { view: 'decide', adv: false, help: false, model: false, menu: false, err: '', setup: { cls: '', team: '', roleId: 'htx' }, vai: false };
   const KIEU_CU = /[?&]kieu=cu\b/.test(location.search);
   // Gửi theo 3 lô (đặc tả 014): chế độ nhập theo máy, không lưu vào ván. prev giữ thứ tự gửi lô; note báo khi tự chuyển chế độ.
   const Lo = window.DurianLots;
@@ -50,7 +50,7 @@ const DP2 = (() => {
   const V = window.DurianMotVan || null, co3D = !!(V && V.co3D());
   const LOT = { mode: Lo ? Lo.getMode() : 'chitiet', prev: null, note: '', v: null };
 
-  /* ---------- ván: cùng khoá và cùng cấu trúc với bản lớp học ---------- */
+  /* ---------- ván: cùng khóa và cùng cấu trúc với bản lớp học ---------- */
   function load() {
     let x = null; try { x = JSON.parse(store.get(SAVE_KEY) || 'null'); } catch (e) {}
     if (V) x = V.sang('nhe', x, V.tiep(), lang());   // ván đang chơi trong cảnh 3D thì mở tiếp ở đây
@@ -66,7 +66,7 @@ const DP2 = (() => {
   const xoa = x => { if (V && x && x.session) { V.bo(x.session); return; } const cu = load(); if (!cu || !V || !x || !cu.session) store.del(SAVE_KEY); };
   // Đang đi hành trình ba bậc mà ván này chơi tự do từ trước: nói rõ là không ghi vào hộ chiếu
   const ngoaiHT = a => { const j = a && (a.journey || a.game.journey); return !!(ui.journey && ui.journey.active && !(j && j.id === ui.journey.id)); };
-  const noiHT = () => `<p class="bn2-small dp2-ngoai" style="margin:8px 0 0">🧭 ${T('Ván này chơi tự do từ trước nên không ghi vào hộ chiếu. Muốn ghi Bậc 3 thì chơi một ván mới.', 'This is an earlier free game, so it is not recorded in the passport. Start a new game to record Level 3.')}</p>`;
+  const noiHT = () => `<p class="bn2-small dp2-ngoai" style="margin:8px 0 0">🧭 ${T('Ván này chơi tự do từ trước nên không ghi vào hộ chiếu. Muốn ghi Bậc 3 thì chơi một ván mới.', 'This is an earlier free-play game, so it is not recorded in the passport. Start a new game to record Level 3.')}</p>`;
   function boot(a) {
     APP = a;
     RIVALS = E.rivalsRun(D, APP.roleId, APP.seed);
@@ -198,33 +198,40 @@ const DP2 = (() => {
   }
 
   /* ---------- màn mở đầu ---------- */
+  const langNut = () => `<div class="hc-lang" role="group" aria-label="${T('Ngôn ngữ', 'Language')}">${[['vi', 'VI', 'Tiếng Việt'], ['en', 'EN', 'English']].map(([v, t, ten]) => `<button type="button" data-act="lang" data-v="${v}" aria-pressed="${lang() === v}" title="${ten}">${t}</button>`).join('')}</div>`;
+  const nha = () => (window.HCNha ? `<section class="hc-nha">${HCNha.html({ dang: 'nhe', lang: lang(), goc: '../', bo: co3D ? [] : ['3d'] })}</section>` : '');
+  // «Thử 30 giây» ở trang chủ có thể gửi tới một cửa mà vụ 1 chưa mở: nói rõ cửa nào, thiếu giấy gì
+  function thuKhoa(roleId) {
+    const id = Play && C.thuTuUrl && C.thuTuUrl(D), c = id && D.channels.find(x => x.id === id); if (!c) return '';
+    const st = E.newGame(D, roleId, 1), a = st.assets || {}; if (E.eligible(D, st, c)) return '';
+    const thieu = c.needs.filter(z => (z === 'test' ? !(a.test > 0) : !a[z])).map(z => NEED()[z]), t = T(...Play.TEN[id]);
+    return T(`Cửa «${t}» chưa mở ở vụ 1 vì doanh nghiệp này chưa có ${thieu.join(' và ')}.`, `The “${t}” gate is not open in season 1, because this firm has no ${thieu.join(' or ')} yet.`);
+  }
   function viewStart() {
     const saved = load(), su = ui.setup, khac = V ? V.vanCat(saved) : []; hienCu = saved;
     return `<main id="dp2-main" class="bn2-hero"><div class="bn2-card">
       ${ui.journey && ui.journey.id && window.BizOnJourneyLink ? BizOnJourneyLink.bannerHtml(ui.journey) : ''}
-      <div class="bn2-row" style="justify-content:space-between">
-        <img class="logo" src="../assets/brand/bizon-wordmark-ink.png" alt="BizOn">
-        <button class="bn2-iconbtn" data-act="lang">${T('EN', 'VI')}</button>
-      </div>
+      <div class="dp2-ve"><a href="../ho-chieu-sau-rieng.html">← ${T('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</a><a href="../index.html">${T('Trang chủ', 'Home')}</a><span class="sp"></span>${langNut()}<span data-durian-voice></span></div>
       <div class="bn2-row" style="margin-top:14px;align-items:center"><img class="dp2-badge" src="../assets/brand/durian-passport-badge.webp" alt="">
-        <div><p class="bn2-eyebrow" style="margin:0">${T('Bậc 3 · Quốc tế hoá', 'Level 3 · Internationalisation')}</p>
+        <div><p class="bn2-eyebrow" style="margin:0">${T('Bậc 3 · Quốc tế hóa', 'Level 3 · Internationalisation')}</p>
         <h1 style="font-size:32px;margin:4px 0 0">${T('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</h1></div></div>
       <ul class="dp2-luat">${LUAT(T).map(x => `<li>${x}</li>`).join('')}</ul>
       ${saved ? `<div class="bn2-sunk" style="margin-top:14px"><p class="bn2-small" style="margin:0"><b>${T('Ván đang dở', 'Game in progress')}</b> · ${esc(saved.cls || '—')} · ${esc(saved.team || '—')} · ${esc(nm(D.roles[saved.roleId]))} · ${T('vụ', 'season')} ${Math.min(saved.game.n, D.seasons.length)}/${D.seasons.length}${saved.game.n > D.seasons.length ? ' · ' + T('đã xong', 'finished') : ''}</p>${ngoaiHT(saved) ? noiHT() : ''}
-        <div class="bn2-row" style="margin-top:8px"><button type="button" class="bn2-btn pri" data-act="resume">${T('Tiếp tục ván', 'Resume')}</button>${V && V.vao3D(saved) && co3D ? `<a class="bn2-btn" href="${V.duong('3d', saved.session)}">${T('🧊 Tiếp trong cảnh 3D', '🧊 Resume in 3D')}</a>` : ''}<button type="button" class="bn2-btn ghost" data-act="discard">${T('Xoá ván cũ', 'Discard')}</button></div></div>` : ''}
+        <div class="bn2-row" style="margin-top:8px"><button type="button" class="hc-nut" data-act="resume">${T('Tiếp tục ván', 'Resume')}</button>${V && V.vao3D(saved) && co3D ? `<a class="hc-nut phu" href="${V.duong('3d', saved.session)}">${T('🧊 Tiếp trong cảnh 3D', '🧊 Resume in 3D')}</a>` : ''}<button type="button" class="bn2-btn ghost" data-act="discard">${T('Xóa ván cũ', 'Discard')}</button></div></div>` : ''}
       ${khac.length ? `<div class="dp2-cat"><p class="bn2-small" style="margin:0 0 6px"><b>${T('Ván khác máy còn giữ', 'Other games kept on this device')}</b></p>${khac.map(k => `<button type="button" class="bn2-btn ghost" data-act="cat" data-v="${esc(k.id)}">${esc([nm(D.roles[k.roleId]), k.xong ? T('đã xong', 'finished') : T('vụ ', 'season ') + k.vu + '/' + D.seasons.length, k.cls, k.team].filter(Boolean).join(' · '))}${k.noi === '3d' ? T(' · mở trong cảnh 3D', ' · opens in 3D') : k.noi === 'lop' ? T(' · bản lớp học', ' · classroom edition') : ''} →</button>`).join('')}</div>` : ''}
       <form id="dp2-login" style="margin-top:16px">
-        <p class="bn2-small" style="margin:12px 0 6px"><b>${T('Đội chơi vai nào?', 'Which firm will you play?')}</b></p>
+        <p class="bn2-small" style="margin:12px 0 6px"><b>${T('Đội điều hành doanh nghiệp nào?', 'Which firm will you run?')}</b></p>
         <div class="dp2-firms${nhe ? ' anh' : ''}">${Object.entries(D.roles).map(([id, r]) => `<button type="button" class="bp2-opt ${su.roleId === id ? 'on' : ''}" data-act="role" data-v="${id}" aria-pressed="${su.roleId === id}">${nhe ? nhe.host.vai(id) : `<span class="ic">${r.emoji}</span>`}<span>${esc(nm(r))}${id === 'htx' ? ` <em class="de">${T('dễ nhất', 'easiest')}</em>` : ''}<small>${esc(T(...VAI[id]))}</small></span></button>`).join('')}</div>
-        <div class="dp2-ma"><label class="bn2-small"><b>${T('Mã lớp', 'Class ID')}</b> <span class="bn2-muted">${T('(nếu có)', '(if any)')}</span>
-          <input class="bn2-input" name="cls" maxlength="24" autocomplete="off" value="${esc(su.cls)}" placeholder="KT330H-F1"></label>
+        <div class="dp2-ma"><label class="bn2-small"><b>${T('Mã lớp', 'Class code')}</b> <span class="bn2-muted">${T('(nếu có)', '(if any)')}</span>
+          <input class="bn2-input" name="cls" maxlength="40" autocomplete="off" value="${esc(su.cls)}" placeholder="KT330H-F1"></label>
         <label class="bn2-small"><b>${T('Mã đội', 'Team code')}</b> <span class="bn2-muted">${T('(không ghi họ tên)', '(no personal names)')}</span>
           <input class="bn2-input" name="team" maxlength="16" autocomplete="off" value="${esc(su.team)}" placeholder="TEAM_03"></label></div>
-        <button class="bn2-btn pri block" style="margin-top:16px" type="submit" name="cach" value="nhe">${T('Chơi vụ 1', 'Play season 1')}</button>
-        ${V && !KIEU_CU && co3D ? `<button class="bn2-btn block" style="margin-top:8px" type="submit" name="cach" value="3d">${T('🧊 Chơi trong cảnh 3D', '🧊 Play in the 3D scene')}</button><p class="bn2-small bn2-muted" style="margin:6px 0 0">${T('Cùng một ván, đổi qua lại lúc nào cũng được.', 'Same game either way; switch whenever you like.')}</p>` : ''}
+        <p class="dp2-warn" id="dp2-thu" role="status"${thuKhoa(su.roleId) ? '' : ' hidden'}>${esc(thuKhoa(su.roleId))}</p>
+        <button class="hc-nut${saved ? ' phu' : ''} dp2-rong" style="margin-top:16px" type="submit" name="cach" value="nhe">${T('Chơi vụ 1', 'Play season 1')} →</button>
+        ${V && !KIEU_CU && co3D ? `<button class="hc-nut phu dp2-rong" style="margin-top:8px" type="submit" name="cach" value="3d">${T('🧊 Chơi trong cảnh 3D', '🧊 Play in the 3D scene')}</button><p class="bn2-small bn2-muted" style="margin:6px 0 0">${T('Cùng một ván, đổi qua lại lúc nào cũng được.', 'Same game either way; switch whenever you like.')}</p>` : ''}
       </form>
-      <p class="bn2-small bn2-muted" style="margin-top:14px">${T('Dạy trên lớp:', 'For teaching:')} <a href="ho-chieu-sau-rieng.html">${T('bản lớp học, họp đội 5 vai →', 'classroom edition with 5 team roles →')}</a></p>
-    </div></main>`;
+    </div>${nha()}
+      <p class="dp2-tg">© 2026 PGS.TS. Phan Anh Tú &amp; NCS. Đỗ Thùy Hương · doi <a href="https://doi.org/10.5281/zenodo.23307827" target="_blank" rel="noopener">10.5281/zenodo.23307827</a></p></main>`;
   }
 
   /* ---------- thanh trên, cột phải ---------- */
@@ -234,14 +241,14 @@ const DP2 = (() => {
   }
   function viewTop() {
     return `<header class="bn2-top"><div class="bn2-wrap">
-      <img class="logo" src="../assets/brand/bizon-wordmark-ink.png" alt="BizOn">
-      <div style="min-width:0"><div class="team">${esc(APP.team || T('Đội của bạn', 'Your team'))}</div><div class="bp2-top-sub sub">${role().emoji} ${esc(nm(role()))}${APP.cls ? ' · ' + esc(APP.cls) : ''}</div></div>
+      <div class="dp2-game"><a href="../ho-chieu-sau-rieng.html" title="${T('Về trang giới thiệu Hộ Chiếu Sầu Riêng', 'Back to the Durian Passport page')}">← ${T('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</a><div class="dp2-doi"><b class="team">${esc(APP.team || T('Đội của bạn', 'Your team'))}</b><span class="sub"> · ${esc(nm(role()))}${APP.cls ? ' · ' + esc(APP.cls) : ''}</span></div></div>
       <div class="sp"></div>${dots()}
       <div class="bn2-cash" title="${T('Tiền mặt', 'Cash')}">💰 ${money(g().cash)}</div>
-      ${V && moi() && V.vao3D(APP) && co3D ? `<a class="bn2-iconbtn dp2-sang3d" href="${V.duong('3d', APP.session)}" title="${T('Chơi tiếp đúng ván này trong cảnh 3D', 'Carry on with this same game in the 3D scene')}">🧊 ${T('<span>Cảnh </span>3D', '3D<span> scene</span>')}</a>` : ''}
-      <button class="bn2-iconbtn" data-act="lang">${T('EN', 'VI')}</button>
-      <button class="bn2-iconbtn" data-act="help" aria-label="${T('Cách chơi', 'How to play')}">❓</button>
-      <button type="button" class="bn2-iconbtn bz-explain" data-act="model" aria-haspopup="dialog" aria-label="${T('Mô hình hoạt động thế nào?', 'How does the model work?')}" title="${T('Mô hình hoạt động thế nào?', 'How does the model work?')}">🔍</button>
+      ${V && moi() && V.vao3D(APP) && co3D ? `<a class="bn2-iconbtn dp2-sang3d" href="${V.duong('3d', APP.session)}" title="${T('Chơi tiếp đúng ván này trong cảnh 3D', 'Carry on with this same game in the 3D scene')}" aria-label="${T('Cảnh 3D', '3D scene')}">🧊<span class="ch">${T('Cảnh 3D', '3D scene')}</span></a>` : ''}
+      <button type="button" class="bn2-iconbtn" data-act="help" aria-label="${T('Cách chơi', 'How to play')}" title="${T('Cách chơi', 'How to play')}">📘<span class="ch">${T('Cách chơi', 'How to play')}</span></button>
+      <button type="button" class="bn2-iconbtn bz-explain" data-act="model" aria-haspopup="dialog" aria-label="${T('Mô hình hoạt động thế nào?', 'How does the model work?')}" title="${T('Mô hình hoạt động thế nào?', 'How does the model work?')}">🔍<span class="ch">${T('Mô hình', 'Model')}</span></button>
+      <button type="button" class="bn2-iconbtn dp2-ba" data-act="menu" aria-expanded="${ui.menu}" aria-controls="dp2-menu" aria-label="${T('Thêm: ngôn ngữ, giọng đọc, thoát ván', 'More: language, voice, leave game')}">☰</button>
+      <div class="dp2-menu${ui.menu ? ' mo' : ''}" id="dp2-menu">${langNut()}<span data-durian-voice></span><button type="button" class="bn2-iconbtn" data-act="exit">⏏ ${T('Thoát ván', 'Leave game')}</button></div>
     </div></header>`;
   }
   function standings(upto) {
@@ -256,7 +263,7 @@ const DP2 = (() => {
     const G = g(), a = G.assets, n = G.n, upto = Math.min(G.history.length, D.seasons.length);
     const creds = ['area', 'pack', 'test', 'trace', 'freezer'].map(k => { const has = k === 'test' ? a.test > 0 : a[k]; const p = D.priorities.find(x => x.id === k); return `<span class="${has ? 'on' : ''}">${has ? '✓' : '○'} ${esc(nm(p))}${k === 'test' && a.test ? ' ×' + a.test : ''}</span>`; }).join('');
     const cum = upto ? C.cumFlag(RIVALS, G.history, upto) : null;
-    return `<section class="bn2-card"><h2 style="font-size:20px">${T('Bảng xếp hạng', 'Standings')}</h2>
+    return `<section class="bn2-card"><h2 style="font-size:20px">${T('Bảng xếp hạng', 'Leaderboard')}</h2>
       <p class="bn2-small bn2-muted" style="margin:4px 0 0">${upto ? T('Lợi nhuận lũy kế sau vụ', 'Cumulative profit after season') + ' ' + upto : T('Đối thủ đã chơi xong; so sánh từng vụ.', 'Rivals have already played; compare season by season.')}</p>
       ${standings(upto)}
       ${cum ? `<div class="dp2-flags"><span class="${cum.win ? 'cum' : ''}">${cum.win ? '🏁 ' : ''}${T('Lũy kế: hạng', 'Cumulative: rank')} ${cum.rank}/${cum.of}</span>${moi() ? '' : `<span>🟩 ${APP.flags.filter(f => f && f.win).length}/${upto} ${T('cờ vụ', 'season flags')}</span>`}</div>` : ''}
@@ -304,7 +311,7 @@ const DP2 = (() => {
         <div class="opts">${ev.options.map((o, i) => `<button type="button" class="bp2-choice ${d.option === i ? 'on' : ''}" data-act="opt" data-v="${i}" aria-pressed="${d.option === i}">${d.option === i ? '✓ ' : ''}${esc(nm(o))}</button>`).join('')}</div></div>` : ''}
 
       <p class="bp2-step"><span>1</span>${T('Một ưu tiên đầu tư', 'One investment priority')}</p>
-      <div class="dp2-pri">${D.priorities.map(p => { const own = C.owned(a, p.id), cost = D.params.priorityCost[p.id]; return `<button type="button" class="bp2-opt ${d.priority === p.id ? 'on' : ''}" data-act="pri" data-v="${p.id}" aria-pressed="${d.priority === p.id}" ${own ? 'disabled' : ''}>${own ? '✓ ' : ''}${esc(nm(p))}<span class="cost">${cost ? money(cost) : T('0 đồng', 'free')}</span><small>${esc(lang() === 'en' ? p.effEn : p.effVi)}</small></button>`; }).join('')}</div>
+      <div class="dp2-pri">${D.priorities.map(p => { const own = C.owned(a, p.id), cost = D.params.priorityCost[p.id]; return `<button type="button" class="bp2-opt ${d.priority === p.id ? 'on' : ''}" data-act="pri" data-v="${p.id}" aria-pressed="${d.priority === p.id}" ${own ? 'disabled' : ''}>${own ? '✓ ' : ''}${esc(nm(p))}<span class="cost">${cost ? money(cost) : T('0 đồng', 'no cost')}</span><small>${esc(lang() === 'en' ? p.effEn : p.effVi)}</small></button>`; }).join('')}</div>
 
       <p class="bp2-step"><span>2</span>${T('Nguồn hàng', 'Sourcing')}</p>
       ${r.ownFarm ? (s.season === 'off'
@@ -323,7 +330,7 @@ const DP2 = (() => {
 
       <button type="button" class="bp2-more" data-act="adv" aria-expanded="${ui.adv}">${T('Nâng cao: mua tin thị trường', 'Advanced: buy market information')} (${d.intel.length}/2)</button>
       ${ui.adv ? `<div class="bn2-sunk"><p class="bn2-small bn2-muted" style="margin:0 0 6px">${T('Tối đa 2 nguồn mỗi vụ. Tin quyết định giá vựa dùng trong dự báo; có nguồn thổi giá, có nguồn ép giá.', 'Up to 2 sources per season. They set the depot price used in the forecast; some talk prices up, some down.')}</p>
-        <div class="dp2-chips">${D.intel.map(i => `<button type="button" class="${d.intel.includes(i.id) ? 'on' : ''}" data-act="intel" data-v="${i.id}" ${!d.intel.includes(i.id) && d.intel.length >= 2 ? 'disabled' : ''}>${esc(nm(i))} · ${i.cost ? money(i.cost) : T('miễn phí', 'free')}${i.warnVi ? ' · ' + esc(lang() === 'en' ? i.warnEn : i.warnVi) : ''}</button>`).join('')}</div>
+        <div class="dp2-chips">${D.intel.map(i => `<button type="button" class="${d.intel.includes(i.id) ? 'on' : ''}" data-act="intel" data-v="${i.id}" ${!d.intel.includes(i.id) && d.intel.length >= 2 ? 'disabled' : ''}>${esc(nm(i))} · ${i.cost ? money(i.cost) : T('0 đồng', 'no cost')}${i.warnVi ? ' · ' + esc(lang() === 'en' ? i.warnEn : i.warnVi) : ''}</button>`).join('')}</div>
         ${sig.length ? `<ul class="dp2-sig">${sig.map(x => { const src = D.intel.find(i => i.id === x.id); return `<li><b>${esc(nm(src))}</b>: ${x.price != null ? T('giá vựa ≈', 'depot price ≈') + ' <b>' + nf(x.price) + '</b> ' + T('nghìn đ/kg', 'VND k/kg') : T('rủi ro kiểm dịch', 'quarantine risk') + ': <b>' + esc(String(x.risk)) + '</b>'}</li>`; }).join('')}</ul>` : ''}</div>` : ''}
 
       <div class="bn2-sunk bz-explain" style="margin-top:14px"><p class="bn2-small" style="margin:0 0 8px"><b>${T('Dự báo của engine trước khi chốt', 'Engine forecast before you commit')}</b> <span class="bn2-muted">${T('(giá vựa ước từ tin đã mua; thực tế còn tuỳ giá thật và may rủi kiểm dịch)', '(depot price estimated from bought information; actual results depend on the real price and inspection luck)')}</span></p>
@@ -386,14 +393,14 @@ const DP2 = (() => {
     const bangLy = moi() ? choi.bangCuoi() : ''; if (bangLy) Play.injectCss();
     return `${moi() ? (nhe ? nhe.hang() : '') : C.theViSao(APP, D, G.history.length, T, TGF)}<section class="bn2-card" style="text-align:center"><p class="bn2-eyebrow">${T('Hết 6 vụ', 'Six seasons are over')}</p>
       <h1 style="font-size:30px;margin:6px 0">${esc(APP.team || T('Đội của bạn', 'Your team'))} · ${nf(S.total)}/100</h1>
-      <p class="bn2-muted" style="margin:6px 0 0">${moi() ? T(`Lãi ${G.history.filter(r => r.profit >= 0).length}/${D.seasons.length} vụ, tổng lợi nhuận ${money(S.profit)}.`, `Profit in ${G.history.filter(r => r.profit >= 0).length} of ${D.seasons.length} seasons, ${money(S.profit)} in total.`) : T(`Đội cắm ${won}/${D.seasons.length} cờ vụ. Tổng lợi nhuận ${money(S.profit)} (mốc của vai: ${money(S.bench)}).`, `Your team planted ${won}/${D.seasons.length} season flags. Total profit ${money(S.profit)} (role benchmark: ${money(S.bench)}).`)}</p>
+      <p class="bn2-muted" style="margin:6px 0 0">${moi() ? T(`Lãi ${G.history.filter(r => r.profit >= 0).length}/${D.seasons.length} vụ, tổng lợi nhuận ${money(S.profit)}.`, `Profit in ${G.history.filter(r => r.profit >= 0).length} of ${D.seasons.length} seasons, ${money(S.profit)} in total.`) : T(`Đội cắm ${won}/${D.seasons.length} cờ vụ. Tổng lợi nhuận ${money(S.profit)} (mốc của doanh nghiệp: ${money(S.bench)}).`, `Your team planted ${won}/${D.seasons.length} season flags. Total profit ${money(S.profit)} (firm benchmark: ${money(S.bench)}).`)}</p>
       <div class="dp2-score" style="text-align:left">${Object.keys(D.scoreWeights).map(k => `<div class="row"><span>${part[k]} (${D.scoreWeights[k]}%)</span><div class="bar"><i style="width:${Math.max(0, Math.min(100, S.parts[k]))}%"></i></div><b>${nf(S.parts[k])}</b></div>`).join('')}</div>
       ${S.badges.length ? `<div class="dp2-badges" style="justify-content:center">${S.badges.map(b => `<span class="${/fake|exhaust/.test(b) ? 'bad' : ''}">${esc(B[b] || b)}</span>`).join('')}</div>` : ''}
       <h3 style="font-size:17px;margin:16px 0 6px">${T('Bảng xếp hạng cuối', 'Final leaderboard')}</h3>
       <div class="dp2-rank" style="text-align:left">${board.map((b, i) => `<div class="row ${b.me ? 'me' : ''}">${b.img ? `<img src="${esc(b.img)}" alt="">` : '<span class="star">⭐</span>'}<div>${['🥇', '🥈', '🥉', '4️⃣'][i]} ${esc(b.name)}<small style="display:block;font-weight:500;color:var(--clay-sub)">${T('điểm', 'score')} ${nf(b.S.total)}</small></div><b class="${b.S.profit >= 0 ? 'pos' : 'neg'}">${money(b.S.profit)}</b></div>`).join('')}</div>
       <p class="bn2-small bn2-muted" style="margin-top:10px">${T('Đối thủ dùng chiến lược cố định; so sánh để thảo luận lối đi nào bền vững.', 'Rivals use fixed strategies; compare them to discuss which path is sustainable.')}</p>
-      <div class="bn2-row" style="justify-content:center;margin-top:14px"><a class="bn2-btn pri" href="ho-chieu-sau-rieng.html?resume=1">📄 ${T('Báo cáo đầy đủ, chứng nhận, xuất dữ liệu →', 'Full report, certificates, data export →')}</a><button type="button" class="bn2-btn ghost" data-act="again">🔄 ${T('Chơi ván mới', 'Play a new game')}</button></div>
-      <p class="bn2-small bn2-muted" style="margin-top:8px">${T('Ván này đã lưu trên máy; bản lớp học mở đúng ván này (dấu vết quyết định, câu hỏi thảo luận, CSV/JSON, hai chứng nhận cho ván có Mã lớp).', 'This game is saved on the device; the classroom edition opens the same game (decision trail, discussion questions, CSV/JSON, two certificates for games with a Class ID).')}</p>
+      <div class="bn2-row" style="justify-content:center;margin-top:14px"><a class="hc-nut" href="ho-chieu-sau-rieng.html?resume=1">📄 ${T('Báo cáo đầy đủ, chứng nhận, xuất dữ liệu →', 'Full report, certificates, data export →')}</a><button type="button" class="hc-nut phu" data-act="again">🔄 ${T('Chơi ván mới', 'Play a new game')}</button></div>
+      <p class="bn2-small bn2-muted" style="margin-top:8px">${T('Ván này đã lưu trên máy; bản lớp học mở đúng ván này (dấu vết quyết định, câu hỏi thảo luận, CSV/JSON, hai chứng nhận cho ván có Mã lớp).', 'This game is saved on the device; the classroom edition opens the same game (decision trail, discussion questions, CSV/JSON, two certificates for games with a class code).')}</p>
     ${bangLy ? `<div class="dp2-ly">${bangLy}</div>` : ''}${ngoaiHT(APP) ? noiHT() : ''}</section>${window.BizOnJourneyLink && ui.journey ? BizOnJourneyLink.endHtml(ui.journey) : ''}`;
   }
   // Thẻ «Mô hình hoạt động thế nào?»: nội dung chung ở DurianCore.modelCard; cả nút lẫn hộp thoại mang .bz-explain (ẩn ở lớp hộp đen).
@@ -410,7 +417,7 @@ const DP2 = (() => {
     return `<div class="bn2-modal" role="dialog" aria-modal="true" aria-labelledby="dp2-help-h"><div class="bn2-card bp2-help">
       <h2 id="dp2-help-h" style="font-size:24px">❓ ${T('Cách chơi trong 1 phút', 'How to play in 1 minute')}</h2>
       ${moi() ? `<ol>${Play.huongDan(T)[0].lines.map(([a, b]) => `<li><b>${a}.</b> ${b}</li>`).join('')}</ol>` : `<ol><li><b>${T('Ba bước mỗi vụ', 'Three steps each season')}:</b> ${T('một ưu tiên đầu tư, nguồn hàng (vùng có mã hay thương lái), chia sản lượng cho các kênh đang mở; rồi ghi mục tiêu và lý do, chốt.', 'one investment priority, sourcing (coded areas or traders), split output across open channels; then note your goal and reason, and commit.')}</li>
-        <li><b>${T('Mã số mở kênh', 'Codes unlock channels')}:</b> ${T('chính ngạch cần mã vùng trồng + mã đóng gói (từ vụ sau khi đầu tư); đông lạnh cần kho cấp đông; Nhật Bản cần kiểm nghiệm. Tiểu ngạch bị siết dần qua 6 vụ.', 'official trade needs an area code + packing code (from the season after you invest); frozen needs a freezer; Japan needs testing. Border trade tightens over the 6 seasons.')}</li>
+        <li><b>${T('Mã số mở kênh', 'Codes unlock channels')}:</b> ${T('chính ngạch cần mã vùng trồng + mã đóng gói (từ vụ sau khi đầu tư); đông lạnh cần kho cấp đông; Nhật Bản cần giấy kiểm nghiệm. Tiểu ngạch bị siết dần qua 6 vụ.', 'official trade needs an area code + packing code (from the season after you invest); frozen needs a freezer; Japan needs a test certificate. Border trade tightens over the 6 seasons.')}</li>
         <li><b>${T('Biến cố', 'Events')}:</b> ${T('mỗi vụ một biến cố thật có trích nguồn; mỗi phương án đổi tiền, sản lượng, uy tín, bền vững.', 'one sourced real event per season; each response trades cash, volume, reputation and sustainability.')}</li>
         <li><b>${T('Dự báo', 'Forecast')}:</b> ${T('engine ước lợi nhuận từ giá vựa công khai hoặc tin đã mua; thực tế còn tuỳ giá thật và kiểm dịch.', 'the engine estimates profit from the public depot price or bought information; reality also depends on the real price and inspections.')}</li>
         <li><b>${T('Cờ và điểm', 'Flags and score')}:</b> ${T('cờ 🟩 khi lãi vụ bằng hoặc hơn đối thủ cao nhất; điểm 0–100 = lợi nhuận, uy tín, năng lực, ứng phó biến cố, bền vững.', '🟩 flag when season profit matches or beats the best rival; score 0–100 = profit, reputation, capability, shock response, sustainability.')}</li></ol>`}
@@ -422,7 +429,10 @@ const DP2 = (() => {
   /* ---------- vẽ ---------- */
   function render() {
     const el = app(); if (!el) return;
-    document.documentElement.lang = lang();
+    document.documentElement.lang = lang(); { const s = document.querySelector('.bn2-skip'); if (s) s.textContent = T(s.dataset.vi, s.dataset.en); } document.title = T('Hộ Chiếu Sầu Riêng · chế độ nhẹ', 'Durian Passport · light mode');
+    veMan(el); if (window.DurianVoice && DurianVoice.gan) DurianVoice.gan();   // nút giọng đọc nằm trong thanh đầu, vẽ lại thì đặt lại
+  }
+  function veMan(el) {
     const ph = phase();
     if (ph === 'start') { el.innerHTML = viewStart(); return; }
     if (ph === 'end' && window.BizOnJourneyLink && ui.journey && ui.journey.active && cuaHanhTrinh()) BizOnJourneyLink.finish(ui.journey, durianResult(), { variant: 'durian', roleId: APP.roleId, appVersion: 'bizon-srp-v2' });   // hành trình 3 bậc: ghi Bậc 3 một lần
@@ -433,7 +443,7 @@ const DP2 = (() => {
       choi.ve($('dp2-choi')); return;
     }
     const main = ph === 'end' ? viewEnd() : ph === 'result' ? viewResult() : viewDecide();
-    el.innerHTML = viewTop() + `<main id="dp2-main" class="bn2-wrap"><div class="bn2-grid main"><div class="bn2-grid">${main}</div><div class="bn2-grid">${viewSide()}</div></div></main>` + (ui.help ? viewHelp() : '') + (ui.model ? viewModel() : '');
+    el.innerHTML = viewTop() + `<main id="dp2-main" class="bn2-wrap"><div class="bn2-grid main"><div class="bn2-grid">${main}${ph === 'end' ? nha() : ''}</div><div class="bn2-grid">${viewSide()}</div></div></main>` + (ui.help ? viewHelp() : '') + (ui.model ? viewModel() : '');
   }
 
   /* ---------- sự kiện ---------- */
@@ -441,18 +451,25 @@ const DP2 = (() => {
   const cuaHanhTrinh = () => { const j = APP && (APP.journey || APP.game.journey); return !!(j && ui.journey && j.id === ui.journey.id); };
   function moVan(s) { boot(s); if (window.BizOnExplain) BizOnExplain.init({ classCode: APP.cls }); logEv('RESUME', '', 'R' + s.game.n); save(); ui.view = 'decide'; render(); window.scrollTo(0, 0); }
   function onClick(e) {
+    if (ui.menu && !e.target.closest('.dp2-menu,.dp2-ba')) { ui.menu = false; const m = $('dp2-menu'), n = document.querySelector('.dp2-ba'); if (m) m.classList.remove('mo'); if (n) n.setAttribute('aria-expanded', 'false'); }
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act, v = b.dataset.v;
-    if (act === 'lang') { const n = lang() === 'en' ? 'vi' : 'en'; store.set('bizon-lang', n); render(); return; }
+    if (act === 'lang') { if (window.DurianVoice) DurianVoice.stop(); store.set('bizon-lang', v === 'en' ? 'en' : 'vi'); render(); const f = app().querySelector(`[data-act=lang][data-v=${lang()}]`); if (f) f.focus({ preventScroll: true }); return; }
+    if (act === 'menu') { ui.menu = !ui.menu; b.setAttribute('aria-expanded', ui.menu); $('dp2-menu').classList.toggle('mo', ui.menu); return; }
+    if (act === 'exit') {
+      if (!APP || !confirm(T('Thoát về màn bắt đầu? Ván này vẫn được lưu trên máy, mở lại ở «Ván đang dở».', 'Leave for the start screen? This game stays saved on the device; reopen it under “Game in progress”.'))) return;
+      if (window.DurianVoice) DurianVoice.stop(); save(); choi = null; APP = null; RIVALS = null; ui.menu = false; ui.err = ''; render(); window.scrollTo(0, 0);
+      const h = document.querySelector('#dp2-main h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } return;
+    }
     if (act === 'help') { ui.help = true; render(); return; }
     if (act === 'closehelp') { ui.help = false; render(); return; }
     if (act === 'model') { ui.model = true; render(); const f = app().querySelector('[data-act="closemodel"]'); if (f) f.focus(); return; }
     if (act === 'closemodel') { ui.model = false; render(); const f = app().querySelector('[data-act="model"]'); if (f) f.focus(); return; }
-    if (act === 'role') { ui.setup.roleId = v; document.querySelectorAll('[data-act=role]').forEach(x => { const on = x.dataset.v === v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); return; }
+    if (act === 'role') { ui.setup.roleId = v; document.querySelectorAll('[data-act=role]').forEach(x => { const on = x.dataset.v === v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); const o = $('dp2-thu'), t = thuKhoa(v); if (o) { o.textContent = t; o.hidden = !t; } return; }
     if (act === 'resume') { const s = load(); if (s) { moVan(s); } return; }
     if (act === 'cat') { const m = V && V.mo(v, lang()); if (!m) { render(); return; } if (m.noi === 'nhe') moVan(m.van); else location.href = m.noi === '3d' ? V.duong('3d') : 'ho-chieu-sau-rieng.html?resume=1'; return; }
-    if (act === 'discard') { if (confirm(T('Xoá hẳn ván đang lưu trên máy này?', 'Permanently delete the saved game on this device?'))) { xoa(hienCu); render(); } return; }
-    if (act === 'again') { if (!confirm(T('Ván mới sẽ xoá ván này khỏi máy (tải dữ liệu ở bản lớp học trước nếu cần). Tiếp tục?', 'A new game deletes this one from the device (export data in the classroom edition first if needed). Continue?'))) return; xoa(APP); choi = null; APP = null; RIVALS = null; render(); window.scrollTo(0, 0); return; }
+    if (act === 'discard') { if (confirm(T('Xóa hẳn ván đang lưu trên máy này?', 'Permanently delete the saved game on this device?'))) { xoa(hienCu); render(); } return; }
+    if (act === 'again') { if (!confirm(T('Ván mới sẽ xóa ván này khỏi máy (tải dữ liệu ở bản lớp học trước nếu cần). Tiếp tục?', 'A new game deletes this one from the device (export data in the classroom edition first if needed). Continue?'))) return; xoa(APP); choi = null; APP = null; RIVALS = null; render(); window.scrollTo(0, 0); return; }
     if (!APP) return;
     if (act === 'lot-send' && LOT.v) { lotSet(Lo.send(LOT.prev, v), LOT.v.open); render(); return; }
     if (act === 'lot-undo' && LOT.v) { lotSet(Lo.undo(LOT.prev).lots, LOT.v.open); render(); return; }
@@ -481,7 +498,9 @@ const DP2 = (() => {
     if (act === 'journal') { journalDone(); return; }
   }
   function onInput(e) {
-    const el = e.target; if (!el || !APP) return;
+    const el = e.target; if (!el) return;
+    if (el.name === 'cls') { ui.setup.cls = el.value; return; } if (el.name === 'team') { ui.setup.team = el.value; return; }   // giữ chữ đã gõ khi đổi ngôn ngữ ở màn bắt đầu
+    if (!APP) return;
     if (el.dataset.ch) {
       dec().alloc[el.dataset.ch] = +el.value;
       const nz = norm(); okIds().forEach(id => { const o = $('dp2-pct-' + id); if (o) o.textContent = pct(nz[id] || 0); });
@@ -489,8 +508,6 @@ const DP2 = (() => {
     } else if (el.dataset.field === 'linked') { dec().linked = +el.value / 100; const o = $('dp2-linked-v'); if (o) o.textContent = pct(dec().linked); }
     else if (el.dataset.field === 'why') { setSheet({ assume: el.value, ceo: el.value }); }
     else if (el.dataset.field === 'next') { draft().next = el.value; }
-    else if (el.name === 'cls') ui.setup.cls = el.value;
-    else if (el.name === 'team') ui.setup.team = el.value;
   }
   function onChange(e) {
     const el = e.target; if (!el || !APP) return;
@@ -518,7 +535,7 @@ const DP2 = (() => {
     if (sang3D && moi()) { location.href = V.duong('3d', APP.session); return; }
     ui.view = 'decide'; ui.err = ''; render(); window.scrollTo(0, 0);
   }
-  // Kết quả Bậc 3 để ghi vào hộ chiếu: tổng kết engine + thứ tự mở kênh (vụ đầu tiên mỗi kênh có hàng) cho chỉ số kiểu quốc tế hoá.
+  // Kết quả Bậc 3 để ghi vào hộ chiếu: tổng kết engine + thứ tự mở kênh (vụ đầu tiên mỗi kênh có hàng) cho chỉ số kiểu quốc tế hóa.
   function durianResult() {
     const G = g(), S = E.summary(D, G), order = [];
     G.history.forEach(r => (r.byChannel || []).forEach(c => { if (c.qty > 0.5 && !order.includes(c.id)) order.push(c.id); }));
@@ -528,8 +545,11 @@ const DP2 = (() => {
     // Hành trình 3 bậc (?journey=): biến thể Sầu Riêng; vai đã chọn trên trang Hành trình được chọn sẵn.
     ui.journey = window.BizOnJourneyLink ? BizOnJourneyLink.attach('t3', undefined, { variant: 'durian' }) : null;
     if (ui.journey && ui.journey.active && ui.journey.passport.tiers.t3.roleId && D.roles[ui.journey.passport.tiers.t3.roleId]) ui.setup.roleId = ui.journey.passport.tiers.t3.roleId;
+    // Vào từ đường dẫn lớp: ?lop= điền sẵn mã lớp (không có thì mã đã dùng lần trước, như Bến Phù Sa), ?vai= chọn sẵn doanh nghiệp
+    if (window.BizOnLive) ui.setup.cls = BizOnLive.classFor('hcsr');
+    const vaiUrl = new URLSearchParams(location.search).get('vai'); if (Object.keys(D.roles).includes(vaiUrl)) ui.setup.roleId = vaiUrl;
     // Esc đóng hộp thoại Cách chơi / Mô hình (bàn phím, WCAG 2.1.2)
-    document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !(ui.help || ui.model)) return; const wasModel = ui.model; ui.help = false; ui.model = false; render(); if (wasModel) { const f = app() && app().querySelector('[data-act="model"]'); if (f) f.focus(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.menu && !ui.help && !ui.model) { const m = document.querySelector('[data-act=menu]'); if (m) { m.click(); m.focus(); } return; } if (e.key !== 'Escape' || !(ui.help || ui.model)) return; const wasModel = ui.model; ui.help = false; ui.model = false; render(); if (wasModel) { const f = app() && app().querySelector('[data-act="model"]'); if (f) f.focus(); } });
     document.addEventListener('click', onClick); document.addEventListener('input', onInput); document.addEventListener('change', onChange); document.addEventListener('submit', onSubmit);
     window.addEventListener('bizon:langchange', render);
     // Từ cảnh 3D sang (?tiep=<mã ván>): vào thẳng đúng ván ấy, không hỏi lại. Ván khác, kể cả ván của bản lớp học, thì hiện màn bắt đầu.

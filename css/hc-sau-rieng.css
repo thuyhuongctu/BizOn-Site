@@ -1,0 +1,33 @@
+/* Hộ Chiếu Sầu Riêng · phần giao diện chung cho cả họ trò chơi (đặc tả 031, 30/12/2026).
+   Chuẩn lấy từ cảnh 3D: nút chính xanh lá, đang chọn thì vàng viền cam. Nạp SAU css/bizon-clay.css và css riêng của trang.
+   Cảnh 3D là một gói tự chứa nên không nạp tệp này; test/sau-rieng-thong-nhat.test.js giữ hai bên cùng mã màu. */
+:root{--hc-chinh:#2E6B3A;--hc-chinh-chu:#fff;--hc-chon:#FFE2A0;--hc-vien:#E8762D;--hc-khay:#FBF0DC;--hc-muc:#1E2A22;--hc-bo:14px}
+
+/* Nút chính: mỗi màn chỉ một */
+.hc-nut,.clay a.hc-nut,.clay a.hc-nut:hover{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;box-sizing:border-box;padding:10px 22px;border:0;border-radius:var(--hc-bo);
+  background:var(--hc-chinh);color:var(--hc-chinh-chu);font:800 16px/1.25 'Plus Jakarta Sans','PJS Fallback',system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.hc-nut:active{transform:translateY(2px)}
+.hc-nut[disabled]{opacity:.5;cursor:not-allowed}
+/* Nút phụ */
+.hc-nut.phu,.clay a.hc-nut.phu,.clay a.hc-nut.phu:hover{background:var(--hc-khay);color:var(--hc-muc);box-shadow:inset 0 -4px 0 rgba(110,70,30,.12);min-height:44px;font-size:15px}
+.hc-nut:focus-visible,.hc-lang button:focus-visible,.hc-nha a:focus-visible{outline:3px solid #FDA127;outline-offset:2px}
+
+/* Nút «Chơi thử» trên thanh đầu trang mở một game khác (Bến Phù Sa): ẩn ở mọi trang trong họ */
+body #clay-nav .cn-cta{display:none}
+
+/* Hai ô VI | EN, ô đang dùng tô màu */
+.hc-lang{display:inline-flex;flex:0 0 auto;border-radius:10px;overflow:hidden;border:1px solid rgba(110,70,30,.22);background:#FFF9EE}
+.hc-lang button{border:0;min-width:40px;min-height:36px;padding:6px 10px;background:transparent;color:#22522C;font:800 13px/1 'Plus Jakarta Sans','PJS Fallback',system-ui,sans-serif;cursor:pointer}
+.hc-lang button[aria-pressed="true"]{background:var(--hc-chinh);color:#fff}
+@media(pointer:coarse){.hc-lang button{min-height:44px}}
+
+/* Dải «Cùng bộ Hộ Chiếu Sầu Riêng» (js/hc-sau-rieng-nha.js) */
+.hc-nha{margin:26px 0 0;padding:16px;border-radius:22px;background:var(--hc-khay);color:var(--hc-muc)}
+.hc-nha h2{margin:0 0 10px;font:800 17px/1.3 'Plus Jakarta Sans','PJS Fallback',system-ui,sans-serif;color:var(--hc-muc)}
+.hc-nha ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:0;padding:0;list-style:none}
+.hc-nha li>a,.clay .hc-nha li>a,.clay .hc-nha li>a:hover{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;height:100%;min-height:52px;box-sizing:border-box;padding:8px 12px;border-radius:14px;background:#FFFBF4;color:var(--hc-muc);text-decoration:none}
+.hc-nha a>span{font-size:20px;line-height:1}
+.hc-nha b{display:block;font:800 14px/1.3 'Plus Jakarta Sans','PJS Fallback',system-ui,sans-serif}
+.hc-nha small{display:block;font-size:12.5px;line-height:1.4;color:#4A5A4E}
+.hc-nha li>a[aria-current],.clay .hc-nha li>a[aria-current]{background:var(--hc-chon);box-shadow:inset 0 0 0 2px var(--hc-vien)}
+@media print{.hc-nha{display:none}}

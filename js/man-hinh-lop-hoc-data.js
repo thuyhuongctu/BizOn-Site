@@ -32,7 +32,7 @@
   // Thứ tự đúng như S.entered trong brand-passport.html (id 0–6)
   const BP_MARKETS = ['Hải Lam', 'Bắc Phong', 'Kim Sa', 'Lục Đảo', 'Nhật Quang', 'Tân Cảng', 'Hỏa Sơn'];
   // Kênh trong lab/ho-chieu-sau-rieng-data.js
-  const DURIAN_CHANNELS = { DOM: 'Nội địa', BORDER: 'Biên mậu', CN: 'Trung Quốc chính ngạch', FROZEN: 'Cấp đông', TW: 'Đài Loan', JP: 'Nhật Bản' };
+  const DURIAN_CHANNELS = { DOM: 'Chợ trong nước', BORDER: 'Trung Quốc, tiểu ngạch', CN: 'Trung Quốc, chính ngạch', FROZEN: 'Hàng đông lạnh', TW: 'Đài Loan', JP: 'Nhật Bản' };
   const STAGES = 8;
 
   const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
@@ -84,7 +84,7 @@
       const name = noEmail(text(r.team_name) || 'Nhóm');
       if (t3.status !== 'done') { if (t3.status === 'playing') playing.push(name); continue; }
       const ch = Array.isArray(t3.channelOrder) ? t3.channelOrder.map(c => String(c).toUpperCase()).filter(c => DURIAN_CHANNELS[c]) : [];
-      list.push({ name, score: num(t3.total), label: Math.round(num(t3.total)) + ' điểm', sub: ch.length ? ch.map(c => DURIAN_CHANNELS[c]).join(', ') : 'chưa có kênh', channels: ch });
+      list.push({ name, score: num(t3.total), label: Math.round(num(t3.total)) + ' điểm', sub: ch.length ? ch.map(c => DURIAN_CHANNELS[c]).join(' · ') : 'chưa có kênh', channels: ch });
     }
     const teams = finish(list, 100);
     teams.forEach(t => { t.stage = Math.min(STAGES - 1, Math.floor(t.progress * STAGES - 1e-9)); });

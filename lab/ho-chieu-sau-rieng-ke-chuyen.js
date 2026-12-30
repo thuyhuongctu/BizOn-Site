@@ -21,12 +21,12 @@
 
   const TIP = {
     break: ['Nhà vườn bẻ kèo khi giá lên. Hợp đồng bao tiêu tốn tiền nhưng giữ được hàng cho vụ sau.', 'Growers break deals when prices rise. Forward contracts cost money but secure next season’s supply.'],
-    rain: ['Mưa trái mùa: phun thuốc mạnh cứu được trái nhưng dễ dính dư lượng, cẩn thận kênh Nhật và chính ngạch.', 'Unseasonal rain: heavy spraying saves fruit but risks residues. Careful with Japan and official China.'],
+    rain: ['Mưa trái mùa: phun thuốc mạnh cứu được trái nhưng dễ dính dư lượng, cẩn thận cửa Nhật và cửa chính ngạch.', 'Unseasonal rain: heavy spraying saves fruit but risks residues. Careful with Japan and official China.'],
     salinity: ['Hạn mặn: trữ nước, đắp đê tốn tiền nhưng giữ sản lượng và điểm bền vững.', 'Salinity: storing water and building dykes costs money but protects volume and sustainability.'],
-    fake: ['Dán nhãn Thái lời nhanh, nhưng bị phát hiện là mất uy tín và có thể bị chặn kênh.', 'Relabelling as Thai pays fast, but getting caught costs reputation and can block a channel.'],
+    fake: ['Dán nhãn Thái lời nhanh, nhưng bị phát hiện là mất uy tín và có thể bị đóng cửa bán.', 'Relabelling as Thai pays fast, but getting caught costs reputation and can close a gate.'],
     pest: ['Rệp sáp: xử lý kỹ để lô chính ngạch không bị trả về.', 'Mealybugs: treat carefully so official lots aren’t rejected.'],
     glut: ['Hàng dồn, người mua ép giá: chuyển bớt sang Đài Loan, Nhật hoặc trữ lạnh chờ giá.', 'Glut and buyer pressure: divert some to Taiwan and Japan, or hold in cold storage.'],
-    residue: ['Cảnh báo dư lượng: kiểm nghiệm từng lô để giữ kênh cao cấp.', 'Residue warning: test every lot to keep premium channels open.'],
+    residue: ['Cảnh báo dư lượng: kiểm nghiệm từng lô để giữ các cửa giá cao.', 'Residue warning: test every lot to keep the high-price gates open.'],
     thaidrought: ['Thái Lan hạn hán: cơ hội để sầu riêng Việt bán giá tốt. Đẩy mạnh chính ngạch!', 'Drought in Thailand: a chance for Vietnamese durian to sell high. Push official trade!']
   };
   // Người làm việc trong cảnh: tên theo số thứ tự, lời theo việc đang làm (dùng chung cho cách chơi cũ và mới)
@@ -85,7 +85,7 @@
   function nguoi(b, v, k) {
     const { L, C, s, d } = b, st = s.st, id = PHU_TRACH[v]; if (!id || !st) return '';
     const vai = d.roles[st.roleId], loi = {
-      bienco: () => L('Con tính sao? ', 'What will you do? ') + b.nguon(k.q.ev.src),
+      bienco: () => L('Con tính sao?', 'What will you do?'),
       tin: () => L('Thương lái hay thổi giá, đối tác Trung Quốc hay nói giảm.', 'Traders talk prices up, Chinese importers talk them down.'),
       lo: () => L('Mình coi giá và phí từng cửa, đội quyết giúp nơi gửi.', 'I watch prices and costs at each gate; you choose where to send.'),
       nguon: () => (vai.ownFarm ? L(`Sức khỏe vườn đang ${b.so(st.treeHealth, 0)}/100.`, `Orchard health is ${b.so(st.treeHealth, 0)}/100.`) : L('Mình lo nguồn trái và hao hụt dọc đường.', 'I handle sourcing and losses on the way.')),
@@ -93,7 +93,7 @@
       lydo: () => L('Nói rõ lý do rồi mình chốt vụ.', 'State the reason, then I commit.')
     }[v], ten = tenNguoi(b, id);
     const hinh = v === 'bienco' ? anh('assets/' + (C.EVIMG[k.q.ev.id] || 'hc/event/betray.webp'), '', 'canh') : '';
-    return `<div class="hck-nguoi">${anh(C.npcFace(id, s))}<p><b>${esc(ten)}:</b> ${esc(loi())}</p></div>${hinh}`;
+    return `<div class="hck-nguoi">${anh(C.npcFace(id, s))}<p><b>${esc(ten)}:</b> ${esc(loi())}</p></div>${hinh}${v === 'bienco' ? `<p class="hck-ng">${esc(b.nguon(k.q.ev.src))}</p>` : ''}`;
   }
   function tenNguoi(b, id) {
     const m = b.d.team.find(x => x.id === id); if (m) return m.id.toUpperCase() + ' ' + m.name;
@@ -114,7 +114,7 @@
     if (pha === 'chon') {
       const k = phieu(b.app), eff = k && k.q.ev && k.q.option != null ? k.q.ev.options[k.q.option].eff : null, tt = k && A() ? A().atlasState(d, st, k.q.alloc, eff || {}) : null;
       return `<div class="hck-them">${tt ? h(L('Bản đồ giao thương', 'Trade map')) + `<div class="hck-atlas">${A().atlasSvg(d, tt, s.lang)}</div>` : ''}
-        ${h(L('8 chặng của trái sầu riêng', '8 stages of a durian'))}<p>${L('Bấm một chặng để tới xem trong cảnh 3D.', 'Tap a stage to visit it in the 3D scene.')}</p>${dai(b, d.chain2.stages.map(x => ({ img: x.items[0].img, ten: b.nm(x) })), 'stage')}
+        ${h(L('8 chặng của trái sầu riêng', '8 stages of a durian'))}<p>${L('Bấm một chặng để tới xem trong cảnh 3D.', 'Tap a stage to visit it in the 3D scene.')}</p>${dai(b, C0().chang(d).map(x => ({ img: x.img, ten: b.nm(x) })), 'stage')}
         ${h(L('8 bước đi chính ngạch', '8 steps of official trade'))}${dai(b, d.eightSteps.steps.map(x => ({ img: x.img || 'hc/chain2/14-xe-lanh-sac-dien.webp', ten: b.nm(x) })), 'step')}
         ${h(L('Ba đối thủ của ván này', 'Your three rivals'))}${doiThu(b, n)}</div>`;
     }
@@ -180,7 +180,7 @@
     if (id === 'dragon') {
       o.img = C.dimg(app.dragonMood()); const ngu = k.woke; if (ngu) { o.img = 'assets/hc/duo/' + (ngu === 1 ? 'dap-non' : 'dap-la') + '.webp'; o.pw = s.mobile ? '110px' : '190px'; }
       else if (C.TD_MAC.includes(app.dragonMood()) && C.tdOn()) { o.td = 'assets/character/tranh-dong/teo-noi-v2.webp'; o.img = null; }
-      o.text = (ngu ? L('Ư… mình ngủ quên mất! Cảm ơn bạn đắp cho mình nha. ', 'Mmm… I dozed off! Thanks for tucking me in. ') : '') + (!st ? L('Xin chào! Mình là Tèo Soi, bạn đồng hành của đội. Bốn doanh nghiệp đang chờ ở cổng, đi gặp từng người nhé!', 'Hi! I’m Tèo Soi, your team’s companion. Four businesses are waiting at the gate. Go meet them!')
+      o.text = (ngu ? L('Ư… mình ngủ quên mất! Cảm ơn bạn đắp cho mình nha. ', 'Mmm… I dozed off! Thanks for tucking me in. ') : '') + (!st ? L('Xin chào! Mình là Tèo Soi, bạn đồng hành của đội. Bốn doanh nghiệp đang chờ ở cổng, đi gặp từng người nhé!', 'Hi! I’m Tèo Soi, your team’s companion. Four firms are waiting at the gate. Go meet them!')
         : p.pha === 'het' ? app.nhe ? L('Sáu vụ đã xong! Xem đội đứng thứ mấy ngay bên dưới nhé.', 'Six seasons done! See just below where you placed.') : L('Sáu vụ đã xong! Ghé bảng tổng kết trên quảng trường xem đội đứng thứ mấy nhé.', 'Six seasons done! Check the summary on the plaza to see where you placed.')
           : p.pha === 'ketqua' ? L(`Kết quả vụ ${st.history.length} đang ở trên phiếu. Đội còn ${tien(st.cash)}. Bạn cần gì nào?`, `Season ${st.history.length}’s result is on the sheet. We have ${tien(st.cash)}. What do you need?`)
           : L(`Vụ ${st.n}. Đội còn ${tien(st.cash)}. Bạn cần gì nào?`, `Season ${st.n}. We have ${tien(st.cash)}. What do you need?`));
@@ -203,10 +203,10 @@
     }
     if (rep) {
       const r = d.roles[rep]; o.text = (b.en ? r.descEn : r.descVi) + ' ' + L(`Sản lượng ${so(r.volume, 0)} tấn, tiền ban đầu ${so(d.params.cash0 + r.cashAdj)} tỷ.`, `Volume ${so(r.volume, 0)} t, starting cash ${so(d.params.cash0 + r.cashAdj)} bn.`);
-      o.choices = st ? [xong] : [{ l: L('Chơi vai ', 'Play as ') + nm(r), fn: () => { app._choi.bam('vai', rep); app.choiMo(''); } }, { l: L('Xem doanh nghiệp khác', 'Look at another business'), fn: dong }]; return o;
+      o.choices = st ? [xong] : [{ l: L('Chọn ', 'Choose ') + nm(r), fn: () => { app._choi.bam('vai', rep); app.choiMo(''); } }, { l: L('Xem doanh nghiệp khác', 'Look at another firm'), fn: dong }]; return o;
     }
     if (id === 'huong') {
-      o.text = !st ? L('Chào bạn! Bốn người đại diện doanh nghiệp đang chờ quanh cổng. Nghe từng người giới thiệu, ưng ai thì chọn vai đó.', 'Hi! Four business representatives are waiting around the gate. Hear each pitch and pick the one you like.') : L('Sáu vụ đã xong. Xem bảng tổng kết trên quảng trường nhé.', 'All six seasons are done. See the summary on the plaza.');
+      o.text = !st ? L('Chào bạn! Bốn người đại diện doanh nghiệp đang chờ quanh cổng. Nghe từng người giới thiệu, ưng doanh nghiệp nào thì chọn.', 'Hi! Four firm representatives are waiting around the gate. Hear each pitch and pick the one you like.') : L('Sáu vụ đã xong. Xem bảng tổng kết trên quảng trường nhé.', 'All six seasons are done. See the summary on the plaza.');
       o.choices = [{ l: L('📘 Đọc cách chơi', '📘 Read how to play'), fn: () => app.setState({ talk: null, hp: true }) }].concat(st ? [{ l: L('📊 Xem báo cáo sau 6 vụ', '📊 See the six-season report'), fn: () => app.setState({ talk: null, rp: true }) }] : [], [mo(''), xong]); return o;
     }
     if (!st) { o.text = L('Chọn doanh nghiệp xong là đội mình vào vụ 1.', 'Once you choose a firm, we start season 1.'); o.choices = [mo('', L('📋 Mở màn bắt đầu', '📋 Open the start screen')), xong]; return o; }
@@ -227,7 +227,7 @@
       if (coViec(p, 'tin')) {
         o.text = L('Muốn biết giá vựa thì mua tin, mỗi vụ tối đa 2 nguồn. ', 'Want the depot price? Buy information, at most 2 sources a season. ') + canh;
         const muc = ['thấp', 'vừa', 'cao', 'rất cao'], mucE = ['low', 'medium', 'high', 'very high'];
-        o.choices = d.intel.map(i => { const on = q.intel.includes(i.id); return { l: nm(i) + ' · ' + (i.cost ? tien(i.cost) : L('không tốn tiền', 'no cost')), on, fn: () => { if (!on && q.intel.length >= 2) return noi(L('Đủ 2 nguồn rồi. Bỏ bớt một nguồn trước nhé.', 'You already have 2. Drop one first.'));
+        o.choices = d.intel.map(i => { const on = q.intel.includes(i.id); return { l: nm(i) + ' · ' + (i.cost ? tien(i.cost) : L('0 đồng', 'no cost')), on, fn: () => { if (!on && q.intel.length >= 2) return noi(L('Đủ 2 nguồn rồi. Bỏ bớt một nguồn trước nhé.', 'You already have 2. Drop one first.'));
           bam('tin', i.id, () => { if (on) return L('Đã bỏ nguồn này.', 'Source dropped.'); const g = E().intelSignals(d, st, [i.id])[0]; return nm(i) + ': ' + (g.price == null ? L('rủi ro ' + muc[g.risk || 0], mucE[g.risk || 0] + ' risk') : L('giá trái khoảng ', 'fruit price about ') + so(g.price, 0) + L(' nghìn/kg', 'k/kg')) + '. ' + (b.en ? i.warnEn || '' : i.warnVi || ''); }); } }; });
       } else o.text = L('Từ vụ 5 đội mới cần mua tin. Nói trước cho biết: ', 'You buy information from season 5. A word in advance: ') + canh;
       o.choices.push(xong);
@@ -296,7 +296,7 @@
 .hck-chuyen>summary::after{content:'▾';flex:none;padding:0 12px 0 0;font-size:15px}.hck-chuyen[open]>summary::after{content:'▴'}.hck-chuyen>summary:focus-visible,.hck-dai button:focus-visible{outline:3px solid #C9731F;outline-offset:2px}
 .hck-chuyen>summary img{width:112px;height:76px;object-fit:cover;border-radius:12px 0 0 12px;flex:none}.hck-chuyen>summary span{flex:1;min-width:0}.hck-chuyen>summary b{display:block;font-size:14px}.hck-chuyen>summary small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.4;font-weight:500;color:#4A5A4E}
 .hck-chuyen[open]>summary{flex-wrap:wrap}.hck-chuyen[open]>summary small{display:none}.hck-chuyen[open]>summary img{width:100%;height:140px;border-radius:12px 12px 0 0}.hck-chuyen[open]>summary span{padding:0 0 4px 12px}
-.hck-chuyen p{margin:0;padding:0 12px 8px}.hck-chuyen .ng{font-size:12px;color:#4A5A4E}.hck-chuyen .bc{display:flex;gap:10px;align-items:flex-start;border-top:1px dashed #C9B48F;padding-top:8px}.hck-chuyen .bc img{width:76px;height:56px;object-fit:cover;border-radius:10px;flex:none}
+.hck-chuyen p{margin:0;padding:0 12px 8px}.hck-chuyen .ng,.hck-ng{font-size:12px;color:#4A5A4E}.hck-chuyen .bc{display:flex;gap:10px;align-items:flex-start;border-top:1px dashed #C9B48F;padding-top:8px}.hck-chuyen .bc img{width:76px;height:56px;object-fit:cover;border-radius:10px;flex:none}
 .hck-tranh{position:relative;clear:both;margin:0 0 8px}.hck-tranh>img:first-child{display:block;width:100%;height:112px;object-fit:cover;border-radius:12px;background:#F1E2C6}.hck-tranh .teo{position:absolute;right:8px;bottom:-6px;height:88px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
 .hck-huy{display:flex;gap:10px;align-items:center;margin:0 0 8px;font-size:14px;background:#DDEFD9;border-radius:12px;padding:6px 10px}.hck-huy img{width:44px;height:44px;object-fit:contain;flex:none}
 .hck-nguoi{display:flex;gap:8px;align-items:center;margin:0 0 8px}.hck-nguoi img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 0;background:#DDEFD9;flex:none}.hck-nguoi p{font-size:13.5px;line-height:1.4;min-width:0}

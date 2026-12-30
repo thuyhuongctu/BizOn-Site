@@ -46,21 +46,21 @@
     {
       id: 'gacc', vi: 'GACC', en: 'GACC',
       tu: { vi: [], en: [], kyHieu: ['GACC'] },
-      dn: { vi: 'Tổng cục Hải quan Trung Quốc (General Administration of Customs China) – cơ quan cấp và quản lý mã số vùng trồng/cơ sở đóng gói cho hàng nhập khẩu vào Trung Quốc.', en: 'China\'s General Administration of Customs – issues and manages growing-area/packing-facility codes for goods entering China.' },
+      dn: { vi: 'Tổng cục Hải quan Trung Quốc (General Administration of Customs China) – cơ quan cấp và quản lý mã số vùng trồng/cơ sở đóng gói cho hàng nhập khẩu vào Trung Quốc.', en: 'China\'s General Administration of Customs – issues and manages area codes and packing codes for goods entering China.' },
       vd: { vi: 'Thông báo số 66 năm 2022 của GACC nêu yêu cầu kiểm dịch thực vật đối với sầu riêng tươi nhập khẩu từ Việt Nam.', en: 'GACC Announcement No. 66 of 2022 sets out the plant-quarantine requirements for fresh durian imported from Viet Nam.' },
       nguon: GACC66
     },
     {
-      id: 'ma-vung-trong', vi: 'Mã số vùng trồng', en: 'Growing-area code',
-      tu: { vi: ['mã số vùng trồng', 'mã vùng trồng'], en: ['growing-area code', 'growing area code', 'growing-area codes'] },
+      id: 'ma-vung-trong', vi: 'Mã số vùng trồng', en: 'Area code (PUC)',
+      tu: { vi: ['mã số vùng trồng', 'mã vùng trồng'], en: ['area code', 'area codes', 'growing-area code', 'growing area code', 'growing-area codes'] },
       dn: { vi: 'Mã định danh một vùng trồng cụ thể đã được GACC phê duyệt, dùng để truy xuất nguồn gốc lô hàng.', en: 'An identifier for a specific growing area approved by GACC, used to trace a shipment\'s origin.' },
       vd: { vi: 'Theo Thông báo số 66 năm 2022, lô sầu riêng đến từ vườn chưa được phê duyệt thì không được nhập vào Trung Quốc.', en: 'Under Announcement No. 66 of 2022, a durian consignment from an orchard that has not been approved is refused entry into China.' },
       nguon: GACC66
     },
     {
-      id: 'ma-dong-goi', vi: 'Mã cơ sở đóng gói', en: 'Packing-facility code',
-      tu: { vi: ['mã cơ sở đóng gói', 'mã số cơ sở đóng gói'], en: ['packing-facility code', 'packing facility code', 'packing-facility codes'] },
-      dn: { vi: 'Mã định danh nhà máy/cơ sở đóng gói đã được phê duyệt, bắt buộc phải có cùng với mã vùng trồng để xuất chính ngạch.', en: 'An identifier for an approved packing facility, required together with the growing-area code for official-channel export.' },
+      id: 'ma-dong-goi', vi: 'Mã cơ sở đóng gói', en: 'Packing code (PHC)',
+      tu: { vi: ['mã cơ sở đóng gói', 'mã số cơ sở đóng gói', 'mã đóng gói'], en: ['packing code', 'packing codes', 'packing-facility code', 'packing facility code', 'packing-facility codes'] },
+      dn: { vi: 'Mã định danh nhà máy/cơ sở đóng gói đã được phê duyệt, bắt buộc phải có cùng với mã vùng trồng để xuất chính ngạch.', en: 'An identifier for an approved packing facility, required together with the area code for official-channel export.' },
       vd: { vi: 'Cơ sở đóng gói phải đăng ký với Bộ Nông nghiệp Việt Nam và được GACC cùng Bộ này phê duyệt trước khi đóng hàng xuất sang Trung Quốc.', en: 'A packing house must be registered with Viet Nam\'s agriculture ministry and approved jointly by GACC and that ministry before it packs fruit for China.' },
       nguon: GACC66
     },
@@ -82,7 +82,7 @@
       id: 'truy-xuat', vi: 'Truy xuất nguồn gốc', en: 'Traceability',
       tu: { vi: ['truy xuất nguồn gốc'], en: ['traceability'] },
       dn: { vi: 'Khả năng theo dõi đường đi của một thực phẩm qua các khâu sản xuất, chế biến và phân phối.', en: 'The ability to follow the movement of a food through specified stages of production, processing and distribution.' },
-      vd: { vi: 'Với sầu riêng xuất khẩu, mã số vùng trồng và mã cơ sở đóng gói là hai mắt xích để lần ngược một lô hàng về đúng vườn và đúng xưởng.', en: 'For export durian, the growing-area code and the packing-facility code are the two links that lead a consignment back to its orchard and its packing house.' },
+      vd: { vi: 'Với sầu riêng xuất khẩu, mã số vùng trồng và mã cơ sở đóng gói là hai mắt xích để lần ngược một lô hàng về đúng vườn và đúng xưởng.', en: 'For export durian, the area code and the packing code are the two links that lead a consignment back to its orchard and its packing house.' },
       nguon: { ten: { vi: 'Codex Alimentarius, CXG 60-2006, mục 2 «Definitions»', en: 'Codex Alimentarius, CXG 60-2006, Section 2 “Definitions”' }, url: 'https://www.fao.org/input/download/standards/10603/CXG_060e.pdf' }
     },
     {

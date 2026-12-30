@@ -95,7 +95,7 @@
     exporter: ['nhiều vốn, 700 tấn, chưa có mã nào', 'well funded, 700 t, no codes yet'], frozen: ['350 tấn, có kho cấp đông và mã đóng gói', '350 t, has a freezer and a packing code'] };
   const huongDan = L => [{ title: L('Cách chơi', 'How to play'), lines: [
     [L('Gửi 3 lô trái', 'Send 3 lots'), L('Mỗi cửa ghi giá bán, phí và số tấn nhận tối đa. Gửi nhiều lô vào một cửa cũng được, nhưng quá mức nhận thì phần dư bán trong nước.', 'Each gate shows price, cost and maximum tonnes. Several lots can share a gate, but anything over the maximum sells at home.')],
-    [L('Xin một loại giấy', 'Get one paper'), L('Giấy nào cũng dùng được từ vụ sau, kể cả giấy kiểm nghiệm và mã truy xuất. Có đủ hai mã thì cửa chính ngạch mở.', 'Every paper works from next season, the test certificate and traceability code included. Both codes open official trade.')],
+    [L('Xin một loại giấy', 'Get one paper'), L('Giấy nào cũng dùng được từ vụ sau. Có đủ mã vùng trồng (PUC, cấp cho vườn) và mã đóng gói (PHC, cấp cho cơ sở đóng gói) thì cửa chính ngạch mở. Ngoài đời, lô chính ngạch nào cũng phải có giấy kiểm nghiệm; trong game, thiếu giấy này thì lô dễ bị chặn hơn.', 'Every paper works from next season. An area code (PUC, for the orchard) and a packing code (PHC, for the packing house) open official trade. In real life every official lot needs a test certificate; in the game, a lot without one is blocked more easily.')],
     [L('Ghép lý do', 'Build your reason'), L('Mỗi vụ bấm ba thẻ: căn cứ, đánh đổi, nguyên nhân. Mỗi thẻ đúng được 1 điểm lập luận, tối đa 18, tách khỏi điểm của ván.', 'Tap three cards each season: ground, trade-off, cause. Each right card earns 1 reasoning point, up to 18, separate from the game score.')],
     [L('Điểm của ván', 'The game score'), L('Từ 0 đến 100, gồm lợi nhuận, uy tín, năng lực, ứng phó biến cố và bền vững. Vì vậy có vụ lỗ mà điểm vẫn tăng.', 'From 0 to 100: profit, reputation, capability, shock response and sustainability. So a losing season can still raise it.')],
     [L('Việc mở dần', 'Tasks unlock'), L('Vụ 2 xử lý biến cố, vụ 3 thêm loại giấy, vụ 4 chọn nguồn trái, vụ 5 mua tin.', 'Season 2 events, season 3 more papers, season 4 fruit source, season 5 market information.')]] }];
@@ -149,16 +149,16 @@
     function manDau(k) {
       const vai = ui.vai || k.vai || 'htx', nm = o => L(o.vi, o.en);
       return `<div class="hcc-dau"><h2 tabindex="-1" data-hc-h>${L('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</h2></div><ul class="hcc-luat">${LUAT(L).map(x => `<li>${x}</li>`).join('')}</ul>
-        <h3 class="hcc-hoi">${L('Đội chơi vai nào?', 'Which firm will you play?')}</h3>
+        <h3 class="hcc-hoi">${L('Đội điều hành doanh nghiệp nào?', 'Which firm will you run?')}</h3>
         <div class="hcc-the mot">${Object.keys(D().roles).map(id => { const v = D().roles[id]; return nut('vai', id, `${host.vai ? host.vai(id) : ''}<span class="hang"><b>${v.emoji} ${esc(nm(v))}</b>${id === 'htx' ? `<i class="de">${L('dễ nhất', 'easiest')}</i>` : ''}</span><small>${esc(L(VAI[id][0], VAI[id][1]))}</small>`, `class="hcc-o" aria-pressed="${vai === id}"`); }).join('')}</div>
-        <div class="hcc-ma"><label>${L('Mã lớp (nếu có)', 'Class ID (if any)')}<input data-hc-o="cls" maxlength="24" autocomplete="off" value="${esc(ui.cls == null ? k.cls : ui.cls)}"></label><label>${L('Mã đội (không ghi họ tên)', 'Team code (no names)')}<input data-hc-o="team" maxlength="16" autocomplete="off" value="${esc(ui.team == null ? k.team : ui.team)}"></label></div>${host.duoiDau ? host.duoiDau() : ''}
+        <div class="hcc-ma"><label>${L('Mã lớp (nếu có)', 'Class code (if any)')}<input data-hc-o="cls" maxlength="24" autocomplete="off" value="${esc(ui.cls == null ? k.cls : ui.cls)}"></label><label>${L('Mã đội (không ghi họ tên)', 'Team code (no names)')}<input data-hc-o="team" maxlength="16" autocomplete="off" value="${esc(ui.team == null ? k.team : ui.team)}"></label></div>${host.duoiDau ? host.duoiDau() : ''}
         <div class="hcc-chan">${nut('chinh', null, L('Chơi vụ 1', 'Play season 1') + ' →', 'class="hcc-chinh san" id="hcc-chinh"')}</div>`;
     }
     const hangDiem = (t, ds) => { const h = 1 + ds.filter(x => x > t).length; return h === 1 ? L(`thắng, hạng 1/${ds.length + 1}`, `you win, rank 1/${ds.length + 1}`) : L(`hạng ${h}/${ds.length + 1} theo điểm`, `rank ${h}/${ds.length + 1} by score`); };
     function manHet(k) {
       const S = E().summary(D(), k.st);
       return `<div class="hcc-dau"><span>${L('Hết 6 vụ', 'After 6 seasons')}</span><h2 tabindex="-1" data-hc-h>${L('Điểm của ván', 'Game score')} ${so(S.total, 0)}/100</h2><p class="hcc-diem">${L('Tổng lợi nhuận', 'Total profit')} ${tien(S.profit)}${k.doiThu ? ` · <b>${hangDiem(S.total, k.doiThu)}</b>` : ''}</p></div>${bangCuoi(true)}
-        ${(k.nutCuoi || []).length ? `<div class="hcc-the mot hcc-cuoi">${k.nutCuoi.map(([v, t]) => nut('cuoi', v, esc(t), 'class="hcc-o"')).join('')}</div>` : ''}`;
+        ${(k.nutCuoi || []).length ? `<div class="hcc-the mot hcc-cuoi">${k.nutCuoi.map(([v, t]) => nut('cuoi', v, esc(t), v === 'bao' ? 'class="hcc-chinh san"' : 'class="hcc-o"')).join('')}</div>` : ''}${host.duoiCuoi ? host.duoiCuoi() : ''}`;
     }
 
     /* ---------- màn Chọn ---------- */
@@ -193,7 +193,7 @@
     function veTin(k) {
       const mua = k.q.intel, sig = E().intelSignals(D(), k.st, mua);
       return `<p class="hcc-nho">${L('Mua tối đa 2 nguồn, hoặc bỏ qua. Có nguồn hay nói sai giá.', 'Buy up to 2 sources, or skip. Some sources misstate prices.')}</p><div class="hcc-the">${D().intel.map(i => { const s = sig.find(x => x.id === i.id), on = mua.includes(i.id);
-        return nut('tin', i.id, `${esc(L(i.vi, i.en))} <small>${i.cost ? tien(i.cost) : L('không tốn tiền', 'no cost')}${on && s ? ' · ' + (s.price != null ? L('giá trái khoảng ', 'fruit price about ') + so(s.price, 0) + L(' nghìn/kg', 'k/kg') : L('rủi ro kiểm dịch: ', 'quarantine risk: ') + esc(s.risk)) : ''}</small>`, `class="hcc-o" aria-pressed="${on}"${!on && mua.length >= 2 ? ' aria-disabled="true"' : ''}`); }).join('')}</div>`;
+        return nut('tin', i.id, `${esc(L(i.vi, i.en))} <small>${i.cost ? tien(i.cost) : L('0 đồng', 'no cost')}${on && s ? ' · ' + (s.price != null ? L('giá trái khoảng ', 'fruit price about ') + so(s.price, 0) + L(' nghìn/kg', 'k/kg') : L('rủi ro kiểm dịch: ', 'quarantine risk: ') + esc(s.risk)) : ''}</small>`, `class="hcc-o" aria-pressed="${on}"${!on && mua.length >= 2 ? ' aria-disabled="true"' : ''}`); }).join('')}</div>`;
     }
     function veNguon(k) {
       const vai = D().roles[k.st.roleId], P = D().params;
@@ -204,7 +204,7 @@
       return `<div class="hcc-the">${ds.map(([v, t, s]) => nut('nguon', v, `${esc(t)} <small>${esc(s)}</small>`, `class="hcc-o" aria-pressed="${chon === v}"`)).join('')}</div>`;
     }
     function veGiay(k) {
-      return `<div class="hcc-the dp2-pri" data-phim="uu-tien">${giayConXin(k.st, k.p.som).map(id => nut('giay', id, `${host.huyHieu ? host.huyHieu(id) : ''}<span class="hang"><b>${esc(giay(id))}</b><i>${D().params.priorityCost[id] ? tien(D().params.priorityCost[id]) : L('0 đồng', 'free')}</i></span><small>${esc(L(GIAY[id][2], GIAY[id][3]))}</small>`, `class="hcc-o" aria-pressed="${!!k.p.da.giay && k.q.priority === id}"`)).join('')}</div>${host.phim ? host.phim(k.st.n) : ''}`;
+      return `<div class="hcc-the dp2-pri" data-phim="uu-tien">${giayConXin(k.st, k.p.som).map(id => nut('giay', id, `${host.huyHieu ? host.huyHieu(id) : ''}<span class="hang"><b>${esc(giay(id))}</b><i>${D().params.priorityCost[id] ? tien(D().params.priorityCost[id]) : L('0 đồng', 'no cost')}</i></span><small>${esc(L(GIAY[id][2], GIAY[id][3]))}</small>`, `class="hcc-o" aria-pressed="${!!k.p.da.giay && k.q.priority === id}"`)).join('')}</div>${host.phim ? host.phim(k.st.n) : ''}`;
     }
     const oTrong = (id, loai, k, moLoai) => nut('o', loai, id ? esc(Y().chu(loai, id, L)) : '…', `class="hcc-tr ${moLoai === loai ? 'dang' : ''}" aria-label="${esc((loai === 'can' ? L('Căn cứ', 'Ground') : L('Đánh đổi', 'Trade-off')) + (id ? ': ' + Y().chu(loai, id, L) : L(', chưa chọn', ', not chosen')))}"`);
     function veLyDo(k) {
@@ -384,7 +384,7 @@
       const f = el.contains(document.activeElement) ? document.activeElement : null, khoa = f && f.dataset ? [f.dataset.hc, f.dataset.v] : null;
       const them = host.them && k.st ? host.them(k.pha, k.st.history.length) : '', gap = el.querySelector('.hcc-them'), daGap = gap && gap.open, giuMo = [...el.querySelectorAll('[data-giu]')].filter(x => x.open !== (x.dataset.md === '1')).map(x => [x.dataset.giu, x.open]);   // khối đọc thêm mà người chơi đã tự mở hay gập thì giữ nguyên
       const dau = host.dau && k.st ? host.dau(k.pha) : '', duoi = k.pha === 'chon' && root.innerHeight <= 480;   // điện thoại xoay ngang: chuyện của vụ xuống dưới việc phải làm
-      el.innerHTML = `${duoi ? '' : dau}<section class="hcc" data-pha="${k.pha}">${html()}</section>${duoi ? dau : ''}${them ? `<details class="hcc-them"${daGap ? ' open' : ''}><summary>${host.tenThem ? host.tenThem(k.pha) : k.pha === 'chon' ? L('Xem thêm: bản đồ, xếp hạng', 'More: map, standings') : L('Xem thêm: chỉ số, đối thủ', 'More: indicators, rivals')}</summary>${them}</details>` : ''}`;
+      el.innerHTML = `${duoi ? '' : dau}<section class="hcc" data-pha="${k.pha}">${html()}</section>${duoi ? dau : ''}${them ? `<details class="hcc-them"${daGap ? ' open' : ''}><summary>${host.tenThem ? host.tenThem(k.pha) : k.pha === 'chon' ? L('Xem thêm: bản đồ, xếp hạng', 'More: map, leaderboard') : L('Xem thêm: chỉ số, đối thủ', 'More: indicators, rivals')}</summary>${them}</details>` : ''}`;
       giuMo.forEach(([g, m]) => { const x = el.querySelector(`[data-giu="${g}"]`); if (x) x.open = m; });
       // việc đang mở (hoặc chỗ trống đang điền, hoặc màn) vừa đổi: ghi giờ để bat() bỏ qua lần bấm thừa của một cú bấm đúp
       const mo = el.querySelector('.hcc-viec .mo'), o = el.querySelector('.hcc-tr.dang'), d = [k.pha, k.st ? k.st.history.length : '', mo ? mo.dataset.viec : '', o ? o.dataset.v : ''].join('|');

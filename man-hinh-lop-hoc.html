@@ -144,7 +144,7 @@ if (EN) { document.documentElement.lang = 'en'; document.querySelectorAll('[data
 const NOTES = {
   bps: T('Mỗi ghe là một nhóm. Ghe đi xa hơn trên tuyến Cần Thơ → cảng Cái Mép khi tổng doanh thu cao hơn (so với nhóm dẫn đầu). Sen nở cạnh ghe dẫn đầu.', 'Each boat is a team. A boat travels further along the Cần Thơ → Cái Mép route when its total revenue is higher (relative to the leader). A lotus blooms beside the leading boat.'),
   hcth: T('Bảy đảo là bảy thị trường của game. Tuyến từ đảo nhà Mekong càng dày khi càng nhiều doanh nghiệp đã vào thị trường đó. Con số cạnh tên đảo là số doanh nghiệp.', 'The seven islands are the seven markets of the game. The route from the Mekong home island grows thicker as more firms enter that market. The number beside an island is the firm count.'),
-  hcsr: T('Mỗi hạt đất sét là một nhóm, đứng ở chặng ứng với điểm tổng (0–100 chia đều 8 chặng). Chỉ tính nhóm chơi qua Hành trình 3 bậc và đã xong Bậc 3.', 'Each clay bead is a team, standing at the stage matching its total score (0–100 split into 8 stages). Only teams that played the three-tier Journey and finished Tier 3 count.'),
+  hcsr: T('Mỗi hạt đất sét là một nhóm, đứng ở chặng ứng với điểm tổng (0–100 chia đều 8 chặng). Chỉ tính nhóm chơi game chính (cảnh 3D hoặc chế độ nhẹ) qua Hành trình 3 bậc và đã xong Bậc 3.', 'Each clay bead is a team, standing at the stage matching its total score (0–100 split into 8 stages). Only teams that played the main game (3D scene or light mode) through the three-tier Journey and finished Tier 3 count.'),
   // 19/11/2026 (đặc tả 007, làm rõ 1A): xếp theo lợi nhuận lũy kế bằng chính hàm của Trang Giảng viên (js/bizon-grading.js)
   bn: T('Mỗi xe tải là một đội, đứng ở tỉnh/thành của vòng đã chốt gần nhất. Bảng xếp theo lợi nhuận lũy kế, giống Trang Giảng viên. Cờ đỏ: đội dẫn đầu.', 'Each truck is a team, parked in the province of its latest locked-in round. Ranked by cumulative profit, as on the Instructor page. Red flag: the leader.'),
 };
@@ -152,6 +152,8 @@ const NIGHT_DEFAULT = { bps: false, hcth: true, hcsr: false, bn: false };
 const GAME_URL = { bps: 'ben-phu-sa.html', hcth: 'brand-passport.html', hcsr: 'lab/ho-chieu-sau-rieng-v2.html', bn: 'BizOn Game 3D.html' };
 const GAMES_ON = Object.keys(GAME_URL);
 const noun = () => (game === 'bn' ? T('đội', 'teams') : T('nhóm', 'teams'));
+// Chủ ý: bản lớp học của Hộ Chiếu Sầu Riêng (họp đội 5 vai) không gửi tiến độ hay điểm về đây
+const HCSR_NOTE = T(' Bản lớp học (họp đội 5 vai) không gửi kết quả về màn hình này.', ' The classroom edition (5 team roles) does not send results to this screen.');
 const LIVE_NOTE = T('Đang có nhóm chơi: vị trí trên sa bàn là tiến độ ván (nhóm đã xong đứng cuối tuyến). Bảng: nhóm đã nộp kết quả cuối xếp theo điểm, rồi nhóm đang chơi xếp theo vụ.', 'Teams are playing: positions on the model show game progress (finished teams stand at the end of the route). Table: teams with a final result ranked by score, then teams still playing ranked by season.');
 function joinBox() {
   const show = !demo && !!cls; $('join').hidden = !show; if (!show) return;
@@ -236,7 +238,7 @@ function paint(data) {
     return li;
   }));
   if (!top.length) { const li = document.createElement('li'); li.textContent = T('Chưa có kết quả nào được nộp.', 'No results submitted yet.'); $('rank').append(li); }
-  $('note').textContent = (L.count ? LIVE_NOTE : NOTES[game]) + (data.teams.length > 10 ? T(' Sa bàn và bảng hiện 10 ' + noun() + ' đầu trên ', ' The model and table show the top 10 of ') + data.teams.length + ' ' + noun() + '.' : '');
+  $('note').textContent = (L.count ? LIVE_NOTE : NOTES[game]) + (game === 'hcsr' ? HCSR_NOTE : '') + (data.teams.length > 10 ? T(' Sa bàn và bảng hiện 10 ' + noun() + ' đầu trên ', ' The model and table show the top 10 of ') + data.teams.length + ' ' + noun() + '.' : '');
   const chips = game === 'hcsr' ? (data.playing && data.playing.length ? [T('Đang chơi Bậc 3: ', 'Playing Level 3: ') + data.playing.slice(0, 6).join(', ') + (data.playing.length > 6 ? '…' : '')] : [])
     : [];
   $('strip').replaceChildren(...chips.map(c => { const d = document.createElement('div'); d.textContent = c; return d; }));

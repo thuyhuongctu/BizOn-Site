@@ -36,7 +36,7 @@
     { href:'ben-phu-sa-3d.html', vi:'Bến Phù Sa 3D · Bậc 1', en:'Bến Phù Sa 3D · Level 1' },
     { href:'BizOn%20Game%203D.html', vi:'Bật Nghiệp 3D · Bậc 2', en:'Bật Nghiệp 3D · Level 2' },
     { href:'Ho%20Chieu%20Thuong%20Hieu%203D.html', vi:'Hộ Chiếu Thương Hiệu 3D · Bậc 3', en:'Brand Passport 3D · Level 3' },
-    { href:'lab/ho-chieu-sau-rieng-3d.html', vi:'Hộ Chiếu Sầu Riêng 3D · Bậc 3', en:'Durian Passport 3D · Level 3' }
+    { href:'lab/ho-chieu-sau-rieng-3d.html', vi:'Hộ Chiếu Sầu Riêng · cảnh 3D · Bậc 3', en:'Durian Passport · 3D scene · Level 3' }
   ];
   /* Trò chơi nhỏ 2D (BizOn Arcade) đặt ở cột «Tài nguyên», như cột «Sáng tạo» trước đây */
   var EXTRA = { 'tai-nguyen': [ { href:'games.html', vi:'BizOn Arcade', en:'BizOn Arcade' } ] };

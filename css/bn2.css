@@ -3,7 +3,7 @@
 html,body{margin:0}
 body.bn2{background:var(--clay-bg);color:var(--clay-ink);font-family:var(--clay-sans);font-size:15px;line-height:1.55;-webkit-tap-highlight-color:transparent}
 .bn2 h1,.bn2 h2,.bn2 h3{font-family:var(--clay-head);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0}
-.bn2 button{font:inherit;color:inherit;cursor:pointer}
+:where(.bn2 button){font:inherit;color:inherit;cursor:pointer}   /* :where để phông đậm của từng loại nút không bị ghi đè */
 .bn2 button:focus-visible,.bn2 input:focus-visible,.bn2 select:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
 .bn2-skip{position:absolute;left:-999px;top:8px;background:var(--clay-ink);color:#fff;padding:8px 14px;border-radius:12px;z-index:200}
 .bn2-skip:focus{left:8px}

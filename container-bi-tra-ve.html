@@ -17,12 +17,13 @@
 <script src="js/bizon-lang.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title data-en="Why was the durian container sent back? · BizOn">Vì sao container sầu riêng bị trả về? · BizOn</title>
-<meta name="description" data-en-content="Take a container of fresh durian to China through four gates: growing-area codes, lab tests, Incoterms and the letter of credit. See where it can be sent back." content="Đưa một container sầu riêng tươi sang Trung Quốc qua bốn cửa: mã vùng trồng, kiểm nghiệm, Incoterms, thư tín dụng. Xem nó có thể bị trả về ở đâu, có dẫn nguồn.">
+<meta name="description" data-en-content="Take a container of fresh durian to China through four gates: area codes, lab tests, Incoterms and the letter of credit. See where it can be sent back." content="Đưa một container sầu riêng tươi sang Trung Quốc qua bốn cửa: mã vùng trồng, kiểm nghiệm, Incoterms, thư tín dụng. Xem nó có thể bị trả về ở đâu, có dẫn nguồn.">
 <meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
 <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
 <script src="js/bizon-boot.js"></script>
 <link rel="stylesheet" href="css/bizon-clay-fonts.css">
 <link rel="stylesheet" href="css/bizon-clay.css">
+<link rel="stylesheet" href="css/hc-sau-rieng.css">
 <style>
   /* Đặc tả 022, PR 6: bài «Nhưng…», hướng C «Bạn là người xuất khẩu» (specs/022-chuan-hoc-thuat-kham-pha/demo/huong-da-chon.md).
      Nội dung nằm sẵn trong HTML (VI/EN qua data-en); script cuối trang chỉ ẩn/hiện lời giải, con dấu và đặt chỗ container. */
@@ -93,11 +94,10 @@
   .ctr-nguon{margin:0;padding-left:1.3em}
   .ctr-nguon li{margin-bottom:8px;font-size:15px;line-height:1.6;color:var(--clay-ink-2);overflow-wrap:anywhere}
   .ctr-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  .ctr-cta a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:800;font-size:15px}
-  .ctr-cta a.chinh{background:var(--clay-orange);color:var(--clay-on-orange,#fff)}
-  .ctr-cta a.phu{background:var(--clay-tray);color:var(--clay-ink)}
+  .ctr-duong-ve{margin:26px 0 0;padding:0 6px;font-size:14px;font-weight:700;color:var(--clay-sub)}
+  html[data-theme="dark"] .ctr-cta .hc-nut:not(.phu){box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 0 0 1px rgba(169,220,196,.35)}
   @media (prefers-reduced-motion:reduce){.ctr-xe{transition:none}}
-  @media print{#clay-nav,#clay-footer{display:none!important}.ctr-dinh{position:static}.ctr-giai[hidden]{display:block!important}body{background:#fff}}
+  @media print{#clay-nav,#clay-footer,.ctr-duong-ve{display:none!important}.ctr-dinh{position:static}.ctr-giai[hidden]{display:block!important}body{background:#fff}}
 </style>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Vì sao container sầu riêng bị trả về? · BizOn">
@@ -107,6 +107,7 @@
 <body class="clay">
 
 <main class="clay-main" style="max-width:1000px">
+  <p class="ctr-duong-ve"><a href="index.html">BizOn</a> › <a href="ho-chieu-sau-rieng.html" data-en="Durian Passport">Hộ Chiếu Sầu Riêng</a> › <span aria-current="page" data-en="The returned container">Container bị trả về</span></p>
   <section class="clay-hero">
     <div class="sun" aria-hidden="true"></div>
     <div class="grid">
@@ -125,20 +126,20 @@
         <span class="ctr-xe"><svg viewBox="0 0 400 170"><rect x="40" y="30" width="250" height="100" rx="8" fill="#0E6A6F"/><rect x="52" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="76" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="100" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="124" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="148" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="172" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="196" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="220" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="244" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="268" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="290" y="62" width="70" height="68" rx="10" fill="#E8762D"/><rect x="302" y="72" width="34" height="26" rx="4" fill="#D9F0F2"/><rect x="30" y="128" width="340" height="12" rx="6" fill="#3A2A10"/><circle cx="90" cy="148" r="16" fill="#1F1A14"/><circle cx="240" cy="148" r="16" fill="#1F1A14"/><circle cx="330" cy="148" r="16" fill="#1F1A14"/></svg></span>
         <span class="ctr-duong-dau" data-en="RETURNED">TRẢ VỀ</span>
       </div>
-      <p class="ctr-ket" id="ctr-ket" aria-live="polite"><span data-en="Gates passed:">Đã qua:</span> <b id="ctr-so">0 / 4</b> <span class="kq-tra" hidden data-en="– sent back at the border">– bị trả về ở cửa khẩu</span><span class="kq-qua" hidden data-en="– cleared customs">– thông quan</span> <button type="button" id="ctr-lai" data-en="Play again">Chơi lại</button></p>
+      <p class="ctr-ket" id="ctr-ket" aria-live="polite"><span data-en="Gates passed:">Đã qua:</span> <b id="ctr-so">0 / 4</b> <span class="kq-tra" hidden data-en="– sent back at the border">– bị trả về ở cửa khẩu</span><span class="kq-qua" hidden data-en="– cleared customs">– thông quan</span> <button type="button" id="ctr-lai" data-en="Start over from gate 1">Làm lại từ cửa 1</button></p>
     </div>
 
     <section class="ctr-cua" id="cua-1" aria-labelledby="cua-1-h">
-      <span class="ctr-k" data-en="Gate 1 of 4 · Growing-area code">Cửa 1 / 4 · Mã vùng trồng</span>
+      <span class="ctr-k" data-en="Gate 1 of 4 · Area code (PUC)">Cửa 1 / 4 · Mã vùng trồng (PUC)</span>
       <h2 id="cua-1-h" data-en="Do your orchard and packing house have codes approved by China's customs (GACC)?">Vườn và cơ sở đóng gói của bạn đã có mã được Hải quan Trung Quốc (GACC) phê duyệt chưa?</h2>
       <div class="ctr-ch"><button type="button" data-tl="co" aria-pressed="false" data-en="Yes, we do">Đã có</button><button type="button" data-tl="chua" aria-pressed="false" data-en="Not yet">Chưa</button></div>
       <span class="ctr-dau" hidden><span class="q" data-en="CLEARED">QUA CỬA</span><span class="t" data-en="RETURNED">TRẢ VỀ</span></span>
       <div class="ctr-giai" hidden>
         <p class="ctr-nhung" data-en="But… the orchard has no code.">Nhưng… vườn chưa có mã.</p>
-        <p data-en="Under the 2022 protocol between Viet Nam's Ministry of Agriculture and China's customs (GACC), fresh durian must come from growing areas and packing houses that are registered and approved by GACC. Good fruit from an orchard without a code is still fruit that may not enter.">Theo Nghị định thư năm 2022 giữa Bộ Nông nghiệp và Phát triển nông thôn và Hải quan Trung Quốc (GACC), sầu riêng tươi phải đến từ vùng trồng và cơ sở đóng gói đã đăng ký và được GACC phê duyệt. Trái ngon từ một vườn chưa có mã vẫn là hàng không được nhập.</p>
+        <p data-en="Under the 2022 protocol between Viet Nam's Ministry of Agriculture and China's customs (GACC), fresh durian must come from orchards with an area code (PUC) and packing houses with a packing code (PHC), both registered and approved by GACC. Good fruit from an orchard without a code is still fruit that may not enter.">Theo Nghị định thư năm 2022 giữa Bộ Nông nghiệp và Phát triển nông thôn và Hải quan Trung Quốc (GACC), sầu riêng tươi phải đến từ nơi có mã vùng trồng (PUC) và mã cơ sở đóng gói (PHC), gọi tắt là mã đóng gói; cả hai đều phải đăng ký và được GACC phê duyệt. Trái ngon từ một vườn chưa có mã vẫn là hàng không được nhập.</p>
         <details class="ctr-tn">
-          <summary data-en="What is a growing-area code?">Mã vùng trồng là gì?</summary>
-          <p data-en="An identification number for a registered growing area, printed on the packaging so a shipment can be traced back to where it was grown. Packing houses have their own code too.">Mã số định danh một vùng trồng đã đăng ký, in trên bao bì để truy lô hàng về đúng nơi trồng. Cơ sở đóng gói cũng có mã riêng.</p>
+          <summary data-en="What is an area code (PUC)?">Mã vùng trồng (PUC) là gì?</summary>
+          <p data-en="An identification number for a registered growing area, printed on the packaging so a shipment can be traced back to where it was grown. Packing houses have their own packing code (PHC).">Mã số định danh một vùng trồng đã đăng ký, in trên bao bì để truy lô hàng về đúng nơi trồng. Cơ sở đóng gói có mã riêng, là mã đóng gói (PHC).</p>
         </details>
         <p class="ctr-ng"><b data-en="Sources:">Nguồn:</b> <span data-en="Nghị định thư (2022) between Viet Nam's MARD and GACC on phytosanitary requirements for fresh durian, Articles 2–9; GACC Notice No. 66/2022 (27 July 2022).">Nghị định thư (2022) giữa Bộ NN&amp;PTNT và GACC về yêu cầu kiểm dịch thực vật đối với sầu riêng tươi, Điều 2–9; Thông báo số 66/2022 của Tổng cục Hải quan Trung Quốc (27/7/2022).</span></p>
       </div>
@@ -146,17 +147,17 @@
 
     <section class="ctr-cua" id="cua-2" aria-labelledby="cua-2-h">
       <span class="ctr-k" data-en="Gate 2 of 4 · Laboratory tests">Cửa 2 / 4 · Kiểm nghiệm</span>
-      <h2 id="cua-2-h" data-en="Does the shipment have passing test reports for cadmium and Auramine O?">Lô hàng đã có phiếu kiểm nghiệm cadimi và vàng O đạt chưa?</h2>
+      <h2 id="cua-2-h" data-en="Does the shipment have passing test certificates for cadmium and auramine O?">Lô hàng đã có giấy kiểm nghiệm cadimi và vàng O (auramine O) đạt chưa?</h2>
       <div class="ctr-ch"><button type="button" data-tl="co" aria-pressed="false" data-en="Yes, we do">Đã có</button><button type="button" data-tl="chua" aria-pressed="false" data-en="Not yet">Chưa</button></div>
       <span class="ctr-dau" hidden><span class="q" data-en="CLEARED">QUA CỬA</span><span class="t" data-en="RETURNED">TRẢ VỀ</span></span>
       <div class="ctr-giai" hidden>
         <p class="ctr-nhung" data-en="But… the laboratory found cadmium.">Nhưng… phòng thí nghiệm tìm thấy cadimi.</p>
-        <p data-en="From May 2023 to January 2024, 30 durian shipments to China were flagged for cadmium. From 2025, GACC requires imported durian to be tested for cadmium and for the dye Auramine O. Above the limit, the whole shipment is refused.">Từ tháng 5/2023 đến tháng 1/2024 có 30 lô sầu riêng xuất sang Trung Quốc bị cảnh báo nhiễm cadimi. Từ năm 2025, GACC yêu cầu kiểm nghiệm cadimi và chất tạo màu vàng O với sầu riêng nhập khẩu. Vượt mức giới hạn là cả lô bị từ chối.</p>
+        <p data-en="From May 2023 to January 2024, 30 durian shipments to China were flagged for cadmium. Since 1 June 2024 every lot must be tested for cadmium; since 10 January 2025 a certificate for the dye auramine O is also required, and China re-checks 100% of lots at the border. Above the limit, the whole shipment is refused.">Từ tháng 5/2023 đến tháng 1/2024 có 30 lô sầu riêng xuất sang Trung Quốc bị cảnh báo nhiễm cadimi. Từ 1/6/2024 mọi lô phải kiểm cadimi; từ 10/1/2025 phải có thêm giấy kiểm nghiệm vàng O (auramine O), và Trung Quốc kiểm tra lại 100% lô tại cửa khẩu. Vượt mức giới hạn là cả lô bị từ chối.</p>
         <details class="ctr-tn">
           <summary data-en="What is a maximum limit?">Mức giới hạn tối đa là gì?</summary>
           <p data-en="The highest amount of a substance – a pesticide residue, or a heavy metal such as cadmium – allowed in a food. Each importing country sets its own limits.">Lượng cao nhất của một chất (dư lượng thuốc bảo vệ thực vật, kim loại nặng như cadimi) được phép có trong thực phẩm. Mỗi nước nhập khẩu tự đặt mức của mình.</p>
         </details>
-        <p class="ctr-ng"><b data-en="Sources:">Nguồn:</b> <span data-en="Tuổi Trẻ (23 Mar 2024), on the causes of cadmium in 30 durian shipments to China; Tuổi Trẻ (6 Feb 2025) and Dân Việt (24 May 2025), on GACC's cadmium and Auramine O testing requirement.">Tuổi Trẻ (23/3/2024), nguyên nhân 30 lô sầu riêng xuất sang Trung Quốc bị nhiễm cadimi; Tuổi Trẻ (6/2/2025) và Dân Việt (24/5/2025), yêu cầu của GACC về kiểm nghiệm cadimi và vàng O.</span></p>
+        <p class="ctr-ng"><b data-en="Sources:">Nguồn:</b> <span data-en="Tuổi Trẻ (23 Mar 2024), on the causes of cadmium in 30 durian shipments to China; Tuổi Trẻ (6 Feb 2025) and Dân Việt (24 May 2025), on GACC's cadmium and auramine O testing requirement.">Tuổi Trẻ (23/3/2024), nguyên nhân 30 lô sầu riêng xuất sang Trung Quốc bị nhiễm cadimi; Tuổi Trẻ (6/2/2025) và Dân Việt (24/5/2025), yêu cầu của GACC về kiểm nghiệm cadimi và vàng O.</span></p>
       </div>
     </section>
 
@@ -196,12 +197,12 @@
   <section class="ctr-sec" id="tu-kiem-tra" aria-labelledby="tu-kiem-tra-h">
     <h2 class="ctr-h2" id="tu-kiem-tra-h" data-en="Check yourself">Tự kiểm tra</h2>
     <div class="kh-q">
-      <h3 data-en="1. A shipment of good-quality durian comes from an orchard without an approved growing-area code. The shipment…">1. Lô sầu riêng đạt chất lượng nhưng đến từ vườn chưa có mã vùng trồng được phê duyệt. Lô hàng…</h3>
+      <h3 data-en="1. A shipment of good-quality durian comes from an orchard without an approved area code. The shipment…">1. Lô sầu riêng đạt chất lượng nhưng đến từ vườn chưa có mã vùng trồng được phê duyệt. Lô hàng…</h3>
       <div class="opts">
         <button type="button" data-dung="0" data-en="can enter if the fruit looks good">được nhập nếu trái đẹp</button>
         <button type="button" data-dung="1" data-en="may not enter">không được nhập</button>
       </div>
-      <div class="kh-fb" hidden role="status"><span class="fb-d" data-en-html="&lt;b&gt;Right.&lt;/b&gt; Growing-area and packing-house codes are a condition of the 2022 protocol."><b>Đúng.</b> Mã vùng trồng và mã cơ sở đóng gói là điều kiện bắt buộc của Nghị định thư 2022.</span><span class="fb-s" data-en-html="&lt;b&gt;Not quite.&lt;/b&gt; Fruit quality cannot replace the growing-area code; without it the shipment may not enter."><b>Chưa đúng.</b> Chất lượng trái không thay được mã vùng trồng; thiếu mã là không được nhập.</span></div>
+      <div class="kh-fb" hidden role="status"><span class="fb-d" data-en-html="&lt;b&gt;Right.&lt;/b&gt; The area code and the packing code are conditions of the 2022 protocol."><b>Đúng.</b> Mã vùng trồng và mã đóng gói là điều kiện bắt buộc của Nghị định thư 2022.</span><span class="fb-s" data-en-html="&lt;b&gt;Not quite.&lt;/b&gt; Fruit quality cannot replace the area code; without it the shipment may not enter."><b>Chưa đúng.</b> Chất lượng trái không thay được mã vùng trồng; thiếu mã là không được nhập.</span></div>
     </div>
     <div class="kh-q">
       <h3 data-en="2. The contract says FOB. Which question do Incoterms answer?">2. Hợp đồng ghi FOB. Incoterms trả lời câu hỏi nào?</h3>
@@ -223,11 +224,12 @@
 
   <section class="ctr-sec" id="thu-trong-game" aria-labelledby="thu-trong-game-h">
     <h2 class="ctr-h2" id="thu-trong-game-h" data-en="Try it in BizOn">Thử trong BizOn</h2>
-    <p data-en="In Durian Passport your team runs a packing house or an orchard: you apply for growing-area codes, face cadmium warnings and choose how to be paid, season after season. The game needs a class code from your instructor. No code yet? Try one pricing decision in 30 seconds on the home page.">Trong Hộ Chiếu Sầu Riêng, đội bạn điều hành một cơ sở đóng gói hay nhà vườn: xin mã vùng trồng, gặp cảnh báo cadimi và chọn cách thanh toán qua từng vụ. Game cần mã lớp của giảng viên. Chưa có mã? Thử một quyết định giá trong 30 giây trên trang chủ.</p>
+    <p data-en="In Durian Passport you run one of four firms. Each season you send 3 lots of fruit to the gates, then get an area code, a packing code or a test certificate for the next season, and in one season you meet the cadmium alert. The game needs a class code from your instructor. No code yet? Try choosing a route for one container in 30 seconds on the home page.">Trong Hộ Chiếu Sầu Riêng, đội bạn điều hành một trong bốn doanh nghiệp. Mỗi vụ, đội gửi 3 lô trái tới các cửa bán, rồi xin mã vùng trồng, mã đóng gói hay giấy kiểm nghiệm cho vụ sau; có vụ gặp đợt cảnh báo cadimi. Game cần mã lớp của giảng viên. Chưa có mã? Thử chọn đường cho một container trong 30 giây trên trang chủ.</p>
     <p data-en="Discussion prompt: which of the four gates would you check first if you were the buyer in China, and why?">Câu hỏi thảo luận: nếu bạn là người mua ở Trung Quốc, bạn kiểm cửa nào trước tiên, và vì sao?</p>
     <div class="ctr-cta">
-      <a class="chinh" href="lab/ho-chieu-sau-rieng-3d.html" data-en="Open Durian Passport (class code)">Mở Hộ Chiếu Sầu Riêng (cần mã lớp)</a>
-      <a class="phu" href="index.html#thu-30-giay" data-en="Try it in 30 seconds">Thử trong 30 giây</a>
+      <a class="hc-nut" href="lab/ho-chieu-sau-rieng-3d.html" data-en="Play Durian Passport →">Chơi Hộ Chiếu Sầu Riêng →</a>
+      <a class="hc-nut phu" href="lab/ho-chieu-sau-rieng-v2.html" data-en="🪶 Light mode">🪶 Chế độ nhẹ</a>
+      <a class="hc-nut phu" href="index.html#thu-30-giay" data-en="Try it in 30 seconds">Thử trong 30 giây</a>
     </div>
   </section>
 
@@ -238,11 +240,14 @@
       <li>Bộ Nông nghiệp và Phát triển nông thôn – Tổng cục Hải quan Trung Quốc (2022). <i>Nghị định thư về yêu cầu kiểm dịch thực vật đối với quả sầu riêng tươi xuất khẩu từ Việt Nam sang Trung Quốc</i>, Điều 2–9 và Phụ lục.</li>
       <li>Tổng cục Hải quan Trung Quốc (27/7/2022). <i>Thông báo số 66/2022 về yêu cầu kiểm dịch thực vật đối với sầu riêng tươi nhập khẩu từ Việt Nam</i>.</li>
       <li>Tuổi Trẻ (23/3/2024). Nguyên nhân khiến 30 lô sầu riêng xuất khẩu sang Trung Quốc bị nhiễm cadimi.</li>
-      <li>Tuổi Trẻ (6/2/2025); Dân Việt (24/5/2025). Yêu cầu của GACC về kiểm nghiệm cadimi và vàng O đối với sầu riêng nhập khẩu.</li>
+      <li>Tuổi Trẻ (6/2/2025); Dân Việt (24/5/2025). Yêu cầu của GACC về kiểm nghiệm cadimi và vàng O (auramine O) đối với sầu riêng nhập khẩu.</li>
       <li>International Chamber of Commerce. (2019). <i>Incoterms® 2020</i> (ICC Publication No. 723E). ICC.</li>
       <li>International Chamber of Commerce. (2006). <i>Uniform customs and practice for documentary credits: UCP 600</i> (ICC Publication No. 600). ICC.</li>
     </ol>
   </section>
+  <!-- Dải «Cùng bộ Hộ Chiếu Sầu Riêng»: nội dung do js/hc-sau-rieng-nha.js vẽ -->
+  <section data-hc-nha="ctr"></section>
+
   <!-- Đặc tả 022, PR 3: ô «Trích dẫn trang này» (js/trich-dan.js) -->
   <aside class="trich-dan" data-trang="container-bi-tra-ve" aria-label="Trích dẫn trang này" data-en-aria="Cite this page"></aside>
 </main>
@@ -302,6 +307,7 @@
 <script src="js/backend-config.js" defer></script>
 <script src="js/trich-dan-data.js" defer></script>
 <script src="js/trich-dan.js" defer></script>
+<script src="js/hc-sau-rieng-nha.js" defer></script>
 <script src="js/bizon-clay-i18n.js" defer></script>
 <script src="js/bizon-clay-nav.js" defer></script>
 <script src="js/bizon-clay-footer.js" defer></script>

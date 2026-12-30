@@ -1,5 +1,6 @@
 /* BizOn Hộ Chiếu Sầu Riêng – lồng tiếng cố vấn qua Web Speech API (speechSynthesis), không cần file mp3.
  * Trình duyệt không hỗ trợ thì nút tự câm lặng, không lỗi. Gọi window.DurianVoice.say(text, speakerCode, lang).
+ * Nút 🔊/🔇: đặt <span data-durian-voice></span> ở chỗ muốn có nút; trang vẽ lại chỗ ấy thì gọi DurianVoice.gan().
  * speakerCode: 'NAR' (người dẫn/SEC đọc biến cố), 'LUM' (Lumina), 'cmo'|'coo'|'cfo'|'sec' (4 vai họp đội).
  * © 2026 Đỗ Thùy Hương & Phan Anh Tú. */
 (function () {
@@ -53,21 +54,39 @@
     paintBtn();
   }
 
-  var btn;
+  // Nút bật/tắt giọng đọc. Trang có chỗ [data-durian-voice] (thường ở thanh đầu trang) thì nút nằm trong đó, không thì nổi ở góc phải dưới.
+  var btn, CHO = '[data-durian-voice]';
+  var laEn = function () { return (window.clayCurrentLang ? window.clayCurrentLang() : document.documentElement.lang) === 'en'; };
   function paintBtn() {
     if (!btn) return;
-    btn.innerHTML = '🎙️' + (muted ? '<i style="position:absolute;left:11px;right:11px;top:23px;height:2.5px;background:#ff8a7a;transform:rotate(-40deg)"></i>' : (speaking ? '<i class="durian-voice-pulse"></i>' : ''));
-    var label = muted ? 'Bật lồng tiếng cố vấn · Turn character voices on' : 'Tắt lồng tiếng cố vấn · Turn character voices off';
+    btn.innerHTML = '<span aria-hidden="true">' + (muted ? '🔇' : '🔊') + '</span>' + (speaking && !muted ? '<i class="durian-voice-pulse"></i>' : '');
+    var label = laEn() ? (muted ? 'Turn voices on' : 'Turn voices off') : (muted ? 'Bật giọng đọc' : 'Tắt giọng đọc');
     btn.title = label; btn.setAttribute('aria-label', label);
     btn.classList.toggle('on', speaking && !muted);
   }
+  // Đặt nút vào el, hoặc vào chỗ [data-durian-voice] đang có trên trang. Trang tự vẽ lại thanh đầu thì gọi DurianVoice.gan() sau khi vẽ.
+  function gan(el) {
+    if (!btn) return;
+    var cho = el && el.nodeType === 1 ? el : document.querySelector(CHO);
+    if ((cho || document.body) !== btn.parentNode) (cho || document.body).appendChild(btn);
+    btn.classList.toggle('trong', !!cho);
+    document.body.classList.toggle('dv-noi', !cho);
+    paintBtn();
+  }
   function injectBtn() {
-    if (!canSpeak || document.getElementById('durian-voice-btn')) return;
+    if (!canSpeak || btn) return;
     var css = document.createElement('style');
-    css.textContent = '#durian-voice-btn{position:fixed;right:14px;bottom:14px;z-index:800;width:46px;height:46px;border-radius:50%;border:0;background:#033337;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}' +
-      '#durian-voice-btn.on{background:#0f8f6b}' +
+    css.textContent = '#durian-voice-btn{position:fixed;right:14px;bottom:14px;z-index:800;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:#033337;color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}' +
+      '#durian-voice-btn.on{background:#2E6B3A}' +
+      '#durian-voice-btn:focus-visible{outline:3px solid #FDA127;outline-offset:2px}' +
+      '#durian-voice-btn.trong{position:relative;right:auto;bottom:auto;z-index:auto;flex:0 0 auto;width:42px;height:38px;border-radius:14px;background:#FBF0DC;color:#1E2A22;font-size:17px;box-shadow:inset 0 -4px 0 rgba(110,70,30,.12)}' +
+      '#durian-voice-btn.trong.on{background:#FFE2A0}' +
+      '@media(pointer:coarse){#durian-voice-btn.trong{width:44px;height:44px}}' +
+      '@media(max-width:760px){body.dv-noi{padding-bottom:70px}}' +   // nút nổi không che dòng cuối trên điện thoại
+      '@media print{#durian-voice-btn{display:none}}' +
       '@keyframes durianVoicePulse{0%,100%{opacity:.4}50%{opacity:1}}' +
-      '.durian-voice-pulse{position:absolute;inset:-4px;border-radius:50%;border:2px solid #fda127;animation:durianVoicePulse 1s ease-in-out infinite}';
+      '.durian-voice-pulse{position:absolute;inset:-4px;border-radius:inherit;border:2px solid #fda127;pointer-events:none;animation:durianVoicePulse 1s ease-in-out infinite}' +
+      '@media(prefers-reduced-motion:reduce){.durian-voice-pulse{animation:none}}';
     document.head.appendChild(css);
     btn = document.createElement('button'); btn.id = 'durian-voice-btn'; btn.type = 'button';
     btn.onclick = function () {
@@ -75,10 +94,12 @@
       try { localStorage.setItem('bizon-hcsr-voice', muted ? 'off' : 'on'); } catch (e) {}
       if (muted) stop(); paintBtn();
     };
-    paintBtn();
-    document.body.appendChild(btn);
+    gan();
+    // Trang vẽ lại sau một cú bấm mà quên gọi gan() thì nút vẫn về đúng chỗ
+    document.addEventListener('click', function () { setTimeout(function () { if (!btn.isConnected || (!btn.classList.contains('trong') && document.querySelector(CHO))) gan(); }, 0); });
+    window.addEventListener('bizon:langchange', paintBtn); document.addEventListener('bizon:langchange', paintBtn);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectBtn); else injectBtn();
 
-  window.DurianVoice = { say: say, stop: stop, canSpeak: canSpeak };
+  window.DurianVoice = { say: say, stop: stop, canSpeak: canSpeak, gan: gan };
 }());

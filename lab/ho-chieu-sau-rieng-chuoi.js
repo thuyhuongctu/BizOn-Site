@@ -147,12 +147,12 @@
   const DOSSIER = [
     { id: 'khao-vuon', g: 'deal', vi: 'Khảo vườn', en: 'Orchard survey', when: () => true,
       who: M('Cán bộ thu mua (hoặc xã viên HTX) đi xem vườn.', 'A buyer (or co-op members) inspects the orchard.'),
-      paper: M('Phiếu khảo sát vườn; mã số vùng trồng nếu vườn đã đăng ký.', 'Orchard survey sheet; the growing-area code if registered.'),
+      paper: M('Phiếu khảo sát vườn; mã số vùng trồng nếu vườn đã đăng ký.', 'Orchard survey sheet; the area code if registered.'),
       money: M('Chưa chi tiền; thương lái hay ứng trước để giữ vườn.', 'No money yet; traders often advance cash to lock in the orchard.'),
       risk: M('Trái non, sâu bệnh, vườn chưa có mã thì không đi được chính ngạch.', 'Unripe fruit, pests; an orchard without a code cannot ship officially.') },
     { id: 'chao-gia', g: 'deal', vi: 'Chào giá', en: 'Price offer', when: () => true,
       who: M('Nhà vườn và người mua thương lượng.', 'Grower and buyer negotiate.'),
-      paper: M('Báo giá theo kg, theo loại A/B/C.', 'A per-kg quote by grade A/B/C.'),
+      paper: M('Báo giá theo kg, theo loại A/B/C (gần với hạng đặc biệt, hạng I, hạng II của tiêu chuẩn TCVN).', 'A per-kg quote by grade A/B/C (close to Extra Class, Class I and Class II in the Vietnamese standard, TCVN).'),
       money: M('Giá vựa vụ này: {depot} nghìn đ/kg.', 'Depot price this season: {depot} thousand VND/kg.'), moneyFn: (r, D, lang) => ({ depot: nf(r.depot || 0, lang) }),
       risk: M('Giá đổi theo ngày; Trung Quốc siết cửa là giá rớt ngay.', 'Prices move daily; when China tightens the border they drop at once.') },
     { id: 'dat-coc', g: 'deal', vi: 'Đặt cọc', en: 'Deposit', when: (tk, r, role) => !role.ownFarm,
@@ -190,12 +190,12 @@
     { id: 'lay-mau', g: 'pack', vi: 'Lấy mẫu kiểm nghiệm', en: 'Sampling and testing', when: (tk, r) => tk.docs,
       skip: M('Vụ này không có lô cần kiểm nghiệm để xuất chính ngạch.', 'No lot needed testing for official export this season.'),
       who: M('Phòng kiểm nghiệm được công nhận.', 'An accredited laboratory.'),
-      paper: M('Phiếu kết quả dư lượng thuốc bảo vệ thực vật, kim loại nặng.', 'Test results for pesticide residues and heavy metals.'),
-      money: M('Phí kiểm nghiệm; nếu vụ này chọn đầu tư «kiểm nghiệm»: {v}.', 'Testing fees; if you invested in testing this season: {v}.'), moneyFn: (r, D, lang) => ({ v: r.decision && r.decision.priority === 'test' ? ty(r.priorityCost || 0, lang) : (lang === 'en' ? 'not chosen' : 'không chọn') }),
+      paper: M('Giấy kiểm nghiệm ghi dư lượng thuốc bảo vệ thực vật, kim loại nặng.', 'A test certificate listing pesticide residues and heavy metals.'),
+      money: M('Phí kiểm nghiệm; nếu vụ này xin giấy kiểm nghiệm: {v}.', 'Testing fees; if you got the test certificate this season: {v}.'), moneyFn: (r, D, lang) => ({ v: r.decision && r.decision.priority === 'test' ? ty(r.priorityCost || 0, lang) : (lang === 'en' ? 'not chosen' : 'không chọn') }),
       risk: M('Vượt ngưỡng: Nhật tiêu hủy cả lô, Trung Quốc chặn và tạm dừng mã.', 'Over the limit: Japan destroys the lot, China blocks it and suspends codes.') },
     { id: 'dong-thung', g: 'pack', vi: 'Đóng thùng, dán nhãn', en: 'Boxing and labelling', when: tk => tk.pack,
-      who: M('Nhà đóng gói (có mã cơ sở đóng gói nếu đi chính ngạch).', 'The packing house (with a packing-facility code for official export).'),
-      paper: M('Nhãn ghi mã vùng trồng, mã đóng gói.', 'Labels showing growing-area and packing codes.'),
+      who: M('Nhà đóng gói (có mã đóng gói nếu đi chính ngạch).', 'The packing house (with a packing code for official export).'),
+      paper: M('Nhãn ghi mã vùng trồng, mã đóng gói.', 'Labels showing the area code and the packing code.'),
       money: M('Thùng, nhãn: nằm trong chi phí logistics.', 'Boxes and labels: inside logistics cost.'),
       risk: M('Thiếu mã đóng gói thì không đi được chính ngạch.', 'Without a packing code, no official export.') },
     { id: 'lam-mat', g: 'pack', vi: 'Làm mát', en: 'Cooling', when: tk => tk.pack,
@@ -208,7 +208,7 @@
       who: M('Nhà máy cấp đông.', 'A freezing plant.'),
       paper: M('Biên bản cấp đông −18 °C.', 'A −18 °C freezing record.'),
       money: M('Phí cấp đông vụ này: {v}.', 'Freezing cost this season: {v}.'), moneyFn: (r, D, lang) => ({ v: ty(freezeCost(r, D), lang) }),
-      risk: M('Chưa có hầm đông thì kênh này chưa mở.', 'Without a freezer this channel stays closed.') },
+      risk: M('Chưa có kho cấp đông thì kênh này chưa mở.', 'Without a freezer this channel stays closed.') },
     { id: 'hop-dong', g: 'docs', vi: 'Hợp đồng ngoại thương (FOB hay CIF)', en: 'Sales contract (FOB or CIF)', when: tk => tk.docs,
       skip: M('Không có lô chính ngạch: tiểu ngạch và nội địa không ký hợp đồng ngoại thương.', 'No official lot: border trade and domestic sales sign no sales contract.'),
       who: M('Người bán ký với nhà nhập khẩu.', 'The seller signs with the importer.'),
@@ -224,7 +224,7 @@
     { id: 'kiem-dich', g: 'docs', vi: 'Giấy chứng nhận kiểm dịch thực vật', en: 'Phytosanitary certificate', when: tk => tk.docs,
       skip: M('Không có lô chính ngạch.', 'No official lot.'),
       who: M('Cơ quan bảo vệ thực vật cấp.', 'Issued by the plant protection authority.'),
-      paper: M('Giấy kiểm dịch, kèm mã vùng trồng và mã cơ sở đóng gói (theo Nghị định thư 2022 với Trung Quốc).', 'A phytosanitary certificate with growing-area and packing codes (under the 2022 protocol with China).'),
+      paper: M('Giấy kiểm dịch, kèm mã vùng trồng và mã đóng gói (theo Nghị định thư 2022 với Trung Quốc).', 'A phytosanitary certificate with area and packing codes (under the 2022 protocol with China).'),
       money: M('Lệ phí kiểm dịch.', 'Inspection fees.'),
       risk: M('Thiếu mã hay phát hiện sinh vật gây hại thì lô bị trả về.', 'Missing codes or pests found means the lot is returned.') },
     { id: 'co', g: 'docs', vi: 'Chứng nhận xuất xứ (C/O)', en: 'Certificate of origin (C/O)', when: tk => tk.docs,
@@ -295,8 +295,8 @@
   const DEAL = {
     domestic: M('Ở lại nội địa: không qua biên giới, không cần hợp đồng ngoại thương hay kiểm dịch xuất. Đơn giản nhưng giá thấp nhất.', 'Staying domestic: no border, no sales contract or export inspection. Simple, but the lowest price.'),
     border: M('Tiểu ngạch: không hợp đồng ngoại thương, rủi ro bị siết cửa. Thủ tục đơn giản, nhưng trái không mang tên Việt Nam và không truy xuất được.', 'Border trade: no sales contract, a risk of border tightening. Simple paperwork, but the fruit carries no Vietnamese name and cannot be traced.'),
-    official: M('Chính ngạch: đủ bộ chứng từ (hợp đồng FOB/CIF, invoice, packing list, kiểm dịch, C/O), mã vùng trồng và mã đóng gói. Tốn công tuân thủ, đổi lại giá cao và đi được lâu dài.', 'Official export: a full document set (FOB/CIF contract, invoice, packing list, phytosanitary certificate, C/O), growing-area and packing codes. Compliance costs effort but earns higher prices and lasting access.'),
-    processing: M('Chế biến, đông lạnh: thêm khâu cấp đông để giữ trái lâu và bán cho ngành chế biến. Đầu tư hầm đông trước, nâng giá trị trái lên.', 'Processing, frozen: an extra freezing step keeps fruit longer for the processing industry. Invest in a freezer first, add value to the fruit.')
+    official: M('Chính ngạch: đủ bộ chứng từ (hợp đồng FOB/CIF, invoice, packing list, kiểm dịch, C/O), mã vùng trồng và mã đóng gói. Tốn công tuân thủ, đổi lại giá cao và đi được lâu dài.', 'Official export: a full document set (FOB/CIF contract, invoice, packing list, phytosanitary certificate, C/O), area and packing codes. Compliance costs effort but earns higher prices and lasting access.'),
+    processing: M('Chế biến, đông lạnh: thêm khâu cấp đông để giữ trái lâu và bán cho ngành chế biến. Đầu tư kho cấp đông trước, nâng giá trị trái lên.', 'Processing, frozen: an extra freezing step keeps fruit longer for the processing industry. Invest in a freezer first, add value to the fruit.')
   };
   // Loại thương vụ theo kênh xuất lớn nhất; không có kênh xuất thì «ở lại nội địa».
   function dealType(r) {

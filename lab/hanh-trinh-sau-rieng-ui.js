@@ -1,7 +1,7 @@
 /* Hành Trình Một Trái Sầu Riêng – giao diện cuộn. © 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền.
-   Dựng 7 thẻ chặng từ hanh-trinh-sau-rieng-data.js, ghi tiến độ cuộn vào window.__htTien cho cảnh 3D,
-   tuyến ga ở đáy màn hình (đặc tả 025, câu chuyện 1): bấm ga thì cuộn mượt tới chặng ấy, máy quay đi theo cuộn nên tự
-   «bay» theo, và cuộn với tuyến ga không thể lệch nhau; phím ←/→, nút ga trước/sau.
+   Dựng 8 thẻ chặng từ hanh-trinh-sau-rieng-data.js, ghi tiến độ cuộn vào window.__htTien cho cảnh 3D,
+   dải chặng ở đáy màn hình (đặc tả 025, câu chuyện 1; tên lớp ht-ga trong mã): bấm chặng thì cuộn mượt tới nơi, máy quay
+   đi theo cuộn nên tự «bay» theo; phím ←/→, nút «Chặng trước», «Chặng sau».
    ô «Dữ kiện có nguồn» đọc DurianData (Hộ Chiếu, chỉ đọc), 🔊 đọc bằng js/durian-voice.js. */
 (function () {
   'use strict';
@@ -20,7 +20,7 @@
     for (const c of kids) if (c != null) n.append(c);
     return n;
   };
-  const noi = t => { const v = window.DurianVoice; if (v && v.canSpeak) { v.stop(); v.say(t, 'NAR', lang()); } };
+  const noi = t => { const v = window.DurianVoice; if (v && v.canSpeak) { v.stop(); v.say(t.replace(/−(?=\d)/g, L('âm ', 'minus ')), 'NAR', lang()); } };
 
   function veDk(keys) {
     if (!DD) return null;
@@ -33,22 +33,22 @@
   function veChang() {
     const box = $('#ht-chang'); box.innerHTML = '';
     const ds = $('#ht-tuyen .ht-ga-ds'); ds.innerHTML = '';
-    $('#ht-tuyen').setAttribute('aria-label', L('Tuyến ga: bảy chặng', 'Stations: seven stages'));
+    $('#ht-tuyen').setAttribute('aria-label', L('Tám chặng của trái sầu riêng', 'The eight stages of a durian'));
     const truoc = $('#ht-tuyen .ht-truoc'), sau = $('#ht-tuyen .ht-sau');
-    truoc.setAttribute('aria-label', L('Ga trước', 'Previous station')); truoc.title = truoc.getAttribute('aria-label');
-    sau.setAttribute('aria-label', L('Ga sau', 'Next station')); sau.title = sau.getAttribute('aria-label');
+    truoc.setAttribute('aria-label', L('Chặng trước', 'Previous stage')); truoc.title = truoc.getAttribute('aria-label');
+    sau.setAttribute('aria-label', L('Chặng sau', 'Next stage')); sau.title = sau.getAttribute('aria-label');
     H.CHANG.forEach((c, i) => {
       const t = H.tl(c, lang());
       const nghe = (window.DurianVoice && window.DurianVoice.canSpeak)
         ? el('button', { type: 'button', class: 'ht-loa', title: L('Nghe chặng này', 'Listen to this stage'), 'aria-label': L('Nghe chặng này', 'Listen to this stage'), onclick: () => noi(t.ten + '. ' + t.loi) }, '🔊') : null;
       box.append(el('section', { class: 'ht-buoc', id: 'chang-' + (i + 1), 'data-i': String(i), 'aria-labelledby': 'ht-h-' + i },
         el('article', { class: 'ht-the' },
-          el('img', { class: 'ht-anh', src: '../assets/hc/' + c.anh, alt: '', width: '688', height: '384', loading: 'lazy', decoding: 'async' }),
+          el('img', { class: 'ht-anh', src: '../assets/hc/' + c.anh, alt: t.tranh, width: '688', height: '384', loading: 'lazy', decoding: 'async' }),
           el('span', { class: 'clay-eyebrow' }, L('Chặng ', 'Stage ') + (i + 1) + ' / ' + H.CHANG.length),
           el('h2', { id: 'ht-h-' + i }, t.ten + ' ', nghe),
           el('p', null, t.loi),
           veDk(c.dk),
-          c.lienKet ? el('a', { class: 'clay-btn clay-btn-orange ht-nut', href: c.lienKet }, t.nut) : null)));
+          c.lienKet ? el('a', { class: 'hc-nut phu ht-nut', href: c.lienKet }, t.nut) : null)));
       ds.append(el('button', { type: 'button', class: 'ht-ga', 'data-i': String(i), 'aria-label': (i + 1) + '. ' + t.ten, title: t.ten, onclick: () => toiGa(i) },
         el('span', { class: 'ht-ga-so', 'aria-hidden': 'true' }, String(i + 1)), el('span', { class: 'ht-ga-ten', 'aria-hidden': 'true' }, H.tl(c.ngan, lang()))));
     });
@@ -66,8 +66,8 @@
     else if (giua >= tam[tam.length - 1]) t = tam.length - 1;
     else for (let i = 0; i < tam.length - 1; i++) if (giua >= tam[i] && giua <= tam[i + 1]) { t = i + (giua - tam[i]) / (tam[i + 1] - tam[i]); break; }
     window.__htTien = t;
-    // Máy quay vẫn kẹp ở chặng đầu/cuối, nhưng tuyến ga thì biết khách đang ở màn mở đầu (trước ga 1) hay ở phần
-    // «Đến lượt bạn» (sau ga 7): khi ấy không ga nào là «đang xem», và «Ga sau» từ màn mở đầu là ga 1 chứ không phải ga 2.
+    // Máy quay vẫn kẹp ở chặng đầu/cuối, nhưng dải chặng thì biết khách đang ở màn mở đầu (trước chặng 1) hay ở phần
+    // «Đến lượt bạn» (sau chặng 8): khi ấy không chặng nào là «đang xem», và «Chặng sau» từ màn mở đầu là chặng 1 chứ không phải chặng 2.
     const n = ds.length, r0 = ds[0].getBoundingClientRect(), rN = ds[n - 1].getBoundingClientRect();
     ngoai = giua < r0.top ? -1 : giua > rN.bottom ? 1 : 0;
     const dang = Math.round(t);
@@ -83,17 +83,17 @@
     if (cu !== dang) hienGa(dang);
   }
 
-  // Ga đang xem luôn nằm trong phần nhìn thấy của tuyến (ở 360 px tuyến cuộn ngang bên trong, không đẩy cả trang)
+  // Chặng đang xem luôn nằm trong phần nhìn thấy của dải (ở 360 px dải cuộn ngang bên trong, không đẩy cả trang)
   function hienGa(i) {
     const hop = $('#ht-tuyen .ht-ga-ds'), a = hop && hop.children[i]; if (!a) return;
     // đo bằng toạ độ màn hình, không phụ thuộc phần tử nào là offsetParent
     const trai = a.getBoundingClientRect().left - hop.getBoundingClientRect().left + hop.scrollLeft, phai = trai + a.offsetWidth;
-    if (trai < hop.scrollLeft) hop.scrollLeft = trai - 8;
-    else if (phai > hop.scrollLeft + hop.clientWidth) hop.scrollLeft = phai - hop.clientWidth + 8;
+    if (trai - 8 < hop.scrollLeft) hop.scrollLeft = trai - 8;
+    else if (phai + 8 > hop.scrollLeft + hop.clientWidth) hop.scrollLeft = phai - hop.clientWidth + 8;
   }
 
-  // Tới ga i: cuộn sao cho tâm chặng nằm giữa màn hình (đúng điều capNhat dùng để chọn chặng), nhưng thẻ không lọt
-  // xuống dưới tuyến ga. Giảm chuyển động thì nhảy thẳng.
+  // Tới chặng i: cuộn sao cho tâm chặng nằm giữa màn hình (đúng điều capNhat dùng để chọn chặng), nhưng thẻ không lọt
+  // xuống dưới dải chặng. Giảm chuyển động thì nhảy thẳng.
   let gaDang = -1;
   const giam = matchMedia('(prefers-reduced-motion: reduce)');
   function toiGa(i) {

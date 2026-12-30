@@ -25,7 +25,7 @@
   .canh:nth-of-type(even) .chu{order:2}
   .canh .so{font:800 13px var(--clay-mono);color:var(--clay-teal)}
   .canh h2{margin:10px 0 0;font-size:clamp(32px,4.4vw,54px);line-height:1.14;letter-spacing:-.025em;text-wrap:balance}
-  .canh h2 em{font-style:normal;color:var(--clay-sub);opacity:.62}
+  .canh h2 em{font-style:normal;color:var(--clay-sub);opacity:.8}
   .canh .chu p{margin:16px 0 0;max-width:30em;font-size:16.5px;line-height:1.65;color:var(--clay-sub);text-wrap:pretty}
   .canh .ai{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;font-weight:800;color:var(--clay-ink-2)}
   .canh .ai i{width:12px;height:12px;border-radius:50%;background:var(--m)}

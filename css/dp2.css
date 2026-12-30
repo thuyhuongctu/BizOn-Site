@@ -1,4 +1,6 @@
-/* Hộ Chiếu Sầu Riêng · bản gọn (lab/ho-chieu-sau-rieng-v2.html). Dùng chung css/bn2.css + css/bp2.css; đây chỉ là phần riêng. */
+/* Hộ Chiếu Sầu Riêng · chế độ nhẹ (lab/ho-chieu-sau-rieng-v2.html). Dùng chung css/bn2.css + css/bp2.css; đây chỉ là phần riêng.
+   Màu của phiếu quyết định trùng với cảnh 3D (đặc tả 031): nút chính xanh lá, khay kem, đang chọn thì vàng viền cam. */
+body.dp2{--clay-teal:#2E6B3A;--clay-on-teal:#fff;--clay-tray:#FBF0DC;--clay-c2:#FFE2A0}
 .dp2-firms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(max-width:560px){.dp2-firms{grid-template-columns:1fr}}
 .dp2-firms .bp2-opt{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start}
@@ -7,9 +9,9 @@
 .dp2-badge{width:64px;height:64px;border-radius:16px;object-fit:cover}
 .dp2-dots{display:flex;gap:5px}
 .dp2-dots span{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 12px var(--clay-head);background:var(--clay-tray);color:var(--clay-sub)}
-.dp2-dots span.win{background:#2F8F6B;color:#fff}
-.dp2-dots span.lose{background:#D96A4A;color:#fff}
-.dp2-dots span.cur{background:var(--clay-teal);color:#fff;box-shadow:0 0 0 4px var(--clay-c5)}
+.dp2-dots span.win{background:#2E6B3A;color:#fff}
+.dp2-dots span.lose{background:#B3261E;color:#fff}
+.dp2-dots span.cur{background:var(--clay-orange);color:#1E1915}
 .dp2-ms{background:#fff;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5;margin-top:8px}
 .dp2-ms .src{font-size:11.5px;color:var(--clay-sub)}
 .dp2-event{background:var(--clay-amber-soft);border-radius:18px;padding:12px 14px;margin-top:14px}
@@ -86,7 +88,24 @@
 /* Đặc tả 030: ảnh doanh nghiệp ở màn bắt đầu, lối sang cảnh 3D */
 .dp2-firms.anh .bp2-opt{grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center}
 .dp2-firms.anh .hck-vai{display:block}.dp2-firms.anh .hck-vai img{width:104px;height:66px;object-fit:cover;border-radius:10px}.dp2-firms.anh .hck-vai small{display:block;margin-top:3px;font-size:12px;line-height:1.3}
-.dp2-sang3d{color:inherit;text-decoration:none;white-space:nowrap}
-@media(max-width:900px){.dp2-sang3d span,.dp2 .bn2-top .sub{display:none}.dp2 .bn2-cash{white-space:nowrap}.dp2 .bn2-top .bn2-iconbtn{padding:8px 10px}}
-@media(max-width:700px){.dp2 .bn2-top .bn2-wrap{flex-wrap:wrap}}
+.dp2-firms .bp2-opt.on>span:last-child::before{content:'✓ ';font-weight:800}
+.dp2 .bn2-grid>.bn2-grid{align-content:start}
+.dp2-rong{width:100%}
+.dp2-ve{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;font-size:14px;font-weight:700}.dp2-ve .sp{flex:1}@media(max-width:560px){.dp2-ve .sp{flex:0 0 100%}}
+.dp2-ve a{display:inline-flex;align-items:center;min-height:36px;color:var(--clay-teal);text-decoration:none}.dp2-ve a:hover,.dp2-game a:hover{text-decoration:underline}
+.dp2 .bn2-hero{flex-direction:column;justify-content:flex-start}.dp2 .bn2-hero>*{width:100%;max-width:640px}.dp2 .hc-nha{margin-top:16px}
+.dp2-tg{margin:12px 4px 0;font-size:12.5px;line-height:1.5;color:var(--clay-sub);text-align:center}.dp2-tg a{color:inherit}
+/* Thanh trên lúc chơi: tên trò chơi, chấm sáu vụ, tiền, các nút. Hẹp dần thì bỏ chữ, rồi gom vào nút ☰ */
+.dp2 .bn2-top .bn2-wrap{gap:8px}
+.dp2-game{min-width:0}.dp2-game a{display:block;font:800 15px/1.3 var(--clay-head);color:var(--clay-teal);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp2-doi{font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--clay-sub)}.dp2-doi .team{display:inline;font:700 13px/1.3 var(--clay-sans);color:var(--clay-ink)}
+.dp2 .bn2-cash{white-space:nowrap}
+.dp2 .bn2-top .bn2-iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;color:var(--clay-ink);text-decoration:none;white-space:nowrap}
+.dp2-menu{display:flex;align-items:center;gap:8px}.dp2-ba.dp2-ba.bn2-iconbtn{display:none}
+@media(max-width:1239px){.dp2 .bn2-top .ch,.dp2 .bn2-top .sub{display:none}}
+@media(max-width:899px){.dp2 .bn2-top .bn2-wrap{position:relative}.dp2-ba.dp2-ba.bn2-iconbtn{display:inline-flex}
+  .dp2-menu{display:none}.dp2-menu.mo{display:flex;flex-wrap:wrap;position:absolute;right:12px;top:calc(100% + 6px);z-index:2;padding:10px;border-radius:16px;background:#FFFBF4;box-shadow:0 14px 30px -12px rgba(80,50,20,.55),0 0 0 1px rgba(110,70,30,.18)}
+  .dp2 .bn2-top .bn2-iconbtn,.dp2-menu .hc-lang button{min-width:44px;min-height:44px}}
+@media(max-width:640px){.dp2 .bn2-top .bn2-wrap{flex-wrap:wrap;padding:6px 12px;row-gap:4px}.dp2-game{order:-2;flex:1 1 150px}.dp2-game+.sp{display:none}.dp2 [data-act=help],.dp2 .bn2-top [data-act=model],.dp2-ba{order:-1}
+  .dp2 .bn2-top [data-act=help],.dp2 .bn2-top [data-act=model],.dp2 .dp2-ba.bn2-iconbtn{padding:6px 8px}.dp2-dots{flex:1}.dp2-dots span{width:26px;height:26px}.dp2 .dp2-sang3d{padding:6px 8px}}
 .dp2-cat{margin-top:12px;display:grid;gap:6px}.dp2-cat .bn2-btn{text-align:left;font-size:14px;white-space:normal}

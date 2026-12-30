@@ -58,7 +58,7 @@
 
   const T = {
     title: { vi: 'Atlas giao thương: vụ này trái đi đâu?', en: 'Trade atlas: where does the fruit go this season?' },
-    desc: { vi: 'Tuyến vàng là kênh vụ này có hàng, nét càng dày tỷ trọng càng lớn. Tuyến nhạt nét đứt là cửa đang khóa. Chấm rỗng là thị trường đang hỏi, chưa mở trong game.', en: 'Gold routes carry fruit this season; thicker means a larger share. Faint dashed routes are locked gates. Hollow dots are markets asking, not open in the game.' },
+    desc: { vi: 'Tuyến vàng là cửa vụ này có hàng, nét càng dày tỷ trọng càng lớn. Tuyến nhạt nét đứt là cửa đang khóa. Chấm rỗng là thị trường đang hỏi, chưa mở trong game.', en: 'Gold routes carry fruit this season; thicker means a larger share. Faint dashed routes are locked gates. Hollow dots are markets asking, not open in the game.' },
     go: { vi: 'vụ này', en: 'this season' },
     idle: { vi: 'mở, chưa gửi', en: 'open, nothing sent' },
     ask: { vi: 'đang hỏi, chưa mở trong game', en: 'asking, not open in the game' },
@@ -69,10 +69,10 @@
     origin: { vi: 'Việt Nam xuất phát', en: 'Vietnam, origin' }
   };
   const REASON = {
-    code: { vi: 'Cần mã vùng trồng và mã đóng gói', en: 'Needs a growing-area code and a packing code' },
+    code: { vi: 'Cần mã vùng trồng và mã đóng gói', en: 'Needs an area code and a packing code' },
     suspended: { vi: 'Mã chính ngạch đang tạm dừng vụ này', en: 'The official-trade code is suspended this season' },
-    freezer: { vi: 'Cần hầm đông', en: 'Needs a freezing line' },
-    test: { vi: 'Cần ít nhất một bậc kiểm nghiệm', en: 'Needs at least one testing level' },
+    freezer: { vi: 'Cần kho cấp đông', en: 'Needs a freezer' },
+    test: { vi: 'Cần giấy kiểm nghiệm', en: 'Needs a test certificate' },
     border: { vi: 'Cửa khẩu đóng vụ này', en: 'The border gate is closed this season' },
     closed: { vi: 'Cửa đóng vụ này do biến cố', en: 'Closed this season by an event' }
   };

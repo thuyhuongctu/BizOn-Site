@@ -1,6 +1,6 @@
 /* Dây Chuyền Sầu Riêng – giao diện. © 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền.
    Chỉ là giao diện: mọi luật chấm nằm ở day-chuyen-sau-rieng-data.js.
-   Giọng đọc dùng chung js/durian-voice.js với Hộ Chiếu Sầu Riêng (Web Speech API; nút 🎙️ góc màn hình bật/tắt). */
+   Giọng đọc dùng chung js/durian-voice.js với Hộ Chiếu Sầu Riêng (Web Speech API; nút 🔊/🔇 cạnh «Tổng điểm» bật/tắt). */
 (function () {
   'use strict';
   const D = window.DayChuyenData;
@@ -15,10 +15,16 @@
   // Giọng thật của chị Hương: assets/voice/day-chuyen/{vi-v3,en-v2}/ – đủ 147 câu mỗi thứ tiếng, mọi chữ hiển thị trên trang
   // (kịch bản: docs/ghi-am/day-chuyen-sau-rieng-{vi,en}.md). Bộ 34 câu đầu tiên (vi/, en/) giữ nguyên trong kho.
   // Con số đổi theo lượt chơi (điểm, giá trị thanh trượt) và tệp nào tải hỏng thì đọc bằng giọng máy, nối tiếp trong cùng một lượt đọc.
-  // Nút 🎙️ của durian-voice (khoá 'bizon-hcsr-voice') tắt cả hai.
+  // Nút 🔊/🔇 của durian-voice (khóa 'bizon-hcsr-voice') tắt cả hai.
   const GIONG = '../assets/voice/day-chuyen/';
   const THU_MUC = { vi: 'vi-v3', en: 'en-v2' };   // vi-v3: bộ tiếng Việt thu lại toàn bộ 06/11/2026; vi-v2 và vi/ giữ trong kho
-  const coTep = (l, f) => !!f;
+  // Câu đã đổi chữ sau khi ghi âm (30/12/2026, đặc tả 031): đọc bằng giọng máy cho khớp chữ trên trang, tới khi chị Hương thu lại.
+  // Thu xong câu nào thì bỏ tên câu ấy ở đây. test/day-chuyen-sau-rieng.test.js so chữ trên trang với kịch bản ghi âm.
+  const DOI_CHU = {
+    vi: ['mo-dau', 'don-1', 'tram-02-tiepNhan', 'tram-05-kiemMau', 'tram-08-capDong', 'tram-09-dongThung', 'tram-11-kiemDich', 'nut-choi-lai', 'hoi-choi-lai', 'chu-y-5'],
+    en: ['mo-dau', 'don-1', 'tram-02-tiepNhan', 'tram-ngan-02-tiepNhan', 'loi-thieu-02-tiepNhan', 'tram-05-kiemMau', 'tram-08-capDong', 'tram-09-dongThung', 'tram-11-kiemDich', 'nut-choi-lai', 'hoi-choi-lai', 'chu-y-5']
+  };
+  const coTep = (l, f) => !!f && !DOI_CHU[l].includes(f);
   const tatTieng = () => { try { return localStorage.getItem('bizon-hcsr-voice') === 'off'; } catch (e) { return false; } };
   let hangPhat = [], dangPhat = null;
   const im = () => {
@@ -30,7 +36,7 @@
   function noiRoi(text, xong) {
     const ss = window.speechSynthesis;
     if (!text || !ss || typeof SpeechSynthesisUtterance === 'undefined') { xong(); return; }
-    const u = new SpeechSynthesisUtterance(String(text).replace(/[«»▶💡📚✅⚠️⛔]/g, ' '));
+    const u = new SpeechSynthesisUtterance(String(text).replace(/[«»▶💡📚✅⚠️⛔]/g, ' ').replace(/−(?=\d)/g, L('âm ', 'minus ')));
     u.lang = lang() === 'en' ? 'en-US' : 'vi-VN';
     let xg = false; const het = () => { if (!xg) { xg = true; xong(); } };
     u.onend = u.onerror = het;
@@ -186,8 +192,8 @@
         r.diem.goiY ? el('tr', null, el('th', { scope: 'row' }, L('Gợi ý đã dùng', 'Hints used')), el('td', null, String(r.diem.goiY))) : null)),
       el('ul', { class: 'dc-kq-nx' }, ...r.nhanXet[l].map(n => el('li', { class: 'nx-' + n.muc }, el('span', { 'aria-hidden': 'true' }, MUC_CHU[n.muc] + ' '), n.text))),
       el('div', { class: 'dc-hang' },
-        el('button', { type: 'button', class: 'clay-btn clay-btn-ghost dc-sua', onclick: () => { im(); ketQuaMo = null; veKetQua(); $('#dc-day').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, L('Sửa rồi chạy lại', 'Fix and run again')),
-        el('button', { type: 'button', class: 'clay-btn dc-chot', onclick: () => chot(r) }, S.don + 1 < D.DON.length ? L('Chốt đơn, sang đơn tiếp theo →', 'Close order, next one →') : L('Chốt đơn, xem tổng kết →', 'Close order, see summary →'))));
+        el('button', { type: 'button', class: 'hc-nut phu dc-sua', onclick: () => { im(); ketQuaMo = null; veKetQua(); $('#dc-day').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, L('Sửa rồi chạy lại', 'Fix and run again')),
+        el('button', { type: 'button', class: 'hc-nut dc-chot', onclick: () => chot(r) }, S.don + 1 < D.DON.length ? L('Chốt đơn, sang đơn tiếp theo →', 'Close order, next one →') : L('Chốt đơn, xem tổng kết →', 'Close order, see summary →'))));
   }
   // Kết quả: câu kết quả lô, nhận xét thứ tự (từng lỗi thiếu, thừa, trùng trạm), lời giải thích từng thông số chưa tốt,
   // rồi hai nút để làm tiếp. Lỗi «A đặt trước B là ngược» dùng câu ghi âm chung «Thứ tự các trạm chưa đúng».
@@ -234,7 +240,7 @@
     phat([{ f: 'tong-ket-tieu-de', t: L('Tổng kết ca làm. Bốn đơn hàng đã chốt.', 'Shift summary. All four orders closed.') },
       { f: 'trang-tong-diem', t: L('Tổng điểm:', 'Total score:') }, { t: tong + L(' trên ', ' out of ') + D.DON.length * 100 },
       { f: 'tong-ket-' + mucTong(), t: chu('#dc-tong-loi') },
-      { f: 'nut-in-phieu', t: L('In phiếu, lưu PDF.', 'Print, save PDF.') }, { f: 'nut-choi-lai', t: L('Chơi lại.', 'Play again.') }]);
+      { f: 'nut-in-phieu', t: L('In phiếu, lưu PDF.', 'Print, save PDF.') }, { f: 'nut-choi-lai', t: L('Chơi ván mới.', 'Play a new game.') }]);
   }
   function docBangTong() {
     const l = lang();
@@ -262,6 +268,8 @@
   function veTatCa() {
     const xong = S.don >= D.DON.length;
     $('#dc-man-choi').hidden = xong; $('#dc-man-tong').hidden = !xong;
+    // Hết ván thì dải «Cùng bộ» lên ngay dưới bảng tổng kết; đang chơi thì nằm cuối trang
+    { const nha = $('[data-hc-nha]'), y = $('.dc-chu-y'); if (nha && y) { if (xong) y.before(nha); else y.after(nha); } }
     veTienDo();
     if (xong) { veTong(); return; }
     veDon(); veKho(); veDay(); veXem(); veThanh(); veKetQua();
@@ -331,12 +339,18 @@
   $('#dc-xoa').addEventListener('click', () => { if (dangChay) return; S.day = []; S.xem = null; doiDay(); });
   $('#dc-in').addEventListener('click', () => window.print());
   $('#dc-lai').addEventListener('click', () => {
-    const hoi = L('Chơi lại từ đơn 1? Kết quả bốn đơn sẽ bị xoá.', 'Start again from order 1? The four results will be cleared.');
+    const hoi = L('Chơi ván mới từ đơn 1? Kết quả bốn đơn sẽ bị xóa.', 'Play a new game from order 1? The four results will be cleared.');
     phat([{ f: 'hoi-choi-lai', t: hoi }]);
     if (!confirm(hoi)) { im(); return; }
     im(); S = moi(); ketQuaMo = null; goiYChu = ''; luu(); veTatCa();
   });
-  { const m = $('#dc-mo-dau'); if (m) m.append(loa(L('Nghe lời mở đầu', 'Listen to the introduction'), () => phat([{ f: 'trang-tieu-de', t: chu('.dc-hero h1') }, { f: 'mo-dau', t: chu('.dc-hero .lead') }]))); }
+  $('#dc-nghe-mo-dau').addEventListener('click', () => phat([{ f: 'trang-tieu-de', t: chu('.dc-hero h1') }, { f: 'mo-dau', t: chu('.dc-hero .lead') }]));
+  // «📘 Cách chơi»: mở, đóng phần luật ngay dưới đầu trang
+  $('#dc-nut-cach-choi').addEventListener('click', e => {
+    const c = $('#dc-cach-choi'), mo = c.hidden;
+    c.hidden = !mo; e.currentTarget.setAttribute('aria-expanded', String(mo));
+    if (mo) { c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); $('#dc-h-cach-choi').focus({ preventScroll: true }); }
+  });
   // 🔊 ở góc mỗi mục: đọc tiêu đề, lời hướng dẫn, nhãn thanh trượt (kèm giá trị đang chọn bằng giọng máy) và các nút.
   const MUC = {
     'dc-h-kho': () => [{ f: 'trang-muc-1', t: chu('#dc-h-kho') }, { f: 'trang-muc-1-huong-dan', t: chu('#dc-h-kho + .dc-muc-phu') }],

@@ -1,14 +1,14 @@
 /* «Thử 30 giây» trên trang chủ (đặc tả 022, PR 2; chị chọn hướng B «Đường container», 05/12/2026).
  * Khách chọn một trong bốn đường cho container sầu riêng đầu tiên; kết quả tính bằng chính lõi mô phỏng Hộ Chiếu Sầu Riêng
  * (lab/ho-chieu-sau-rieng-data.js + -engine.js, chỉ tải khi khối sắp vào màn hình hoặc khi bấm), không có công thức riêng.
- * Ván mẫu cố định: vai Cơ sở đóng gói, hạt giống 20261205, vụ 1, tính theo kỳ vọng (DurianEngine.forecast).
+ * Ván mẫu cố định: doanh nghiệp Cơ sở đóng gói Đắk Lắk (packer), hạt giống 20261205, vụ 1, tính theo kỳ vọng (DurianEngine.forecast).
  * Chữ mới bơm vào đều có data-en; sau khi bơm gọi clayRefreshLang() để theo ngôn ngữ đang chọn. Không lưu, không gửi gì. */
 (function () {
   'use strict';
   var box = document.getElementById('thu-30-giay'); if (!box) return;
   var kq = box.querySelector('.t30-kq'), duong = [].slice.call(box.querySelectorAll('.t30-duong'));
-  var CAN = { area: ['mã số vùng trồng', 'a growing-area code'], pack: ['mã cơ sở đóng gói', 'a packing-facility code'],
-    freezer: ['kho cấp đông', 'cold storage'], test: ['xét nghiệm dư lượng', 'residue testing'] };
+  var CAN = { area: ['mã vùng trồng', 'an area code'], pack: ['mã đóng gói', 'a packing code'],
+    freezer: ['kho cấp đông', 'a freezer'], test: ['giấy kiểm nghiệm', 'a test certificate'] };
   var dangTai = null, KQ = null;
 
   function taiLoi() {
@@ -49,15 +49,15 @@
   function vsao(id, r) {
     if (r.thieu.length) {
       var vi = r.thieu.map(function (n) { return CAN[n][0]; }).join(' và '), en = r.thieu.map(function (n) { return CAN[n][1]; }).join(' and ');
-      return ['Giá niêm yết ' + so(r.niemYet, 1) + ' nghìn/kg là cao, nhưng đường này đòi ' + vi + '. Cơ sở của bạn chưa có, nên lô hàng không qua được và quay về bán ở vựa trong nước.'
+      return ['Giá niêm yết ' + so(r.niemYet, 1) + ' nghìn/kg là cao, nhưng đường này đòi ' + vi + '. Cơ sở của bạn chưa có, nên lô hàng không qua được và quay về bán ở chợ trong nước.'
         + (id === 'CN' ? ' Yêu cầu này nằm trong Nghị định thư kiểm dịch sầu riêng Việt Nam – Trung Quốc (2022).' : ''),
-        'The list price of ' + soEn(r.niemYet, 1) + 'k VND/kg is high, but this route requires ' + en + '. Your facility does not have it yet, so the shipment cannot go through and is sold at a domestic depot instead.'
+        'The list price of ' + soEn(r.niemYet, 1) + 'k VND/kg is high, but this route requires ' + en + '. Your packing house does not have it yet, so the shipment cannot go through and is sold at the home market instead.'
         + (id === 'CN' ? ' The rule comes from the 2022 Viet Nam–China phytosanitary protocol for durian.' : '')];
     }
     if (r.cap && r.qty < r.tong) return ['Không cần giấy tờ riêng, nhưng đường này chỉ nhận khoảng ' + so(r.cap, 0) + ' tấn mỗi vụ; phần còn lại bán trong nước. Vụ này có lãi, nhưng cửa khẩu có thể ùn tắc hoặc đóng bất ngờ.',
       'No special papers needed, but this route only takes about ' + soEn(r.cap, 0) + ' tonnes a season; the rest is sold at home. You make a profit this season, but border gates can jam or close without warning.'];
-    return ['Bán an toàn, nhưng giá ở vựa trong nước chỉ hơn giá mua vào một chút, không đủ bù chi phí cả vụ.',
-      'A safe sale, but the domestic depot pays only a little above your purchase price, not enough to cover the season\'s costs.'];
+    return ['Bán an toàn, nhưng giá ở chợ trong nước chỉ hơn giá mua vào một chút, không đủ bù chi phí cả vụ.',
+      'A safe sale, but the home market pays only a little above your purchase price, not enough to cover the season\'s costs.'];
   }
   function hien(b) {
     var id = b.getAttribute('data-k'), r = KQ[id];
@@ -80,11 +80,11 @@
     var v = vsao(id, r), p = el('p', 't30-vs');
     p.appendChild(el('b', null, 'Vì sao? ', 'Why? ')); p.appendChild(el('span', null, v[0], v[1]));
     kq.appendChild(p);
-    var a = el('a', 't30-cta', 'Chơi trọn vòng với lựa chọn này →', 'Play the full round with this choice →');
-    a.href = 'lab/ho-chieu-sau-rieng.html?thu=' + id;
+    var a = el('a', 't30-cta', 'Chơi cả 6 vụ với lựa chọn này →', 'Play all 6 seasons with this choice →');
+    a.href = 'lab/ho-chieu-sau-rieng-v2.html?thu=' + id + '&vai=packer';   // chế độ nhẹ: mang theo cửa đã chọn và doanh nghiệp đã thử
     kq.appendChild(a);
-    kq.appendChild(el('p', 't30-ng', 'Tính bằng chính lõi mô phỏng của Hộ Chiếu Sầu Riêng: vai Cơ sở đóng gói, vụ 1, theo kỳ vọng (không ngẫu nhiên).',
-      'Computed with the Durian Passport simulation core itself: packing-facility role, season 1, expected values (no randomness).'));
+    kq.appendChild(el('p', 't30-ng', 'Tính bằng chính lõi mô phỏng của Hộ Chiếu Sầu Riêng: doanh nghiệp Cơ sở đóng gói Đắk Lắk, vụ 1, theo kỳ vọng (không ngẫu nhiên).',
+      'Computed with the Durian Passport simulation core itself: the Đắk Lắk packing house, season 1, expected values (no randomness).'));
     kq.hidden = false;
     if (window.clayRefreshLang) window.clayRefreshLang();
   }

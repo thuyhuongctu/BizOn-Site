@@ -40,6 +40,7 @@
       focusOn(id) { noi = null; bang = id; ve(); }
     };
     const goc = S.chu(app, C);
+    const tenCua = id => { const t = root.DurianPlay.TEN[id]; return L(t[0], t[1]); };   // cùng tên với phiếu
 
     function dong2(boTieuDiem) { noi = bang = null; if (!khung) return; khung.remove(); khung = null; root.document.body.style.overflow = ''; const v = veDau; veDau = null; if (!boTieuDiem) { const o = root.document, e = v && (v.isConnected ? v : v.dataset && (v.dataset.di || v.dataset.mgNoi) ? o.querySelector(v.dataset.di ? `[data-di="${v.dataset.di}"]` : `[data-mg-noi="${v.dataset.mgNoi}"]`) : null); if (e) e.focus({ preventScroll: true }); } }
     function noiDung() {
@@ -51,12 +52,12 @@
       }
       const [loai, so] = [bang.slice(0, bang.indexOf('-')), bang.slice(bang.indexOf('-') + 1)], i = Number(so);
       const dieu = (n, t) => `<div class="mg-dieu"><button type="button" data-mg-di="${loai}-${Math.max(1, i - 1)}"${i <= 1 ? ' disabled' : ''}>← ${L('Trước', 'Back')}</button><span>${i}/${n}</span><button type="button" data-mg-di="${loai}-${Math.min(n, i + 1)}"${i >= n ? ' disabled' : ''}>${L('Tiếp', 'Next')} →</button></div>`;
-      if (loai === 'stage') { const x = d.chain2.stages[i - 1], n = d.chain2.stages.length;
-        return { html: `<h2 id="mg-h" tabindex="-1">${L('Chặng', 'Stage')} ${i}: ${esc(nm(x))}</h2>${dieu(n)}<div class="mg-anh">${x.items.map(z => `<figure><img src="assets/${esc(z.img)}" alt="" loading="lazy" decoding="async"><figcaption>${esc(nm(z))}</figcaption></figure>`).join('')}</div>` }; }
+      if (loai === 'stage') { const ds = root.DurianCore.chang(d), x = ds[i - 1], n = ds.length;   // cùng 8 chặng với sa bàn
+        return { html: `<h2 id="mg-h" tabindex="-1">${L('Chặng', 'Stage')} ${i}: ${esc(nm(x))}</h2><p class="mg-vai" style="margin:-8px 0 10px">${esc(en ? x.phuEn : x.phuVi)}</p>${dieu(n)}<div class="mg-anh">${x.items.map(z => `<figure><img src="assets/${esc(z.img)}" alt="" loading="lazy" decoding="async"><figcaption>${esc(nm(z))}</figcaption></figure>`).join('')}</div>` }; }
       if (loai === 'step') { const x = d.eightSteps.steps[i - 1], n = d.eightSteps.steps.length;
         return { html: `<h2 id="mg-h" tabindex="-1">${L('Bước', 'Step')} ${i}/${n}</h2>${dieu(n)}<img class="mg-buoc" src="assets/${esc(x.img)}" alt=""><p class="mg-loi">${esc(nm(x))}</p>` }; }
       const c = d.channels.find(z => z.id === so), b = S.bangCua(app, C)(so), sc = C.SCENE[so], a = 'assets/hc/scene/' + (Array.isArray(sc) ? sc[0] : sc) + '.webp';
-      return { html: `<h2 id="mg-h" tabindex="-1">${esc(nm(c))}</h2><img class="mg-buoc rong" src="${a}" alt=""><p class="mg-gia"><span>${L('Giá ước, đ/kg', 'Estimated price, đ/kg')} <b>${esc(b.price)}</b></span><span>${L('Đang gửi', 'Sending')} <b>${esc(b.pct)}</b></span></p>${b.need ? `<p class="mg-khoa">🔒 ${esc(b.need)}</p>` : ''}<p class="mg-loi">${esc(b.ke)}</p>
+      return { html: `<h2 id="mg-h" tabindex="-1">${esc(tenCua(c.id))}</h2><img class="mg-buoc rong" src="${a}" alt=""><p class="mg-gia"><span>${L('Giá ước, đ/kg', 'Estimated price, VND/kg')} <b>${esc(b.price)}</b></span><span>${L('Đang gửi', 'Sending')} <b>${esc(b.pct)}</b></span></p>${b.need ? `<p class="mg-khoa">🔒 ${esc(b.need)}</p>` : ''}<p class="mg-loi">${esc(b.ke)}</p>
         <div class="mg-chon"><button type="button" data-mg-noi="b${so}">${L('Nói chuyện với người mua', 'Talk to the buyer')}</button>${b.gui ? `<button type="button" data-mg-gui="1">${esc(b.gui)}</button>` : ''}</div>` };
     }
     let chon = [];
@@ -84,15 +85,23 @@
       if (e.shiftKey && (a === f[0] || !f.includes(a))) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
     const noiVoi = id => { bang = null; noi = { id, reply: null }; ve(); };
-    const TEN = { ceo: 'CEO', cmo: 'CMO', coo: 'COO', cfo: 'CFO', sec: 'SEC', basau: 'Bà Bảy Hiền', trader: 'Chị Tư', tuphan: 'Tu Phan', dragon: 'Tèo Soi' };
+    const TEN = { ceo: 'CEO', cmo: 'CMO', coo: 'COO', cfo: 'CFO', sec: 'SEC', basau: 'Bà Bảy Hiền', trader: L('Chị Tư', 'Ms Tư'), tuphan: 'Tu Phan', dragon: 'Tèo Soi' };
     // Hàng gương mặt trên phiếu: bấm vào ai thì nói chuyện với người ấy; chấm cam là người đang chờ đội
     function hang() { const s = app.state, w = S.cho(app); return lui(`<div class="mg-hang" role="group" aria-label="${L('Hỏi mọi người', 'Ask the team')}">${DOI.map(id => `<button type="button" data-mg-noi="${id}"${w[id] ? ' class="cho"' : ''}><img src="${esc(id === 'dragon' ? C.dimg('ts-wave') : C.npcFace(id, s))}" alt="" loading="lazy"><span>${TEN[id]}</span></button>`).join('')}</div>`); }
     root.document.addEventListener('click', e => { const n = e.target.closest && e.target.closest('.mg-hang [data-mg-noi]'); if (n) noiVoi(n.dataset.mgNoi); });
     // Sáu cửa bán, kể cả cửa chưa mở, để hỏi người mua ở từng cửa
-    function cuaBan() { const mo = ((k.choi() && k.choi().doc().q) || {}).open; return `<div class="mg-cua"><p><b>${L('Sáu cửa bán', 'The six gates')}</b></p><div>${D().channels.map(c => `<button type="button" data-di="board-${c.id}">${mo && !mo.includes(c.id) ? '🔒 ' : ''}${esc(L(c.vi, c.en))}</button>`).join('')}</div></div>`; }
+    function cuaBan() { const mo = ((k.choi() && k.choi().doc().q) || {}).open; return `<div class="mg-cua"><p><b>${L('Sáu cửa bán', 'The six gates')}</b></p><div>${D().channels.map(c => `<button type="button" data-di="board-${c.id}">${mo && !mo.includes(c.id) ? '🔒 ' : ''}${esc(tenCua(c.id))}</button>`).join('')}</div></div>`; }
+    // Nút 🔊 cạnh chuyện của vụ: đọc cả đoạn thành tiếng, bấm lần nữa thì dừng. Máy không có giọng đọc thì không hiện
+    const nghe = (p, h) => (p === 'chon' && h && root.DurianVoice && root.DurianVoice.canSpeak ? `<div class="mg-chuyen">${h}<button type="button" class="mg-nghe" data-nghe="1" aria-label="${L('Nghe chuyện vụ này', 'Listen to this season’s story')}" title="${L('Nghe', 'Listen')}"></button></div>` : h);
+    root.document.addEventListener('click', e => {
+      const n = e.target.closest && e.target.closest('[data-nghe]'), V = root.DurianVoice, o = n && n.parentNode.querySelector('.hck-chuyen p'); if (!o || !V) return;
+      const dang = root.speechSynthesis.speaking; V.stop(); if (dang) return;
+      const t = root.document.getElementById('durian-voice-btn'); try { if (t && root.localStorage.getItem('bizon-hcsr-voice') === 'off') t.click(); } catch (x) {}   // đang tắt tiếng mà bấm «Nghe» là muốn nghe: bật lại
+      V.say(o.textContent, 'NAR', k.lang());
+    });
     css();
     return { app, hang, noiVoi, xem: id => app.focusOn(id), dong: dong2, dangMo: () => !!khung,
-      host: { dau: p => lui(goc.dau(p)) + (p === 'chon' || p === 'ketqua' ? hang() : ''), nguoi: (v, q) => lui(goc.nguoi(v, q)), vai: id => lui(goc.vai(id)), huyHieu: id => lui(goc.huyHieu(id)), them: (p, n) => (p === 'chon' || p === 'ketqua' ? cuaBan() : '') + lui(goc.them(p, n)).replace(L('Bấm một chặng để tới xem trong cảnh 3D.', 'Tap a stage to visit it in the 3D scene.'), L('Bấm một chặng để xem ảnh và lời kể.', 'Tap a stage for its pictures and notes.')), tenThem: goc.tenThem, di: id => app.focusOn(id), dangNoi: () => !!khung } };
+      host: { dau: p => nghe(p, lui(goc.dau(p))) + (p === 'chon' || p === 'ketqua' ? hang() : ''), nguoi: (v, q) => lui(goc.nguoi(v, q)), vai: id => lui(goc.vai(id)), huyHieu: id => lui(goc.huyHieu(id)), them: (p, n) => (p === 'chon' || p === 'ketqua' ? cuaBan() : '') + lui(goc.them(p, n)).replace(L('Bấm một chặng để tới xem trong cảnh 3D.', 'Tap a stage to visit it in the 3D scene.'), L('Bấm một chặng để xem ảnh và lời kể.', 'Tap a stage for its pictures and notes.')), tenThem: goc.tenThem, di: id => app.focusOn(id), dangNoi: () => !!khung } };
   }
 
   const CSS = `.mg-nen{position:fixed;inset:0;z-index:120;background:rgba(3,51,55,.6);overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding:20px 12px}
@@ -104,6 +113,7 @@
 .mg-anh{display:grid;gap:14px}.mg-anh figure{margin:0}.mg-anh img{display:block;width:100%;height:auto;border-radius:12px;background:#F1E2C6}.mg-anh figcaption{font-size:14px;margin-top:6px}
 .mg-buoc{display:block;width:100%;max-height:300px;object-fit:contain;background:#F1E2C6;border-radius:12px;margin:0 0 10px}.mg-buoc.rong{height:170px;object-fit:cover}
 .mg-gia{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.mg-gia span{flex:1 1 140px;background:#F1E2C6;border-radius:10px;padding:6px 10px;font-size:13px}.mg-gia b{display:block;font-size:17px}.mg-khoa{margin:0 0 8px;background:#FDE1CE;color:#5A2608;border-radius:10px;padding:8px 10px;font-weight:700}
+.mg-chuyen{position:relative;clear:both}.mg-chuyen .hck-chuyen>summary{padding-right:52px}.mg-nghe{position:absolute;right:8px;top:16px;width:44px;height:44px;border:0;border-radius:50%;background:#FFFBF4;box-shadow:inset 0 0 0 1.5px rgba(110,70,30,.3);font-size:18px;line-height:1;cursor:pointer}.mg-nghe::before{content:'🔊'}.mg-nghe:focus-visible{outline:3px solid #C9731F;outline-offset:2px}
 .mg-hang{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding:2px 2px 6px;clear:both;scrollbar-width:thin}.mg-hang button{position:relative;flex:0 0 64px;border:0;border-radius:12px;background:#FBF0DC;color:#1E2A22;font:inherit;font-size:11.5px;font-weight:700;line-height:1.2;padding:4px 2px 6px;cursor:pointer;min-height:70px}.mg-hang img{display:block;width:44px;height:44px;margin:0 auto 3px;border-radius:50%;object-fit:cover;object-position:50% 0;background:#DDEFD9}
 .mg-hang .cho::after{content:'';position:absolute;right:8px;top:4px;width:12px;height:12px;border-radius:50%;background:#C9731F;border:2px solid #FFF9EE}
 .mg-cua p{margin:8px 0 6px}.mg-cua div{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.mg-cua button{min-height:46px;border:0;border-radius:12px;background:#FBF0DC;color:#1E2A22;font:inherit;font-size:14px;font-weight:700;padding:8px 10px;text-align:left;cursor:pointer}

@@ -107,7 +107,7 @@
     if (top && top.p >= 60) out.risk.push(L(`Dồn ${top.p}% vào ${short(top.c)}: kênh này tắc thì cả vụ chịu ảnh hưởng.`, `${top.p}% in ${short(top.c)}: if that channel stalls, the whole season suffers.`));
     if (mix.some(x => ['CN', 'BORDER', 'JP'].includes(x.c.id)) && !((st.assets || {}).test >= 2) && dec.priority !== 'test') out.risk.push(L('Lô hàng bị cảnh báo dư lượng hoặc bị giữ lại ở cửa khẩu.', 'A shipment is flagged for residues or held at the border.'));
     if (ev) out.risk.push(L(`«${nm(ev)}» nặng hơn đội nghĩ.`, `«${nm(ev)}» turns out worse than the team thinks.`));
-    out.risk.push(L('Đối thủ ảo cùng mua hàng làm giá vựa tăng.', 'Virtual rivals buying the same fruit push depot prices up.'));
+    out.risk.push(L('Các đối thủ cùng mua hàng làm giá vựa tăng.', 'Rivals buying the same fruit push depot prices up.'));
     // lý do của CEO (≥ 10 ký tự)
     if (opt) out.why.push(L(`Chọn «${nm(opt)}» để ${why}.`, `Chose «${nm(opt)}» to ${why}.`));
     if (pri) out.why.push(L(`Ưu tiên «${nm(pri)}» vì mục tiêu vụ này là ${why}.`, `Prioritised «${nm(pri)}» because this season's goal is to ${why}.`));
@@ -193,13 +193,13 @@
       ] },
       { title: L('Năm quyết định, mỗi vai một việc', 'Five decisions, one per role'), lines: [
         ['SEC', L('chọn cách ứng phó biến cố đầu vụ; mỗi phương án đổi tiền, sản lượng, uy tín, bền vững.', 'picks the response to the season\'s event; each option trades cash, volume, reputation and sustainability.')],
-        ['CMO', L('mua tối đa 2 nguồn tin (' + D.intel.map(nm).join(', ') + '). Tin quyết định dự báo giá vựa; có nguồn thổi giá, có nguồn ép giá.', 'buys up to 2 information sources (' + D.intel.map(nm).join(', ') + '). They drive the price forecast; some talk prices up, some down.')],
+        ['CMO', L('mua tối đa 2 nguồn tin (' + D.intel.map(nm).join(', ') + ') rồi chia sản lượng cho các kênh đang mở. Có nguồn thổi giá, có nguồn ép giá.', 'buys up to 2 information sources (' + D.intel.map(nm).join(', ') + '), then splits output across open channels. Some sources talk prices up, some down.')],
         ['COO', L('tỷ lệ mua từ vùng liên kết có mã (đắt hơn ' + pct(P.linkedPremium) + ', cần cho chính ngạch). Hợp tác xã còn chọn xử lý ra hoa nghịch vụ, mỗi lần hao ' + P.treeHealthCost + ' điểm sức khỏe vườn.', 'share bought from linked coded areas (' + pct(P.linkedPremium) + ' dearer, needed for official trade). The cooperative can also induce off-season flowering, costing ' + P.treeHealthCost + ' orchard-health points each time.')],
         ['CFO', L('một ưu tiên đầu tư mỗi vụ (bảng «Đầu tư gì, mở kênh gì»).', 'one investment priority per season (see «What unlocks what»).')],
-        ['CEO', L('chia sản lượng cho các kênh đang mở rồi chốt vụ; phiếu quyết định phải có mục tiêu và lý do.', 'splits output across open channels and commits; the decision sheet needs a goal and a reason.')]
+        ['CEO', L('nghe cả đội, chạy «Nếu – Thì», ghi mục tiêu và lý do vào phiếu quyết định rồi chốt vụ.', 'hears the team, runs the what-ifs, writes the goal and reason on the decision sheet, then commits.')]
       ] },
-      { title: L('Đầu tư gì, mở kênh gì', 'What unlocks what'), lines: D.priorities.map(p => [nm(p) + (P.priorityCost[p.id] ? ' · ' + bn(P.priorityCost[p.id]) : ' · ' + L('0 đồng', 'free')), L(p.effVi, p.effEn)]) },
-      { title: L('Sáu kênh bán', 'Six channels'), lines: D.channels.map(c => [c.emoji + ' ' + nm(c),
+      { title: L('Đầu tư gì, mở kênh gì', 'What unlocks what'), lines: D.priorities.map(p => [nm(p) + (P.priorityCost[p.id] ? ' · ' + bn(P.priorityCost[p.id]) : ' · ' + L('0 đồng', 'no cost')), L(p.effVi, p.effEn)]) },
+      { title: L('Sáu kênh bán (sáu cửa bán)', 'Six channels (the six gates)'), lines: D.channels.map(c => [c.emoji + ' ' + nm(c),
         L('giá ×' + num(c.priceMult) + (c.cap ? ', trần ' + c.cap + ' tấn' : '') + (c.tariff ? ', thuế ' + pct(c.tariff) : '') + (c.needs.length ? '; cần ' + c.needs.map(k => need[k]).join(' + ') : '; không cần điều kiện') + (c.id === 'BORDER' ? '; bị siết dần' : '') + '.',
           'price ×' + num(c.priceMult) + (c.cap ? ', cap ' + c.cap + ' t' : '') + (c.tariff ? ', tariff ' + pct(c.tariff) : '') + (c.needs.length ? '; needs ' + c.needs.map(k => need[k]).join(' + ') : '; no requirement') + (c.id === 'BORDER' ? '; tightening' : '') + '.')]) },
       { title: L('Tiền, vay và hao hụt', 'Cash, credit and losses'), lines: [
@@ -209,11 +209,11 @@
         [L('Hàng bị chặn hoặc rớt', 'Blocked or rejected lots'), L('quay về bán nội địa với ' + pct(P.rejectedDiscount) + ' giá.', 'go back to the domestic market at ' + pct(P.rejectedDiscount) + ' of the price.')]
       ] },
       { title: L('Đối thủ và cờ', 'Rivals and flags'), lines: [
-        [L('3 doanh nghiệp AI', '3 AI firms'), L('rút theo mã lớp từ 7 CEO Go Global; chơi cùng doanh nghiệp, cùng 6 vụ, cùng engine, theo kịch bản cố định. Họ không phản ứng với đội: là mốc để so sánh, không giành thị phần.', 'drawn by class code from the 7 Go Global CEOs; same firm, same 6 seasons, same engine, fixed scripts. They do not react to you: a benchmark, not a fight for market share.')],
+        [L('3 đối thủ do máy chơi', '3 computer rivals'), L('rút theo mã lớp từ 7 CEO Go Global; chơi cùng doanh nghiệp, cùng 6 vụ, cùng engine, theo kịch bản cố định. Họ không phản ứng với đội: là mốc để so sánh, không giành thị phần.', 'drawn by class code from the 7 Go Global CEOs; same firm, same 6 seasons, same engine, fixed scripts. They do not react to you: a benchmark, not a fight for market share.')],
         [L('Cờ mỗi vụ', 'Flag each season'), L('đội cắm cờ 🟩 khi lợi nhuận vụ đó bằng hoặc hơn đối thủ cao nhất.', 'you plant a 🟩 flag when that season\'s profit matches or beats the best rival.')],
         [L('Cờ lũy kế', 'Cumulative flag'), L('🏁 khi lãi cộng dồn từ vụ 1 tới vụ đó bằng hoặc hơn đối thủ cao nhất. Cờ vụ nói ai thắng vụ này; cờ lũy kế nói ai đang dẫn cả chặng.', '🏁 when profit accumulated from season 1 to that season matches or beats the best rival. The season flag says who won this season; the cumulative flag says who leads the whole run.')]
       ] },
-      { title: L('Điểm tổng 0–100', 'Total score 0–100'), lines: Object.keys(W).map(k => [W[k] + '% ' + part[k], why[k]]).concat([
+      { title: L('Điểm của ván, 0–100', 'Game score, 0–100'), lines: Object.keys(W).map(k => [W[k] + '% ' + part[k], why[k]]).concat([
         [L('Huy hiệu', 'Badges'), L('chính ngạch sạch (không lô nào bị chặn), đa dạng (từ 4 kênh), chống chịu (không vụ nào lỗ); huy hiệu xấu nếu dính giả xuất xứ hay vườn kiệt sức.', 'clean official trade (no blocked lot), diversified (4+ channels), resilient (no losing season); bad badges for fake origin or an exhausted orchard.')]
       ]) }
     ];
@@ -240,11 +240,11 @@
     return {
       title: L('Mô hình hoạt động thế nào?', 'How does the model work?'),
       lines: [
-        [L('Bạn quyết định', 'You decide'), L('mỗi vụ trong 6 vụ chính – nghịch (2022–2025): một ưu tiên đầu tư, tỷ lệ mua từ vùng trồng có mã số, cách chia hàng cho các kênh, tối đa 2 nguồn tin và cách ứng phó biến cố của vụ.', 'each of the 6 main and off seasons (2022–2025): one investment priority, the share bought from coded growing areas, how to split goods across channels, up to 2 information sources and how to respond to the season’s event.')],
-        [L('Giá, kênh, rủi ro', 'Price, channels, risk'), L('giá bán = giá vựa của vụ × hệ số của kênh. Kênh giá cao mở dần theo đầu tư: chính ngạch Trung Quốc cần mã vùng trồng và mã đóng gói, đông lạnh cần kho cấp đông, Nhật Bản cần kiểm nghiệm. Lô chính ngạch có thể bị chặn và phải bán nội địa giá thấp: mua nhiều qua thương lái thì rủi ro tăng, kiểm nghiệm thì rủi ro giảm.', 'selling price = the season’s depot price × the channel’s multiplier. High-price channels open with investment: official export to China needs area and packing codes, frozen needs a freezer, Japan needs testing. An official lot can be blocked and sold domestically at a low price: buying more through traders raises the risk, testing lowers it.')],
-        [L('Tất định', 'Deterministic'), L('cùng mã lớp, cùng vai, cùng quyết định thì luôn ra cùng kết quả. Biến cố và các lần kiểm tra lô rút theo hạt giống của lớp. Ba đối thủ ảo theo kịch bản cố định: là mốc so sánh, không phản ứng với đội, không giành thị phần.', 'the same class code, role and decisions always give the same result. Events and lot checks are drawn from the class seed. The three virtual rivals follow fixed scripts: a benchmark that does not react to you or take market share.')],
+        [L('Bạn quyết định', 'You decide'), L('mỗi vụ trong 6 vụ chính – nghịch (2022–2025): một ưu tiên đầu tư, tỷ lệ mua từ vùng trồng có mã số, cách chia hàng cho các cửa bán (kênh bán), tối đa 2 nguồn tin và cách ứng phó biến cố của vụ.', 'each of the 6 main and off seasons (2022–2025): one investment priority, the share bought from coded areas, how to split goods across gates (sales channels), up to 2 information sources and how to respond to the season’s event.')],
+        [L('Giá, cửa bán, rủi ro', 'Price, gates, risk'), L('giá bán = giá vựa của vụ × hệ số của cửa bán. Cửa giá cao mở dần theo đầu tư: chính ngạch Trung Quốc cần mã vùng trồng và mã đóng gói, đông lạnh cần kho cấp đông, Nhật Bản cần kiểm nghiệm. Lô chính ngạch có thể bị chặn và phải bán nội địa giá thấp: mua nhiều qua thương lái thì rủi ro tăng, kiểm nghiệm thì rủi ro giảm.', 'selling price = the season’s depot price × the gate’s multiplier. High-price gates open with investment: official export to China needs area and packing codes, frozen needs a freezer, Japan needs testing. An official lot can be blocked and sold domestically at a low price: buying more through traders raises the risk, testing lowers it.')],
+        [L('Tất định', 'Deterministic'), L('cùng mã lớp, cùng doanh nghiệp, cùng quyết định thì luôn ra cùng kết quả. Biến cố và các lần kiểm tra lô rút theo hạt giống của lớp. Ba đối thủ do máy chơi theo kịch bản cố định: là mốc so sánh, không phản ứng với đội, không giành thị phần.', 'the same class code, firm and decisions always give the same result. Events and lot checks are drawn from the class seed. The three computer rivals follow fixed scripts: a benchmark that does not react to you or take market share.')],
         [L('Điểm', 'Score'), L('lợi nhuận ' + W.profit + ' · uy tín ' + W.reputation + ' · năng lực ' + W.capability + ' · ứng phó biến cố ' + W.adaptation + ' · bền vững ' + W.sustainability + ' (thang 100).', 'profit ' + W.profit + ' · reputation ' + W.reputation + ' · capability ' + W.capability + ' · shock response ' + W.adaptation + ' · sustainability ' + W.sustainability + ' (out of 100).')],
-        [L('Không làm được', 'Does not do'), L('sản lượng, hệ số giá và xác suất là minh hoạ, neo vào tỷ lệ trong tài liệu chứ không phải số thống kê. Không có quy định riêng của Mỹ, EU. Kết quả để học cách ra quyết định, không phải dự báo thị trường.', 'volumes, price multipliers and probabilities are illustrative, anchored to ratios in the documents, not statistics. No US or EU rules. Results are for learning to decide, not market forecasts.')]
+        [L('Không làm được', 'Does not do'), L('sản lượng, hệ số giá và xác suất là minh họa, neo vào tỷ lệ trong tài liệu chứ không phải số thống kê. Không có quy định riêng của Mỹ, EU. Kết quả để học cách ra quyết định, không phải dự báo thị trường.', 'volumes, price multipliers and probabilities are illustrative, anchored to ratios in the documents, not statistics. No US or EU rules. Results are for learning to decide, not market forecasts.')]
       ],
       more: L('Bảng tham số và nguồn', 'Parameters and sources'),
       href: 'truong-hoc-thuat.html#tham-so-sau-rieng'
@@ -275,12 +275,36 @@
   // «Vì sao» liệt kê những việc đã xảy ra trong vụ (đọc từ dòng lịch sử của engine) và chiều mà mỗi việc kéo chỉ số
   // theo luật trong ho-chieu-sau-rieng-engine.js; không nêu số điểm để khỏi lệch khi đổi tham số.
   const CHI_SO = ['cash', 'rep', 'adapt', 'sus', 'cap'];
+  // Đặc tả 031: một bộ 8 chặng cho cả họ Sầu Riêng, theo đúng tranh chang-1…8.webp và ảnh sa bàn dao-8-chang.webp.
+  // Tên ở trang Hành Trình (lab/hanh-trinh-sau-rieng-data.js) phải trùng bảng này; test/sau-rieng-thong-nhat.test.js giữ.
+  const CHANG = [
+    ['Vườn có mã', 'Coded orchard', 'Mã vùng trồng (PUC)', 'Area code (PUC)', '1-vuon-puc'],
+    ['Thu hoạch', 'Harvest', 'Gõ trái, đo độ ngọt', 'Tap test, sweetness', '2-thu-hoach-brix'],
+    ['Rửa và phân loại', 'Wash and grade', 'Mã đóng gói (PHC)', 'Packing code (PHC)', '3-rua-phan-loai-phc'],
+    ['Cấp đông nhanh', 'Quick freezing', 'Hàng đông, giữ −18 °C', 'Frozen goods, −18 °C', '4-cap-dong-iqf'],
+    ['Mã QR và kiểm dịch', 'QR and quarantine', 'Truy xuất, kiểm nghiệm', 'Tracing, testing', '5-qr-kiem-dich'],
+    ['Xe lạnh', 'Reefer truck', 'Chạy cao tốc', 'On the expressway', '6-xe-lanh-cao-toc'],
+    ['Cảng và cửa khẩu', 'Port and border', 'Hải quan', 'Customs', '7-cang-hai-quan'],
+    ['Bán lẻ, nếm thử', 'Retail and tasting', 'Tới tay người mua', 'To the buyer', '8-ban-le-nem-thu']
+  ].map((x, i) => ({ n: i + 1, vi: x[0], en: x[1], phuVi: x[2], phuEn: x[3], img: 'hc/durian/chang-' + x[4] + '.webp' }));
+  // Ảnh của mỗi chặng lấy từ album chuỗi lạnh (D.chain2, chỉ đọc). Số «Chặng n ·» in sẵn trong chú thích cũ thuộc bộ tranh khác nên bỏ khi hiện.
+  const ALB = [0, 5, 6, 7, 7, 7, 4, 8], RIENG = [[/2-thu-hoach|04-thu-hoach|lab-do-brix|xep-thung|vuon-dak-lak-puc/, 2], [/packhouse|3-rua-phan/, 3], [/05-kiem-nghiem/, 5], [/ky-hop-dong-cang|port\.jpg/, 7]];
+  const boSo = (t, en) => { const s = String(t).replace(en ? /^Stage \d+ · / : /^Chặng \d+ · /, ''); return s.charAt(0).toUpperCase() + s.slice(1); };
+  function chang(D) {
+    const ra = CHANG.map(c => Object.assign({ items: [] }, c));
+    D.chain2.stages.forEach((g, i) => g.items.forEach(z => {
+      if (/dao-8-chang|ban-do-4-chang/.test(z.img)) return;   // hai tranh toàn cảnh, chú thích đánh số theo bộ khác
+      const k = (RIENG.find(x => x[0].test(z.img)) || [0, ALB[i] || 1])[1], m = { img: z.img, vi: boSo(z.vi), en: boSo(z.en, 1) };
+      if (z.img === ra[k - 1].img) ra[k - 1].items.unshift(m); else ra[k - 1].items.push(m);
+    }));
+    return ra;
+  }
   function chup(E, st) {
     if (!st) return null;
     return { cash: st.cash, rep: st.rep, adapt: st.adapt, sus: st.sus, cap: E.capability(st.assets || {}) };
   }
   function tenChiSo(L) {
-    return { cash: L('Tiền mặt', 'Cash'), rep: L('Uy tín', 'Reputation'), adapt: L('Thích ứng', 'Adaptation'), sus: L('Bền vững', 'Sustainability'), cap: L('Năng lực', 'Capability') };
+    return { cash: L('Tiền mặt', 'Cash'), rep: L('Uy tín', 'Reputation'), adapt: L('Ứng phó biến cố', 'Shock response'), sus: L('Bền vững', 'Sustainability'), cap: L('Năng lực', 'Capability') };
   }
   // tg: { truoc, sau } do chup tạo. Trả về [{ id, ten, truoc, sau, doi, kieu: 'tien' | 'diem', khongDoi }]; thiếu số thì bỏ dòng.
   function tangGiam(tg, L) {
@@ -312,7 +336,7 @@
     }
     // chính ngạch, kiểm tra của Hải quan Trung Quốc
     if (r.audit === 'pass') out.push({ text: L('Đạt kiểm tra của Hải quan Trung Quốc.', 'Passed the China Customs audit.'), anh: [len('rep', 1)] });
-    if (r.audit === 'fail') out.push({ text: L('Không đạt kiểm tra của Hải quan Trung Quốc: chưa đủ mã vùng trồng, mã đóng gói, kiểm nghiệm hoặc truy xuất.', 'Failed the China Customs audit: growing-area code, packing code, testing or traceability missing.'), anh: [len('rep', -1)] });
+    if (r.audit === 'fail') out.push({ text: L('Không đạt kiểm tra của Hải quan Trung Quốc: chưa đủ mã vùng trồng, mã đóng gói, kiểm nghiệm hoặc truy xuất.', 'Failed the China Customs audit: area code, packing code, testing or traceability missing.'), anh: [len('rep', -1)] });
     if (r.blockedCN) out.push({ text: L('Lô chính ngạch bị chặn, mã tạm dừng vụ sau.', 'An official lot was blocked; codes suspended next season.'), anh: [len('rep', -1)] });
     else if (notes.includes('suspended')) out.push({ text: L('Mã chính ngạch bị tạm dừng vụ sau.', 'Official-trade codes suspended next season.'), anh: [] });
     else if (!X && qty('CN') > 0 && r.audit !== 'fail') out.push({ text: L('Hàng đi chính ngạch trót lọt.', 'Official exports cleared.'), anh: [len('rep', 1)] });
@@ -388,6 +412,9 @@
     rivalNote: rivalNote,
     cumFlag: cumFlag,
     commitSeason: commitSeason,
+    CHANG: CHANG,
+    chang: chang,
+    boSo: boSo,
     chup: chup,
     tenChiSo: tenChiSo,
     tangGiam: tangGiam,
