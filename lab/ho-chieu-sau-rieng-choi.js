@@ -145,13 +145,13 @@
     const moTruoc = (vu, n) => { const ds = []; for (let i = 1; i < n; i++) ((vu[i] || {}).open || []).forEach(id => { if (!ds.includes(id)) ds.push(id); }); return ds; };
     const dangMo = k => (ui.mo && k.viec.includes(ui.mo) ? ui.mo : k.con[0] || null);
 
-    /* ---------- màn mở đầu (bản 3D; bản gọn có khung riêng, cùng câu chữ) ---------- */
+    /* ---------- màn mở đầu (cảnh 3D; chế độ nhẹ có khung riêng, cùng câu chữ) ---------- */
     function manDau(k) {
       const vai = ui.vai || k.vai || 'htx', nm = o => L(o.vi, o.en);
       return `<div class="hcc-dau"><h2 tabindex="-1" data-hc-h>${L('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</h2></div><ul class="hcc-luat">${LUAT(L).map(x => `<li>${x}</li>`).join('')}</ul>
         <h3 class="hcc-hoi">${L('Đội chơi vai nào?', 'Which firm will you play?')}</h3>
         <div class="hcc-the mot">${Object.keys(D().roles).map(id => { const v = D().roles[id]; return nut('vai', id, `${host.vai ? host.vai(id) : ''}<span class="hang"><b>${v.emoji} ${esc(nm(v))}</b>${id === 'htx' ? `<i class="de">${L('dễ nhất', 'easiest')}</i>` : ''}</span><small>${esc(L(VAI[id][0], VAI[id][1]))}</small>`, `class="hcc-o" aria-pressed="${vai === id}"`); }).join('')}</div>
-        <div class="hcc-ma"><label>${L('Mã lớp (nếu có)', 'Class ID (if any)')}<input data-hc-o="cls" maxlength="24" autocomplete="off" value="${esc(ui.cls == null ? k.cls : ui.cls)}"></label><label>${L('Mã đội (không ghi họ tên)', 'Team code (no names)')}<input data-hc-o="team" maxlength="16" autocomplete="off" value="${esc(ui.team == null ? k.team : ui.team)}"></label></div>
+        <div class="hcc-ma"><label>${L('Mã lớp (nếu có)', 'Class ID (if any)')}<input data-hc-o="cls" maxlength="24" autocomplete="off" value="${esc(ui.cls == null ? k.cls : ui.cls)}"></label><label>${L('Mã đội (không ghi họ tên)', 'Team code (no names)')}<input data-hc-o="team" maxlength="16" autocomplete="off" value="${esc(ui.team == null ? k.team : ui.team)}"></label></div>${host.duoiDau ? host.duoiDau() : ''}
         <div class="hcc-chan">${nut('chinh', null, L('Chơi vụ 1', 'Play season 1') + ' →', 'class="hcc-chinh san" id="hcc-chinh"')}</div>`;
     }
     const hangDiem = (t, ds) => { const h = 1 + ds.filter(x => x > t).length; return h === 1 ? L(`thắng, hạng 1/${ds.length + 1}`, `you win, rank 1/${ds.length + 1}`) : L(`hạng ${h}/${ds.length + 1} theo điểm`, `rank ${h}/${ds.length + 1} by score`); };

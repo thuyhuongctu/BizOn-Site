@@ -295,6 +295,7 @@ footer{color:var(--faint)}
 <script src="ho-chieu-sau-rieng-vi-sao.js"></script>
 <script src="ho-chieu-sau-rieng-ly-do.js"></script>
 <script src="ho-chieu-sau-rieng-choi.js"></script>
+<script src="ho-chieu-sau-rieng-mot-van.js"></script>
 <script src="../js/durian-voice.js"></script>
 <script src="../js/backend-config.js"></script>
 <script src="../js/official-cert.js"></script>
@@ -341,7 +342,18 @@ footer{color:var(--faint)}
 
   const freshDec = roleId => DurianCore.freshDec(D, roleId);
   const owned = (a, id) => DurianCore.owned(a, id);
-  const save = () => { if (APP) store.set(SAVE_KEY, JSON.stringify(APP)); };
+  // Ván chơi chung với chế độ nhẹ và cảnh 3D (đặc tả 030): ghi qua mô-đun chung để hai nơi kia không giữ bản cũ, và để
+  // không đè mất ván khác hay bản chơi xa hơn mà một thẻ trình duyệt khác vừa lưu.
+  let cuRoi = false;
+  const save = () => {
+    if (!APP || cuRoi) return; const V = window.DurianMotVan; if (!V) { store.set(SAVE_KEY, JSON.stringify(APP)); return; }
+    let xa = false; try { xa = V.ghi('nhe', APP); } catch (e) { store.set(SAVE_KEY, JSON.stringify(APP)); }
+    if (xa) { cuRoi = true; alert(L('Ván này đã được chơi tiếp ở thẻ khác. Trang sẽ mở bản mới nhất.', 'This game has been played further in another tab. The page will open the latest version.')); V.mo(APP.session, LANG); location.replace('ho-chieu-sau-rieng.html?resume=1'); return; }
+    V.dong('nhe', APP, LANG);
+  };
+  // Bỏ hẳn một ván: ván chơi chung với chế độ nhẹ và cảnh 3D thì bỏ cả bản đôi ở đó
+  // Chỉ xóa đúng ván trang này đang hiện; ván thẻ khác vừa mở thì để yên
+  const xoaVan = x => { if (window.DurianMotVan && x && x.session) DurianMotVan.bo(x.session); else store.del(SAVE_KEY); };
   const roundN = () => APP.game.n;                         // vụ đang quyết định
   const pendingJournal = () => DurianCore.pendingJournal(APP);
 
@@ -451,6 +463,7 @@ footer{color:var(--faint)}
   // ================= màn 1: lập đội =================
   function renderSetup() {
     const saved = load();
+    const cat = window.DurianMotVan ? DurianMotVan.vanCat(saved) : [];   // ván khác máy còn giữ (đặc tả 030, FR-004)
     $('app').innerHTML = `
       <section class="hero"><div class="hero-row"><div>
         <div class="page-badge"><img src="../assets/brand/durian-passport-badge.webp" alt="Durian Passport"><span class="eyebrow">${L('Trò chơi mô phỏng · Kinh doanh quốc tế · Bản lớp học', 'Simulation game · International business · Classroom edition')}</span></div>
@@ -468,7 +481,7 @@ footer{color:var(--faint)}
         <ol><li>${L('Điền mã lớp và mã đội (mục 1)', 'Fill in your class and team code (section 1)')}</li>
           <li>${L('Chọn nhân vật đại diện (mục 1b)', 'Pick your avatar (section 1b)')}</li>
           <li>${L('Chọn doanh nghiệp của đội (mục 2a)', 'Choose your team\'s firm (section 2a)')}</li></ol>
-        <p class="small muted" style="margin-top:8px">⚡ ${L('Mới chơi lần đầu? Thử', 'New here? Try the')} <a href="ho-chieu-sau-rieng-v2.html">${L('bản gọn', 'lean version')}</a>${L(': mỗi vụ một thẻ ba bước, cùng engine, cùng đối thủ và cùng ván lưu với bản này.', ': one three-step card per season, same engine, rivals and saved game as this edition.')}</p>
+        <p class="small muted" style="margin-top:8px">⚡ ${L('Tự chơi, không họp đội? Vào', 'Playing on your own? Open the')} <a href="ho-chieu-sau-rieng-v2.html">${L('game chính', 'main game')}</a>${L(': hai màn mỗi vụ, chơi ở chế độ nhẹ hay trong cảnh 3D.', ': two screens per season, in light mode or in the 3D scene.')}</p>
         <details class="gv" style="margin-top:10px"${window.BizOnThuatNguUI && BizOnThuatNguUI.san ? '' : ' hidden'}><summary>${L('📖 Từ điển nhanh: các từ chuyên môn hay gặp', '📖 Quick glossary: common trade terms')}</summary>
           <dl class="glossary small" data-tn-khong>${window.BizOnThuatNguUI && BizOnThuatNguUI.san ? BizOnThuatNguUI.dl(BizOnThuatNgu.tuDienNhanh, LANG) : ''}</dl></details></div>
 
@@ -480,6 +493,7 @@ footer{color:var(--faint)}
         <p class="small">${L('Lớp', 'Class')} <b>${esc(saved.cls || '—')}</b> · ${L('Đội', 'Team')} <b>${esc(saved.team || '—')}</b> · ${nm(D.roles[saved.roleId])} · ${L('vụ', 'season')} ${Math.min(saved.game.n, 6)}/6</p>
         <p class="hint">${L('Nếu máy này dùng chung, hãy kiểm tra đúng mã đội trước khi tiếp tục.', 'If this device is shared, check the team code before continuing.')}</p>
         <p style="margin-top:10px"><button class="btn" id="resumeBtn" type="button">${L('Tiếp tục ván', 'Resume')}</button> <button class="btn ghost" id="discardBtn" type="button">${L('Xóa ván cũ', 'Discard')}</button></p></div>` : ''}
+      ${cat.length ? `<div class="card"><h2>${L('Ván khác máy còn giữ', 'Other games kept on this device')}</h2><p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${cat.map(k => `<button class="btn ghost" type="button" data-cat="${esc(k.id)}">${esc([nm(D.roles[k.roleId]), k.xong ? L('đã xong', 'finished') : L('vụ ', 'season ') + k.vu + '/6', k.cls, k.team].filter(Boolean).join(' · '))}</button>`).join('')}</p></div>` : ''}
 
       <div class="card"><h2>${L('1 · Thông tin lớp và đội', '1 · Class and team')}</h2>
         <div class="grid2"><div>
@@ -569,12 +583,14 @@ footer{color:var(--faint)}
     document.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { keep(); SETUP.roleId = b.dataset.role; renderSetup(); });
     document.querySelectorAll('[data-avatar]').forEach(b => b.onclick = () => { keep(); SETUP.avatarId = b.dataset.avatar; renderSetup(); });
     if ($('resumeBtn')) $('resumeBtn').onclick = () => { boot(saved); logEv('RESUME', '', 'R' + saved.game.n); save(); render(); window.scrollTo(0, 0); };
-    if ($('discardBtn')) $('discardBtn').onclick = () => { if (confirm(L('Xóa hẳn ván đang lưu trên máy này?', 'Permanently delete the saved game on this device?'))) { store.del(SAVE_KEY); renderSetup(); } };
+    if ($('discardBtn')) $('discardBtn').onclick = () => { if (confirm(L('Xóa hẳn ván đang lưu trên máy này?', 'Permanently delete the saved game on this device?'))) { xoaVan(saved); renderSetup(); } };
+    document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { const m = DurianMotVan.mo(b.dataset.cat, LANG); if (!m) { renderSetup(); return; } if (m.noi === 'lop') { boot(m.van); logEv('RESUME', '', 'R' + m.van.game.n); save(); render(); window.scrollTo(0, 0); } else location.href = m.noi === '3d' ? 'ho-chieu-sau-rieng-3d.html' : 'ho-chieu-sau-rieng-v2.html'; });
     const doStart = () => {
       keep();
       if (saved && !confirm(L('Bắt đầu ván mới sẽ ghi đè ván đang dở. Tiếp tục?', 'A new game will overwrite the saved one. Continue?'))) return;
+      if (saved) xoaVan(saved);
       ERR = '';
-      const seed = SETUP.cls ? E.seedFrom(SETUP.cls + '|' + SETUP.roleId) : (Date.now() >>> 0);
+      const seed = SETUP.cls ? E.seedFrom(SETUP.cls.toUpperCase() + '|' + SETUP.roleId) : (Date.now() >>> 0);
       boot({
         cls: SETUP.cls, team: SETUP.team, roleId: SETUP.roleId, avatarId: SETUP.avatarId, seed, timerMin: SETUP.timerMin,
         game: E.newGame(D, SETUP.roleId, seed), dec: freshDec(SETUP.roleId), operator: 'ceo',
@@ -1235,7 +1251,7 @@ footer{color:var(--faint)}
     };
     $('againBtn').onclick = () => {
       if (!confirm(L('Đã tải dữ liệu chưa? Ván mới sẽ xóa ván này khỏi máy.', 'Have you downloaded the data? A new game deletes this one from the device.'))) return;
-      store.del(SAVE_KEY); APP = null; RIVALS = null; render(); window.scrollTo(0, 0);
+      xoaVan(APP); APP = null; RIVALS = null; render(); window.scrollTo(0, 0);
     };
   }
 
@@ -1249,7 +1265,7 @@ footer{color:var(--faint)}
     if (!APP || !confirm(L('Thoát ván đang chơi về màn mở đầu? Ván vẫn được lưu: bạn có thể chơi tiếp, xóa ván hoặc bắt đầu ván mới.', 'Quit to the start screen? The game stays saved: you can resume it, delete it or start a new one.'))) return;
     save(); APP = null; RIVALS = null; render(); window.scrollTo(0, 0);
   };
-  // ?resume=1 (liên kết từ bản gọn ho-chieu-sau-rieng-v2.html): mở thẳng ván đang lưu thay vì màn mở đầu
+  // ?resume=1 (liên kết từ chế độ nhẹ ho-chieu-sau-rieng-v2.html): mở thẳng ván đang lưu thay vì màn mở đầu
   if (/[?&]resume=1(?:&|$)/.test(location.search)) { const s0 = load(); if (s0) { boot(s0); logEv('RESUME', '', 'R' + s0.game.n); save(); } }
   render();
 })();

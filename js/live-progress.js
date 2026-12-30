@@ -73,6 +73,7 @@
       el.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 20px);padding:7px 10px 7px 12px;border-radius:999px;background:rgba(255,251,244,.96);color:#033337;font:700 12.5px/1.3 "Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 8px 18px -8px rgba(60,40,20,.45)';
       root.document.body.appendChild(el);
     }
+    if (!el.isConnected) root.document.body.appendChild(el);   // cảnh 3D thay cả trang sau khi mở gói
     const msg = state === 'sent' ? T('📡 Lớp ' + cls + ' · đã gửi vụ ' + round + '/' + total, '📡 Class ' + cls + ' · sent round ' + round + '/' + total)
       : state === 'error' ? T('📡 Lớp ' + cls + ' · chưa gửi được tiến độ, sẽ thử lại vụ sau', '📡 Class ' + cls + ' · could not send progress, will retry next round')
       : T('📡 Lớp ' + cls + ' · đăng nhập email trường để giảng viên thấy tiến độ', '📡 Class ' + cls + ' · sign in with your school email so the instructor sees your progress');

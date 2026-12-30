@@ -1,7 +1,7 @@
 /* BizOn Bật Nghiệp 2026 – Service Worker (offline app shell)
  * © 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền. */
 
-const CACHE = 'bizon-v1217-fa367b4f88af';
+const CACHE = 'bizon-v1217-1cbd7985bab6';
 const SHELL = [
   './',
   './index.html',
@@ -93,6 +93,9 @@ const SHELL = [
   './lab/ho-chieu-sau-rieng-vi-sao.js',
   './lab/ho-chieu-sau-rieng-ly-do.js',
   './lab/ho-chieu-sau-rieng-choi.js',
+  './lab/ho-chieu-sau-rieng-mot-van.js',
+  './lab/ho-chieu-sau-rieng-nhe.js',
+  './lab/ho-chieu-sau-rieng-ke-chuyen.js',
   './js/durian-voice.js',
   './lab/day-chuyen-sau-rieng.html',
   './lab/day-chuyen-sau-rieng-data.js',
@@ -132,7 +135,7 @@ const SHELL = [
   './js/bp2-ui.js',
   './css/bp2.css',
   './js/dp2-ui.js',
-  './css/dp2.css',
+  './css/dp2.css', './css/bn2.css',
   './js/thuat-ngu-data.js',
   './js/thuat-ngu.js',
   './css/thuat-ngu.css',
@@ -418,7 +421,9 @@ self.addEventListener('fetch', e => {
   if (e.request.mode === 'navigate') {
     e.respondWith(
       fetch(e.request).then(res => putIfOk(e.request, res))
-        .catch(() => fromCache(e.request).then(hit => hit || fromCache('./index.html')))
+        .catch(() => fromCache(e.request)
+          .then(hit => hit || caches.open(CACHE).then(c => c.match(e.request, { ignoreSearch: true })))   // ngoại tuyến: trang kèm ?tiep=, ?lop=… vẫn là trang ấy
+          .then(hit => hit || fromCache('./index.html')))
     );
     return;
   }

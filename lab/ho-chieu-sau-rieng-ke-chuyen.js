@@ -181,7 +181,7 @@
       o.img = C.dimg(app.dragonMood()); const ngu = k.woke; if (ngu) { o.img = 'assets/hc/duo/' + (ngu === 1 ? 'dap-non' : 'dap-la') + '.webp'; o.pw = s.mobile ? '110px' : '190px'; }
       else if (C.TD_MAC.includes(app.dragonMood()) && C.tdOn()) { o.td = 'assets/character/tranh-dong/teo-noi-v2.webp'; o.img = null; }
       o.text = (ngu ? L('Ư… mình ngủ quên mất! Cảm ơn bạn đắp cho mình nha. ', 'Mmm… I dozed off! Thanks for tucking me in. ') : '') + (!st ? L('Xin chào! Mình là Tèo Soi, bạn đồng hành của đội. Bốn doanh nghiệp đang chờ ở cổng, đi gặp từng người nhé!', 'Hi! I’m Tèo Soi, your team’s companion. Four businesses are waiting at the gate. Go meet them!')
-        : p.pha === 'het' ? L('Sáu vụ đã xong! Ghé bảng tổng kết trên quảng trường xem đội đứng thứ mấy nhé.', 'Six seasons done! Check the summary on the plaza to see where you placed.')
+        : p.pha === 'het' ? app.nhe ? L('Sáu vụ đã xong! Xem đội đứng thứ mấy ngay bên dưới nhé.', 'Six seasons done! See just below where you placed.') : L('Sáu vụ đã xong! Ghé bảng tổng kết trên quảng trường xem đội đứng thứ mấy nhé.', 'Six seasons done! Check the summary on the plaza to see where you placed.')
           : p.pha === 'ketqua' ? L(`Kết quả vụ ${st.history.length} đang ở trên phiếu. Đội còn ${tien(st.cash)}. Bạn cần gì nào?`, `Season ${st.history.length}’s result is on the sheet. We have ${tien(st.cash)}. What do you need?`)
           : L(`Vụ ${st.n}. Đội còn ${tien(st.cash)}. Bạn cần gì nào?`, `Season ${st.n}. We have ${tien(st.cash)}. What do you need?`));
       if (!st) o.scene = 'assets/hc/scene/vuon-teo-chay.webp';
