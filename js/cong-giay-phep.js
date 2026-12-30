@@ -21,7 +21,7 @@
   var GAMES = ['bat-nghiep', 'hcth', 'hcsr', 'hanh-trinh', 'lab', 'pitch', 'lop-hoc'];
   var NGAY_BAT_MAC_DINH = '2026-12-02', HAN_NHO_MAC_DINH = 10, CAU_HINH_CU = 6;   // 02/12/2026: khóa sớm (trước là 04/01/2027)
   var QUAN_TRI = ['thuyhuongctu@gmail.com', 'patu@ctu.edu.vn'];   // = ADMIN_EMAILS (instructor-api.js)
-  var KHOA_QUYEN = 'bizon-quyen-v1', KHOA_CAU_HINH = 'bizon-cong-cau-hinh', KHOA_BAO = 'bizon-cong-bao-luc';
+  var KHOA_QUYEN = 'bizon-quyen-v1', KHOA_CAU_HINH = 'bizon-cong-cau-hinh', KHOA_BAO = 'bizon-cong-bao-luc', KHOA_MUA = 'bizon-don-mua';
 
   // ---------- hàm thuần (test trong Node: require('js/cong-giay-phep.js').core) ----------
   var core = {
@@ -88,6 +88,7 @@
         xinMa: ['🔑 Thầy cô: xin mã dùng thử (1 lớp, 1 học kỳ) →', '🔑 Instructors: request a trial code (1 class, 1 semester) →'],
         mienPhi: ['🛶 Chơi Bến Phù Sa, không cần mã', '🛶 Play Bến Phù Sa, no code needed'], goi: ['Thầy cô: xem gói cho nhà trường →', 'Instructors: see packages for institutions →'],
         taiKhoan: ['👤 Đăng nhập / Tạo tài khoản →', '👤 Sign in / Create an account →'],
+        mua: ['🛒 Mua cho riêng bạn · ' + them + ' →', '🛒 Buy for yourself · ' + them + ' →'],
         app: ['Nhập mã lớp do trường cấp.', 'Enter the class code from your school.'],
         khong_co: ['Không tìm thấy mã lớp này. Kiểm tra lại chữ và số, hoặc hỏi thầy cô.', 'This class code was not found. Check it again or ask your instructor.'],
         het_han: ['Mã lớp này đã hết hạn giấy phép' + (ngay ? ' ngày ' + ngay : '') + '. Thầy cô cần gia hạn.', 'This class code’s licence expired' + (ngay ? ' on ' + ngay : '') + '. Your instructor needs to renew it.'],
@@ -129,11 +130,18 @@
       .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) {
         if (r.status === 404 || (j && /PGRST202|Could not find the function/.test(JSON.stringify(j)))) return 'thieu-ham';
         if (!r.ok || !j) return null;
-        if (j.ngay_bat_khoa) { cfg = { ngay_bat_khoa: j.ngay_bat_khoa, han_nho_ngay: j.han_nho_ngay || HAN_NHO_MAC_DINH, luc: Date.now() }; LS.set(KHOA_CAU_HINH, cfg); }
+        if (j.ngay_bat_khoa) { cfg = { ngay_bat_khoa: j.ngay_bat_khoa, han_nho_ngay: j.han_nho_ngay || HAN_NHO_MAC_DINH, ban: j.ban_hcsr || 0, luc: Date.now() }; LS.set(KHOA_CAU_HINH, cfg); }
         return j; }); })
       .catch(function () { return null; }).then(function (x) { clearTimeout(t); return x; });
   }
-  function luu(ma, kq) { LS.set(KHOA_QUYEN, { ma: ma, games: kq.games, het_han: kq.het_han || null, khoa_3d_tu: kq.khoa_3d_tu || null, xac_nhan: homNay }); }
+  var laMaMua = function (ma) { return /^HCSR(-[0-9A-F]{4}){3}$/.test(ma || ''); };   // mã mua lẻ (đặc tả 033)
+  // Mã lớp và mã mua nhớ ở hai ngăn, để mã này không đẩy mất mã kia. Đơn đang chờ trả thì cất khóa sang ngăn đơn cũ (js/mua-game.js).
+  function luu(ma, kq) {
+    var v = { ma: ma, games: kq.games, het_han: kq.het_han || null, khoa_3d_tu: kq.khoa_3d_tu || null, xac_nhan: homNay }, c = LS.get(KHOA_MUA) || {};
+    if (!laMaMua(ma)) return LS.set(KHOA_QUYEN, v);
+    if (c.ma === ma) v.ma_don = c.ma_don; else if (c.khoa) LS.set(KHOA_MUA + '-cu', [c.khoa].concat(LS.get(KHOA_MUA + '-cu') || []));
+    LS.set(KHOA_MUA, v);
+  }
   var la3d = core.la3d(location.pathname);
 
   // ---------- giao diện (Shadow DOM: không đụng CSS, biến của trang) ----------
@@ -168,9 +176,11 @@
     setTimeout(function () { d.remove(); if (!dlg) { clearInterval(giu); host.remove(); host = null; } }, 8000);
   }
 
+  // Ứng dụng cài từ cửa hàng: js/bizon-lang.js đặt cờ này ở trang đầu tiên của phiên
+  function trongKho() { try { return !!sessionStorage.getItem('bizon-kho-app'); } catch (e) { return false; } }
   function khoApp() { var u = root.BizOnUngDung; return u && u.trongApp() ? u : null; }
   function moCong(lyDoDau, het) {
-    dung(); var E = en(), kho = khoApp(), app = kho || core.laApp(doc.referrer, location.search);
+    dung(); var E = en(), kho = khoApp(), app = kho || core.laApp(doc.referrer, location.search) || trongKho();
     var phu = doc.createElement('div'); phu.className = 'phu';
     phu.innerHTML = '<div class="the" role="dialog" aria-modal="true" aria-labelledby="t" aria-describedby="m"><h2 id="t"></h2><div class="o-mua" id="mua"></div><p id="m"></p>' +
       '<form novalidate><label for="o" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></label><input id="o" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><p class="loi" id="l" role="alert"></p><button type="submit" id="n"></button></form>' +
@@ -182,6 +192,12 @@
     $('f').textContent = core.cau('mienPhi', E, game); $('f').href = goc + 'ben-phu-sa-3d.html';
     if (kho) { $('f').textContent = kho.core.chu('dayChuyen', E); $('f').href = goc + 'lab/day-chuyen-sau-rieng.html'; }
     if (app) $('a').textContent = core.cau('app', E, game); else { $('tk').textContent = core.cau('taiKhoan', E, game); $('tk').href = goc + 'tai-khoan.html' + (E ? '?lang=en' : ''); $('x').textContent = core.cau('xinMa', E, game); $('x').href = goc + 'lien-he.html?y=dung-thu'; $('g').textContent = core.cau('goi', E, game); $('g').href = goc + 'giai-phap.html'; }
+    // Đang bán trên web: thêm lối mua. Không hiện trong ứng dụng cài từ cửa hàng (cửa hàng không cho dẫn sang chỗ mua khác).
+    // Giá và công tắc bán có thể vừa đổi: câu trả lời cũ hơn một phút thì hỏi lại rồi mới vẽ; mất mạng thì không vẽ.
+    if (game === 'hcsr' && !app) (Date.now() - (cfg.luc || 0) < 6e4 ? Promise.resolve(1) : hoi('DEMO-2026')).then(function (k) {
+      if (!k || !cfg.ban || dlg !== phu) return;
+      var mg = doc.createElement('a'); mg.id = 'mg'; mg.href = goc + 'mua-game.html'; mg.textContent = core.cau('mua', E, game, Number(cfg.ban).toLocaleString(E ? 'en-US' : 'vi-VN') + (E ? ' VND' : '₫')); $('f').before(mg);
+    });
     if (lyDoDau) $('l').textContent = core.cau(lyDoDau, E, game, het);
     sr.appendChild(phu); dlg = phu; xong('cong'); if (kho && game === 'hcsr') kho.veMua($('mua'), E, function () { xong('da-mua'); dong(); });
     var cu = doc.documentElement.style.overflow; doc.documentElement.style.overflow = 'hidden'; khoaCuon = true;
@@ -212,6 +228,7 @@
       if (kq === 'thieu-ham') return xong('vao');
       var x = core.xet(kq, game, homNay, la3d);
       if (x.vao) { luu(ds[i], kq); return xong('vao'); }
+      if (laMaMua(ds[i]) && x.ly_do === 'khong_co') { LS.xoa(KHOA_MUA); if (i + 1 < ds.length) return thuLan(ds, i + 1, lyDoCuoi, het); }   // mã mua đã thu hồi: quên đi, xét mã lớp
       thuLan(ds, i + 1, lyDoCuoi && lyDoCuoi !== 'mang' ? lyDoCuoi : x.ly_do, x.het_han || het);
     });
   }
@@ -236,12 +253,15 @@
       return;
     }
     if (homNay < ngayBat) { baoSapKhoa(); return; }
-    var q = LS.get(KHOA_QUYEN), ds = core.maUngVien(location.search, LS.entries());
-    if (core.quyenHopLe(q, game, homNay, hanNho, la3d) && (!ds.length || ds[0] === q.ma)) {
-      xong('vao'); hoi(q.ma).then(function (kq) { if (kq && kq !== 'thieu-ham') { if (kq.hop_le) luu(q.ma, kq); else if (kq.ly_do === 'het_han' || kq.ly_do === 'khong_co') LS.xoa(KHOA_QUYEN); } });   // làm mới ngầm; mã đã tắt trên máy chủ thì bỏ quyền nhớ, lần mở sau gặp cổng
+    var q = LS.get(KHOA_QUYEN), ds = core.maUngVien(location.search, LS.entries()), dm = game === 'hcsr' && LS.get(KHOA_MUA);
+    var daMuaLe = dm && laMaMua(dm.ma) && core.quyenHopLe(dm, game, homNay, hanNho, la3d);
+    if (daMuaLe || (core.quyenHopLe(q, game, homNay, hanNho, la3d) && (!ds.length || ds[0] === q.ma))) {
+      if (daMuaLe) q = dm;
+      xong('vao'); hoi(q.ma).then(function (kq) { if (kq && kq !== 'thieu-ham') { if (kq.hop_le) luu(q.ma, kq); else if (kq.ly_do === 'het_han' || kq.ly_do === 'khong_co') LS.xoa(daMuaLe ? KHOA_MUA : KHOA_QUYEN); } });   // làm mới ngầm; mã đã tắt trên máy chủ thì bỏ quyền nhớ, lần mở sau gặp cổng
       return;
     }
     if (q && q.ma && ds.indexOf(q.ma) < 0) ds.push(q.ma);
+    if (dm && laMaMua(dm.ma) && ds.indexOf(dm.ma) < 0) ds.unshift(dm.ma);
     if (!ds.length) return moCong('');
     thuLan(ds, 0, '', null);
   }

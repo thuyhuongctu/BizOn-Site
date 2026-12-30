@@ -243,7 +243,7 @@
   }
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
-    if (!t || !t.closest) return;
+    if (!t || !t.closest || t.id === 'bizon-cong-giay-phep') return;   // cổng mã lớp che trang: cú bấm là của cổng, không phải của thuật ngữ nằm dưới
     if (bang && !bang.hidden && bang.contains(t)) return;
     var mb = t.closest('[data-tn-bang]');
     if (mb) { e.preventDefault(); e.stopPropagation(); moBang(mb); return; }

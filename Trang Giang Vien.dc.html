@@ -268,6 +268,30 @@ input,select,textarea,button{font-family:inherit}
           </sc-for>
         </div>
       </section>
+      <sc-if value="{{ mgCo }}" hint-placeholder-val="{{ false }}">
+      <section id="mg-quan-tri" aria-labelledby="mg-qt-h" style="border:3px solid #e6d6bf;background:#fbf6ee;border-radius:20px;padding:18px;box-shadow:0 5px 0 #d9c5a8;display:flex;flex-direction:column;gap:12px">
+        <h2 id="mg-qt-h" style="margin:0;font:800 20px 'Baloo 2',sans-serif;color:#1f4a55">{{ mgTitle }}</h2>
+        <p style="margin:0;font-size:14px;color:#5a6b74">{{ mgTom }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#1f4a55">{{ mgGiaLabel }}<input type="text" inputmode="numeric" autocomplete="off" value="{{ mgGia }}" onChange="{{ onMgGia }}" style="padding:8px 10px;border-radius:10px;border:2px solid #e6d6bf;background:#fff;font-size:14px;min-height:44px;box-sizing:border-box;width:120px"></input></label>
+          <button type="button" onClick="{{ mgLuuGia }}" style="border:0;background:#2f8a8c;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;min-height:44px">{{ mgLuuGiaBtn }}</button>
+          <button type="button" onClick="{{ mgDoi }}" style="border:0;background:#2f8a8c;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;min-height:44px">{{ mgDoiBtn }}</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <input type="text" autocomplete="off" aria-label="{{ mgTimLabel }}" placeholder="{{ mgTimLabel }}" value="{{ mgTim }}" onChange="{{ onMgTim }}" style="padding:8px 10px;border-radius:10px;border:2px solid #e6d6bf;background:#fff;font-size:14px;min-height:44px;box-sizing:border-box;flex:1;min-width:160px"></input>
+          <button type="button" onClick="{{ mgTimLam }}" style="border:2px solid #2f8a8c;background:#fff;color:#1f4a55;border-radius:12px;padding:8px 12px;font-weight:800;cursor:pointer;min-height:44px">{{ mgTimBtn }}</button>
+        </div>
+        <sc-if value="{{ mgMsg }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0;font-size:14px;color:#2f6b3a;font-weight:700">{{ mgMsg }}</p></sc-if>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ mgRows }}" as="d" hint-placeholder-count="1">
+            <div style="background:#fff;border:2px solid #e6d6bf;border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+              <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:800;color:#1f4a55">{{ d.ten }}</span><span style="font-size:14px;color:#5a6b74;overflow-wrap:anywhere">{{ d.dong2 }}</span></span>
+              <sc-if value="{{ d.nut }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ d.lam }}" style="border:2px solid #2f8a8c;background:#fff;color:#1f4a55;border-radius:12px;padding:8px 12px;font-weight:800;cursor:pointer;min-height:44px">{{ d.nut }}</button></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      </sc-if>
     </main>
   </sc-if>
 
@@ -937,13 +961,16 @@ class Component extends DCLogic {
     } catch (e) { this.setState({ dyMsg: '⚠️ ' + this.loiNoi(e), dyThuHref: '' }); this.loadChoDuyet(); }
     this.dangDuyet = false;
   }
-  async loadAdmin() { this.setState({ tin: null }); this.loadChoDuyet(); try { const c = await this.api().adminAllClasses(); this.setState({ adminClasses: c || [], view: 'admin', err: '' }); } catch (e) { this.fail(e); } this.loadGiayPhep(); }
+  async loadAdmin() { this.setState({ tin: null }); this.loadChoDuyet(); try { const c = await this.api().adminAllClasses(); this.setState({ adminClasses: c || [], view: 'admin', err: '' }); } catch (e) { this.fail(e); } this.loadGiayPhep(); this.loadDonHang(); }
   // Giấy phép (đặc tả 013): danh sách, tạo giấy phép hoặc mã dùng thử, gắn lớp, đổi ngày bật khóa. Lỗi máy chủ hiện ngay trong mục.
   async loadGiayPhep() { try { const g = await this.api().giayPhepDs(); this.setState({ gpList: g || [], gpMissing: g === null }); } catch (e) { this.setState({ gpMsg: '⚠️ ' + (e.message || e) }); } }
   async luuGiayPhep() { const s = this.state, G = { 'tat-ca': ['bat-nghiep','hcth','hcsr','hanh-trinh','lab','pitch','lop-hoc'], 'tru-cot': ['bat-nghiep','hcth','lop-hoc'], 'lab': ['lab','pitch','lop-hoc'] };
     try { await this.api().giayPhepLuu({ loai: s.gpLoai || 'giay_phep', don_vi: s.gpDonVi || '', ten_mien: s.gpTenMien || '', email: s.gpEmail || '', games: G[s.gpGames || 'tat-ca'], het_han: s.gpHetHan || '', so_lop_toi_da: s.gpSoLop || '' });
       this.setState({ gpMsg: this.tr('✅ Đã lưu giấy phép.', '✅ Licence saved.'), gpDonVi: '', gpTenMien: '', gpEmail: '', gpHetHan: '', gpSoLop: '' }); this.loadGiayPhep(); } catch (e) { this.setState({ gpMsg: '⚠️ ' + (e.message || e) }); } }
   async ganLop() { const s = this.state; try { await this.api().giayPhepGanLop(s.gpGanMa, s.gpGanId); this.setState({ gpMsg: this.tr('✅ Đã gắn lớp ', '✅ Linked class ') + String(s.gpGanMa || '').toUpperCase(), gpGanMa: '' }); this.loadGiayPhep(); } catch (e) { this.setState({ gpMsg: '⚠️ ' + (e.message || e) }); } }
+  // Đơn mua game bằng QR (đặc tả 033): bật tắt bán, đổi giá, xác nhận tay, thu hồi mã sau khi đã hoàn tiền
+  async loadDonHang() { try { const d = await this.api().donHangDs(this.state.mgTim); this.setState({ mgDs: d, mgGia: d ? Number(d.gia).toLocaleString('vi-VN') : '' }); return true; } catch (e) { this.setState({ mgMsg: '⚠️ ' + (e.message || e) }); return false; } }
+  async lamDonHang(viec, xongChu) { if (this.dangDon) return; this.dangDon = true; try { await viec(); if (await this.loadDonHang()) this.setState({ mgMsg: xongChu }); } catch (e) { this.setState({ mgMsg: '⚠️ ' + (e.message || e) }); } this.dangDon = false; }
   async datNgayBat() { try { await this.api().datNgayBatKhoa(this.state.gpNgayBat); this.setState({ gpMsg: this.tr('✅ Đã đổi ngày bật khóa.', '✅ Lock date updated.') }); } catch (e) { this.setState({ gpMsg: '⚠️ ' + (e.message || e) }); } }
   // Chữ và giá trị của khung «chờ duyệt» (giảng viên) và mục «Giảng viên chờ duyệt» (quản trị)
   duyetVals(tr) {
@@ -1230,6 +1257,22 @@ class Component extends DCLogic {
       gpRows: (s.gpList || []).map(g => { const L = { giay_phep: tr('Giấy phép', 'Licence'), dung_thu: tr('Mã dùng thử', 'Trial code'), chuyen_tiep: tr('Chuyển tiếp', 'Transitional'), noi_bo: tr('Nội bộ', 'Internal') }, het = g.het_han && new Date(g.het_han) < new Date(new Date().toDateString());
         return { id: g.id, ten: (L[g.loai] || g.loai) + ' · ' + g.don_vi, dong2: (g.ten_mien ? '@' + g.ten_mien : g.email || tr('mọi lớp được gắn', 'linked classes')) + ' · ' + (g.games || []).join(', '),
           dong3: tr('Hạn ', 'Valid ') + g.bat_dau + ' → ' + g.het_han + ' · ' + g.so_lop + (g.so_lop_toi_da ? '/' + g.so_lop_toi_da : '') + tr(' lớp', ' classes') + (het ? tr(' · ĐÃ HẾT HẠN', ' · EXPIRED') : ''), mau: het ? '#c0443a' : '#2f6b3a' }; }),
+      mgCo: !!s.mgDs, mgTitle: tr('🛒 Bán game bằng QR ngân hàng', '🛒 Bank QR sales'), mgMsg: s.mgMsg || '',
+      mgTom: s.mgDs ? (s.mgDs.mo_ban ? tr('Đang mở bán, giá ', 'On sale at ') : tr('Đang tắt bán, giá ', 'Not on sale, price ')) + Number(s.mgDs.gia).toLocaleString('vi-VN') + '₫. ' + tr('Đã bán ', 'Sold ') + s.mgDs.so_da_tra + tr(' lượt, tổng ', ', total ') + Number(s.mgDs.tong_tien).toLocaleString('vi-VN') + '₫.' : '',
+      mgGiaLabel: tr('Giá (đồng)', 'Price (VND)'), mgGia: s.mgGia || '', onMgGia: e => this.setState({ mgGia: e.target.value }), mgLuuGiaBtn: tr('Đổi giá', 'Change price'),
+      mgTimLabel: tr('Số đơn, mã mua hoặc mã giao dịch', 'Order number, purchase code or bank reference'), mgTim: s.mgTim || '', onMgTim: e => this.setState({ mgTim: e.target.value }), mgTimBtn: tr('Tìm đơn', 'Find order'),
+      mgTimLam: async () => { if (!await this.loadDonHang()) return; const n = ((this.state.mgDs || {}).don || []).length; this.setState({ mgMsg: (this.state.mgTim || '').trim() ? (n ? tr('Tìm thấy ' + n + ' đơn.', n + ' found.') : tr('Không có đơn nào khớp.', 'No matching order.')) : '' }); },
+      mgLuuGia: () => { const g = Number(String(s.mgGia || '').replace(/\D/g, '')); if (!(g >= 1000 && g <= 5000000)) return this.setState({ mgMsg: tr('⚠️ Giá phải từ 1.000₫ đến 5.000.000₫.', '⚠️ The price must be 1,000 to 5,000,000 VND.') });
+        if (!confirm(tr('Đổi giá thành ', 'Change the price to ') + g.toLocaleString('vi-VN') + '₫?')) return; this.lamDonHang(() => this.api().banGame(null, g), tr('✅ Đã đổi giá.', '✅ Price updated.')); },
+      mgDoiBtn: s.mgDs && s.mgDs.mo_ban ? tr('Tắt bán', 'Stop selling') : tr('Mở bán', 'Start selling'),
+      mgDoi: async () => { const mo = !s.mgDs.mo_ban; if (!mo) return this.lamDonHang(() => this.api().banGame(false, null), tr('✅ Đã tắt bán.', '✅ Sales stopped.'));
+        if (Number(String(s.mgGia || '').replace(/\D/g, '')) !== Number(s.mgDs.gia)) return this.setState({ mgMsg: tr('⚠️ Giá trong ô chưa lưu. Bấm «Đổi giá» trước khi mở bán.', '⚠️ The price is not saved yet. Press “Change price” first.') });
+        const m = await this.api().donHangDs().catch(() => null); if (!m) return this.setState({ mgMsg: tr('⚠️ Chưa kết nối được. Thử lại.', '⚠️ Could not connect. Try again.') });
+        if (!confirm(tr('Mở bán cho mọi người với giá ', 'Start selling to everyone at ') + Number(m.gia).toLocaleString('vi-VN') + '₫?')) return; this.lamDonHang(() => this.api().banGame(true, Number(m.gia)), tr('✅ Đã mở bán.', '✅ Now on sale.')); },
+      mgRows: ((s.mgDs && s.mgDs.don) || []).map(d => { const T = { cho: tr('Chờ trả', 'Waiting'), da_tra: tr('Đã trả', 'Paid'), thu_hoi: tr('Đã thu hồi', 'Revoked') }, so = tr('Đơn ', 'Order ') + d.ma_don;
+        return { ten: so + ' · ' + T[d.trang_thai] + ' · ' + Number(d.so_tien).toLocaleString('vi-VN') + '₫', dong2: [new Date(d.tra_luc || d.tao_luc).toLocaleString('vi-VN'), d.ma_mua, d.tham_chieu, d.ghi_chu].filter(Boolean).join(' · '),
+          nut: d.trang_thai === 'cho' ? tr('Đã nhận tiền, cấp mã', 'Money received, issue code') : d.trang_thai === 'da_tra' ? tr('Thu hồi mã', 'Revoke code') : '',
+          lam: () => { const cap = d.trang_thai === 'cho'; if (!confirm(cap ? so + ': ' + tr('đã thấy đủ tiền trong tài khoản ngân hàng?', 'is the full amount in the bank account?') : so + ': ' + tr('đã chuyển trả tiền cho người mua? Mã sẽ không dùng được nữa.', 'has the buyer been refunded? The code will stop working.'))) return; this.lamDonHang(() => this.api().donHangSua(d.ma_don, cap ? 'xac_nhan' : 'thu_hoi', ''), cap ? tr('✅ Đã cấp mã.', '✅ Code issued.') : tr('✅ Đã thu hồi mã.', '✅ Code revoked.')); } }; }),
       classes: (s.classes || []).map(x => ({ class_code: x.class_code, date: new Date(x.created_at).toLocaleDateString('vi-VN'), open: () => this.openClass(x.class_code), remove: e => { if (e && e.stopPropagation) e.stopPropagation(); this.removeClass(x.class_code); } })),
       adminClasses: (s.adminClasses || []).map(x => ({ class_code: x.class_code, date: new Date(x.created_at).toLocaleDateString('vi-VN'), ownerLine: '👤 ' + x.owner_email + ' · ' + x.team_count + ' đội · ' + x.submission_count + ' bài nộp', open: () => this.openClass(x.class_code), remove: e => { if (e && e.stopPropagation) e.stopPropagation(); this.removeClass(x.class_code); } })),
       code: s.code, refresh: () => this.reload(), exportXls: () => P.xls(s.code, T, G, BP, MB, AC, s.rubric, roster), openBoard: () => this.setState({ board: true }), closeBoard: () => this.setState({ board: false }),

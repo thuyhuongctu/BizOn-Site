@@ -143,7 +143,7 @@
   }
   const tiep = () => { const m = /[?&]tiep=([A-Za-z0-9]+)/.exec(root.location ? root.location.search : ''); return m ? m[1] : null; };
   // Mở được cảnh 3D: trình duyệt có WebGL, và mã lớp đang dùng không chỉ mở bản nhẹ (cùng luật với js/cong-giay-phep.js)
-  const co3D = () => { try { const q = doc('bizon-quyen-v1'), z = new Date(), t = (/[?&]cong_ngay=(\d{4}-\d{2}-\d{2})/.exec(root.location.search) || [])[1] || z.getFullYear() + '-' + ('0' + (z.getMonth() + 1)).slice(-2) + '-' + ('0' + z.getDate()).slice(-2); if (q && q.khoa_3d_tu && t >= q.khoa_3d_tu) return false; const c = root.document.createElement('canvas'); return !!(root.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } };
+  const co3D = () => { try { const q = doc('bizon-quyen-v1'), mua = doc('bizon-don-mua'), z = new Date(), t = (/[?&]cong_ngay=(\d{4}-\d{2}-\d{2})/.exec(root.location.search) || [])[1] || z.getFullYear() + '-' + ('0' + (z.getMonth() + 1)).slice(-2) + '-' + ('0' + z.getDate()).slice(-2); if (!(mua && mua.ma && new Date(t) - new Date(mua.xac_nhan) <= 864e6) && q && q.khoa_3d_tu && t >= q.khoa_3d_tu) return false; const c = root.document.createElement('canvas'); return !!(root.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } };
 
   const api = { NHE, BA_D, CAT, hatGiong, maMoi, sangNhe, sang3D, ghi, dong, nhan, chon, sang, choNhatKy, vao3D, chepNgay, vanCat, mo, bo, duong, tiep, co3D };
   if (node) module.exports = api;

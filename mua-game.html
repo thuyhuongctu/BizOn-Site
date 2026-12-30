@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- BizOn – © 2026 Đỗ Thùy Hương & Phan Anh Tú. Mua game chính Hộ Chiếu Sầu Riêng bằng QR ngân hàng (đặc tả 033).
+     Giá và công tắc bán nằm trên máy chủ; chưa bật bán thì trang chỉ báo «Chưa mở bán». -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bizonland.com/mua-game.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="Buy Durian Passport · BizOn">Mua Hộ Chiếu Sầu Riêng · BizOn</title>
+<meta name="description" data-en-content="Buy the Durian Passport main game once and pay by Vietnamese bank QR." content="Mua một lần game chính Hộ Chiếu Sầu Riêng, trả bằng mã QR ngân hàng.">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<style>
+  .mg{max-width:980px;margin:0 auto;padding:24px 0 64px;color:var(--clay-ink)}
+  .mg *{box-sizing:border-box}
+  .mg .dau{margin:0 0 22px}
+  .mg .dau h1{margin:12px 0 10px;font-size:clamp(32px,5.6vw,54px);line-height:1.08;text-wrap:balance}
+  .mg .dau p{margin:0;max-width:40em;font-size:17px;line-height:1.6;color:var(--clay-sub)}
+  .mg .hai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+  .mg h2{margin:0 0 12px;font-size:26px}
+  .mg ul{margin:0;padding:0 0 0 20px;font-size:16px;line-height:1.6}
+  .mg .gia{margin:0 0 4px;font:800 clamp(40px,8vw,58px)/1 var(--clay-head)}
+  .mg .nho{margin:0 0 14px;font-size:15px;line-height:1.55;color:var(--clay-sub)}
+  .mg .clay-btn{width:100%;justify-content:center;min-height:52px;text-align:center}
+  .mg .qr{display:block;width:min(100%,280px);margin:0 auto 14px;padding:14px;border-radius:20px;background:#fff}
+  .mg .qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
+  .mg dl.ck{margin:0 0 14px;display:grid;gap:8px}
+  .mg dl.ck>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--clay-tray)}
+  .mg dl.ck dt{font-size:14px;color:var(--clay-sub)}
+  .mg dl.ck dd{margin:0;grid-column:1;font-size:17px;font-weight:800;overflow-wrap:anywhere}
+  .mg .chep{grid-column:2;grid-row:1/span 2;min-width:64px;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--clay-card);color:var(--clay-ink);font:800 14px var(--clay-body,inherit);cursor:pointer}
+  .mg .phu{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+  .mg .phu a,.mg .phu button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 15px var(--clay-body,inherit);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .mg .ma{display:block;margin:0 0 12px;padding:16px 10px;border-radius:18px;background:var(--clay-tray);font:800 clamp(20px,5.6vw,28px)/1.2 ui-monospace,monospace;text-align:center;letter-spacing:.03em;user-select:all}
+  .mg .loi{margin:10px 0 0;font-weight:700;font-size:15px;min-height:1.5em}
+  .mg [hidden]{display:none!important}
+</style>
+<!-- Không nạp capture-guard.js: người mua cần chụp hay lưu mã QR -->
+</head>
+<body class="clay">
+<main class="clay-main">
+ <div class="mg">
+  <div class="dau">
+    <span class="clay-eyebrow" data-en="Durian Passport">Hộ Chiếu Sầu Riêng</span>
+    <h1 data-en="Buy the main game">Mua game chính</h1>
+    <p data-en="For players who study on their own. If your instructor gave you a class code, you do not need to buy anything.">Dành cho người tự học. Nếu thầy cô đã gửi mã lớp thì bạn không cần mua.</p>
+  </div>
+  <div class="hai">
+    <section class="clay-card" aria-live="polite" id="o-mua">
+      <div id="b-cho"><p class="nho" data-en="Getting the price…">Đang lấy giá…</p></div>
+      <div id="b-chua" hidden>
+        <h2 data-en="Not on sale yet">Chưa mở bán</h2>
+        <p class="nho" data-en="For now, the main game opens with a class code from your instructor.">Hiện game chính mở bằng mã lớp của thầy cô.</p>
+        <a class="clay-btn" href="ho-chieu-sau-rieng.html" data-en="Go to Durian Passport">Về trang Hộ Chiếu Sầu Riêng</a>
+      </div>
+      <div id="b-mang" hidden>
+        <h2 data-en="Could not connect">Chưa kết nối được</h2>
+        <p class="nho" data-en="Check your connection, then try again.">Kiểm tra mạng rồi bấm thử lại.</p>
+        <button class="clay-btn" type="button" id="n-lai" data-en="Try again">Thử lại</button>
+      </div>
+      <div id="b-ban" hidden>
+        <p class="gia" id="gia"></p>
+        <p class="nho" data-en="One payment. No monthly fee.">Trả một lần. Không thu phí hằng tháng.</p>
+        <button class="clay-btn" type="button" id="n-mua" data-en="Buy with bank QR">Mua bằng QR ngân hàng</button>
+        <p class="loi" id="l-mua" role="status"></p>
+        <p class="nho" style="margin:0" data-en="By buying you accept the terms on this page. You need a Vietnamese banking app.">Bấm mua là bạn đồng ý các điều ghi ở trang này.</p>
+      </div>
+      <div id="b-qr" hidden>
+        <h2 data-en="Scan to pay">Quét mã để trả</h2>
+        <div class="qr"><img id="qr" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Mã QR chuyển khoản" data-en-alt="Bank transfer QR code" width="252" height="252"></div>
+        <dl class="ck" id="ck"></dl>
+        <p class="nho" id="t-han"></p>
+        <p class="loi" id="l-qr" role="status" data-en="Waiting for your payment. This page updates by itself.">Đang chờ bạn chuyển khoản. Trang tự nhận khi tiền tới.</p>
+        <div class="phu"><a id="luu" href="#ck" download="qr-bizon.png" data-en="Save the QR image">Lưu ảnh QR</a><a id="payos" href="https://payos.vn" target="_blank" rel="noopener" data-en="Open the payOS payment page">Mở trang thanh toán payOS</a><button type="button" id="n-huy" data-en="Cancel and go back">Hủy, quay lại</button></div>
+        <p class="nho" style="margin:10px 0 0" data-en="On a phone: save the QR image to Photos or take a screenshot. Open your banking app, choose QR and pick that image. You can also copy the account number, amount and message above.">Trên điện thoại: lưu ảnh QR vào Ảnh hoặc chụp màn hình. Mở ứng dụng ngân hàng, chọn quét QR rồi chọn ảnh ấy. Cách khác: chép số tài khoản, số tiền và nội dung ở trên.</p>
+      </div>
+      <div id="b-han" hidden>
+        <h2 data-en="This QR code has expired">Mã QR này đã hết hạn</h2>
+        <p class="nho" data-en="If you have not paid, create a new code. If you have already paid, press Check again.">Nếu chưa chuyển khoản, bạn tạo mã mới. Nếu đã chuyển rồi, bấm «Kiểm tra lại».</p>
+        <button class="clay-btn" type="button" id="n-moi" data-en="Create a new code">Tạo mã mới</button>
+        <div class="phu"><button type="button" id="n-kiem" data-en="Check again">Kiểm tra lại</button></div>
+        <p class="loi" id="l-han" role="status"></p>
+      </div>
+      <div id="b-xong" hidden>
+        <h2 data-en="Thank you. The game is unlocked">Cảm ơn bạn. Game đã mở</h2>
+        <p class="nho" data-en="This is your purchase code. Keep it: on another device, enter it in the class code box.">Đây là mã mua của bạn. Hãy giữ lại: sang máy khác, nhập mã này vào ô mã lớp.</p>
+        <span class="ma" id="ma"></span>
+        <a class="clay-btn" href="ho-chieu-sau-rieng.html" data-en="Play now">Vào chơi</a>
+        <div class="phu"><button type="button" id="n-chep" data-en="Copy the code">Chép mã</button></div>
+        <p class="nho" style="margin:8px 0 0" id="t-don"></p>
+        <p class="loi" id="l-xong" role="status"></p>
+      </div>
+    </section>
+    <section class="clay-card">
+      <h2 data-en="What you get">Bạn nhận được gì</h2>
+      <ul>
+        <li data-en="The full main game: 6 export seasons, 4 durian firms">Trọn game chính: 6 vụ xuất khẩu, 4 doanh nghiệp sầu riêng</li>
+        <li data-en="The 3D scene, light mode and the classroom edition">Cảnh 3D, chế độ nhẹ và bản lớp học</li>
+        <li data-en="No expiry date">Không có ngày hết hạn</li>
+      </ul>
+      <h2 style="margin-top:22px;font-size:21px" data-en="Good to know">Nên biết trước</h2>
+      <ul>
+        <li data-en="The code opens Durian Passport only, not the other BizOn games.">Mã chỉ mở Hộ Chiếu Sầu Riêng, không mở game khác của BizOn.</li>
+        <li data-en="The code is for one person. It does not create a class or a gradebook.">Mã dành cho một người, không tạo lớp và không có sổ điểm.</li>
+        <li data-en="If the code does not open the game, write to us within 7 days of buying and we will refund you.">Mã không mở được game thì viết cho chúng tôi trong 7 ngày kể từ lúc mua để được hoàn tiền.</li>
+        <li data-en="BizOn keeps the order number, amount, time and bank reference. It does not keep your name or account number. payOS processes the payment.">BizOn lưu số đơn, số tiền, giờ mua và mã giao dịch, không lưu tên hay số tài khoản của bạn. payOS xử lý thanh toán.</li>
+      </ul>
+      <h2 style="margin-top:22px;font-size:21px" data-en="Seller">Người bán</h2>
+      <p class="nho" style="margin:0"><span data-en="Do Thuy Huong, co-author of BizOn, Can Tho, Vietnam.">Đỗ Thùy Hương, đồng tác giả BizOn, Cần Thơ, Việt Nam.</span><br><a href="mailto:thuyhuongctu@gmail.com" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;overflow-wrap:anywhere">thuyhuongctu@gmail.com</a></p>
+    </section>
+  </div>
+ </div>
+</main>
+<script src="js/backend-config.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/mua-game.js"></script>
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>

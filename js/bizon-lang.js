@@ -6,6 +6,9 @@
    - ?lang=vi hoặc ?lang=en trên URL → ghi nhận như lựa chọn của người dùng.
    - Khi đang ở tiếng Anh tự động → hiện gợi ý nhỏ «Xem bằng tiếng Việt?»
      (tắt được, không hiện lại sau khi đã chọn hoặc đã đóng). */
+// Ứng dụng cài từ cửa hàng (Google Play, Microsoft Store): chỉ trang đầu tiên của phiên có dấu nhận ra ở referrer, nên ghi lại cho các
+// trang sau. Trong ứng dụng không được mời mua bằng cách trả khác (js/cong-giay-phep.js, js/mua-game.js).
+try { if (/^android-app:\/\/io\.github\.thuyhuongctu\.|^app-info:\/\/platform\/microsoft-store/.test(document.referrer) || /[?&]app=android(&|$)/.test(location.search)) sessionStorage.setItem('bizon-kho-app', '1'); } catch (e) {}
 (function () {
   var K = 'bizon-lang', AUTO = 'bizon-lang-auto', OFF = 'bizon-lang-hint-off', ls;
   try { ls = window.localStorage; ls.getItem(K); } catch (e) { return; }

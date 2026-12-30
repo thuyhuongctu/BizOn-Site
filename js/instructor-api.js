@@ -108,6 +108,11 @@
     async giayPhepLuu(p) { return rpc('bizon_admin_giay_phep_luu', { p }); },
     async giayPhepGanLop(code, id) { return rpc('bizon_admin_giay_phep_gan_lop', { p_class_code: String(code || '').trim().toUpperCase(), p_giay_phep: id }); },
     async datNgayBatKhoa(ngay) { return rpc('bizon_admin_dat_ngay_bat_khoa', { p_ngay: ngay }); },
+    // Đơn mua game bằng QR (đặc tả 033). Chưa áp migration thì trả null.
+    async donHangDs(tim) { if (demo) return null; try { return await rpc('bizon_admin_don_hang_ds', { p_tim: tim || '' }); } catch (e) { if (missing(e)) return null; throw e; } },
+    async donHangSua(maDon, viec, ghiChu) { return rpc('bizon_admin_don_hang_sua', { p_ma_don: Number(maDon), p_viec: viec, p_ghi_chu: ghiChu || '' }); },
+    // null = giữ nguyên như trên máy chủ
+    async banGame(mo, gia) { return rpc('bizon_admin_ban_game', { p_mo: mo, p_gia: gia }); },
     async giayPhepLopToi() { if (demo) return []; try { return (await rpc('bizon_giay_phep_lop_toi')) || []; } catch (e) { if (missing(e)) return []; throw e; } },
     // Duyệt giảng viên (đặc tả 028, migration 20261228000000_yeu_cau_duyet_giang_vien.sql). Chưa áp migration: gvTrangThai hỏi hàm cũ
     // bizon_is_instructor và đặt cu = true (không gửi yêu cầu được, trang chỉ sang thư xin dùng thử); gvChoDuyet trả null.
