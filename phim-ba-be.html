@@ -25,6 +25,7 @@
 <script type="application/ld+json">
 [
 {"@context":"https://schema.org","@type":"VideoObject","name":"Làm quen ba bé – Wait, Let Khéo Count!","description":"Tèo làm trước, Khéo ngồi tính, Mùi hay hỏi: ba bé tự giới thiệu trước khi vào phim.","thumbnailUrl":"https://bizonland.com/assets/og/ba-be-gioi-thieu.jpg","contentUrl":"https://bizonland.com/assets/video/ba-be-gioi-thieu-vi-v2-720p.mp4","uploadDate":"2026-12-26T15:00:00+07:00","duration":"PT39S","inLanguage":"vi","creator":[{"@type":"Person","name":"Đỗ Thùy Hương"},{"@type":"Person","name":"Phan Anh Tú"}],"copyrightHolder":{"@type":"Organization","name":"Bizonland","url":"https://bizonland.com/"},"copyrightYear":2026,"copyrightNotice":"© 2026 Bizonland. Bảo lưu mọi quyền."},
+{"@context":"https://schema.org","@type":"VideoObject","name":"Chào năm mới 2027 – Wait, Let Khéo Count!","description":"Tối 31 tháng 12, Tèo, Khéo và Mùi cùng đếm ngược rồi đón năm mới 2027 bên bờ sông, trên nền bài hát «Trước ánh bình minh».","thumbnailUrl":"https://bizonland.com/assets/og/chao-nam-moi-2027.jpg","contentUrl":"https://bizonland.com/assets/video/chao-nam-moi-2027-vi-720p.mp4","uploadDate":"2026-12-31T11:30:00+07:00","duration":"PT47S","inLanguage":"vi","creator":[{"@type":"Person","name":"Đỗ Thùy Hương"},{"@type":"Person","name":"Phan Anh Tú"}],"copyrightHolder":{"@type":"Organization","name":"Bizonland","url":"https://bizonland.com/"},"copyrightYear":2026,"copyrightNotice":"© 2026 Bizonland. Bảo lưu mọi quyền."},
 {"@context":"https://schema.org","@type":"VideoObject","name":"Chuyến ghe của Tèo – Wait, Let Khéo Count! Tập 1","description":"Ghe bán gấp ba gánh, sao Tèo vẫn lỗ? Hoạt hình một phút về chi phí cố định.","thumbnailUrl":"https://bizonland.com/assets/og/ba-be-tap-01.jpg","contentUrl":"https://bizonland.com/assets/video/ba-be-tap-01-vi-v3-720p.mp4","uploadDate":"2026-12-26T08:00:00+07:00","duration":"PT1M7S","inLanguage":"vi","creator":[{"@type":"Person","name":"Đỗ Thùy Hương"},{"@type":"Person","name":"Phan Anh Tú"}],"copyrightHolder":{"@type":"Organization","name":"Bizonland","url":"https://bizonland.com/"},"copyrightYear":2026,"copyrightNotice":"© 2026 Bizonland. Bảo lưu mọi quyền."},
 {"@context":"https://schema.org","@type":"VideoObject","name":"Đông vui, hao khách – Wait, Let Khéo Count! Tập 2","description":"Chỗ đông khách, sao Tèo bán được ít? Hoạt hình một phút về đối thủ và chọn chỗ bán.","thumbnailUrl":"https://bizonland.com/assets/og/ba-be-tap-02.jpg","contentUrl":"https://bizonland.com/assets/video/ba-be-tap-02-vi-v2-720p.mp4","uploadDate":"2026-12-26T12:00:00+07:00","duration":"PT1M7S","inLanguage":"vi","creator":[{"@type":"Person","name":"Đỗ Thùy Hương"},{"@type":"Person","name":"Phan Anh Tú"}],"copyrightHolder":{"@type":"Organization","name":"Bizonland","url":"https://bizonland.com/"},"copyrightYear":2026,"copyrightNotice":"© 2026 Bizonland. Bảo lưu mọi quyền."},
 {"@context":"https://schema.org","@type":"VideoObject","name":"Cuốn sổ mùa trước – Wait, Let Khéo Count! Tập 3","description":"Hỏi sổ mùa trước là chắc ăn? Hoạt hình một phút về dữ liệu cũ và bán thử một tuần.","thumbnailUrl":"https://bizonland.com/assets/og/ba-be-tap-03.jpg","contentUrl":"https://bizonland.com/assets/video/ba-be-tap-03-vi-v2-720p.mp4","uploadDate":"2026-12-26T17:00:00+07:00","duration":"PT1M11S","inLanguage":"vi","creator":[{"@type":"Person","name":"Đỗ Thùy Hương"},{"@type":"Person","name":"Phan Anh Tú"}],"copyrightHolder":{"@type":"Organization","name":"Bizonland","url":"https://bizonland.com/"},"copyrightYear":2026,"copyrightNotice":"© 2026 Bizonland. Bảo lưu mọi quyền."},
@@ -60,6 +61,8 @@
   body.clay .bb :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
   body.clay .bb-xem{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
   body.clay .bb-xem video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:82vh;border-radius:28px;background:#0B4A4F;object-fit:contain;box-shadow:0 22px 34px -20px rgba(31,42,68,.5)}
+  body.clay .bb-ngang{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  body.clay .bb-ngang video{aspect-ratio:16/9}
   body.clay .bb-loat{margin:0;font-weight:800;color:#8C4A00;font-size:17px}
   body.clay .bb h1{margin:8px 0 12px;font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
   body.clay .bb .bb-chuyen h2{margin:8px 0 12px;font-size:clamp(30px,4.4vw,46px);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
@@ -105,7 +108,7 @@
   body.clay .bb-that ul:last-child{margin-bottom:20px}
   body.clay .bb-that li{display:grid;grid-template-columns:15em minmax(0,1fr);gap:4px 24px;padding:12px 0;border-top:1px solid rgba(140,74,0,.16);font-size:16px;line-height:1.6;text-align:start}
   body.clay .bb-chu{margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--muted);max-width:52em}
-  @media (max-width:760px){body.clay .bb-hoi{columns:1}body.clay .bb-that li{grid-template-columns:1fr}body.clay .bb-xem{grid-template-columns:1fr}body.clay .bb-xem video{max-width:340px;max-height:none;margin:0 auto}body.clay .bb-chuyen{order:-1}
+  @media (max-width:760px){body.clay .bb-hoi{columns:1}body.clay .bb-that li{grid-template-columns:1fr}body.clay .bb-xem{grid-template-columns:1fr}body.clay .bb-xem video{max-width:340px;max-height:none;margin:0 auto}body.clay .bb-ngang{grid-template-columns:minmax(0,1fr)}body.clay .bb-ngang video{max-width:none;border-radius:20px}body.clay .bb-chuyen{order:-1}
     body.clay .bb-be{grid-template-columns:1fr}body.clay .bb-be li{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px}body.clay .bb-be img{height:110px;grid-row:span 2}body.clay .bb .bb-be h2{margin:0 0 2px;align-self:end}}
 </style>
 </head>
@@ -114,7 +117,7 @@
   <header class="bb-dau">
     <h1 id="bb-loat-phim">Wait, Let Khéo Count!</h1>
     <p class="bb-lede" data-en="Three little friends run a small street stall in the Mekong Delta. One jumps in, one does the sums, one asks. Meet them first, then watch.">Ba bé mở một gánh hàng nhỏ ở miền Tây: một bé làm liền, một bé ngồi tính, một bé hay hỏi. Làm quen ba bé rồi xem phim nhé.</p>
-    <p class="bb-di"><a href="#ben-phu-sa" data-en="Bến Phù Sa: 4 episodes">Bến Phù Sa: 4 tập</a><a href="#bat-nghiep" data-en="Bật Nghiệp: 23 episodes">Bật Nghiệp: 23 tập</a><a href="#ho-chieu-sau-rieng" data-en="Durian Passport: 1 episode">Hộ Chiếu Sầu Riêng: 1 tập</a><a href="#cau-hoi" data-en="Questions for class">Câu hỏi cho lớp</a></p>
+    <p class="bb-di"><a href="#chao-nam-moi-2027" data-en="New Year 2027">Chào năm mới 2027</a><a href="#ben-phu-sa" data-en="Bến Phù Sa: 4 episodes">Bến Phù Sa: 4 tập</a><a href="#bat-nghiep" data-en="Bật Nghiệp: 23 episodes">Bật Nghiệp: 23 tập</a><a href="#ho-chieu-sau-rieng" data-en="Durian Passport: 1 episode">Hộ Chiếu Sầu Riêng: 1 tập</a><a href="#cau-hoi" data-en="Questions for class">Câu hỏi cho lớp</a></p>
     <p class="bb-phu bb-yt"><a href="https://www.youtube.com/playlist?list=PLA9Q8BIdWoaM" data-en-href="https://www.youtube.com/playlist?list=PLdum7kVbUXFk" target="_blank" rel="noopener" data-en="Bật Nghiệp on YouTube, 23 episodes ↗">Xem trọn bộ trên YouTube, bản tiếng Việt ↗</a> <a href="https://www.youtube.com/playlist?list=PLdum7kVbUXFk" data-en-href="https://www.youtube.com/playlist?list=PLUAGOq0S532E" target="_blank" rel="noopener" data-en="Bến Phù Sa on YouTube, 4 episodes ↗">Bản tiếng Anh trên YouTube ↗</a></p>
   </header>
   <ul class="bb-be" id="ba-be">
@@ -134,6 +137,20 @@
       <h2 id="bb-tieu-de-0" data-en="Meet the three">Làm quen ba bé</h2>
       <p class="bb-lede" data-en="Tèo says hello and drops the bánh mì. Khéo writes it down. Mùi asks whether the notebook is good to eat.">Tèo chào cả nhà rồi làm đổ bánh mì. Khéo ghi vô sổ. Mùi hỏi cuốn sổ đó ăn được hông.</p>
       <p class="bb-phu" data-en="Just over half a minute. English voices, every line shown on screen.">Hơn nửa phút, lời thoại hiện đủ trên hình.</p>
+    </div>
+  </section>
+
+  <section class="bb-xem bb-ngang" id="chao-nam-moi-2027" aria-labelledby="bb-tieu-de-nam-moi">
+    <video controls playsinline preload="none" width="1280" height="720" poster="assets/video/chao-nam-moi-2027-vi-720p-poster.webp" aria-labelledby="bb-tieu-de-nam-moi"
+      data-vi-src="assets/video/chao-nam-moi-2027-vi-720p.mp4" data-en-src="assets/video/chao-nam-moi-2027-en-720p.mp4"
+      data-vi-poster="assets/video/chao-nam-moi-2027-vi-720p-poster.webp" data-en-poster="assets/video/chao-nam-moi-2027-en-720p-poster.webp">
+      <source src="assets/video/chao-nam-moi-2027-vi-720p.mp4" type="video/mp4">
+    </video>
+    <div class="bb-chuyen">
+      <p class="bb-loat" data-en="Wait, Let Khéo Count! · New Year special">Wait, Let Khéo Count! · Phim đón năm mới</p>
+      <h2 id="bb-tieu-de-nam-moi" data-en="Happy New Year 2027">Chào năm mới 2027</h2>
+      <p class="bb-lede" data-en="Tèo thinks New Year is still far away. Khéo opens the notebook: it is tonight! The three count down together, and Mùi asks whether this can be eaten.">Tèo tưởng còn lâu mới tới năm mới. Khéo giở sổ ra: tối nay giao thừa rồi! Ba bé cùng đếm ngược, còn Mùi hỏi cái này ăn được hông.</p>
+      <p class="bb-phu" data-en="Under a minute, with the song «Before the First Light». English voices.">Chưa đầy một phút, có bài hát «Trước ánh bình minh».</p>
     </div>
   </section>
 
