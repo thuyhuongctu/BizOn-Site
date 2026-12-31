@@ -1,7 +1,7 @@
 /* BizOn Bật Nghiệp 2026 – Service Worker (offline app shell)
  * © 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền. */
 
-const CACHE = 'bizon-v1217-5d7af586f173';
+const CACHE = 'bizon-v1217-0279c2b9cee6';
 const SHELL = [
   './',
   './index.html',
@@ -10,7 +10,7 @@ const SHELL = [
   './ben-phu-sa-v2.html',
   './js/cong-giay-phep.js',
   './js/ung-dung-sau-rieng.js',
-  './js/ung-dung-xuong-nhan-hieu.js',
+  './js/xuong-nhan-hieu-khung.js',
   './js/xuong-nhan-hieu.js',
   './js/sau-rieng-mo-dau.js',
   './js/bps2-ui.js',
@@ -190,8 +190,15 @@ const SHELL = [
   './tai-khoan.html',
   './bao-chi.html',
   './chinh-sach.html',
-  './xuong-nhan-hieu.html',
-  './xuong-nhan-hieu-dollar-street.html',
+  './xuong-nhan-hieu/',
+  './xuong-nhan-hieu/index.html',
+  './xuong-nhan-hieu/phieu-bai.html',
+  './xuong-nhan-hieu/dollar-street.html',
+  './xuong-nhan-hieu/chinh-sach.html',
+  './xuong-nhan-hieu/manifest.webmanifest',
+  './xuong-nhan-hieu/icons/icon-192.png',
+  './xuong-nhan-hieu/anh/bia.webp',
+  './css/xuong-nhan-hieu.css',
   './tiep-can.html',
   './dieu-khoan.html',
   './so-do-trang.html',
@@ -333,8 +340,6 @@ const SHELL = [
   './manifest-sau-rieng.webmanifest',
   './assets/icons/sau-rieng/icon-192.png',
   './assets/icons/sau-rieng/icon-512.png',
-  './manifest-xuong-nhan-hieu.webmanifest',
-  './assets/icons/xuong-nhan-hieu/icon-192.png',
   './manifest-brand-passport.webmanifest',
   // Ảnh (webp/png/jpg/svg) và PDF không nạp sẵn: tải lần đầu người chơi mở tới rồi
   // nằm trong IMG_CACHE (bên dưới), không bị xoá khi tăng CACHE.
