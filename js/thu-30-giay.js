@@ -81,7 +81,7 @@
     p.appendChild(el('b', null, 'Vì sao? ', 'Why? ')); p.appendChild(el('span', null, v[0], v[1]));
     kq.appendChild(p);
     var a = el('a', 't30-cta', 'Chơi cả 6 vụ với lựa chọn này →', 'Play all 6 seasons with this choice →');
-    a.href = 'lab/ho-chieu-sau-rieng-v2.html?thu=' + id + '&vai=packer';   // chế độ nhẹ: mang theo cửa đã chọn và doanh nghiệp đã thử
+    a.href = 'durian-passport/ho-chieu-sau-rieng-v2.html?thu=' + id + '&vai=packer';   // chế độ nhẹ: mang theo cửa đã chọn và doanh nghiệp đã thử
     kq.appendChild(a);
     kq.appendChild(el('p', 't30-ng', 'Tính bằng chính lõi mô phỏng của Hộ Chiếu Sầu Riêng: doanh nghiệp Cơ sở đóng gói Đắk Lắk, vụ 1, theo kỳ vọng (không ngẫu nhiên).',
       'Computed with the Durian Passport simulation core itself: the Đắk Lắk packing house, season 1, expected values (no randomness).'));

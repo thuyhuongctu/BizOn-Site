@@ -50,7 +50,7 @@ const NOI = [
     ten: { vi: 'Hộ Chiếu Thương Hiệu', en: 'Brand Passport' }, moTa: { vi: 'Bậc 3 · Con tàu ra khơi: đưa thương hiệu Việt tới bảy thị trường.', en: 'Level 3 · The outbound ship: take a Vietnamese brand to seven markets.' } },
   { id: 'bat-nghiep', bieuTuong: '🏢', x: -10, z: -5.2, tam: 2.2, mx: -10, mz: -10.4, my: 4.4, url: 'BizOn Game 3D.html', nhan: MA_LOP,
     ten: { vi: 'Bật Nghiệp', en: 'Bật Nghiệp' }, moTa: { vi: 'Bậc 2 · Trụ sở Cần Thơ: năm vai điều hành doanh nghiệp qua sáu vòng.', en: 'Level 2 · The Cần Thơ head office: five roles run a company over six rounds.' } },
-  { id: 'hc-sau-rieng', bieuTuong: '🌳', x: 10.5, z: -5.4, tam: 2.2, mx: 10.5, mz: -9.6, my: 3.6, url: 'lab/ho-chieu-sau-rieng-3d.html', nhan: MA_LOP,
+  { id: 'hc-sau-rieng', bieuTuong: '🌳', x: 10.5, z: -5.4, tam: 2.2, mx: 10.5, mz: -9.6, my: 3.6, url: 'durian-passport/ho-chieu-sau-rieng-3d.html', nhan: MA_LOP,
     ten: { vi: 'Hộ Chiếu Sầu Riêng', en: 'Durian Passport' }, moTa: { vi: 'Bậc 3 · Vườn sầu riêng: đưa trái sầu riêng đi xuất khẩu qua sáu vụ.', en: 'Level 3 · The durian orchard: export durian over six seasons.' } },
   { id: 'arcade', bieuTuong: '🏮', x: -14.4, z: -2.7, tam: 1.9, mx: -18.6, mz: -2.7, my: 4.3, url: 'games.html', nhan: MIEN_PHI,
     ten: { vi: 'BizOn Arcade', en: 'BizOn Arcade' }, moTa: { vi: 'Nhà sàn trò chơi nhỏ: mỗi trò vài phút.', en: 'The stilt house of mini games: a few minutes each.' } },

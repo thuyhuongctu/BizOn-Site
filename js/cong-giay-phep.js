@@ -190,7 +190,7 @@
     $('o').placeholder = core.cau('oNhap', E, game); phu.querySelector('label').textContent = core.cau('oNhap', E, game);
     $('n').textContent = core.cau('nut', E, game);
     $('f').textContent = core.cau('mienPhi', E, game); $('f').href = goc + 'ben-phu-sa-3d.html';
-    if (kho) { $('f').textContent = kho.core.chu('dayChuyen', E); $('f').href = goc + 'lab/day-chuyen-sau-rieng.html'; }
+    if (kho) { $('f').textContent = kho.core.chu('dayChuyen', E); $('f').href = goc + 'durian-passport/day-chuyen-sau-rieng.html'; }
     if (app) $('a').textContent = core.cau('app', E, game); else { $('tk').textContent = core.cau('taiKhoan', E, game); $('tk').href = goc + 'tai-khoan.html' + (E ? '?lang=en' : ''); $('x').textContent = core.cau('xinMa', E, game); $('x').href = goc + 'lien-he.html?y=dung-thu'; $('g').textContent = core.cau('goi', E, game); $('g').href = goc + 'giai-phap.html'; }
     // Đang bán trên web: thêm lối mua. Không hiện trong ứng dụng cài từ cửa hàng (cửa hàng không cho dẫn sang chỗ mua khác).
     // Giá và công tắc bán có thể vừa đổi: câu trả lời cũ hơn một phút thì hỏi lại rồi mới vẽ; mất mạng thì không vẽ.

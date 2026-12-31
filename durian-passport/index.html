@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!-- BizOn Hộ Chiếu Sầu Riêng – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú. Trang cửa vào của cả họ: game chính (một ván, hai cách xem), bản lớp học, dây chuyền, hành trình. -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- SEO/PWA: canonical, Open Graph, cài thành ứng dụng -->
+<link rel="canonical" href="https://bizonland.com/durian-passport/">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/durian-passport/?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/durian-passport/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/durian-passport/">
+<meta property="og:url" content="https://bizonland.com/durian-passport/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hộ Chiếu Sầu Riêng">
+<meta property="og:description" content="Xuất khẩu sầu riêng Việt Nam qua 6 vụ: mỗi vụ gửi 3 lô trái, xin một loại giấy, đấu 3 đối thủ do máy chơi. Có bản lớp học, dây chuyền đóng gói và hành trình 8 chặng.">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<script src="../js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="Durian Passport">Hộ Chiếu Sầu Riêng</title>
+<meta name="description" data-en-content="Durian Passport: export Vietnamese durian over 6 seasons (2022–2025), sending 3 lots each season to six gates against 3 computer rivals. Alone or in a team." content="Hộ Chiếu Sầu Riêng: xuất khẩu sầu riêng Việt Nam qua 6 vụ (2022–2025), mỗi vụ gửi 3 lô trái tới sáu cửa bán, đấu 3 đối thủ do máy chơi. Một mình hoặc nhóm.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="manifest" href="../manifest-sau-rieng.webmanifest">
+<link rel="icon" type="image/png" href="../assets/icons/sau-rieng/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icons/sau-rieng/icon-192.png">
+<script src="../js/bizon-boot.js"></script>
+<link rel="stylesheet" href="../css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="../css/bizon-clay.css">
+<link rel="stylesheet" href="../css/hc-sau-rieng.css">
+<link rel="stylesheet" href="../css/durian-passport.css">
+<style>
+  .dp-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ten anh" "loi anh" "store anh";column-gap:clamp(16px,4vw,48px);align-items:center;margin-top:28px;padding:0 clamp(4px,2vw,22px)}
+  .dp-hero h1{grid-area:ten;margin:12px 0 0;font-size:clamp(35px,5.6vw,64px);line-height:1.1;color:var(--clay-ink)}
+  .dp-hero .loi{grid-area:loi;margin:14px 0 0;max-width:36em;font-size:17px;line-height:1.65;color:var(--clay-ink-2)}
+  .dp-hero .anh{grid-area:anh;width:clamp(116px,24vw,262px);height:auto;filter:drop-shadow(0 20px 16px rgba(40,50,30,.35));transform:rotate(-4deg)}
+  .dp-the{border-radius:32px;background:var(--clay-card);overflow:hidden;box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(110,70,30,.07),0 26px 36px -22px rgba(60,60,40,.45))}
+  .dp-the h2{margin:0;font-size:24px;line-height:1.2;color:var(--clay-ink)}
+  .dp-the p{margin:0;font-size:16px;line-height:1.62;color:var(--clay-sub)}
+  .dp-the .anh{display:block;width:100%;height:auto;aspect-ratio:688/384;object-fit:cover}
+  .dp-nhan{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .dp-nhan>*{padding:5px 12px;border-radius:999px;background:var(--clay-tray);color:var(--clay-ink-2);font-size:13px;font-weight:800}
+  /* Thẻ game chính: sa bàn và bốn con dấu giấy tờ một bên, luật chơi một bên */
+  .dp-chinh{margin-top:26px}
+  .dp-chinh .tren{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+  .dp-chinh .trai{display:flex;flex-direction:column;border-right:4px dotted var(--clay-tray)}
+  .dp-chinh .chu{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3vw,34px)}
+  .dp-chinh h2{font-size:clamp(27px,3.2vw,36px)}
+  .dp-buoc{display:grid;gap:9px;margin:0;padding:0;list-style:none;counter-reset:b}
+  .dp-buoc li{position:relative;padding-left:38px;font-size:16px;line-height:1.55;color:var(--clay-ink-2);counter-increment:b}
+  .dp-buoc li::before{content:counter(b);position:absolute;left:0;top:-1px;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--hc-chon);color:#1E2A22;font:800 14px var(--clay-head);box-shadow:inset 0 0 0 2px var(--hc-vien)}
+  .dp-buoc b{color:var(--clay-ink)}
+  .dp-nut{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .dp-mo{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;color:var(--clay-accent);font-weight:800;font-size:15px}
+  .dp-dau{display:grid;flex:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-content:center;padding:20px clamp(18px,2.4vw,28px) 28px}
+  .dp-dau p{grid-column:1/-1;font-weight:700;font-size:15px}
+  .dp-dau figure{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;margin:0}
+  .dp-dau img{width:62px;height:62px;object-fit:contain}
+  .dp-dau figcaption{font:800 14px/1.3 var(--clay-head);color:var(--clay-ink)}
+  .dp-dau small{display:block;margin-top:2px;font:600 13px/1.35 var(--clay-sans);color:var(--clay-sub)}
+  .dp-ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+  .dp-ba .dp-the{display:flex;flex-direction:column}
+  .dp-ba .chu{display:flex;flex:1;flex-direction:column;gap:11px;padding:20px 22px 26px}
+  .dp-ba .chu p{flex:1;font-size:15.5px}
+  .dp-ba .hc-nut{align-self:stretch}
+  .dp-doi{position:relative;aspect-ratio:688/384;background:linear-gradient(#CFE9DC,#F9E3B4 78%,#E3BE7E 78%)}
+  .dp-doi img{position:absolute;inset:7% 4% 0;width:92%;height:93%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 5px rgba(70,50,20,.3))}
+  .dp-them{margin:30px 0 0;font:800 17px var(--clay-head);color:var(--clay-ink)}
+  .dp-cite{margin:40px 0 0;padding:18px 20px;border-radius:20px;background:var(--clay-card);font-size:13px;line-height:1.7;color:var(--clay-sub);overflow-wrap:anywhere}
+  .dp-cite p{margin:0}
+  .dp-cite a{color:var(--clay-accent)}
+  @media (max-width:980px){
+    .dp-ba{grid-template-columns:1fr}
+    .dp-ba .dp-the{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
+    .dp-ba .dp-the>.anh,.dp-doi{height:100%;aspect-ratio:auto}
+  }
+  @media (max-width:760px){
+    .dp-hero{grid-template-areas:"ten anh" "loi loi" "store store"}
+    .dp-chinh .tren{grid-template-columns:1fr}
+    .dp-chinh .trai{display:contents}.dp-chinh .chu{order:1}.dp-dau{order:2;border-top:4px dotted var(--clay-tray)}
+    .dp-nut .hc-nut{flex:1 1 100%}
+  }
+  @media (max-width:620px){
+    .dp-ba .dp-the{display:flex}
+    .dp-ba .dp-the>.anh,.dp-doi{height:auto;aspect-ratio:688/384}
+    .dp-dau figure{grid-template-columns:52px minmax(0,1fr);gap:8px}.dp-dau img{width:52px;height:52px}
+  }
+  /* Bản tối: nút phụ dịu lại, chữ vẫn sẫm trên nền kem (≥ 7:1) */
+  @media screen{
+    html[data-theme="dark"] .hc-nut:not(.phu){box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 0 0 1px rgba(169,220,196,.35)}
+    html[data-theme="dark"] .clay a.hc-nut.phu{background:#E9D9B8}
+    html[data-theme="dark"] .dp-the .anh{filter:brightness(.92)}
+    html[data-theme="dark"] .dp-doi{background:linear-gradient(#2F5A50,#8A6A38 78%,#5E4522 78%)}
+  }
+</style>
+<script src="../js/capture-guard.js"></script>
+</head>
+<body class="clay srr">
+<script src="../js/durian-passport-khung.js"></script>
+
+<main class="clay-main">
+  <div class="dp-hero">
+    <h1 data-en="Durian Passport">Hộ Chiếu Sầu Riêng</h1>
+    <p class="loi" data-en="Take Vietnamese durian from a coded orchard to buyers in six places. Start with the main game; the pages below look closer at the team, the packing line and the road the fruit takes.">Đưa sầu riêng Việt Nam từ vườn có mã tới sáu cửa bán. Hãy bắt đầu bằng game chính; các trang bên dưới đi sâu vào việc họp đội, dây chuyền đóng gói và chặng đường của trái.</p>
+    <img class="anh" src="../assets/hc/tool/ho-chieu-sau-rieng.webp" alt="" width="392" height="320">
+    <p class="dp-store an-trong-app"><a class="hc-nut phu" href="https://apps.microsoft.com/detail/9NG71DWBLVLJ" target="_blank" rel="noopener" data-en="🪟 Get the Windows app on Microsoft Store ↗">🪟 Tải ứng dụng Windows trên Microsoft Store ↗</a></p>
+  </div>
+
+  <section class="dp-the dp-chinh" aria-labelledby="dp-chinh-h">
+    <div class="tren">
+      <div class="trai">
+        <img class="anh" src="../assets/hc/scene/sa-ban-chuoi.webp" alt="Sa bàn đất sét: vườn sầu riêng, cơ sở đóng gói, xe lạnh và cảng" data-en-alt="Clay diorama: durian orchard, packing house, reefer trucks and port" width="688" height="384">
+        <div class="dp-dau">
+          <p data-en="Papers that open the gates:">Giấy tờ mở cửa bán:</p>
+          <figure><img src="../assets/hc/stamp/ma-puc.webp" alt="" width="415" height="415" loading="lazy"><figcaption><span data-en="Area code">Mã vùng trồng</span><small data-en="PUC, for the orchard">PUC, cho vườn</small></figcaption></figure>
+          <figure><img src="../assets/hc/stamp/ma-phc.webp" alt="" width="430" height="430" loading="lazy"><figcaption><span data-en="Packing code">Mã đóng gói</span><small data-en="PHC, for the packing house">PHC, cho nơi đóng gói</small></figcaption></figure>
+          <figure><img src="../assets/hc/stamp/gap.webp" alt="" width="416" height="415" loading="lazy"><figcaption><span data-en="Test certificate">Giấy kiểm nghiệm</span><small data-en="opens Japan">mở cửa Nhật Bản</small></figcaption></figure>
+          <figure><img src="../assets/hc/stamp/chuoi-lanh.webp" alt="" width="421" height="424" loading="lazy"><figcaption><span data-en="Freezer">Kho cấp đông</span><small data-en="opens frozen fruit">mở cửa đông lạnh</small></figcaption></figure>
+        </div>
+      </div>
+      <div class="chu">
+        <ul class="dp-nhan"><li data-en="Main game">Game chính</li><li data-en="6 seasons, 2022–2025">6 vụ, 2022–2025</li><li data-en="Alone or in a team">Một mình hoặc nhóm</li><li data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</li></ul>
+        <h2 id="dp-chinh-h" data-en="Durian Passport">Hộ Chiếu Sầu Riêng</h2>
+        <p data-en="Run one of four firms and compete with 3 computer rivals. Each season has three main jobs:">Bạn điều hành một trong bốn doanh nghiệp, đấu với 3 đối thủ do máy chơi. Mỗi vụ có ba việc chính:</p>
+        <ol class="dp-buoc">
+          <li data-en-html="&lt;b&gt;Send 3 lots&lt;/b&gt; to any of the six gates: China by official or border trade, frozen fruit, Taiwan, Japan, the home market."><b>Gửi 3 lô trái</b> tới sáu cửa bán: Trung Quốc chính ngạch hoặc tiểu ngạch, hàng đông lạnh, Đài Loan, Nhật Bản, chợ trong nước.</li>
+          <li data-en-html="&lt;b&gt;Get one paper&lt;/b&gt; so that more gates open next season."><b>Xin một loại giấy</b> để vụ sau mở thêm cửa.</li>
+          <li data-en-html="&lt;b&gt;Build your reason&lt;/b&gt; from three cards: ground, trade-off, cause."><b>Ghép lý do</b> bằng ba thẻ: căn cứ, đánh đổi, nguyên nhân.</li>
+        </ol>
+        <div class="dp-nut">
+          <a class="hc-nut" href="ho-chieu-sau-rieng-3d.html" data-en="🧊 Play in the 3D scene →">🧊 Chơi trong cảnh 3D →</a>
+          <a class="hc-nut phu" href="ho-chieu-sau-rieng-v2.html" data-en="🪶 Light mode, same game →">🪶 Chế độ nhẹ, cùng một ván →</a>
+        </div>
+        <a class="dp-mo" href="ho-chieu-sau-rieng-v2.html?modau=1" data-en="▶ Watch the opening scene (10 seconds)">▶ Xem màn mở đầu (10 giây)</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="dp-ba">
+    <section class="dp-the" aria-labelledby="dp-lop-h">
+      <div class="dp-doi"><img src="../assets/character/csuite/sr-lineup.webp" alt="Năm vai của đội: COO, CFO, CEO, CMO, SEC" data-en-alt="The five team roles: COO, CFO, CEO, CMO, SEC" width="652" height="377" loading="lazy"></div>
+      <div class="chu">
+        <ul class="dp-nhan"><li data-en="5 team roles">Họp đội 5 vai</li><li data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</li></ul>
+        <h2 id="dp-lop-h" data-en="Classroom edition">Bản lớp học</h2>
+        <p data-en="Five roles meet each season, test a plan with What-if, ask Lumina, then sign one decision sheet. Your instructor leads the session.">Năm vai họp mỗi vụ, thử phương án bằng «Nếu – Thì», hỏi Lumina rồi cùng chốt một phiếu quyết định. Giảng viên hướng dẫn buổi chơi.</p>
+        <a class="hc-nut phu" href="ho-chieu-sau-rieng.html" data-en="📋 Open the classroom edition →">📋 Mở bản lớp học →</a>
+      </div>
+    </section>
+    <section class="dp-the" aria-labelledby="dp-dc-h">
+      <img class="anh" src="../assets/hc/scene/nha-may-cap-dong.webp" alt="Dây chuyền rửa, phân loại và cấp đông sầu riêng" data-en-alt="A line that washes, grades and freezes durian" width="688" height="384" loading="lazy">
+      <div class="chu">
+        <ul class="dp-nhan"><li data-en="11 stations">11 trạm</li><li data-en="4 orders">4 đơn hàng</li><li data-gia="mien-phi" data-en="✓ No code needed">✓ Không cần mã</li></ul>
+        <h2 id="dp-dc-h" data-en="Durian Packing Line">Dây Chuyền Sầu Riêng</h2>
+        <p data-en="Put the stations in order, set maturity, time and cold, then run the line to see whether the lot passes or is sent back.">Xếp các trạm theo thứ tự, chỉnh độ già, thời gian, nhiệt độ rồi chạy thử xem lô hàng đạt hay bị trả về.</p>
+        <a class="hc-nut phu" href="day-chuyen-sau-rieng.html" data-en="🏭 Build the line →">🏭 Lắp dây chuyền →</a>
+      </div>
+    </section>
+    <section class="dp-the" aria-labelledby="dp-ht-h">
+      <img class="anh" src="../assets/hc/durian/dao-8-chang.webp" alt="Đảo đất sét có tám chặng, từ vườn tới quầy bán lẻ" data-en-alt="Clay island with eight stages, from the orchard to the shop" width="688" height="384" loading="lazy">
+      <div class="chu">
+        <ul class="dp-nhan"><li data-en="8 stages">8 chặng</li><li data-gia="mien-phi" data-en="✓ No code needed">✓ Không cần mã</li></ul>
+        <h2 id="dp-ht-h" data-en="The Journey of One Durian">Hành Trình Một Trái Sầu Riêng</h2>
+        <p data-en="Scroll with one durian from a coded orchard to the buyer. Each stage has facts with their sources.">Cuộn theo một trái sầu riêng từ vườn có mã tới tay người mua. Mỗi chặng có dữ kiện kèm nguồn.</p>
+        <a class="hc-nut phu" href="hanh-trinh-sau-rieng.html" data-en="🚚 Follow the durian →">🚚 Đi theo trái sầu riêng →</a>
+      </div>
+    </section>
+  </div>
+
+  <h2 class="dp-them" data-en="To read and to teach with">Đọc thêm và dạy học</h2>
+  <p class="clay-link-row dp-chips"><a class="clay-link" href="container-bi-tra-ve.html"><span class="clay-link-i emoji" aria-hidden="true">📦</span><span data-en="The returned container">Container bị trả về</span></a><a class="clay-link" href="van-phong-hc-sau-rieng.html"><span class="clay-link-i emoji" aria-hidden="true">🏢</span><span data-en="Team office">Văn phòng đội</span></a><a class="clay-link" href="../lop-hoc.html"><span class="clay-link-i emoji" aria-hidden="true">🧑‍🏫</span><span data-en="Classroom playbook">Kịch bản lớp học</span></a></p>
+
+  <div class="dp-cite">
+    <p data-en="© 2026 Assoc. Prof. Phan Anh Tú &amp; PhD Candidate Đỗ Thùy Hương · School of Economics, Can Tho University">© 2026 PGS.TS. Phan Anh Tú &amp; NCS. Đỗ Thùy Hương · Trường Kinh tế, Đại học Cần Thơ</p>
+    <p>Cite (APA 7): Phan, A. T., &amp; Do, T. H. (2026). <i>Hộ Chiếu Sầu Riêng (Durian Passport): a 6-season durian-export simulation for Vietnam–China trade</i> [Computer software]. <a href="https://doi.org/10.5281/zenodo.23307827" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.23307827</a></p>
+    <p>⭐ <span data-en="Source code (split from BizOn):">Mã nguồn (tách từ BizOn):</span> <a href="https://github.com/thuyhuongctu/Durian-Pasaport" target="_blank" rel="noopener">github.com/thuyhuongctu/Durian-Pasaport</a></p>
+  </div>
+</main>
+
+<script src="../js/bizon-clay-i18n.js" defer></script>
+<script src="../js/ung-dung-sau-rieng.js" defer></script>
+<script src="../js/thong-ke.js" defer></script>
+</body>
+</html>

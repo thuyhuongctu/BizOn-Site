@@ -9,12 +9,14 @@
  * «logo công tắc bật lên thành văn phòng»: mount(canvas, { moDau: true, onMoDau(dangChay) {} }) → { xemMoDau(), boMoDau() }. */
 (function () {
   'use strict';
-  const IMG = id => 'assets/character/solid/' + id + '.webp';
+  // Ảnh tính từ gốc website (theo chỗ của chính tệp này), nên trang nằm trong thư mục con như durian-passport/ cũng tải đúng.
+  const GOC_WEB = typeof document !== 'undefined' && document.currentScript && document.currentScript.src ? new URL('../', document.currentScript.src).href : '';
+  const IMG = id => GOC_WEB + 'assets/character/solid/' + id + '.webp';
   // Tranh động «đứng thở» (cùng bộ tờ sprite với Bến BizOn, assets/character/tranh-dong/): ảnh gốc hiện trước, tờ sprite tải xong
   // thì thay vào đúng chỗ; tải hỏng hay «giảm chuyển động» thì giữ ảnh gốc. Thở tại chỗ, không nhún nhảy (chị dặn 14/11/2026).
   // 25/12/2026: đổi sang các tờ đã vá (vệt bóng sót dưới chân, mảng bóng cạnh giày Lumina, tờ đứng thầy Tu cùng cỡ với tờ đi).
   const TD = { ceo: 'ceo-dung-v3', cfo: 'cfo-dung-v3', cmo: 'cmo-dung-v3', coo: 'coo-dung-v3', sec: 'sec-dung-v3', lumina: 'lumina-dung-v2', thaytu: 'tu-dung-v4' };
-  const TD_DIR = 'assets/character/tranh-dong/';
+  const TD_DIR = GOC_WEB + 'assets/character/tranh-dong/';
   const khungCua = (j, k) => { const K = j.khung; if (!j.quaLai || K < 3) return ((k % K) + K) % K; const m = k % (2 * K - 2); return m < K ? m : 2 * K - 2 - m; };
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'vi');
 
@@ -245,7 +247,7 @@
     DS.forEach(p => {
       if (!nha) nenPhong(p);
       // nhân vật: ảnh gốc dựng đứng, chân chạm sàn phòng
-      const t = loader.load(p.anh.includes('/') ? p.anh : IMG(p.anh)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; tex.push(t);
+      const t = loader.load(p.anh.includes('/') ? GOC_WEB + p.anh : IMG(p.anh)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; tex.push(t);
       // 25/12/2026: tấm ảnh luôn quay về máy quay nên phần đầu ngả ra sau gần 3 đơn vị, xuyên qua đồ đặt sau lưng (bảng biểu đồ,
       // tán cây cắt ngang người). Nhân vật và viền vì vậy vẽ sau cùng, không thử độ sâu với đồ trong phòng.
       const mat = new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: .35, depthTest: false, depthWrite: false }); vatLieu.push(mat);

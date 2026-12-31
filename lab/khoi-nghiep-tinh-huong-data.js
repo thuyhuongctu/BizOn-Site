@@ -233,7 +233,7 @@
         cauHoi: L('Thị trường nước ngoài đầu tiên nên là đâu, và vào bằng cách nào?', 'Which foreign market should come first, and how should the team enter it?'),
         lienKet: [
           { href: '../global.html', nhan: L('Chơi tiếp: chọn thị trường và phương thức vào trong Go Global', 'Play on: choose a market and an entry mode in Go Global') },
-          { href: '../ho-chieu-sau-rieng.html', nhan: L('Hộ Chiếu Sầu Riêng: chính ngạch và tiểu ngạch', 'Durian Passport: formal and informal export') },
+          { href: '../durian-passport/', nhan: L('Hộ Chiếu Sầu Riêng: chính ngạch và tiểu ngạch', 'Durian Passport: formal and informal export') },
         ],
         phuongAn: [
           pa('a', 'stepwise-near', L('Bán thử 200 hộp sang Singapore theo đơn nhỏ, học luật nhãn mác và thói quen khách ở đó trước.', 'Ship the 200-box trial order to Singapore in small lots, learning the labelling rules and local habits first.'),

@@ -1,4 +1,4 @@
-/* Hộ Chiếu Sầu Riêng · chế độ nhẹ (lab/ho-chieu-sau-rieng-v2.html) – lớp giao diện, KHÔNG có công thức mô phỏng.
+/* Hộ Chiếu Sầu Riêng · chế độ nhẹ (durian-passport/ho-chieu-sau-rieng-v2.html) – lớp giao diện, KHÔNG có công thức mô phỏng.
  * © 2026 PGS.TS. Phan Anh Tú & NCS. Đỗ Thùy Hương. Bảo lưu mọi quyền.
  *
  * Mô phỏng là ba mô-đun dùng chung với bản lớp học (ho-chieu-sau-rieng.html) và bản 3D: DurianEngine (lõi tất định),
@@ -211,7 +211,7 @@ const DP2 = (() => {
     const saved = load(), su = ui.setup, khac = V ? V.vanCat(saved) : []; hienCu = saved;
     return `<main id="dp2-main" class="bn2-hero"><div class="bn2-card">
       ${ui.journey && ui.journey.id && window.BizOnJourneyLink ? BizOnJourneyLink.bannerHtml(ui.journey) : ''}
-      <div class="dp2-ve"><a href="../ho-chieu-sau-rieng.html">← ${T('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</a><a href="../index.html">${T('Trang chủ', 'Home')}</a>${window.HcsrMoDau ? `<a href="?modau=1" data-modau>▶ ${T('Màn mở đầu', 'Opening')}</a>` : ''}<span class="sp"></span>${langNut()}<span data-durian-voice></span></div>
+      <div class="dp2-ve"><a href="../durian-passport/">← ${T('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</a><a href="../index.html">${T('Trang chủ', 'Home')}</a>${window.HcsrMoDau ? `<a href="?modau=1" data-modau>▶ ${T('Màn mở đầu', 'Opening')}</a>` : ''}<span class="sp"></span>${langNut()}<span data-durian-voice></span></div>
       <div class="bn2-row" style="margin-top:14px;align-items:center"><img class="dp2-badge" src="../assets/icons/sau-rieng/icon-192.png" alt="">
         <div><p class="bn2-eyebrow" style="margin:0">${T('Bậc 3 · Quốc tế hóa', 'Level 3 · Internationalisation')}</p>
         <h1 style="font-size:32px;margin:4px 0 0">${T('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</h1></div></div>
@@ -241,7 +241,7 @@ const DP2 = (() => {
   }
   function viewTop() {
     return `<header class="bn2-top"><div class="bn2-wrap">
-      <div class="dp2-game"><a href="../ho-chieu-sau-rieng.html" title="${T('Về trang giới thiệu Hộ Chiếu Sầu Riêng', 'Back to the Durian Passport page')}">← ${T('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</a><div class="dp2-doi"><b class="team">${esc(APP.team || T('Đội của bạn', 'Your team'))}</b><span class="sub"> · ${esc(nm(role()))}${APP.cls ? ' · ' + esc(APP.cls) : ''}</span></div></div>
+      <div class="dp2-game"><a href="../durian-passport/" title="${T('Về trang giới thiệu Hộ Chiếu Sầu Riêng', 'Back to the Durian Passport page')}">← ${T('Hộ Chiếu Sầu Riêng', 'Durian Passport')}</a><div class="dp2-doi"><b class="team">${esc(APP.team || T('Đội của bạn', 'Your team'))}</b><span class="sub"> · ${esc(nm(role()))}${APP.cls ? ' · ' + esc(APP.cls) : ''}</span></div></div>
       <div class="sp"></div>${dots()}
       <div class="bn2-cash" title="${T('Tiền mặt', 'Cash')}">💰 ${money(g().cash)}</div>
       ${V && moi() && V.vao3D(APP) && co3D ? `<a class="bn2-iconbtn dp2-sang3d" href="${V.duong('3d', APP.session)}" title="${T('Chơi tiếp đúng ván này trong cảnh 3D', 'Carry on with this same game in the 3D scene')}" aria-label="${T('Cảnh 3D', '3D scene')}">🧊<span class="ch">${T('Cảnh 3D', '3D scene')}</span></a>` : ''}

@@ -12,7 +12,7 @@
   if (!p || typeof p !== 'object' || typeof p.journeyId !== 'string' || !p.journeyId || !p.tiers) return;
   for (var i = 0; i < 3; i++) { var t = p.tiers[TIERS[i]]; if (!t || OK.indexOf(t.status) < 0) return; }
 
-  var GAME = { t1: 'ben-phu-sa.html', t2: 'game.html', t3: { durian: 'lab/ho-chieu-sau-rieng-v2.html', brand: 'brand-passport-v2.html' } };
+  var GAME = { t1: 'ben-phu-sa.html', t2: 'game.html', t3: { durian: 'durian-passport/ho-chieu-sau-rieng-v2.html', brand: 'brand-passport-v2.html' } };
   var TEN = { t1: ['Bến Phù Sa', 'Bến Phù Sa'], t2: ['Bật Nghiệp', 'Bật Nghiệp'], t3: { durian: ['Hộ Chiếu Sầu Riêng', 'Durian Passport'], brand: ['Hộ Chiếu Thương Hiệu', 'Brand Passport'] } };
   var next = null;
   for (var k = 0; k < 3; k++) if (p.tiers[TIERS[k]].status !== 'done') { next = TIERS[k]; break; }

@@ -1,0 +1,32 @@
+/* Hộ Chiếu Sầu Riêng – trang riêng durian-passport/ (đặc tả 035). Dùng khối đất sét chung của css/bizon-clay.css, màu và khung riêng:
+ * xanh lá của bìa hộ chiếu, vàng múi sầu riêng, kem. © 2026 Đỗ Thùy Hương & Phan Anh Tú. */
+html:not([data-theme="dark"]) body.srr{
+  --clay-bg:#FFF6DF;--clay-card:#FFFDF6;--clay-tray:#F6E8C4;--clay-cream-deep:#F3E4B8;
+  --clay-ink:#1E2A22;--clay-ink-2:#33443A;--clay-sub:#4A5A4E;
+  --clay-teal:#2E6B3A;--clay-teal-2:#3F8A4D;--clay-on-teal:#fff;--clay-gold:#F2B93B;--clay-accent:#9A4312;
+}
+body.clay.srr::before{content:none}
+/* Khung: thanh trên và chân trang (js/durian-passport-khung.js) */
+#clay-nav.dk{max-width:none;padding:max(10px,env(safe-area-inset-top)) 16px 10px}
+.dk-thanh{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 10px;border-radius:26px;background:var(--clay-card);box-shadow:var(--clay-shadow-sm,0 14px 22px -18px rgba(60,60,40,.5))}
+.clay .dk-ten{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;color:var(--clay-ink);font:800 17px/1.15 var(--clay-head)}
+.dk-ten img{width:44px;height:44px;border-radius:13px;flex:none}
+.dk-lk{display:flex;gap:2px}
+.clay .dk-lk a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--clay-ink-2);font-size:15px;font-weight:700;white-space:nowrap}
+.clay .dk-lk a:hover{background:var(--clay-tray)}
+#clay-nav.dk .dk-lk a[aria-current="page"]{background:var(--clay-tray);color:var(--clay-teal);box-shadow:none}
+#clay-nav.dk .dk-ten[aria-current="page"]{background:none;color:var(--clay-ink);box-shadow:none}
+.dk-phai{display:flex;align-items:center;gap:6px}
+.dk-mau{width:44px;height:44px;border:0;border-radius:50%;background:var(--clay-tray);font-size:17px;line-height:1;cursor:pointer}
+.dk-ngu{display:flex;padding:2px;border-radius:999px;background:var(--clay-tray)}
+.dk-ngu button{min-width:44px;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--clay-ink-2);font:800 14px var(--clay-sans);cursor:pointer}
+.dk-ngu button[aria-pressed="true"]{background:var(--clay-teal);color:var(--clay-on-teal)}
+.clay .dk a:focus-visible,.dk button:focus-visible,.clay .dk-chan a:focus-visible{outline:3px solid #FDA127;outline-offset:2px}
+@media (max-width:860px){.dk-lk{order:3;width:100%;justify-content:space-between}.clay .dk-lk a{padding:0 9px;font-size:14.5px}.clay .dk-ten{font-size:16px}}
+@media (max-width:360px){.clay .dk-lk a{padding:0 6px;font-size:14px}}
+#clay-footer.dk-chan{max-width:1160px;margin:44px auto 0;padding:22px 24px calc(28px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;background:none;color:var(--clay-sub);font-size:14px;line-height:1.6;text-align:center}
+.dk-chan p{width:100%;margin:0}
+.clay .dk-chan a{display:inline-flex;align-items:center;min-height:44px;color:var(--clay-accent);font-weight:700}
+/* Trang mở đầu */
+.dp-hero .dp-store{grid-area:store;margin:16px 0 0}
+@media print{.dk,.dk-chan{display:none!important}}

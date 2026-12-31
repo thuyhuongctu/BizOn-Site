@@ -1,4 +1,4 @@
-/* Hộ Chiếu Sầu Riêng · chế độ nhẹ (lab/ho-chieu-sau-rieng-v2.html). Dùng chung css/bn2.css + css/bp2.css; đây chỉ là phần riêng.
+/* Hộ Chiếu Sầu Riêng · chế độ nhẹ (durian-passport/ho-chieu-sau-rieng-v2.html). Dùng chung css/bn2.css + css/bp2.css; đây chỉ là phần riêng.
    Màu của phiếu quyết định trùng với cảnh 3D (đặc tả 031): nút chính xanh lá, khay kem, đang chọn thì vàng viền cam. */
 body.dp2{--clay-teal:#2E6B3A;--clay-on-teal:#fff;--clay-tray:#FBF0DC;--clay-c2:#FFE2A0}
 .dp2-firms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

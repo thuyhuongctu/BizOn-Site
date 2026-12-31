@@ -1,66 +1,27 @@
 <!DOCTYPE html>
-<html lang="vi" data-giu-mau>
+<!-- Hộ Chiếu Sầu Riêng có trang riêng từ 31/12/2026 (đặc tả 035). Địa chỉ cũ này giữ lại để mã QR, dấu trang, liên kết đã chia sẻ và ứng dụng Windows vẫn mở đúng;
+     phần sau dấu ? và # đi theo. js/ung-dung-sau-rieng.js nạp trước để dấu «đang mở trong ứng dụng Store» được ghi lại trước khi chuyển. -->
+<html lang="vi">
 <head>
-<meta charset="UTF-8"><meta name="robots" content="noindex">
-<link rel="canonical" href="https://bizonland.com/lab/ho-chieu-sau-rieng-v2.html">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Hộ Chiếu Sầu Riêng · chế độ nhẹ</title>
-<meta name="description" content="Hộ Chiếu Sầu Riêng, chế độ nhẹ: mỗi vụ gửi 3 lô trái tới các cửa, xin một loại giấy cho vụ sau và ghép lý do bằng thẻ. Nhẹ, chạy được trên máy yếu.">
-<link rel="icon" href="../assets/brand/bizon-favicon.svg" type="image/svg+xml">
-<script src="../js/bizon-lang.js"></script>
-<link rel="stylesheet" href="../css/bizon-clay-fonts.css">
-<link rel="stylesheet" href="../css/bizon-clay.css">
-<link rel="stylesheet" href="../css/bn2.css">
-<link rel="stylesheet" href="../css/bp2.css">
-<link rel="stylesheet" href="../css/dp2.css">
-<link rel="stylesheet" href="../css/thuat-ngu.css">
-<link rel="stylesheet" href="../css/tang-giam.css">
-<link rel="stylesheet" href="../css/journey.css">
-<link rel="stylesheet" href="../css/hc-sau-rieng.css">
+<meta charset="UTF-8">
+<title>Đã chuyển: Hộ Chiếu Sầu Riêng · chế độ nhẹ</title>
+<link rel="canonical" href="https://bizonland.com/durian-passport/ho-chieu-sau-rieng-v2.html">
+<link rel="manifest" href="../manifest-sau-rieng.webmanifest">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../js/ung-dung-sau-rieng.js"></script>
+<script>location.replace('../durian-passport/ho-chieu-sau-rieng-v2.html' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=../durian-passport/ho-chieu-sau-rieng-v2.html"></noscript>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:2rem;background:#FFF6DF;color:#1E2A22;
+    font:500 16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+  a{color:#2E6B3A;font-weight:800}
+</style>
 </head>
-<body class="bn2 bp2 dp2">
-<script src="../js/sau-rieng-mo-dau.js"></script>
-<!--
-  Hộ Chiếu Sầu Riêng · chế độ nhẹ (trước 30/12/2026 gọi là bản gọn)
-  © 2026 PGS.TS. Phan Anh Tú & NCS. Đỗ Thùy Hương. Bảo lưu mọi quyền.
-
-  Chỉ thay GIAO DIỆN. Mô phỏng vẫn là ba mô-đun dùng chung với bản lớp học và bản 3D: ho-chieu-sau-rieng-engine.js
-  (lõi tất định), ho-chieu-sau-rieng-data.js (tham số, biến cố, nguồn), ho-chieu-sau-rieng-core.js (chốt vụ, nhật ký
-  kiểm toán). Cùng một ván với cảnh 3D (đặc tả 030). Ván lưu cùng khóa localStorage «durian_class_v2» với bản lớp học, nên ván chơi dở ở bản này mở tiếp được
-  ở bản kia; báo cáo đầy đủ, chứng nhận và xuất dữ liệu cuối ván mở ở bản lớp học (ho-chieu-sau-rieng.html).
--->
-<a class="bn2-skip" href="#dp2-main" data-vi="Bỏ qua tới nội dung" data-en="Skip to content">Bỏ qua tới nội dung</a>
-<div id="dp2-app" aria-live="polite" data-tn-quet></div>
-<script src="ho-chieu-sau-rieng-engine.js"></script>
-<script src="ho-chieu-sau-rieng-data.js"></script>
-<script src="ho-chieu-sau-rieng-core.js"></script>
-<script src="ho-chieu-sau-rieng-atlas.js"></script>
-<script src="ho-chieu-sau-rieng-lo.js"></script>
-<script src="ho-chieu-sau-rieng-chuoi.js"></script>
-<!-- Hai màn Chọn và Kết quả, dòng tiền, ghép lý do (đặc tả 029), dùng chung với bản 3D -->
-<script src="ho-chieu-sau-rieng-vi-sao.js"></script>
-<script src="ho-chieu-sau-rieng-ly-do.js"></script>
-<script src="ho-chieu-sau-rieng-choi.js"></script>
-<!-- Một ván hai cách xem, và chuyện như cảnh 3D (đặc tả 030) -->
-<script src="ho-chieu-sau-rieng-mot-van.js"></script>
-<script src="ho-chieu-sau-rieng-ke-chuyen.js"></script>
-<script src="ho-chieu-sau-rieng-nhe.js"></script>
-<!-- Thuật ngữ gạch chân, chạm là hiểu (đặc tả 023) -->
-<script src="../js/thuat-ngu-data.js"></script>
-<script src="../js/thuat-ngu.js"></script>
-<script src="../js/backend-config.js"></script>
-<link rel="stylesheet" href="../css/explain-mode.css">
-<script src="../js/explain-mode.js"></script>
-<script src="../js/journey-sync.js"></script>
-<script src="../js/core/journey.js"></script><script src="../js/journey-store.js"></script><script src="../js/journey-card.js"></script><script src="../js/journey-link.js"></script>
-<script src="../js/dp2-ui.js"></script>
-<script src="../js/live-progress.js"></script>
-<!-- Dải «Cùng bộ» và giọng đọc, dùng chung cho cả họ (đặc tả 031) -->
-<script src="../js/hc-sau-rieng-nha.js"></script>
-<script src="../js/durian-voice.js"></script>
-<script>DP2.start();</script>
-<script src="../js/phim-trong-game.js" defer></script>
-<script src="../js/ung-dung-sau-rieng.js" defer></script>
-<script src="../js/cong-giay-phep.js" defer data-game="hcsr"></script>
+<body>
+<main>
+  <p>Hộ Chiếu Sầu Riêng · chế độ nhẹ đã chuyển sang trang mới. <span lang="en">Durian Passport · light mode has moved.</span></p>
+  <p><a href="../durian-passport/ho-chieu-sau-rieng-v2.html">Mở trang mới · <span lang="en">Open the new page</span></a></p>
+</main>
 </body>
 </html>

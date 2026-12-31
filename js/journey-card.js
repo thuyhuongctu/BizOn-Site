@@ -18,9 +18,9 @@
   const t = (lang, vi, en) => (lang === 'en' ? en : vi);
 
   // Trang vào của từng bậc (bản 2D trước – nguyên tắc N6); bản 3D nhận cùng mô-đun ở J8.
-  const GAME_URL = Object.freeze({ t1: 'ben-phu-sa.html', t2: 'game.html', t3: Object.freeze({ durian: 'lab/ho-chieu-sau-rieng-v2.html', brand: 'brand-passport-v2.html' }) });
+  const GAME_URL = Object.freeze({ t1: 'ben-phu-sa.html', t2: 'game.html', t3: Object.freeze({ durian: 'durian-passport/ho-chieu-sau-rieng-v2.html', brand: 'brand-passport-v2.html' }) });
   // Bản 3D của ba bậc (J8) – cùng mô-đun, cùng hộ chiếu; trang Hành trình đưa cả hai lối vào.
-  const GAME_URL_3D = Object.freeze({ t1: 'ben-phu-sa-3d.html', t2: 'BizOn Game 3D.html', t3: Object.freeze({ durian: 'lab/ho-chieu-sau-rieng-3d.html', brand: 'Ho Chieu Thuong Hieu 3D.html' }) });
+  const GAME_URL_3D = Object.freeze({ t1: 'ben-phu-sa-3d.html', t2: 'BizOn Game 3D.html', t3: Object.freeze({ durian: 'durian-passport/ho-chieu-sau-rieng-3d.html', brand: 'Ho Chieu Thuong Hieu 3D.html' }) });
   const TIER = Object.freeze({
     t1: { n: 1, icon: '🛶', vi: 'Bến Phù Sa', en: 'Bến Phù Sa', subVi: 'Khởi nghiệp gánh hàng · 5 tuần', subEn: 'Street-cart start-up · 5 weeks' },
     t2: { n: 2, icon: '🏭', vi: 'Bật Nghiệp', en: 'Bật Nghiệp', subVi: 'Xưởng đất sét · 6 vòng · 6 tỉnh', subEn: 'Clay workshop · 6 rounds · 6 provinces' },

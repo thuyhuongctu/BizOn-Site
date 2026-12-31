@@ -72,12 +72,12 @@ Take a Vietnamese brand across borders through market intelligence, entry strate
 [Play in 3D](https://bizonland.com/Ho%20Chieu%20Thuong%20Hieu%203D.html) · [2D](https://bizonland.com/brand-passport.html) · [Lite 3D](https://bizonland.com/Ho%20Chieu%20Mini%203D.html) · [Lite 2D](https://bizonland.com/Ho%20Chieu%20Mini.dc.html) · [Trailer](https://bizonland.com/assets/video/bp-trailer-v2-720p.mp4)
 </td>
 <td width="50%" valign="top">
-<a href="https://bizonland.com/lab/ho-chieu-sau-rieng-3d.html"><img src="assets/covers/ho-chieu-sau-rieng-3d.webp" alt="Durian Passport"></a>
+<a href="https://bizonland.com/durian-passport/ho-chieu-sau-rieng-3d.html"><img src="assets/covers/ho-chieu-sau-rieng-3d.webp" alt="Durian Passport"></a>
 
 **Level 3 · Internationalisation — Durian Passport**<br>
 Take Vietnamese durian to the world over 6 seasons on a walkable 3D map. Topics include planting-area codes, the China phytosanitary protocol, official versus border trade, and frozen and premium markets.<br>
 <sub>6 seasons · teams of 5 roles vs AI rivals</sub><br>
-[Play in 3D](https://bizonland.com/lab/ho-chieu-sau-rieng-3d.html) · [2D](https://bizonland.com/lab/ho-chieu-sau-rieng.html) · [Classroom playbook](https://bizonland.com/lop-hoc.html) · [Trailer](https://bizonland.com/assets/video/srp-trailer-720p.mp4)
+[Play in 3D](https://bizonland.com/durian-passport/ho-chieu-sau-rieng-3d.html) · [2D](https://bizonland.com/durian-passport/ho-chieu-sau-rieng.html) · [Classroom playbook](https://bizonland.com/lop-hoc.html) · [Trailer](https://bizonland.com/assets/video/srp-trailer-720p.mp4)
 </td>
 </tr>
 </table>

@@ -119,8 +119,8 @@
     /* mains */
     var img = ['assets/covers/ben-phu-sa-3d.webp','assets/covers/bat-nghiep-3d-v4.webp','assets/covers/ho-chieu-thuong-hieu-3d-v2.webp','assets/covers/ho-chieu-sau-rieng-cho-noi.webp'];
     var tagBg = ['#0F5C4E','#B3541A','#B3541A','#B3541A'];   // 23/11/2026: chữ trắng trên cam #E8762D chỉ 2,97:1 → #B3541A (WCAG 1.4.3)
-    var play = [B+'ben-phu-sa.html', B+'game.html', B+'brand-passport.html', B+'lab/ho-chieu-sau-rieng-v2.html'];   // Sầu Riêng: một game, một cửa vào; nút bên cạnh vào thẳng cảnh 3D (đặc tả 030)
-    var d3 = [B+'ben-phu-sa-3d.html', B+'BizOn Game 3D.html', B+'Ho Chieu Thuong Hieu 3D.html', B+'lab/ho-chieu-sau-rieng-3d.html'];
+    var play = [B+'ben-phu-sa.html', B+'game.html', B+'brand-passport.html', B+'durian-passport/ho-chieu-sau-rieng-v2.html'];   // Sầu Riêng: một game, một cửa vào; nút bên cạnh vào thẳng cảnh 3D (đặc tả 030)
+    var d3 = [B+'ben-phu-sa-3d.html', B+'BizOn Game 3D.html', B+'Ho Chieu Thuong Hieu 3D.html', B+'durian-passport/ho-chieu-sau-rieng-3d.html'];
     var tam = ['22%','61%','56%','25%'];   // khi thu thành dải, giữ người và ghe trong khung
     var journey = '<a id="ar-journey" href="'+B+'hanh-trinh.html" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 22px;padding:20px 24px;border-radius:30px;background:var(--clay-card);border:3px solid var(--clay-teal);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -8px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 22px 30px -22px rgba(110,70,30,.5))">'
       + '<div style="flex:1 1 320px;min-width:0"><div style="font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--clay-teal)">'+esc(t.journeyKicker)+'</div>'
@@ -145,7 +145,7 @@
         + (i===0 ? '<a href="'+B+'Bang Giao Vien.dc.html" style="padding:13px 20px;border-radius:18px;background:var(--clay-tray);color:var(--clay-ink);font-family:var(--clay-head);font-size:16px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(110,70,30,.15)">'+esc(t.teacher)+'</a>' : '')
         + (i===0 ? '<a href="'+B+'ben-phu-sa-v2.html" style="padding:13px 20px;border-radius:18px;background:var(--clay-teal);color:#fff;font-family:var(--clay-head);font-size:18px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(0,60,80,.35)">'+esc(t.lean)+'</a>' : '')
         + (i===2 ? '<a href="'+B+'brand-passport-v2.html" style="padding:13px 20px;border-radius:18px;background:var(--clay-teal);color:#fff;font-family:var(--clay-head);font-size:18px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(0,60,80,.35)">'+esc(t.lean)+'</a>' : '')
-        + (i===3 ? '<a href="'+B+'lab/ho-chieu-sau-rieng.html" style="padding:13px 20px;border-radius:18px;background:var(--clay-tray);color:var(--clay-ink);font-family:var(--clay-head);font-size:16px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(110,70,30,.15)">'+esc(t.banLop)+'</a>' : '')
+        + (i===3 ? '<a href="'+B+'durian-passport/ho-chieu-sau-rieng.html" style="padding:13px 20px;border-radius:18px;background:var(--clay-tray);color:var(--clay-ink);font-family:var(--clay-head);font-size:16px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(110,70,30,.15)">'+esc(t.banLop)+'</a>' : '')
         + (i===3 ? '<a href="'+B+'lop-hoc.html" style="padding:13px 20px;border-radius:18px;background:var(--clay-tray);color:var(--clay-ink);font-family:var(--clay-head);font-size:16px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(110,70,30,.15)">'+esc(t.playbook)+'</a>' : '')
         + '</div></div></article>';
     }).join('') + journey);

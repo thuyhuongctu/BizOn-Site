@@ -13,7 +13,7 @@ const MAU_CONT = ['#E8762D', '#0E6A6F', '#FDA127', '#85CED1', '#D9534F'];
 /* PR 2: các nơi bấm được trên cảnh, mỗi nơi một nhãn liên kết thật (VI/EN).
    06/12/2026: chị bảo xóa chữ «Go Global» trên mặt trống đồng, nên còn ba nơi; Go Global vẫn vào được từ menu «Trò chơi». */
 const NOI = [
-  { id: 'vuon', url: 'lab/ho-chieu-sau-rieng-3d.html', vi: 'Vườn sầu riêng', en: 'Durian orchard', aVi: 'Vườn sầu riêng: mở game Hộ Chiếu Sầu Riêng', aEn: 'Durian orchard: open the Durian Passport game' },
+  { id: 'vuon', url: 'durian-passport/ho-chieu-sau-rieng-3d.html', vi: 'Vườn sầu riêng', en: 'Durian orchard', aVi: 'Vườn sầu riêng: mở game Hộ Chiếu Sầu Riêng', aEn: 'Durian orchard: open the Durian Passport game' },
   { id: 'ben', url: 'ben-phu-sa.html', vi: 'Bến Phù Sa', en: 'Phù Sa Wharf', aVi: 'Bến Phù Sa: mở game Bến Phù Sa, không cần mã', aEn: 'Phù Sa Wharf: open the Bến Phù Sa game, no code needed' },
   { id: 'cang', url: 'BizOn%20Game%203D.html', vi: 'Cảng Cái Mép', en: 'Cái Mép Port', aVi: 'Cảng Cái Mép: mở Bật Nghiệp 3D', aEn: 'Cái Mép Port: open Bật Nghiệp 3D' }
 ];

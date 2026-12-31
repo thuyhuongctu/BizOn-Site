@@ -23,7 +23,7 @@
     { id: 'bps', t: L('Bến Phù Sa', 'Bến Phù Sa'), d: L('Gánh hàng rong trên chợ nổi: chọn phương thức, món hàng, địa điểm mỗi tuần. Khi nào thử nhanh, khi nào nhân rộng.', 'A street-vendor business on the floating market: choose method, product and place each week. When to test fast, when to scale.'),
       disc: ['Khởi nghiệp'], region: 'ĐBSCL', tier: 1, kind: 'sim', bg: 'yellow', sims: 1, dur: L('5 tuần', '5 weeks'), href: 'ben-phu-sa-3d.html' },
     { id: 'srp', t: L('Hộ Chiếu Sầu Riêng', 'Durian Passport'), d: L('Đưa sầu riêng Việt ra thế giới: mã số vùng trồng, nghị định thư kiểm dịch, chính ngạch và tiểu ngạch.', 'Taking Vietnamese durian global: growing-area codes, quarantine protocols, formal and informal export.'),
-      disc: ['Quốc tế hóa', 'Chuỗi cung ứng'], region: 'Việt Nam', tier: 3, kind: 'sim', bg: 'leaf', sims: 1, dur: L('6 mùa', '6 seasons'), href: 'ho-chieu-sau-rieng.html' }
+      disc: ['Quốc tế hóa', 'Chuỗi cung ứng'], region: 'Việt Nam', tier: 3, kind: 'sim', bg: 'leaf', sims: 1, dur: L('6 mùa', '6 seasons'), href: 'durian-passport/' }
   ];
   /* Tình huống giả định (đặc tả 011): nội dung thật để dạy, nhưng câu chuyện và số liệu là giả định, ghi rõ trên thẻ (nhãn «Giả định»).
      Không nằm trong CASES (case thật); luôn hiện cùng case thật; chơi trên trang riêng, không chấm điểm. */

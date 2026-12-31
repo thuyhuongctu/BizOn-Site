@@ -12,7 +12,7 @@
   'use strict';
   var CHO = 'https://store.microsoft.com/billing', SP = 'hcsr_game_chinh', KHOA = 'bizon-ung-dung', DA_MUA = 'bizon-sr-da-mua', DAU = 'sau-rieng';
   // Lối đi còn lại trong ứng dụng (tên tệp chứa một trong các chuỗi này); mọi liên kết khác trong website đều ẩn.
-  var GIU = ['sau-rieng', 'container-bi-tra-ve', 'chinh-sach'];
+  var GIU = ['durian-passport', 'sau-rieng', 'container-bi-tra-ve', 'chinh-sach'];
   var core = {
     CHO: CHO, SP: SP, GIU: GIU,
     // Có dấu, và: Edge báo vừa mở từ ứng dụng Store (referrer), hoặc đang chạy như ứng dụng đã cài mà trình duyệt có cổng mua của Store.
@@ -120,7 +120,7 @@
     var E = en(), bar = doc.querySelector('#clay-nav .cn-bar');
     if (bar) {
       var a = bar.querySelector('.ud-nha');
-      if (!a) { a = doc.createElement('a'); a.className = 'ud-nha'; a.href = (/\/lab\//.test(root.location.pathname) ? '../' : '') + 'ho-chieu-sau-rieng.html'; bar.insertBefore(a, bar.firstChild); }
+      if (!a) { a = doc.createElement('a'); a.className = 'ud-nha'; a.href = (/\/(lab|durian-passport)\//.test(root.location.pathname) ? '../' : '') + 'durian-passport/'; bar.insertBefore(a, bar.firstChild); }
       a.textContent = core.chu('nha', E);
     }
     if (coBan) doc.querySelectorAll('.dp-nhan [data-gia="ma-lop"]').forEach(function (n) { n.dataset.en = core.chu('nhan', true); n.dataset.vi = core.chu('nhan', false); n.textContent = core.chu('nhan', E); });

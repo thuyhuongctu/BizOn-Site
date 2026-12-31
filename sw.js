@@ -1,7 +1,7 @@
 /* BizOn Bật Nghiệp 2026 – Service Worker (offline app shell)
  * © 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền. */
 
-const CACHE = 'bizon-v1217-0279c2b9cee6';
+const CACHE = 'bizon-v1217-cfea6ee246d8';
 const SHELL = [
   './',
   './index.html',
@@ -84,10 +84,22 @@ const SHELL = [
   './assets/fonts/Baloo2-var-latin.woff2',
   './assets/fonts/Nunito-var-vietnamese.woff2',
   './assets/fonts/Nunito-var-latin.woff2',
+  // Hộ Chiếu Sầu Riêng: trang riêng (đặc tả 035). Tám địa chỉ cũ chỉ còn chuyển hướng, vẫn nạp sẵn vì ứng dụng Windows mở từ đó khi mất mạng.
+  './durian-passport/',
+  './durian-passport/index.html',
+  './css/durian-passport.css',
+  './js/durian-passport-khung.js',
   './ho-chieu-sau-rieng.html',
   './lab/ho-chieu-sau-rieng.html',
   './lab/ho-chieu-sau-rieng-v2.html',
   './lab/ho-chieu-sau-rieng-3d.html',
+  './lab/day-chuyen-sau-rieng.html',
+  './lab/hanh-trinh-sau-rieng.html',
+  './container-bi-tra-ve.html',
+  './van-phong-hc-sau-rieng.html',
+  './durian-passport/ho-chieu-sau-rieng.html',
+  './durian-passport/ho-chieu-sau-rieng-v2.html',
+  './durian-passport/ho-chieu-sau-rieng-3d.html',
   './lab/ho-chieu-sau-rieng-engine.js',
   './lab/ho-chieu-sau-rieng-core.js',
   './lab/ho-chieu-sau-rieng-data.js',
@@ -103,10 +115,10 @@ const SHELL = [
   './css/hc-sau-rieng.css',
   './js/hc-sau-rieng-nha.js',
   './js/durian-voice.js',
-  './lab/day-chuyen-sau-rieng.html',
+  './durian-passport/day-chuyen-sau-rieng.html',
   './lab/day-chuyen-sau-rieng-data.js',
   './lab/day-chuyen-sau-rieng-ui.js',
-  './lab/hanh-trinh-sau-rieng.html',
+  './durian-passport/hanh-trinh-sau-rieng.html',
   './lab/hanh-trinh-sau-rieng-data.js',
   './lab/hanh-trinh-sau-rieng-ui.js',
   './lab/hanh-trinh-sau-rieng-3d.js',
@@ -128,7 +140,7 @@ const SHELL = [
   './css/van-phong.css',
   './van-phong-ben-phu-sa.html',
   './van-phong-hc-thuong-hieu.html',
-  './van-phong-hc-sau-rieng.html',
+  './durian-passport/van-phong-hc-sau-rieng.html',
   './global.html',
   './giai-phap.html',
   './bang-gia.html',
@@ -181,7 +193,7 @@ const SHELL = [
   './truong-hoc-thuat.html',
   './thiet-ke-nghien-cuu.html',
   './khi-hau-dau-tu.html',
-  './container-bi-tra-ve.html',
+  './durian-passport/container-bi-tra-ve.html',
   './du-an.html',
   './tuyen-dung.html',
   './lien-he.html',
