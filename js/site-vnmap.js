@@ -36,6 +36,8 @@
     'pointer-events:none;color:#006687}',
     '#vn-map-chim .vnm-geo{opacity:.17}#vn-map-chim .vnm-dao{opacity:.5}#vn-map-chim .vnm-mark{opacity:.34}#vn-map-chim .vnm-ten{opacity:.45}',
     '#vn-map-chim.toi{color:#8fdcec}#vn-map-chim.toi .vnm-geo{opacity:.24}#vn-map-chim.toi .vnm-dao{opacity:.6}#vn-map-chim.toi .vnm-ten{opacity:.55}',
+    // Bến BizOn 3D (hub-3d.html): sân khấu 3D phủ kín màn hình ở z-index 9000, cảnh ban ngày sáng nên nét đậm hơn
+    'html:has(#bb-stage)>#vn-map-chim{z-index:9001}html:has(#bb-stage)>#vn-map-chim .vnm-geo{opacity:.3}',
     '#vn-map-chim .lh-light{animation:vnlh-blink 1.8s ease-in-out infinite}',
     '#vn-map-chim .lh-halo{opacity:0;animation:vnlh-halo 1.8s ease-in-out infinite}',
     '#vn-map-chim .lh2 .lh-light,#vn-map-chim .lh2 .lh-halo{animation-delay:.45s}',
