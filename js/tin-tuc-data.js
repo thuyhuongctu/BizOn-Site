@@ -13,6 +13,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'sau-rieng-microsoft-store', ngay:'2026-12-31', loai:'tinh-nang', href:'https://apps.microsoft.com/detail/9NG71DWBLVLJ',
+      vi:{ t:'Hộ Chiếu Sầu Riêng đã có trên Microsoft Store',
+           s:'Trò chơi mô phỏng xuất khẩu sầu riêng Việt Nam nay cài được trên máy tính Windows. Ba phần mở sẵn, không cần mã: Dây Chuyền Sầu Riêng có 11 trạm và bốn đơn hàng; Hành Trình Một Trái Sầu Riêng đi qua tám chặng, mỗi chặng có dữ kiện kèm nguồn; Container bị trả về tìm lý do một lô hàng tốt vẫn phải quay đầu. Game chính kéo dài sáu vụ, đấu với ba đối thủ do máy chơi, mở bằng mã lớp. Ứng dụng xếp hạng 3+, có tiếng Việt và tiếng Anh, không có quảng cáo. Cả bộ cũng có trang riêng trên web: bizonland.com/durian-passport.' },
+      en:{ t:'Durian Passport is now on Microsoft Store',
+           s:'The simulation game about exporting Vietnamese durian can now be installed on Windows PCs. Three parts are open with no code: Durian Packing Line, with 11 stations and four orders; The Journey of One Durian, eight stages with sourced facts; and The returned container, on why a good shipment was still sent back. The main game runs for six seasons against three computer rivals and opens with a class code. The app is rated 3+ and comes in Vietnamese and English, with no advertising. The whole set also has its own site at bizonland.com/durian-passport.' } },
     { id:'truoc-anh-binh-minh', ngay:'2026-12-29', loai:'am-nhac', href:'am-nhac.html#truoc-anh-binh-minh', tu:'2026-12-29', den:'2027-02-12',
       vi:{ t:'Bài hát đón năm mới «Trước ánh bình minh»',
            s:'«Before the First Light»: bài hát cho phút giao thừa, lời Việt, Anh, Pháp, có đoạn đếm ngược từ mười về một. Nghe trong Kho Âm nhạc, có kèm toàn bộ lời.' },
