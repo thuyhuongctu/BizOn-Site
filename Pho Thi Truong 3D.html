@@ -77,5 +77,6 @@
 </div>
 <script type="module" src="bp3d-streets.js"></script>
 <script>/* Một service worker cho cả trang (sw.js ở gốc); sw-hochieu.js/sw-bizon.js cũ từng giành phạm vi gốc với sw.js gây vòng tải lại. */if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', function () { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {}); });</script>
+<script src="js/site-vnmap.js" data-chi-ban-do defer></script>
 </body>
 </html>
