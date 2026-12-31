@@ -45,5 +45,6 @@ a[href*="play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon"]::b
 a[href*="play.google.com/store/apps/details?id=io.github.thuyhuongctu.enquiz"]::before,a[href*="apps.microsoft.com/detail/9NDM44N15NPW"]::before{background-image:url(../assets/apps/enquiz.webp)}
 a[href*="apps.microsoft.com/detail/9NG29ZK443DG"]::before{background-image:url(../assets/apps/su-viet-games.webp)}
 a[href*="apps.microsoft.com/detail/9PFB7G1X0M0C"]::before{background-image:url(../assets/apps/cham.webp)}
+a[href*="apps.microsoft.com/detail/9NG71DWBLVLJ"]::before{background-image:url(../assets/icons/sau-rieng/icon-192.png)}
 a[href*="play.google.com/store/apps/details?id=com.jemappellehuong.songbook"]::before{background-image:url(../assets/apps/chansonia.webp)}
 a[href*="play.google.com/store/apps/details?id=io.github.thuyhuongctu.comdraft"]::before{background-image:url(../assets/apps/comdraft.webp)}
