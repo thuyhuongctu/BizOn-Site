@@ -146,6 +146,7 @@
         + (i===0 ? '<a href="'+B+'ben-phu-sa-v2.html" style="padding:13px 20px;border-radius:18px;background:var(--clay-teal);color:#fff;font-family:var(--clay-head);font-size:18px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(0,60,80,.35)">'+esc(t.lean)+'</a>' : '')
         + (i===2 ? '<a href="'+B+'brand-passport-v2.html" style="padding:13px 20px;border-radius:18px;background:var(--clay-teal);color:#fff;font-family:var(--clay-head);font-size:18px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(0,60,80,.35)">'+esc(t.lean)+'</a>' : '')
         + (i===3 ? '<a href="'+B+'durian-passport/ho-chieu-sau-rieng.html" style="padding:13px 20px;border-radius:18px;background:var(--clay-tray);color:var(--clay-ink);font-family:var(--clay-head);font-size:16px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(110,70,30,.15)">'+esc(t.banLop)+'</a>' : '')
+        + (i===3 ? '<a href="https://apps.microsoft.com/detail/9NG71DWBLVLJ" target="_blank" rel="noopener" style="padding:13px 20px;border-radius:18px;background:var(--clay-tray);color:var(--clay-ink);font-family:var(--clay-head);font-size:16px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(110,70,30,.15)">'+esc(t.qMs)+' ↗</a>' : '')
         + (i===3 ? '<a href="'+B+'lop-hoc.html" style="padding:13px 20px;border-radius:18px;background:var(--clay-tray);color:var(--clay-ink);font-family:var(--clay-head);font-size:16px;font-weight:800;box-shadow:inset 0 -5px 0 rgba(110,70,30,.15)">'+esc(t.playbook)+'</a>' : '')
         + '</div></div></article>';
     }).join('') + journey);
